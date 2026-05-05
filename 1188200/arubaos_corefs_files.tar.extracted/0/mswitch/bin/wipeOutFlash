@@ -1,0 +1,15 @@
+#!/bin/sh
+sync
+sync
+sync
+cd /
+count=`cat /sys/class/block/sda3/size`
+sleep 1
+umount /dev/sda3
+sleep 1
+echo ${count}
+dd if=/dev/zero of=/dev/sda3 bs=512 count=${count}
+sleep 1
+mkfs.ext3 /dev/sda3 
+cd -
+

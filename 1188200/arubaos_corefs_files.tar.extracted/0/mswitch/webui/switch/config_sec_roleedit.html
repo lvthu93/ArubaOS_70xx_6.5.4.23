@@ -1,0 +1,121 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Switch General Configuration</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<link href="/clilib/switchconfig.css" rel="stylesheet" media="screen" type="text/css" />
+<script src="/clilib/ext-lib.js"></script>
+<script src="/clilib/jsxw-widgets.js"></script>
+<script src="/clilib/jsxw-search-helper.js"></script>
+<script src="/jscripts/switch_main_tree.js"></script>
+<script src="/jscripts/config_switch_header.js"></script>
+<script src="/jscripts/profile.js"></script>
+<script src="/jscripts/policy_config.js"></script>
+<script src="/jscripts/role_config.js"></script>
+<script src="/jscripts/authcfg.js"></script>
+<script src="/jscripts/voice.js"></script>
+<script src="/jscripts/dragdroptable.js"></script>
+<script type="text/javascript">
+function initPTbl(){
+initTable("ptable");
+}
+function initFTbl(){
+if(document.getElementById('ftable')){
+var fTbl = document.getElementById('ftable');
+fTbl.addEventListener("mousemove", ommove);
+fTbl.addEventListener("mouseup", omup);
+var ddFTable = new ddTbl();
+ddFTable.cRowDrop = function(tbl, cdRow, mvd) {
+if( mvd && tbl.id == "ftable"){
+PolicyConfig.sessionAcl.aces = PolicyConfig.modifyACLPrio(PolicyConfig.sessionAcl.aces,cdRow);
+}
+WebUtil.clickTriggerHandler(cdRow);
+cdRow.style.border = "none";
+}
+ddFTable.initDragDropTbl(fTbl);
+}
+}
+function initTable(tableName){
+var pTbl = document.getElementById(tableName);
+pTbl.addEventListener("mousemove", ommove);
+pTbl.addEventListener("mouseup", omup);
+var ddPTable = new ddTbl();
+ddPTable.cRowDrop = function(tbl, cdRow, mvd) {
+if( mvd && tbl.id == tableName){
+var siblingACLName;
+for (p = 0; p < PolicyConfig.sessionAcls.length; p++) {
+if (PolicyConfig.sessionAcls[p] != null && PolicyConfig.sessionAcls[p].name == cdRow.cells[0].textContent){
+break;
+}
+}
+if(PolicyConfig.sessionAcls[p].prio < cdRow.rowIndex){
+var end = cdRow.rowIndex-1;
+var start = PolicyConfig.sessionAcls[p].prio;
+}
+else{
+var start = cdRow.rowIndex+1;
+var end = PolicyConfig.sessionAcls.length;
+}
+PolicyConfig.sessionAcls[p].prio = cdRow.rowIndex;
+for(var i = start;i<=end;i++) {
+siblingACLName = cdRow.parentNode.rows[i].cells[0].textContent;
+for (p = 0; p < PolicyConfig.sessionAcls.length; p++){
+if (PolicyConfig.sessionAcls[p] != null && PolicyConfig.sessionAcls[p].name == siblingACLName){
+PolicyConfig.sessionAcls[p].prio = i;
+break;
+}
+}
+}
+}
+WebUtil.clickTriggerHandler(cdRow);
+cdRow.style.border = "none";
+}
+ddPTable.initDragDropTbl(pTbl);
+}
+</script>
+</head>
+<body onload="initPTbl()">
+<div id="pageheader">
+</div>
+<div id="globalnavcontainer">
+</div>
+<div id="headerbuttons">
+<a id="btn_commitchanges" href="javascript:void(ArciHelper.commitChanges())"></a>
+</div>
+<div id="globallinks">
+</div>
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0">
+<tbody>
+<tr class="main">
+<td class="main-tree">
+<div id="sidenavcontainer"></div>
+<div id="emailSupport"><script>document.write(ArciHelper.genCopyrightFooter());</script></div>
+</td>
+<td class="main-content">
+<div id="filterbar"></div>
+<div id="displayArea"></div>
+<div id="displayArea1" style="position:absolute;display:none"></div>
+</td>
+<td class="main-content1" align='center'>
+<div id="displayArea2" style="display:none">
+<table border='5' cellspacing='20'><tr><td>Retrieving Data.......</td></tr></table></div>
+</td>
+</tr>
+</table>
+</div>
+<COMMENT>
+<div id='debugSection'></div>
+</COMMENT>
+</body>
+</html>
+<script>
+JsxwUserAgent.checkBrowser();
+ArciHelper.setTitle("Security User Roles");
+ArciHelper.setGlobalNavListII("Configuration");
+SwitchMainTree.setNavTree('Configuration');
+RoleConfig.editRolePage();
+</script>

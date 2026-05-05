@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="help.css" type="text/css" charset="UTF-8"?>
+
+<Wizard_data>
+	<install_license>
+		<install>		
+		<helpText><![CDATA[<DIV>
+<!-- INSTALL LICENSE -->
+<P CLASS="Body">
+<A NAME="0_pgfId-1006804"></A>ArubaOS consists of base software with optional software modules that you can activate by installing license keys. A license key is a unique 32-character alphanumeric string created for an individual controller, supervisor card, or Multi-Service Mobility Module Mark I and is only valid for the designated device.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006797"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006821"></A>Currently-installed licenses that appear on this page can be licenses that you previously installed using the Setup Wizard or the License Mangement section in the ArubaOS WebUI; they can also be licenses that were pre-installed on the controller at the factory. This page also allows you to install license keys that you received from the Aruba Software License Management web site at https://licensing.arubanetworks.com. (See the following instructions on how to obtain a license key from the Aruba Software License Management web site.)</P>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1006824"></A>Obtaining a Software License Key</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006828"></A>This section describes how to obtain a license key from the Aruba Software License Management web site at https://licensing.arubanetworks.com. </P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006797"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006856"></A>Before you log into the Aruba Software License Management web site, you must have the following:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1006841"></A>Software license certificate for the ArubaOS software module, obtained from your sales account manager or authorized reseller.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1006845"></A>System serial number of the device on which you are installing the license. This is specified on the rear of the controller chassis or on the supervisor card or Multi-Service Mobility Module Mark I.</LI>
+</UL>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007801"></A>To obtain a license key from the Aruba Software License Management web site:</P>
+<OL>
+<LI CLASS="Numbered1">
+<A NAME="0_pgfId-1006800"></A>Log into the Aruba Software License Management web site. If you already have a user account, log in with your username and password. If you are a first-time user of the licensing site, use the ID number on the software license certificate to log in to request a user account.</LI>
+<LI CLASS="Numbered">
+<A NAME="0_pgfId-1006860"></A>Once logged in, you are presented with several options. Select <EM CLASS="Bold">
+Activate a Certificate</EM>
+.</LI>
+<LI CLASS="Numbered">
+<A NAME="0_pgfId-1006867"></A>Enter the certificate ID number and the serial number of the device on which you are installing the license.</LI>
+<LI CLASS="Numbered">
+<A NAME="0_pgfId-1006870"></A>Review the license agreement and select <EM CLASS="Bold">
+Yes</EM>
+ to accept the agreement.</LI>
+<LI CLASS="Numbered">
+<A NAME="0_pgfId-1006877"></A>Click <EM CLASS="Bold">
+Activate it</EM>
+. A copy of the transaction and the software license key will be sent to you at the email address you entered for your user account.</LI>
+</OL><br />
+<H3 CLASS="Heading2">Adding a Software License Key</H3>
+<P CLASS="Body">Once the desired software license is obtained, click <EM CLASS="Bold">New</EM> to enter the new software license.</P> 
+<H3 CLASS="Heading2">Applying a Software License Key</H3>
+<P CLASS="Body">Once the new license is entered, click <EM CLASS="Bold">Next</EM> to move to the license finish page. You will be prompted to finish and reboot now or finish without rebooting. The new license will not take effect until the controller is rebooted.</P><br />
+</DIV>
+</DIV>
+]]></helpText>
+	</install>
+
+		<install_license_finish>
+			<helpText><![CDATA[<DIV>
+<!-- LICENSES INSTALLED -->
+<P CLASS="Body">
+<A NAME="0_pgfId-1007991"></A>Click <EM CLASS="Bold">
+Back</EM> to return to the previous configuration step within the License Wizard.</P><br />
+<P CLASS="Body">
+<A NAME="0_pgfId-1007965"></A>Click <EM CLASS="Bold">
+Finish Without Rebooting</EM> to return to the top level page of the WebUI section from which you launched the License Wizard. Any configuration changes you entered into the wizard were applied immediately, but complete license features will not take effect until reboot.</P><br />
+<P CLASS="Body">
+<A NAME="0_pgfId-1007965"></A>Click <EM CLASS="Bold">
+Finish & Reboot Now</EM> to save all configuration changes and reboot the controller. Complete license features for newly entered licenses will take effect once the controller is rebooted. Clicking Finish & Reboot now will also cause pending configuration changes made outside of the wizard to be saved.</P><br />
+<P CLASS="Body">
+<A NAME="0_pgfId-1007967"></A>Click <EM CLASS="Bold">
+Cancel</EM> to return to the top level page of the WebUI section from which you launched the License Wizard. Any configuration changes you entered into the wizard were applied immediately, but complete license features will not take effect until reboot. Clicking Cancel does not undo any entered changes.</P><br />
+</DIV>
+]]></helpText>			
+		</install_license_finish>
+		
+	</install_license>
+</Wizard_data>

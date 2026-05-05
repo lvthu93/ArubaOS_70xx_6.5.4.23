@@ -1,0 +1,10 @@
+<GuestConnectEmailTemplate><sponsor><from>aruba@admin.com</from><subject>for sponsor &amp;&quot; &quot;asdf&quot;</subject><body>Sponsor info
+
+---&lt;Sposor&gt; &amp; &#39;as&#39;
+
+&quot;asdf&quot;</body></sponsor><guest><from>aruba@admin.com</from><subject>For guest &lt; &gt; </subject><body>A guest account has been created for your use. The username, password and valid dates for the account are given below.
+
+april
+&lt;&gt;
+
+&amp; &#39; &quot;asdf&quot;</body></guest></GuestConnectEmailTemplate>

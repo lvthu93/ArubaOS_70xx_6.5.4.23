@@ -1,0 +1,33 @@
+# $Id: //depot/margot/FCS6.5.4.0.patch.23/dbbk/dbbk.ex-list#1 $
+#
+# DB Backup exclusion list
+#
+# Entry format
+# <db-name>[.<table-name>]
+#
+# <db-name>: it skips a specified database directory altogether
+# <db-name>.<table-name>: it maintains schema only.
+#
+# N.B. backup directory, /flash/mysql, should be integral as is,
+# because legacy images expect it to be primary. So,
+# DO NOT EXCLUDE `mysql' and `wms' database.
+# 
+
+
+# mobility
+mmgr
+# RSSI data
+hpst
+# test data
+test
+
+# wms
+#wms.probe_table
+#wms.ap_table
+#wms.sta_table
+#wms.event_table
+wms.probe_sta_table
+wms.access_point_power_level
+
+
+# EOF

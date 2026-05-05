@@ -1,0 +1,1316 @@
+#! /bin/sh
+#
+# rcS           Call all S??* scripts in /etc/rcS.d in
+#               numerical/alphabetical order.
+#
+# Version:      @(#)/etc/init.d/rcS  2.76  19-Apr-1999  miquels@cistron.nl
+#
+
+#
+# TODO:
+# This section contains the missing stuff to be added for
+# the Porfidio platform to make it look similar to Nebbiolo
+# Any entry with a preceeding [ X ] is marked complete and
+# all the empty entries are still in a TODO shape.
+#
+# TODO:
+# Move away from Jumbo RCS and move towards S/K scripts
+# as used by standard LINUX distribution
+#
+# [ X ]  0. Mount all (base/core) filesystems
+# [ X ]  1. Dump CPU version and Copyright (c) information
+# [ X ]  2. Enable Core/Ancillary Image support
+# [ X ]  3. sb_bpinfo <platID> - Should write it as ArubaA7210
+# [ X ]  4. platID - Should dump the Welcome message
+# [   ]  5. Enable watchdog support and br_upgrade
+# [ X ]  6. CompactFlash integrity via media-test
+# [ X ]  7. Mount drive as /flash
+# [ X ]  8. Image Installations
+# [ X ]  9. Figure out which is the boot-partition
+# [ X ] 10. Run system startupscript (when present)
+# [ X ] 11. Set the system time from RTC
+# [ X ] 12. Copy any resolv.conf from /flash to /etc
+# [ X ] 13. Calculate initramfs size and warn for lesser Flash space
+# [ X ] 14. Test & Back-up Security Certificates in NVRAM
+# [ - ] 15. Set static IP address on SiByte (NR: done from kickoff)
+# [ X ] 16. Bring-up loopback interface 
+# [ X ] 17. Enable CoreDumps.
+# [ X ] 18. Set-up/Tune kernel variables
+# [ X ] 19. Clean-up old crashes from /flash
+# [ X ] 20. Get cause of reboot
+# [ X ] 21. Hack/Hook to add-in files on top of installation defaults.
+# [ - ] 22. Download SOS (NR: done from kickoff)
+# [ X ] 23. Start SyslogDaemon
+# [ X ] 24. Save our state in NVRAM
+# [ X ] 25. Run MM/Multi-MM
+# [ X ] 26. Copy Web Certificates
+# [ X ] 27. Web-UI Fixup: Flash Upload
+# [   ] 28. Fix System Clock Drift
+# [ - ] 29. Tweak PDFLUSH to be aggressive to avoid memory exhaustion - (NR: Porfidio has lots of memory. So, this may not be required)
+# [ X ] 30. When .rmall file is present, clean-up all the database files
+# [ X ] 31. Restore database from /flash to memory
+# [ X ] 32. Setup SSH Keys
+# [ - ] 33. Disable SOED until config-read succeeds
+# [ X ] 34. TPM Initialization
+# [ X ] 35. Create /flash/config
+# [ X ] 36. devLibInit (TPM add-on)
+# [ X ] 37. Run Diags (only when in Diagnostic mode)
+# [ X ] 38. Start TelnetD when operating under non-FIPS configuration
+# [ X ] 39. Perform Config upgrade
+# [ X ] 40. Kickoff platform services (which in turn kicks off sbDnld/Nanny)
+
+EXT3_MNT_OPTS="data=journal"
+lcmReady=0;
+dispMessage()
+{
+    lcmMessage=$1;
+    tstamp=`date -u "+%T"`
+    printf %-50s "[$tstamp]:$lcmMessage" | sed -e 's/;/ /';
+}
+
+dispMessageLcm()
+{
+    lcmMessage=$1;
+    tstamp=`date -u "+%T"`
+    printf %-50s "[$tstamp]:$lcmMessage" | sed -e 's/;/ /';
+    if [ $lcmReady -gt 0 ]; then
+    	lcmfmt=$(/mswitch/bin/lcm-fmt "$lcmMessage");
+	/mswitch/bin/lcm -d "$lcmfmt";
+    fi
+}
+
+performBootUpgrade()
+{
+    /mswitch/bin/br_upgrade -u -$1 > /tmp/br_upgrade.log 2>&1;
+    if [ $? -eq 0 ]; then
+	if [ $(grep -i "UPGRADING" /tmp/br_upgrade.log 2>/dev/null | wc -l) -ne 0 ]; then
+	    dispMessageLcm "Checking for;CPBoot upgrade";
+	    if [ $(grep -i "primary" /tmp/br_upgrade.log 2>/dev/null | wc -l) -ne 0 ]; then
+		echo -e "    [ UPGRADED:PRIMARY ]";
+	    elif [ $(grep -i "secondary" /tmp/br_upgrade.log 2>/dev/null | wc -l) -ne 0 ]; then
+		echo -e "    [ UPGRADED:SECONDARY ]";
+	    else
+		echo -e "    [ UPGRADED ]";
+	    fi
+	fi
+	cat /tmp/br_upgrade.log >> /mswitch/logs/startup.log 2>/dev/null;
+	rm -f /tmp/br_upgrade.log;
+    fi
+}
+
+testBootUpgrade()
+{
+    # NOTE: The auto Upgrade of CPBoot and XLOADER have been disabled in order
+    #       to prevent bricking of newer B0 boards with Secure Boot feature
+    #       enabled as going to older bootloader builds might brick the board.
+    if [ x$1 = 'x' ]; then
+	return;
+    elif [ $1 -le 0 ]; then
+	return;
+    fi
+    performBootUpgrade 0;
+    performBootUpgrade 1;
+
+    return;
+}
+
+bootlog=/var/log/boot.log
+
+# to keep minicom happy
+stty erase ^H
+stty intr ""
+
+PATH=/mswitch/bin:/mswitch/mysql/bin:/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/bin:/usr/local/sbin
+runlevel=S
+prevlevel=N
+umask 022
+export PATH runlevel prevlevel
+
+START=`date +%s`
+dispMessage "...Starting;rcS...";
+# Mount all filesystems, including /proc and /sys
+#dispMessageLcm "Mounting;filesystems";
+mount -a
+#echo "    [ OK ]";
+
+# 2. Dump version and copyright info.
+echo ""
+cat /proc/version
+echo ""
+echo ""
+  
+
+if test -f /proc/vmcore; then
+    KERNEL_CRASH_BASEDIR=/flash/kernel_crash
+    #mount the tmpfs
+    mount -t tmpfs -o size=2G tmpfs /tmp
+    mkdir /flash/
+#wait for sda3 to appear
+	sleep 10 
+#should put timestamp in kernel core directory name; it will need to be passed by  
+#main kernel as one of the parameters
+    KERNEL_CORE_DIR=`date +%d_%m_%y-%H_%M_%S`
+
+    block=$(ls /sys/class/block/  -ltr | grep -i 1-1:1.0 | head -1 | awk -F "/" '{print $13}') 
+    # we try to mount flash1 as a flash, if this fails then 
+    # we know that device do not have (flash1) /dev/sda4.
+    #Darshan: If USB-Key is plugged in , we 'may have' /dev/sdX node changed to sdb or sdc 
+    #depends on the order of enumeration. Instead of putting udevd in crashkernel fs , we are 
+    # getting node from sysfs . We have eUSB fixed port at controller#1:port#1 , so 
+    # grepping using this co-ordinate.
+    echo "Mounting /dev/"$block"4 to /flash.."
+    mount -t ext3 /dev/"$block"4 /flash
+    if [ $? != 0 ]; then
+        dispMessageLcm "Scanning storage device filesystem for /dev/"$block"3";
+        fsck -f -y /dev/"$block"3 >/dev/null 2>&1
+        fsck -y /dev/"$block"3 >/dev/null 2>&1
+        if [ $? -eq 0 ]; then
+            echo "    [ OK ]";
+        else    
+            echo "    [ FAIL ]";
+        fi
+        mount -t ext3 /dev/"$block"3 /flash >/dev/null 2>&1
+        echo "Using flash("$block"3) For Cash Kernel"
+    else
+        umount /dev/"$block"4 >/dev/null 2>&1
+        dispMessageLcm "Scanning storage device filesystem";
+        fsck -f -y /dev/"$block"4 >/dev/null 2>&1
+        fsck -y /dev/"$block"4 >/dev/null 2>&1
+        if [ $? -eq 0 ]; then
+            echo "    [ OK ]";
+        else    
+            echo "    [ FAIL ]";
+        fi
+        mount -t ext3 /dev/"$block"4 /flash >/dev/null 2>&1
+        echo "Using flash1("$block"4) For Crash Kernel"
+    fi
+
+    rm -rf $KERNEL_CRASH_BASEDIR 
+    mkdir -p $KERNEL_CRASH_BASEDIR/$KERNEL_CORE_DIR
+    /sbin/vmcore-dmesg /proc/vmcore > $KERNEL_CRASH_BASEDIR/$KERNEL_CORE_DIR/crashed_dmesg
+    sync
+    #We don't want to wait around if crash kernel runs out of memory.
+    echo 2 > /proc/sys/vm/panic_on_oom
+    echo "/proc/sys/vm/panic_on_oom " `cat /proc/sys/vm/panic_on_oom`
+    MAJOR=`cat /proc/cmdline | awk -F" " '{ print $1}' | awk -F= '{print $2}'`
+    case $MAJOR in
+        8 | 11)
+        echo "/mswitch/bin/file_split_compress -s 2m -m 10m -d $KERNEL_CRASH_BASEDIR/$KERNEL_CORE_DIR"
+        /mswitch/bin/file_split_compress -s 2m -m 10m -d $KERNEL_CRASH_BASEDIR/$KERNEL_CORE_DIR
+       ;;
+        9 | 10 | 12 | 13 | 14)
+        echo "/mswitch/bin/file_split_compress -s 2m -d $KERNEL_CRASH_BASEDIR/$KERNEL_CORE_DIR"
+        /mswitch/bin/file_split_compress -s 2m -d $KERNEL_CRASH_BASEDIR/$KERNEL_CORE_DIR
+        ;;
+    esac
+    reboot 2>/dev/null
+fi
+
+# Create /dev/aps device (as the device major is assigned by kernel
+#dispMessageLcm "Probing for;OS device";
+apsmajor=`cat /proc/devices | grep ' aps' | awk '{print $1}'`
+if [ z$apsmajor = 'z' ]; then
+#    echo "    [ NOT FOUND ]";
+     echo "ERROR: OS DEVICE NOT FOUND"
+else
+    mknod -m 644 /dev/aps c $apsmajor 0;
+#    echo "    [ OK ]";
+fi
+
+/mswitch/bin/sb_bpinfo >> /mswitch/logs/startup.log 2>&1
+/mswitch/bin/platid -Sb
+echo
+
+# Depending on the platform move the correct fstab
+mach=`/mswitch/bin/platid -i`
+if [ "$mach" = "A7005" ] || [ "$mach" = "A7010" ] || [ "$mach" = "A7024" ] || [ "$mach" = "A7030" ] || [ "$mach" = "A7008" ] ; then
+    mount -t tmpfs -o size=1G tmpfs /tmp
+else
+    mount -t tmpfs -o size=2G tmpfs /tmp
+fi
+
+
+dispMessageLcm "Probing for;EEPROM devices";
+eeprommajor=`cat /proc/devices | grep ' eeprom' | awk '{print $1}'`
+if [ z$eeprommajor = 'z' ]; then
+    echo "    [ NOT FOUND ]";
+else
+    mknod -m 644 /dev/ioeeprom c $eeprommajor 0;
+    mknod -m 644 /dev/sfp0_eeprom0 c $eeprommajor 1;
+	mknod -m 644 /dev/sfp0_eeprom1 c $eeprommajor 3;
+    mknod -m 644 /dev/sfp1_eeprom0 c $eeprommajor 2;
+	mknod -m 644 /dev/sfp1_eeprom1 c $eeprommajor 4;
+	
+	mach=`/mswitch/bin/platid -i`
+	if [ "$mach" = "A7030" ]; then
+    	mknod -m 644 /dev/sfp2_eeprom0 c $eeprommajor 3;
+	    mknod -m 644 /dev/sfp3_eeprom0 c $eeprommajor 4;
+    	mknod -m 644 /dev/sfp4_eeprom0 c $eeprommajor 5;
+	    mknod -m 644 /dev/sfp5_eeprom0 c $eeprommajor 6;
+	    mknod -m 644 /dev/sfp6_eeprom0 c $eeprommajor 7;
+	    mknod -m 644 /dev/sfp7_eeprom0 c $eeprommajor 8;
+	fi
+    echo "    [ OK ]";
+fi
+
+pcammajor=`cat /proc/devices | grep ' pcaiox' | awk '{print $1}'`
+if [ z$pcammajor = 'z' ]; then
+     echo "ERROR: PCAIOX DEVICE NOT FOUND"
+else
+    mknod -m 644 /dev/pcaiox0 c $pcammajor 0;
+    mknod -m 644 /dev/pcaiox1 c $pcammajor 1;
+    mknod -m 644 /dev/pcaiox2 c $pcammajor 2;
+fi
+
+# Create /dev/rtc device (as the device major is assigned by kernel
+dispMessageLcm "Probing for;real-time clock";
+rtcmajor=`cat /proc/devices | grep ' rtc' | awk '{print $1}'`
+if [ z$rtcmajor = 'z' ]; then
+    echo "    [ NOT FOUND ]";
+else
+    mknod -m 644 /dev/rtc c $rtcmajor 0
+    echo "    [ OK ]";
+fi
+
+# Initialize lcm for platforms other than 7005
+mach=`/mswitch/bin/platid -i`
+
+if [ "$mach" != "A7005" ] && [ "$mach" != "A7008" ] ; then
+    # Initialize display for displaying boot messages
+    dispMessageLcm "Initializing;LCD module";
+    /mswitch/bin/lcm -i;
+    echo "    [ OK ]";
+    lcmReady=1
+fi
+
+# Move /var to /tmp on the tmpfs
+mkdir -p /tmp/.var
+mkdir -p /tmp/dpi
+#chmod 755 /tmp/.var
+rm -rf /var
+ln -sf /tmp/.var /var
+mkdir -p /var/lib/pcmcia
+mkdir -p /var/log/oslog
+mkdir -p /var/log/oslog/gsm
+mkdir -p /var/log/oslog/dds
+mkdir -p /var/log/oslog/licmgr
+mkdir -p /var/log/boa
+mkdir -p /var/run
+mkdir -p /var/www
+mkdir -p /var/lock
+mkdir -p /tmp/usb
+touch /var/www/index.html
+touch /var/log/lastlog
+touch /var/run/utmp
+
+# 3. Core/Ancillary Image changes
+#echo -en "[`date +%X`]"
+dispMessageLcm "Uncompressing;core image files";
+compressTrial=0;
+while [ $compressTrial -lt 3 ]; do
+    compressTrial=$(expr $compressTrial + 1);
+    cd /tmp && /usr/bin/7za x -t7z -m0=lzma -mx=9 -mfb=64 -md=32m -ms=on /arubaos_corefs_files.tar.gz >> /mswitch/logs/startup.log 2>&1
+    if [ $? -ne 0 ]; then
+	echo "$compressTrial...";
+    else
+	break;
+    fi
+done
+
+if [ $compressTrial -eq 3 ]; then
+    echo -e "    [ FAIL ]";
+else
+    echo -en "    [ OK ]\n"
+    dispMessage "Extracting corefs             ";
+    compressTrial=0;
+    while [ $compressTrial -lt 3 ]; do
+	compressTrial=$(expr $compressTrial + 1);
+	cd / && tar -xf /tmp/arubaos_corefs_files.tar
+	if [ $? -ne 0 ]; then
+	    echo "$compressTrial...";
+	else
+	    rm -rf /tmp/arubaos_corefs_files.tar
+	    break;
+	fi
+    done
+    # Verify if our unTar operation succeeded
+    if [ $compressTrial -eq 3 ]; then
+	echo -e "    [ FAIL ]";
+    else
+	echo -e "    [ OK ]";
+    fi
+fi
+
+rm -rf /arubaos_corefs_files.tar.gz
+
+# set nor flash bank to primary. Incase of cpld watchdog bank changes to secondary.
+# Here we are reading the secondary bank information if it is not same as primary then
+# copy the primary bank boot partition info so that if rebooted  again due to UPR, the boot information
+# on secondary is valid.
+nvram partition 1
+#/tmp # nvram  read 0x7ff7
+#[00]: 01
+nvrampart1Val=`nvram  read  0x7ff7 1 | cut -b8`
+nvram partition 0
+nvrampart0Val=`nvram  read 0x7ff7 1 | cut -b8`
+
+if [ "$nvrampart0Val" != "$nvrampart1Val" ]; then
+   nvram partition 1
+   nvram write 0x7ff7 $nvrampart0Val 1 > /dev/null
+   nvram partition 0
+fi
+ 
+
+# Auto update of cpboot version with br_upgrade
+# br_upgrade -e requires versions to be an *exact* match
+if [ -f /mswitch/diagnostic-build ]
+then
+    echo -e "   diag build - no forced br_upgrade\n";
+else
+    # Once automatic boot Upgrade is supported, replace 0 with 1
+    testBootUpgrade 0;
+fi
+echo
+
+
+# workaround for timezone issue for date command
+#mkdir -p /export/ysong/toolchains_src/gcc445/Build/install/mipscross/linux/mips64-nlm-linux/etc
+#ln -s /etc/localtime //export/ysong/toolchains_src/gcc445/Build/install/mipscross/linux/mips64-nlm-linux/etc/localtime
+#mkdir -p /home/abjoshi/sdk-base/toolchains_src/gcc445/Build/install/mipscross/linux/mips64-nlm-linux/etc/
+#ln -s /etc/localtime //home/abjoshi/sdk-base/toolchains_src/gcc445/Build/install/mipscross/linux/mips64-nlm-linux/etc/localtime
+
+mkdir -p /home/shishir/gcc/toolchains_src/gcc445/Build/install/mipscross/linux/mips64-nlm-linux/etc/
+ln -s /etc/localtime //home/shishir/gcc/toolchains_src/gcc445/Build/install/mipscross/linux/mips64-nlm-linux/etc/localtime
+
+## 3. sb_bpinfo sets the platid values
+#/mswitch/bin/sb_bpinfo >> /mswitch/logs/startup.log 2>&1
+#platid -Sb
+#echo
+
+
+if [ "$mach" = "A7005" ] || [ "$mach" = "A7008" ] ; then
+    # Provide power to external usb device
+    /mswitch/bin/dpdiag cpld w 0x9 0x4002
+fi
+
+grep -q crypto_offload=software /proc/cmdline
+if [ $? -eq 0 ]
+then
+    echo "" > /tmp/sw_crypto
+fi
+
+mkdir -p /flash >/dev/null 2>&1
+mount /dev/sda3 /flash  >/dev/null 2>&1
+
+if [ -f /flash/usb_workqueue ]
+then
+    echo "0" > /proc/aruba/sw/ppp_packet/ppp_bh_tasklet
+fi
+
+# set kernel debug level
+if [ -f /flash/kernel_debug_level ]
+then
+    cat /flash/kernel_debug_level > /proc/sys/kernel/printk
+fi
+
+# kernel driver timeout
+if [ -f /flash/watchdog_timeout ]
+then
+    cat /flash/watchdog_timeout > /proc/aruba/sw/watchdog/watchdog_timeout
+else 
+    echo "300" > /proc/aruba/sw/watchdog/watchdog_timeout
+fi
+
+# Start the watchdog now without monitor
+# later nanny will restart it with monitoring
+grep -q watchdog=disable /proc/cmdline
+if [ $? -eq 0 ]
+then
+    dispMessage  "DISABLING WATCHDOG, watchdog=disable SET"
+    /mswitch/bin/watchdog disable
+else
+    dispMessage  "Enabling watchdog"
+    /mswitch/bin/dogma nomonitor &
+    echo "    [ OK ]";
+fi
+
+umount /flash >/dev/null 2>&1
+
+dispMessageLcm "Starting device manager";
+echo -e "\n"
+
+cat /proc/netlogic/xlp_cpu | grep -q "Rev A2"
+if [ $? -ne 0 ]
+then
+    if [ `platid -i` = "A7010" ];
+    then
+	# Only 7010 has 2 USB slots
+        mv -f /etc/udev/rules.d/10-aruba.rules /tmp
+	cp /etc/udev/rules.d/10-aruba.rules.70xx /etc/udev/rules.d/10-aruba.rules
+    elif [ `platid -i` = "A7005" ];
+    then
+	# 7205 has 2 USB slots
+        mv -f /etc/udev/rules.d/10-aruba.rules /tmp
+	    cp /etc/udev/rules.d/10-aruba.rules.7005 /etc/udev/rules.d/10-aruba.rules
+    elif [ `platid -i` = "A7008" ];
+    then
+	# 7008 has 2 USB slots
+        mv -f /etc/udev/rules.d/10-aruba.rules /tmp
+	    cp /etc/udev/rules.d/10-aruba.rules.7008 /etc/udev/rules.d/10-aruba.rules
+    elif [ `platid -i` = "A7030" ];
+    then
+	# 7205 has 2 USB slots
+        mv -f /etc/udev/rules.d/10-aruba.rules /tmp
+	    cp /etc/udev/rules.d/10-aruba.rules.7005 /etc/udev/rules.d/10-aruba.rules
+    elif [ `platid -i` = "A7205" ];
+    then
+	# 7205 has 2 USB slots
+        mv -f /etc/udev/rules.d/10-aruba.rules /tmp
+	cp /etc/udev/rules.d/10-aruba.rules.7205 /etc/udev/rules.d/10-aruba.rules
+    elif [ `platid -i` = "A7210" -o `platid -i` = "A7220" -o `platid -i` = "A7240" -o `platid -i` = "A7240XM" ];
+    then
+        mv -f /etc/udev/rules.d/10-aruba.rules /tmp
+	cp /etc/udev/rules.d/10-aruba.rules.7240XM /etc/udev/rules.d/10-aruba.rules
+    elif [ `platid -i` = "A7024" ];
+    then
+	# 7024 has 2 USB slots
+        mv -f /etc/udev/rules.d/10-aruba.rules /tmp
+	cp /etc/udev/rules.d/10-aruba.rules.7024 /etc/udev/rules.d/10-aruba.rules
+    else
+        cp /etc/udev/rules.d/10-aruba.rules /tmp
+        mv -f /etc/udev/rules.d/10-aruba.rules.B0 /etc/udev/rules.d/10-aruba.rules
+    fi
+else
+        cp /etc/udev/rules.d/10-aruba.rules.B0 /tmp
+        rm -f /etc/udev/rules.d/10-aruba.rules.B0
+fi
+
+/sbin/udevd -d
+/sbin/udevtrigger
+
+#if mounting of /flash has been done by udev then kill udev so that naany can start it
+drive="/dev/usb/flash3"; # As done by uDev
+if [ `platid -i` = "A7210" -o `platid -i` = "A7220" -o `platid -i` = "A7240" -o `platid -i` = "A7240XM" ]; then
+drive1="/dev/usb/flash4"; # As done by uDev
+fi
+
+# black magic to read nvram to decide on how to run cf test.
+mediatest=
+nvramVal=`nvram read 300`
+nvramEnv=`getEnv bootcftest`
+if [ "$nvramEnv" = "fast" ]; then
+    mediatest=f;
+elif [ "$nvramEnv" = "ro" ]; then
+    mediatest=r     
+elif [ "$nvramEnv" = "rw" ]; then
+    mediatest=w
+elif [ $nvramVal -eq 212852737 ]; then
+    mediatest=r     
+elif [ $nvramVal -eq 263053313 ]; then
+    mediatest=w
+fi
+
+# check CF integrity in case of watchdog
+cause=`rebootCause 2 | awk '{print $3 " " $4}' | sed "s/\.//" 2>&1`
+if [ "$cause" = "Watchdog timeout" ]; then
+    echo "Switch rebooted due to watchdog timeout"
+    echo "Please standby while CompactFlash integrity is checked"
+    echo ""
+    mediatest=r
+# May need this section when xpld silently resets the cpu
+# elif [ "$cause" = "Hard watchdog" ]; then
+#        echo "Switch rebooted due to xpld watchdog timeout"
+#        echo "Please standby while CompactFlash integrity is checked"
+#        echo ""
+#	mediatest=r
+fi
+
+sh -x /etc/cftest $drive $mediatest >/dev/console 2>/tmp/drive_test.log;
+
+if [ `platid -i` = "A7210" -o `platid -i` = "A7220" -o `platid -i` = "A7240" ]; then
+sh -x /mswitch/create_flash1.sh $drive1 >/dev/console 2>/tmp/drive_test.log
+fi
+
+if [ `platid -i` = "A7210" -o `platid -i` = "A7220" -o `platid -i` = "A7240" -o `platid -i` = "A7240XM" ]; then
+sh -x /etc/cftest $drive1 $mediatest >/dev/console 2>/tmp/drive_test.log;
+fi
+# in case of error, dump all the output on the console.
+# when all goes fine, cftest outputs just the right amount
+if [ $? -ne 0 ]; then
+    cat /tmp/drive_test.log;
+fi
+
+dispMessageLcm "Mounting;flash";
+mount -t ext3 -o $EXT3_MNT_OPTS $drive /flash
+if [ $? -eq 0 ]; then
+    echo "    [ OK ]";
+else
+    echo "    [ FAIL ]";
+fi
+
+if [ -f /flash/crypto_conf ]
+then
+    echo "" > /tmp/sw_crypto
+fi
+
+if [ `platid -i` = "A7210" -o `platid -i` = "A7220" -o `platid -i` = "A7240" -o `platid -i` = "A7240XM" ]; then
+    dispMessageLcm "Mounting;flash1";
+    mount -t ext3 $drive1 /flash1
+    if [ $? -eq 0 ]; then
+        echo "    [ OK ]";
+        # from now on we are going to use flash1 to store all the crashes.
+        # /flash/crash will be a symbolic link to /flash1/crash.
+        # for symbolic link to succeed we need to remove 
+        # old directory /flash/crash if any, 
+        # we need to remove /flash/crash, only if its directory, 
+        # not the symbolic link. This will clean up old infra.
+        if [ -L "/flash/crash" ]; then
+            echo "/flash/crash is a symbolic link";
+        else
+            if [ -d "/flash/crash" ]; then
+                echo "/flash/crash is directory. Please do tar crash and send";
+            fi
+        fi
+    else
+        echo "    [ FAIL ]";
+    fi
+fi
+
+plat_id=$(platid -i)
+case $plat_id in
+    A7010 | A7005 | A7008)
+        swapsize="511M"
+        ;;
+    A7210 | A7220 | A7240 | A7240XM)
+        swapsize="2560M"
+        ;;
+    *)
+        swapsize="1G"
+        ;;
+esac
+
+dispMessageLcm "Initializing ${swapsize}B as swap on zRam0";
+echo "$swapsize" > /sys/block/zram0/disksize
+echo "    [ OK ]"
+sleep 2
+dispMessageLcm "Turning swap ON on zRAM0";
+mkswap /dev/zram0 > /dev/null 2>&1
+if [ $? -eq 0 ]; then
+    swapon /dev/zram0 > /dev/null 2>&1
+    echo 20 > /proc/sys/vm/swappiness
+    echo "    [ OK ]"
+else
+    echo "    [FAILED]"
+fi
+
+# Check the command line to see if we are doing an OS upgrade from cpboot.
+# then fix bootargs in the cpboot environment so this only happens once.
+grep -q os_upgrade_by_cpboot /proc/cmdline
+if [ $? -eq 0 ]; then
+    # Clear the os_upgrade_by_cpboot flag in bootargs
+    /mswitch/bin/br_upgrade -i bootargs -s quiet > /tmp/os_upgrade.log
+    # Unpack ancillary files for both partitions i.e. /flash/img0, /flash/img1.
+    /mswitch/bin/upgradeImageNew ancillary_files 0 /dev/usb/flash2 >> /tmp/os_upgrade.log
+    /mswitch/bin/upgradeImageNew ancillary_files 1 /dev/usb/flash2 >> /tmp/os_upgrade.log
+    # Copy the base image in partition 0 to partition 1
+    backupImage 0 1 >> /tmp/os_upgrade.log
+    cat /tmp/os_upgrade.log >> /mswitch/logs/startup.log;
+    rm -f /tmp/os_upgrade.log;
+fi
+
+if [ ! -f /mswitch/diagnostic-build ]; then
+#Remove the corrupt DB , if mysql doesnt start other process hang .
+grep -q clear_db /proc/cmdline
+if [ $? -eq 0 ]; then
+    # Clear the flag in bootargs
+    /mswitch/bin/br_upgrade -i bootargs -s quiet > /tmp/os_upgrade.log
+    # Backup the corrupt database
+    diskspace=`df | grep flash | awk '{print $4}'`
+    #check if you have more than 10MB space in flash
+    if [ $diskspace -ge 10240 ]; then
+      echo -en "Backing up the old Database ";  
+      rm -f /flash/config/mysql_corrupt.tar.gz;
+      tar -cvzf /flash/config/mysql_corrupt.tar.gz  /flash/dbupgrade.log* /flash/mysql > /dev/null 2>&1;
+      echo "    [OK]";
+    fi
+    echo -en "Deleting the Databases";
+    rm -rf /flash/mysql;
+    rm -f /flash/dbupgrade.log*;
+    echo "    [OK]";
+fi
+fi
+
+#start early shell for debugging .
+grep -q start_bash /proc/cmdline
+if [ $? -eq 0 ]; then
+    # Clear the  flag in bootargs
+    /mswitch/bin/br_upgrade -i bootargs -s quiet > /tmp/os_upgrade.log
+fi
+
+# PoE firmware upgrade
+/mswitch/bin/poe_fw_update
+
+dispMessage  "Checking system inventory"
+/mswitch/bin/inventory_restore > /tmp/inventory_restore.txt
+invRet=`echo $?`
+if [ $invRet -eq 0 ]; then
+    echo "    [ OK ]";
+elif [ $invRet -eq 254 ]; then
+    echo "    [Country code invalid]";
+elif [ $invRet -eq 255 ]; then
+    echo "    [ FAIL ]";
+    if [ "$mach" != "A7005" ] && [ "$mach" != "A7008" ] ; then
+	/mswitch/bin/lcm -d "INV FAILED"
+    fi
+    skip_inv_check=`getEnv skip_inv_check`
+    #while [ 1 ] ; do
+    if [ ! -f /mswitch/diagnostic-build ]; then
+    while [ "$skip_inv_check" != "1" ] ; do
+        dispMessage  "Checking system inventory"
+        echo "    [ FAIL ]";
+    done
+    fi
+elif [ $invRet -eq 253 ]; then
+    echo "    [Dell Service Tag invalid]";
+fi
+
+if test -f /flash/.spawnshell; then
+    /bin/ash
+fi
+
+# mount usbfs
+mount -t usbfs none /proc/bus/usb/
+
+# now that the internal flash is mounted, power up the front panel USB port
+/mswitch/bin/fp-usb on
+
+if [ ! -f /mswitch/diagnostic-build ]; then
+# 8. Image Installations
+dispMessageLcm "Installing;ancillary FS";
+/mswitch/bin/install_new_ancillary;
+fi
+
+#Saving boot partition info in tmp file
+os_build=$(cat /proc/osbuild | awk '{sub(/^[^#]*#/, ""); print}')
+
+time_part0=$(showVersion | grep "Built on" | sed -n 's/:/&\n/;s/.*\n//p' | sed -n '1p')
+time_part1=$(showVersion | grep "Built on" | sed -n 's/:/&\n/;s/.*\n//p' | sed -n '2p')
+img_labels=$(showVersion  | grep "Label" | sed -n 's/:/&\n/;s/.*\n//p')
+label_part0=$(echo $img_labels | awk '{print $1}')
+label_part1=$(echo $img_labels | awk '{print $2}')
+    
+#First check if any time-stamp is matching and then check if the
+#label id is a match and then update the partition info to file.
+if echo $os_build | grep "$time_part0" > /dev/null; then
+    if echo $os_build | grep "$label_part0" > /dev/null; then
+        this_boot_part=0
+    fi
+elif echo $os_build | grep "$time_part1" > /dev/null; then
+    if echo $os_build | grep "$label_part1" > /dev/null; then
+        this_boot_part=1
+    fi
+else 
+   dispMessage "Unable to find boot partition number."
+fi
+echo ${this_boot_part} > /tmp/boot_partition
+
+# Clean-up any .hwmonfailure files
+if test -f /flash/.hwmonfailure; then
+    rm -f /flash/.hwmonfailure;
+fi
+
+/mswitch/bin/non-production
+if [ $? -eq 0 ]
+then
+# 10. Run /flash/.startupscript (when present) on startup
+#     and when cpboot doesn't insist on skipping it.
+#     This is required for machine specific stuff.
+        if test -f /flash/.startupscript; then
+        # cpboot wants to skip startupscript? 
+                startup_env=`getEnv skipstartup`;
+                if [ "A$startup_env" = "A" ]; then  
+                        echo -en "Running Startup script from /flash";
+                        /flash/.startupscript;
+                        echo "    [ OK ]";
+                fi
+        fi
+fi
+
+
+if [ ! -f /mswitch/diagnostic-build ]; then
+# Set max socket send buffer size to 16M & default size to 4M
+echo 16777216 > /proc/sys/net/core/wmem_max
+echo 4194304 > /proc/sys/net/core/wmem_default
+
+# Set max socket receive buffer size to 16M & default size to 4M
+echo 16777216 > /proc/sys/net/core/rmem_max
+echo 4194304 > /proc/sys/net/core/rmem_default
+fi
+
+
+# 11. RTC: Set System Time
+hwclock -s --utc 
+
+# glibc uses localtime instead of TZ
+if test -f /flash/localtime; then
+    rm -f /etc/localtime
+    cp /flash/localtime /etc
+fi
+
+# 12. Copy any 'saved' resolv.conf from /flash to /etc
+# this is to make sure that cfgm can resolve hostnames before
+# resolver is up.
+if test -f /flash/resolv.conf; then
+    cp /flash/resolv.conf /etc;
+fi
+
+if test -f /flash/dnsmasq.conf
+then
+	cp /flash/dnsmasq.conf /etc
+fi
+
+# clean up legacy file relocations
+if test -d /flash/runtime_tmp; then
+    rm -rf /flash/runtime_tmp;
+fi
+
+# 13. Calculate initramfs size & warn for lesser Flash space.
+# calculate how much space initramfs took up
+/usr/sbin/ramfs_size  >> /dev/null 2>&1;
+
+# warn if we have too little free flash space
+flashSpaceWarn
+
+# 14. Test & Back-up Security certificates in NVRAM
+# test and backup security certs in NVRAM
+if [ ! -f /mswitch/diagnostic-build ]; then
+/mswitch/bin/cert_chk
+fi
+
+# 15. Set static IP address on Sibyte (when required)
+# NOTE: Bring up eth1 only after bring-up of SOS. Otherwise
+#       we run into some race condition issues that could
+#       lead to an unstable system...
+
+# 16. Loopback Interface lo0
+ifconfig lo up                     >> $bootlog 2>&1;
+ifconfig lo 127.0.0.1              >> $bootlog 2>&1;
+
+if [ ! -f /mswitch/diagnostic-build ]; then
+# tsgw MTU must be smallest (1024) minus IPSec Header (64)
+ifconfig tsgw 127.0.0.2 mtu 960    >> $bootlog 2>&1;
+ifconfig tsgw 127.0.0.2 up         >> /mswitch/logs/startup.log 2>&1;
+
+ 
+ifconfig rtgw 127.0.0.3 mtu 1616   >> $bootlog 2>&1
+ifconfig rtgw 127.0.0.3 up         >> /mswitch/logs/startup.log 2>&1
+fi
+
+
+# 17. enable core dumps 
+ulimit -c unlimited
+/mswitch/bin/setLimit
+# make core dumps use core.pid format
+echo "1" > /proc/sys/kernel/core_uses_pid
+
+# Enable auto handling of unaligned access
+echo 0 > /sys/kernel/debug/mips/unaligned_action
+
+#18. Tune-up kernel variables
+# enable SYN cookies
+echo "1" > /proc/sys/net/ipv4/tcp_syncookies
+# increase file descriptor max count
+echo "64000"> /proc/sys/fs/file-max
+
+if [ ! -f /mswitch/diagnostic-build ]; then
+# decrease ARP refreshes by linux
+echo "300"  > /proc/sys/net/ipv4/neigh/default/gc_interval
+echo "512"  > /proc/sys/net/ipv4/neigh/default/gc_thresh1
+echo "2048" > /proc/sys/net/ipv4/neigh/default/gc_thresh2
+echo "4096" > /proc/sys/net/ipv4/neigh/default/gc_thresh3
+echo 50 > /proc/sys/net/ipv4/route/gc_min_interval_ms
+echo 50 > /proc/sys/net/ipv4/route/gc_timeout
+echo 1 > /proc/sys/net/ipv4/route/gc_interval
+echo 8 > /proc/sys/net/ipv4/route/gc_elasticity
+echo 30 > /proc/sys/net/ipv4/route/secret_interval
+#disable autoconfig of ipv6 interface
+echo "0" > /proc/sys/net/ipv6/conf/all/accept_ra
+echo 512 > /proc/sys/net/ipv4/tcp_max_syn_backlog
+echo 512 > /proc/sys/net/core/somaxconn
+echo 16384 > /proc/sys/net/ipv4/tcp_max_orphans
+fi
+
+#echo "    [ OK ]";
+
+# 19. Clean-up /flash
+# clean up old crashes from flash
+cleanCrash /flash/crash/sibyte >> $bootlog 2>&1
+cleanCrash /flash/crash/nanny >> $bootlog 2>&1
+cleanCrash /flash/crash/processDied >> $bootlog 2>&1
+cleanCrash /flash/crash/panic >> $bootlog 2>&1
+cleanCrash /flash/crash/crypto >> $bootlog 2>&1
+
+echo
+# 20. Get reboot cause
+# get the cause of the reboot
+rebootCause > /tmp/RebootCause 2>&1
+touch /flash/reboot_history.txt
+echo "`date +%s`~`cat /tmp/RebootCause`~REBOOTCAUSE" >> /flash/reboot_history.txt
+dispMessage "$(cat /tmp/RebootCause)";
+echo
+
+# print message telling crash info available
+if [ -d /flash/crash ]; then
+    dispMessage "Crash information available."
+    echo
+fi
+
+# print message telling kernel crash info available
+if [ -d "/flash/kernel_crash" ]; then
+    dispMessage "Kernel crash information available."
+    echo
+fi
+
+#check if crash is available on flash1
+if [ -d "/flash1/kernel_crash" ]; then
+    dispMessage "Kernel crash information available."
+    echo
+fi
+
+# print message telling kernel crash info available
+
+# 21. Hook to add-in files on top of installation defaults.
+# Hook to override files in the image. Need to be used with
+# caution. Can save time in building the whole image.
+if [ `cat /proc/cmdline | awk -Fcopy_new_files=yes '{print NF}'` -gt 1 ]; then
+    if test -d /flash/image_override; then 
+	echo "*********************************************"
+	echo "Copying over files from /flash/image_override"
+        /usr/bin/find /flash/image_override -name "*" -type f
+	cp -a /flash/image_override/* /
+	echo "*********************************************"
+    else
+	echo "*********************************************"
+        echo "Directory /flash/image_override not found"
+        echo "but option to use copy new files set in cmdline"
+	echo "*********************************************"
+    fi
+fi
+
+# 23. Start SYSLOGD
+dispMessage  "Starting syslog service";
+/mswitch/bin/syslogd_start >> /dev/null 2>&1 &
+echo "    [ OK ]"
+
+# 24. Save our state in NVRAM
+# save info in NVRAM saying we are up
+nvramWeAreUp >> $bootlog 2>&1
+
+# 25. Run MM/Multi-MM
+# Check cpboot flag on whether to run multi-threaded MM or not. 
+mm_multiEnv=`getEnv mm_multi`
+if [ "$mm_multiEnv" = "yes" ]; then
+    touch /tmp/mm_multi_enable;
+fi
+
+if [ ! -f /mswitch/diagnostic-build ]; then
+# 26. Copy Web Certificates
+# if /flash/webcert/cert.pem does not exist, copy /etc/cert.pem to /flash/webcert/cert.pem.
+if [ -f /flash/config/.rmall ]; then
+    rm -f /flash/webcert/cert.pem;
+    rm -f /flash/webcert/ca.cert.bundle.pem >/dev/null 2>&1;
+fi
+if !(test -f /flash/webcert/cert.pem);then
+    mkdir /flash/webcert >/dev/null 2>&1;
+fi
+
+if (test -f /flash/webcert/cert.pem);then
+    rm -f /flash/webcert/cert.pem;
+fi
+
+touch /tmp/ss_cert.pem >/dev/null 2>&1;
+ln -s /tmp/ss_cert.pem /flash/webcert/cert.pem >/dev/null 2>&1;
+echo "securelogin.arubanetworks.com" > /flash/webcert/cnname;
+
+# copy the switch cert as the ca cert bundle
+# the ca cert bundle gets updated if configured, hence over writing
+# doesnt affect here.
+cp /etc/cert.pem /flash/webcert/ca.cert.bundle.pem >/dev/null 2>&1
+
+# if /flash/publicCACerts/ca-bundle.crt does not exist, 
+# copy /etc/publicCACerts/ca-bundle.crt to /flash/PublicCACerts/ca-bundle.crt.
+if [ -f /flash/config/.rmall ]; then
+	rm -f /flash/publicCACerts/ca-bundle.crt >/dev/null 2>&1
+fi
+if !(test -f /flash/publicCACerts/ca-bundle.crt)
+then
+      mkdir /flash/publicCACerts >/dev/null 2>&1
+      cp /etc/publicCACerts/ca-bundle.crt /flash/publicCACerts/ca-bundle.crt >/dev/null 2>&1
+else
+      cp /etc/publicCACerts/ca-bundle.crt /flash/publicCACerts/ca-bundle.crt >/dev/null 2>&1
+fi
+
+if !(test -d /flash/upload); then
+    mkdir /flash/upload > /dev/null 2>&1;
+fi
+
+# 27. WebUI fixup 
+chown -Rh root:root /mswitch/webui
+chmod u+s /mswitch/webui/wms/wms.cgi
+
+if !(test -d /flash/upload/guestconnect); then
+    mkdir -p /flash/upload/guestconnect;
+    cp -f /mswitch/webui/wmsi/gc_email_template.xml /flash/upload/guestconnect/gc_email_template.xml;
+    cp -f /mswitch/webui/wmsi/gc_page_design.xml /flash/upload/guestconnect/gc_page_design.xml;
+    cp -f /mswitch/webui/wmsi/gc_field_attrs.xml /flash/upload/guestconnect/gc_field_attrs.xml;
+    chmod a+w /flash/upload/guestconnect/*;
+else
+    if !(test -f /flash/upload/guestconnect/gc_email_template.xml); then
+	cp -f /mswitch/webui/wmsi/gc_email_template.xml /flash/upload/guestconnect/gc_email_template.xml;
+    fi
+    if !(test -f /flash/upload/guestconnect/gc_page_design.xml); then
+	cp -f /mswitch/webui/wmsi/gc_page_design.xml /flash/upload/guestconnect/gc_page_design.xml;
+    fi
+    if !(test -f /flash/upload/guestconnect/gc_field_attrs.xml); then
+	cp -f /mswitch/webui/wmsi/gc_field_attrs.xml /flash/upload/guestconnect/gc_field_attrs.xml;
+    fi
+    chmod a+w /flash/upload/guestconnect/*;
+fi
+
+if !(test -d /flash/upload/dashboard)
+then
+  mkdir -p /flash/upload/dashboard
+  chmod 777 /flash/upload/dashboard
+fi
+
+# Update WebUI directories and files timestamp
+#find /mswitch/webui | xargs touch
+
+# For Upgrades from 2.4.2 and above ONLY
+#chmod a+rw /flash/upload/* > /dev/null 2>&1
+
+#
+# copy hdr image files and remove the rest hdr files
+mach=`/mswitch/bin/platid -i`
+if [ -e /mswitch/webui/images/dell-${mach}.png ]; then
+    rm -f /mswitch/webui/images/img_title.png
+    cp -f /mswitch/webui/images/dell-${mach}.png /mswitch/webui/images/img_title.png
+    rm -f /mswitch/webui/images/dell-A*.png
+fi
+
+# 30. Process .rmall
+# in case "write erase all", moved from setup dialog
+if [ -f /flash/config/.rmall ]; then
+    dispMessage  "Deleting the Databases";
+    rm -rf /flash/mysql;
+    rm -rf /flash/upload;
+    rm -rf /flash/config/tpm;
+    rm -f /flash/config/db_dump*.sql;
+    rm -f /flash/config/.rmall;
+    rm -f /flash/localtime /etc/localtime;
+    rm -f /flash/cfgmGlobalConfigEnable;
+    rm -rf /flash/config/fieldCerts;
+    rm -f /flash/config/bmap;
+    rm -f /flash/config/blimits;
+    rm -f /mswitch/license-cl.txt;
+    rm -rf /flash/verified/regulatory;
+    rm -rf /flash/rsync/regulatory;
+    echo "    [ OK ]";
+fi
+
+# 31. restore database from flash to memory
+dispMessageLcm "Restoring the;database";
+/mswitch/bin/dbbk restore >> $bootlog 2>&1
+echo "    [ OK ]";
+
+/usr/sbin/rngd --no-drng=1
+
+# 32. Setup SSH keys
+omask=`umask`
+umask 022
+dispMessageLcm "Generating;SSH keys";
+if [ -f /flash/ssh_host_key ]; then
+    :
+else
+    /etc/ssh/ssh-keygen -t rsa1 -b 1024 \
+            -f /flash/ssh_host_key -N '' >> $bootlog 2>&1
+fi
+
+if [ -f /flash/ssh_host_dsa_key ]; then
+    :
+elif [ -f /flash/ssh_no_dsa ]; then
+    :
+else
+    /etc/ssh/ssh-keygen -t dsa -f /flash/ssh_host_dsa_key -N '' >> $bootlog 2>&1
+fi
+
+if [ -f /flash/ssh_host_rsa_key ]; then
+    :
+else
+    /etc/ssh/ssh-keygen -t rsa -f /flash/ssh_host_rsa_key -N '' >> $bootlog 2>&1
+fi
+
+umask ${omask}
+echo  "    [ OK ]";
+
+
+#
+# SSH Public Key authentication setup
+#
+mkdir -p /.ssh
+chmod 700 /.ssh
+touch /.ssh/authorized_keys
+chmod 600 /.ssh/authorized_keys
+fi
+
+# 35. create /flash/config or add r and w permissions
+if [ -d /flash/config ]; then
+    chmod a+r /flash/config
+    chmod a+x /flash/config
+else
+    mkdir -p /flash/config
+fi
+
+if [ ! -f /mswitch/diagnostic-build ]; then
+dispMessageLcm "Initializing TPM;and certificates";
+/mswitch/bin/devLibInit >> $bootlog 2>&1 
+if [ $? -ne 0 ]
+then
+    echo "    [ FAIL ]";
+    echo "====================== E R R O R ======================="
+    echo "TPM Initialization or Certificate Initialization failed."
+    echo "For debug information see /tmp/deviceCertLib.log."
+    echo "If this message appears even after rebooting the device"
+    echo "couple of times, please contact Aruba Networks."
+    echo "========================================================"
+else
+    echo "    [ OK ]";
+    echo "TPM and Certificate Initialization successful." > /tmp/tpmCertPresent
+fi
+fi
+
+# reenable CTRL-C so telnet can catch it.
+# trap - SIGHUP SIGINT SIGQUIT SIGABRT
+
+#
+# Upgrade configuration if necessary
+# RJ: Not required for nebbiolo, as we start with
+# new configuration.
+#
+
+# 37. Run in Diagnostics mode if this is a diag build
+# (stop the boot process, drop to prompt). The tested
+# file can only exist in the ramfs if its a diag image.
+#if test -f /diagnostic-build; then
+if [ -f /mswitch/diagnostic-build ]; then
+    if !(test -d /flash/monitor); then
+        mkdir /flash/monitor > /dev/null 2>&1;
+    fi
+    if [ `platid -i` = "A7210" -o `platid -i` = "A7220" -o `platid -i` = "A7240" -o `platid -i` = "A7240XM" ]; then
+        echo "Starting hwMon"
+        /mswitch/bin/runcmd hwMon &
+    fi
+    echo
+    echo "RUNNING IN DIAGNOSTIC MODE"
+    echo
+    stty sane
+    if [ "$mach" != "A7005" ] && [ "$mach" != "A7008" ] ; then
+	/mswitch/bin/lcm -d "**DIAGNOSTICS**"
+    else
+    	/mswitch/bin/dpdiag cpld w 0x13 0x10
+    fi
+    /mswitch/bin/diagpkt -d 0 
+    if [ "$mach" = "A7010" ]; then
+        dpdiag sw3036 init
+	dpdiag cpld w 0xe 0x3 
+    	/mswitch/bin/dpdiag cpld w 0x10 0x4
+	echo 222 > /sys/class/hwmon/hwmon0/device/pwm1
+	echo 222 > /sys/class/hwmon/hwmon0/device/pwm2
+	echo 222 > /sys/class/hwmon/hwmon0/device/pwm3
+    fi	
+    if [ "$mach" = "A7030" ]; then
+    	/mswitch/bin/dpdiag cpld w 0x9 0x14
+	echo 250 > /sys/class/hwmon/hwmon0/device/pwm1
+	echo 250 > /sys/class/hwmon/hwmon0/device/pwm2
+	echo 250 > /sys/class/hwmon/hwmon0/device/pwm3
+    fi	
+    if [ "$mach" = "A7024" -o "$mach" = "A7205" ]; then
+	probe fq all 16000
+    fi
+    if [ -f /flash/diag/run_at_boot ]; then
+        echo "Running diag startup script (/flash/diag/run_at_boot)..."
+        /flash/diag/run_at_boot
+    else
+        echo "NOTE: Diag startup script not found (/flash/diag/run_at_boot)"
+    fi
+    
+    PS1="DIAG:\w \# "
+    export PS1
+    if [ "$mach" = "A7010" ]; then
+    export PATH="$PATH:/mswitch/diag/lmbench3:/mswitch/diag/scripts/grappa"
+    else
+    if [ "$mach" = "A7005" ]; then
+    export PATH="$PATH:/mswitch/diag/lmbench3:/mswitch/diag/scripts/ouzo"
+    else
+    if [ "$mach" = "A7030" ]; then
+    export PATH="$PATH:/mswitch/diag/lmbench3:/mswitch/diag/scripts/grozdova"
+    else
+    if [ "$mach" = "A7205" ]; then
+    export PATH="$PATH:/mswitch/diag/lmbench3:/mswitch/diag/scripts/amarula"
+    else
+    export PATH="$PATH:/mswitch/diag/lmbench3:/mswitch/diag/scripts/porfidio"
+    fi
+    fi
+    fi
+    fi
+    /mswitch/bin/macstats counters autoz disable
+    sh /mswitch/diag/scripts/grappa/launch_snake.sh > /dev/null 2>&1
+
+    emctesting=`getEnv emc`
+    if [ "$emctesting" = 1 ]; then
+	echo " EMC Testing Configuration and Traffic Started"
+    if [ "$mach" = "A7010" ]; then
+      /mswitch/bin/runcmd sh /mswitch/diag/scripts/grappa/grappa_cfg_emc.sh 
+    fi	    
+    if [ "$mach" = "A7008" ]; then
+      /mswitch/bin/runcmd sh /mswitch/diag/scripts/ouzo_plus/emc.sh 
+    fi	    
+    if [ "$mach" = "A7024" ]; then
+      /mswitch/bin/runcmd sh /mswitch/diag/scripts/palinka/palinka_cfg_emc.sh 
+    fi	    
+    if [ "$mach" = "A7005" ]; then
+      /mswitch/bin/runcmd sh /mswitch/diag/scripts/ouzo/ouzo_cfg_emc.sh 
+#Need to Fix this once Grozdova Board Id is dtected
+    else
+    if [ "$mach" = "A7030" ]; then
+	sfp=`getEnv sfp`
+	if [ "$sfp" = 1 ]; then
+      	/mswitch/bin/runcmd sh /mswitch/diag/scripts/grozdova/grozdova_cfg_sfp_emc.sh 
+	else
+      	/mswitch/bin/runcmd sh /mswitch/diag/scripts/grozdova/grozdova_copper_emc.sh
+
+	fi
+    fi
+    fi
+    fi
+
+    powertest=`getEnv powertest`
+    if [ "$powertest" = 1 ]; then
+	/bin/ash
+    else
+    /mswitch/bin/runcmd /bin/ash
+    fi 
+    
+fi
+
+# 38. Start TelnetD when we need not be FIPS compliant
+# For now, we start the shell always if it is not FIPS release
+if [ ! -f /mswitch/conf/isfips ]; then
+    if [ -f /flash/.telnetshell ]; then
+    dispMessageLcm "Configuring;TELNET service";
+    /sbin/utelnetd -p 2323 -l /bin/sh > /dev/null 2>&1 &
+    /sbin/utelnetd -p 2324 -l /mswitch/bin/remSBConsole > /dev/null 2>&1 &
+    echo "    [ OK ]";
+    fi
+fi
+
+#
+# 39. Perform Config upgrade
+# Upgrade configuration if necessary
+#
+dispMessageLcm "Checking for;configuration upgrade";
+/mswitch/bin/config_upgrade.sh > /tmp/cfg_upd.log 2>&1
+if [ $? -ne 0 ]; then
+    echo "    [ FAIL ]"
+    echo "WARNING: Configuration upgrade failed" >> $bootlog
+else
+    if [ $(grep -c "Upgrading configuration" /tmp/cfg_upd.log) -ne 0 ]; then
+	echo "    [ OK: Version Upgrade]";
+    elif [ $(grep -c "Performing intra-version" /tmp/cfg_upd.log) -ne 0 ]; then
+	echo "    [ OK: Intra-Version Upgrade ]";
+    else
+	echo "    [ OK ]"
+    fi
+fi
+
+# NOTE: The below 2 lines need to be uncommented for building an Image
+# to provision Code Signing Servers (CSS). This helps to start the tcsd process
+#echo "Starting tcsd script"
+#/flash/tcsd_script.sh &
+#
+
+mach=`/mswitch/bin/platid -i| cut -c2-7`
+if [ "$mach" = "7210" ] || [ "$mach" = "7220" ] || [ "$mach" = "7240" ] || [ "$mach" = "7240XM" ]; then
+    cat /mswitch/commands/taccommands.72xx >> /mswitch/commands/taccommands
+else
+    cat /mswitch/commands/taccommands.${mach} >> /mswitch/commands/taccommands
+fi
+
+if !(test -d /flash/monitor); then
+    mkdir /flash/monitor > /dev/null 2>&1;
+fi
+maxEntry=$(cat /flash/monitor/reboot_history.txt 2>/dev/null| wc -l);
+if [ $maxEntry = 1000 ]; then
+    mv /flash/monitor/reboot_history.txt /flash/monitor/reboot_history_old.txt > /dev/null 2>&1;
+    sync
+    sync
+fi
+swVersion=$(softwareVersion | sed -n '/ArubaOS/p' | sed 's/.*Version //');
+swBuild=$(softwareVersion | sed -n '/Compiled/p' | sed 's/.*(build \([0-9]*\)).*/\1/');
+bootCause=$(cat /tmp/RebootCause);
+echo "`date`: Version($swVersion) Build($swBuild): $bootCause " >> /flash/monitor/reboot_history.txt 2>&1;
+mv -f /flash/monitor/vinfo9 /flash/monitor/vinfo10 > /dev/null 2>&1;
+mv -f /flash/monitor/vinfo8 /flash/monitor/vinfo9 > /dev/null 2>&1;
+mv -f /flash/monitor/vinfo7 /flash/monitor/vinfo8 > /dev/null 2>&1;
+mv -f /flash/monitor/vinfo6 /flash/monitor/vinfo7 > /dev/null 2>&1;
+mv -f /flash/monitor/vinfo5 /flash/monitor/vinfo6 > /dev/null 2>&1;
+mv -f /flash/monitor/vinfo4 /flash/monitor/vinfo5 > /dev/null 2>&1;
+mv -f /flash/monitor/vinfo3 /flash/monitor/vinfo4 > /dev/null 2>&1;
+mv -f /flash/monitor/vinfo2 /flash/monitor/vinfo3 > /dev/null 2>&1;
+mv -f /flash/monitor/vinfo1 /flash/monitor/vinfo2 > /dev/null 2>&1;
+mv -f /flash/monitor/tinfo9 /flash/monitor/tinfo10 > /dev/null 2>&1;
+mv -f /flash/monitor/tinfo8 /flash/monitor/tinfo9 > /dev/null 2>&1;
+mv -f /flash/monitor/tinfo7 /flash/monitor/tinfo8 > /dev/null 2>&1;
+mv -f /flash/monitor/tinfo6 /flash/monitor/tinfo7 > /dev/null 2>&1;
+mv -f /flash/monitor/tinfo5 /flash/monitor/tinfo6 > /dev/null 2>&1;
+mv -f /flash/monitor/tinfo4 /flash/monitor/tinfo5 > /dev/null 2>&1;
+mv -f /flash/monitor/tinfo3 /flash/monitor/tinfo4 > /dev/null 2>&1;
+mv -f /flash/monitor/tinfo2 /flash/monitor/tinfo3 > /dev/null 2>&1;
+mv -f /flash/monitor/tinfo1 /flash/monitor/tinfo2 > /dev/null 2>&1;
+cp /tmp/inventory_restore.txt /flash/monitor/inventory_restore.txt > /dev/null 2>&1;
+sync
+sync
+sync
+
+END=`date +%s`
+ELAPSED=`expr $END - $START`
+dispMessage "rcS Done($ELAPSED sec)";
+echo -e "\n"
+# 40. kickoff Nanny
+dispMessageLcm "Starting OS;services";
+/mswitch/platform/kickoff >> $bootlog 2>&1
+echo "    [ OK ]";
+echo -e "\n"
+
+nannypid=`ps -ef | awk '$8=="/mswitch/bin/nanny" {print $2}'`
+echo -17 > /proc/$nannypid/oom_adj
+
+rm -f /mswitch/apache/conf/httpd.conf
+ln -s /tmp/httpd.conf /mswitch/apache/conf/httpd.conf
+ln -s /mswitch/apache/conf/httpd.conf /mswitch/apache/conf/httpd.porfidio.conf
+
+# TFTP and Telnet daemons are started by xinetd from kickoff
+
+# reenable CTRL-C so telnet can catch it.
+# trap - SIGHUP SIGINT SIGQUIT SIGABRT
+
+# reenable CTRL-C. 
+stty intr ^C
+
+killall -9 rngd
+# RAMFS <diet> too is done from kickoff
+
+syslogtailenv=`getEnv syslogtail` 
+if [ "$syslogtailenv" = "y" ]; then
+    tail -f /var/log/messages &
+fi

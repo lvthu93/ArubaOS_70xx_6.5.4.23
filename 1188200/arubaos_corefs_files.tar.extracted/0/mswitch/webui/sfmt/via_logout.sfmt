@@ -1,0 +1,98 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<title>Logout</title>
+<style type="text/css">
+<%@ /mswitch/webui/sfmt/webui_login.css %>
+</style>
+<script>
+function Cookie(cookie_name) {
+this.cookie_name = cookie_name;
+this.get = function() {
+var flag = false;
+if(document.cookie.match(this.cookie_name))
+flag = true;
+return flag;
+}
+this.del = function() {
+if(this.get())
+if (this.cookie_name.indexOf("VIA_SESSION") != -1) {
+document.cookie = this.cookie_name+"=;path=/via;expires=Sat, 01-Jan-1970 00:00:00 GMT;";
+} else {
+document.cookie = this.cookie_name+"=;path=/;expires=Sat, 01-Jan-1970 00:00:00 GMT;";
+}
+}
+}
+myCookie = new Cookie("<% c_name %>");
+var isUp = false;
+var swUrl = "/screens/wms/wms.login";
+function isSwitchUp(counter) {
+var __max_count = 100;
+counter = counter ? counter : 0;
+if(!isUp && counter < __max_count) {
+xmlReq(swUrl);
+setTimeout("isSwitchUp("+(counter+1)+")", 5000);
+}
+if(isUp) {
+var vm = document.getElementById("sheader");
+vm.innerHTML = "<h1>Reboot is Completed.</h1>";
+var vm2= document.getElementById("smsg");
+vm2.innerHTML = "You are about to be redirected.";
+setTimeout("window.location = swUrl", 2000);
+}
+}
+function xmlReq(url) {
+var xmlHttp = null;
+try {
+if(window.XMLHttpRequest)
+xmlHttp = new XMLHttpRequest();
+else if(window.ActiveXObject)
+xmlHttp = new ActiveXObject("Microsoft.XMLHTTP");
+} catch(e) { alert((e.message ? e.message : e)); }
+xmlHttp.onreadystatechange = function() {
+if(xmlHttp.readyState == 4) {
+if(xmlHttp.status == 200) {
+isUp = true;
+}
+}
+}
+xmlHttp.open("HEAD", url, true);
+xmlHttp.send(null);
+}
+function closeMe() {
+window.open('','_parent','');
+window.close();
+}
+function showWarning(sec) {
+var vm = document.getElementById("countdown");
+var str = "The browser will be closed in "+sec+" seconds, or <a href='#' onClick='closeMe()'><font color='blue'>Close the browser now</font></a>.";
+vm.innerHTML = str;
+if(parseInt(sec) > 0)
+setTimeout("showWarning("+(parseInt(sec)-1)+")", 1000);
+else
+closeMe();
+}
+function animate(id) {
+var vm = document.getElementById("waitAnimate");
+var __MAX = 7;
+var str = "";
+id = (id && id <= __MAX) ? id : 0;
+for(var i=0; i<__MAX; i++) {
+if(i==id)
+str += "<font style='font-family:Arial MT Condensed Light;font-size:6em;' color='#6959cd'>&middot;</font>";
+else
+str += "<font style='font-family:Arial MT Condensed Light;font-size:6em;' color='#b0e2ff'>&middot;</font>";
+}
+vm.innerHTML = str;
+setTimeout("animate("+(id+1)+")", 250);
+}
+</script>
+</head>
+<body>
+<%@ /mswitch/webui/sfmt/logout_content.sfmt %>
+</body>
+<script>
+myCookie.del();
+</script>
+</html>

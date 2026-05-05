@@ -1,0 +1,426 @@
+<Wizard_data>
+	<sap multiple="yes">
+		<general_params>
+			<command mode="1">
+				<tagname>old_ap_name</tagname>
+				<cmd>provision-ap read-bootinfo ap-name "&lt;old_ap_name&gt;"</cmd>
+			</command>
+
+			<command mode="1">
+				<cmd>clear provisioning-params</cmd>
+			</command>
+		
+			<command mode="1">
+				<tagname>new_ap_name</tagname>
+				<cmd>provision-ap ap-name "&lt;new_ap_name&gt;"</cmd>
+			</command>
+
+			<command mode="1">
+				<tagname>ap_group</tagname>
+				<cmd>provision-ap ap-group "&lt;ap_group&gt;"</cmd>
+			</command>
+
+			<command mode="1">
+				<tagname>discovery</tagname>
+				<tagname>ip_dns</tagname>
+				<cmd ctag="discovery" cval="manual">provision-ap master &lt;ip_dns&gt;</cmd>
+				<cmd ctag="discovery" cval="auto">provision-ap no master</cmd>
+			</command>
+		
+			<command mode="1">
+				<tagname>ap_setting</tagname>
+				<tagname>ipaddress</tagname>
+				<cmd ctag="ap_setting" cval="manual">provision-ap ipaddr &lt;ipaddress&gt;</cmd>
+				<cmd ctag="ap_setting" cval="DHCP">provision-ap no ipaddr</cmd>
+			</command>
+			
+			<command mode="1">
+				<tagname>ap_setting</tagname>
+				<tagname>netmask</tagname>
+				<cmd ctag="ap_setting" cval="manual">provision-ap netmask &lt;netmask&gt;</cmd>
+				<cmd ctag="ap_setting" cval="DHCP">provision-ap no netmask</cmd>
+			</command>
+
+			<command mode="1">
+				<tagname>ap_setting</tagname>
+				<tagname>gateway</tagname>
+				<cmd ctag="ap_setting" cval="manual">provision-ap gateway &lt;gateway&gt;</cmd>
+				<cmd ctag="ap_setting" cval="DHCP">provision-ap no gateway</cmd>
+			</command>
+
+			<command mode="1">
+				<tagname>ap_setting</tagname>
+				<tagname>dns_server</tagname>
+				<cmd ctag="ap_setting" cval="manual">provision-ap dns-server-ip &lt;dns_server&gt;</cmd>
+				<cmd ctag="ap_setting" cval="DHCP">provision-ap no dns-server-ip</cmd>
+			</command>
+
+			<command mode="1">
+				<tagname>antenna</tagname>
+				<cmd ctag="antenna" cval="internal">provision-ap no external-antenna</cmd>
+				<cmd ctag="antenna" cval="external">provision-ap external-antenna</cmd>
+			</command>
+
+			<command mode="1">
+				<tagname>antenna</tagname>
+				<tagname>a_antenna_num</tagname>
+				<cmd ctag="antenna" cval="external">provision-ap a-antenna &lt;a_antenna_num&gt;</cmd>
+				<cmd ctag="antenna" cval="internal">provision-ap no a-antenna</cmd>
+			</command>
+
+			<command mode="1">
+				<tagname>antenna</tagname>
+				<tagname>g_antenna_num</tagname>
+				<cmd ctag="antenna" cval="external">provision-ap g-antenna &lt;g_antenna_num&gt;</cmd>
+				<cmd ctag="antenna" cval="internal">provision-ap no g-antenna</cmd>
+			</command>
+			
+			<command mode="1">
+				<tagname>antenna</tagname>
+				<tagname>a_antenna_gain</tagname>
+				<cmd ctag="antenna" cval="external">provision-ap a-ant-gain &lt;a_antenna_gain&gt;</cmd>
+				<cmd ctag="antenna" cval="internal">provision-ap no a-ant-gain</cmd>
+			</command>
+			
+			<command mode="1">
+				<tagname>antenna</tagname>
+				<tagname>g_antenna_gain</tagname>
+				<cmd ctag="antenna" cval="external">provision-ap g-ant-gain &lt;g_antenna_gain&gt;</cmd>
+				<cmd ctag="antenna" cval="internal">provision-ap no g-ant-gain</cmd>
+			</command>			
+
+			<command mode="1">
+				<tagname>outdoor_ap</tagname>
+				<tagname>latitude</tagname>
+				<cmd ctag="outdoor_ap" cval="true">provision-ap latitude "&lt;latitude&gt;"</cmd>
+				<cmd ctag="outdoor_ap" cval="false">provision-ap no latitude</cmd>
+			</command>
+
+			<command mode="1">
+				<tagname>outdoor_ap</tagname>
+				<tagname>longitude</tagname>
+				<cmd ctag="outdoor_ap" cval="true">provision-ap longitude "&lt;longitude&gt;"</cmd>
+				<cmd ctag="outdoor_ap" cval="false">provision-ap no longitude</cmd>
+			</command>
+			
+			<command mode="1">
+				<tagname>outdoor_ap</tagname>
+				<tagname>altitude</tagname>
+				<cmd ctag="outdoor_ap" cval="true">provision-ap altitude &lt;altitude&gt;</cmd>
+				<cmd ctag="outdoor_ap" cval="false">provision-ap no altitude</cmd>
+			</command>
+
+			<command mode="1">
+				<tagname>outdoor_ap</tagname>
+				<tagname>g_bearing</tagname>
+				<cmd ctag="outdoor_ap" cval="true">provision-ap g-ant-bearing &lt;g_bearing&gt;</cmd>
+				<cmd ctag="outdoor_ap" cval="false">provision-ap no g-ant-bearing</cmd>
+			</command>
+			
+			<command mode="1">
+				<tagname>outdoor_ap</tagname>
+				<tagname>a_bearing</tagname>
+				<cmd ctag="outdoor_ap" cval="true">provision-ap a-ant-bearing &lt;a_bearing&gt;</cmd>
+				<cmd ctag="outdoor_ap" cval="false">provision-ap no a-ant-bearing</cmd>
+			</command>
+
+			<command mode="1">
+				<tagname>outdoor_ap</tagname>
+				<tagname>g_tilt_angle</tagname>
+				<cmd ctag="outdoor_ap" cval="true">provision-ap g-ant-tilt-angle &lt;g_tilt_angle&gt;</cmd>
+				<cmd ctag="outdoor_ap" cval="false">provision-ap no g-ant-tilt-angle</cmd>
+			</command>
+			
+			<command mode="1">
+				<tagname>outdoor_ap</tagname>
+				<tagname>a_tilt_angle</tagname>
+				<cmd ctag="outdoor_ap" cval="true">provision-ap a-ant-tilt-angle &lt;a_tilt_angle&gt;</cmd>
+				<cmd ctag="outdoor_ap" cval="false">provision-ap no a-ant-tilt-angle</cmd>
+			</command>
+		</general_params>
+		
+		<remote_credentials>
+			<command mode="1">
+				<!--<feature_key>remoteap</feature_key>-->
+				<tagname>use_existing</tagname>
+				<tagname>hostIP</tagname>
+				<tagname>ikepsk</tagname>				
+				<cmd ctag="use_existing" cval="true">provision-ap set-ikepsk-by-addr &lt;hostIP&gt;</cmd>
+				<cmd ctag="use_existing" cval="false">provision-ap ikepsk &lt;ikepsk&gt;</cmd>
+			</command>
+			
+			<command mode="1">
+				<!--<feature_key>remoteap</feature_key>-->
+				<tagname>username</tagname>
+				<tagname>password</tagname>
+				<tagname>internal_database</tagname>
+				<cmd ctag="internal_database" cval="true">exit $ local-userdb add username &lt;username&gt; password &lt;password&gt; role ap-role</cmd>
+			</command>
+
+			<command mode="1">
+				<!--<feature_key>remoteap</feature_key>-->
+				<tagname>username</tagname>
+				<cmd>provision-ap pap-user &lt;username&gt;</cmd>
+			</command>
+			
+			<command mode="1">
+				<!--<feature_key>remoteap</feature_key>-->
+				<tagname>password</tagname>
+				<cmd>provision-ap pap-passwd &lt;password&gt;</cmd>
+			</command>
+
+			<command mode="1">
+				<!--<feature_key>remoteap</feature_key>-->
+				<tagname>certificate_based</tagname>
+				<cmd ctag="certificate_based" cval="true">provision-ap remote-ap</cmd>
+			</command>
+		</remote_credentials>
+
+		<usb_params>
+			<command mode="1">
+				<tagname>usb_devidentifier</tagname>
+				<cmd>provision-ap usb-dev &lt;usb_devidentifier&gt;</cmd>
+			</command>
+			<command mode="1">
+				<tagname>usb_dialstring</tagname>
+				<cmd>provision-ap usb-dial &lt;usb_dialstring&gt;</cmd>
+			</command>
+			<command mode="1">
+				<tagname>usb_initstring</tagname>
+				<cmd>provision-ap usb-init &lt;usb_initstring&gt;</cmd>
+			</command>
+			<command mode="1">
+				<tagname>usb_devicetype</tagname>
+				<cmd>provision-ap usb-type &lt;usb_devicetype&gt;</cmd>
+			</command>
+			<command mode="1">
+				<tagname>usb_username</tagname>
+				<cmd>provision-ap usb-user &lt;usb_username&gt;</cmd>
+			</command>
+			<command mode="1">
+				<tagname>usb_passwd</tagname>
+				<cmd>provision-ap usb-passwd &lt;usb_passwd&gt;</cmd>
+			</command>
+		</usb_params>
+
+		<mesh_portals>
+			<command mode="1">
+				<!--<feature_key>meshap</feature_key>-->
+				<tagname>mesh_role</tagname>
+				<cmd>provision-ap mesh-role &lt;mesh_role&gt;</cmd>
+			</command>
+		</mesh_portals>
+		
+		<final_params>
+			<command mode="1">
+				<tagname>old_ap_name</tagname>
+				<cmd>provision-ap reprovision ap-name "&lt;old_ap_name&gt;"</cmd>
+			</command>		
+		</final_params>
+		<whitelist>
+			<command mode="1">
+				<tagname>updated</tagname>
+				<tagname>mac_address</tagname>
+				<tagname>apgroup</tagname>
+				<tagname>user_name</tagname>
+				<tagname>ap_name</tagname>
+				<tagname>description</tagname>
+				<cmd ctag="updated" cval="true">exit $ whitelist-db rap modify mac-address "&lt;mac_address&gt;" ap-group "&lt;apgroup&gt;" full-name "&lt;user_name&gt;" description "&lt;description&gt;" ap-name "&lt;ap_name&gt;"</cmd>
+				<cmd ctag="updated" cval="false">exit $ whitelist-db rap add mac-address "&lt;mac_address&gt;" ap-group "&lt;apgroup&gt;" full-name "&lt;user_name&gt;" description "&lt;description&gt;" ap-name "&lt;ap_name&gt;"</cmd>
+			</command>
+		</whitelist>
+		<macExist>
+			<command mode="1">
+				<tagname>mac_add</tagname>
+				<tagname>ap_group</tagname>
+				<tagname>ap_name</tagname>
+				<cmd ctag="mac_address_update" cval="true">exit $ whitelist-db rap modify mac-address "&lt;mac_add&gt;" ap-group "&lt;ap_group&gt;" ap-name "&lt;ap_name&gt;"</cmd>
+			</command>
+		</macExist>			
+	</sap>
+	
+	<ap_group_params>
+		<new_ap_group>
+			<command mode="1">
+				<tagname>ap_group_name</tagname>
+				<cmd>ap-group "&lt;ap_group_name&gt;"</cmd>
+			</command>
+		</new_ap_group>
+	</ap_group_params>
+	
+	
+	<ap_group_clone>
+		<clone_group>
+		<command mode="1">
+				<tagname>clone_to_group</tagname>
+				<cmd>ap-group "&lt;clone_to_group&gt;"</cmd>
+		</command>
+			<command mode="1">
+				<tagname>clone_from_group</tagname>
+				<tagname>clone_to_group</tagname>
+				<cmd>ap-group "&lt;clone_to_group&gt;" clone "&lt;clone_from_group&gt;"</cmd>
+		</command>
+		</clone_group>
+	</ap_group_clone>
+
+	<ap_group_delete>
+		<delete_group>
+		<command mode="1">
+				<tagname>ap_group_name</tagname>
+				<cmd>no ap-group "&lt;ap_group_name&gt;"</cmd>
+		</command>
+		</delete_group>
+	</ap_group_delete>
+
+	<auth_rad_servers>
+		<rad_server>
+		<command mode="1">
+				<tagname>name</tagname>
+				<tagname>ip</tagname>
+				<cmd>aaa authentication-server radius "&lt;name&gt;" host &lt;ip&gt;</cmd>
+		</command>
+		<command mode="1">
+				<tagname>name</tagname>
+				<tagname>authport</tagname>
+				<cmd>aaa authentication-server radius "&lt;name&gt;" authport &lt;authport&gt;</cmd>
+		</command>
+		<command mode="1">
+				<tagname>name</tagname>
+				<tagname>acctport</tagname>
+				<cmd>aaa authentication-server radius "&lt;name&gt;" acctport &lt;acctport&gt;</cmd>
+		</command>
+		<command mode="1">
+				<tagname>name</tagname>
+				<tagname>sharedkey</tagname>
+				<cmd>aaa authentication-server radius "&lt;name&gt;" key "&lt;sharedkey&gt;"</cmd>
+		</command>
+		</rad_server>
+    </auth_rad_servers>
+    <auth_ldap_servers>
+		<ldap_server>
+            <command mode="1">
+                <tagname>name</tagname>
+                <tagname>ip</tagname>
+                <cmd>aaa authentication-server ldap "&lt;name&gt;" host &lt;ip&gt;</cmd>
+            </command>
+            <command mode="1">
+                <tagname>name</tagname>
+                <tagname>authport</tagname>
+                <cmd>aaa authentication-server ldap "&lt;name&gt;" host &lt;authport&gt;</cmd>
+            </command>
+            <command mode="1">
+                <tagname>name</tagname>
+                <tagname>key_attr</tagname>
+                <cmd>aaa authentication-server ldap "&lt;name&gt;" key-attribute "&lt;key_attr&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>name</tagname>
+                <tagname>filter</tagname>
+                <cmd>aaa authentication-server ldap "&lt;name&gt;" filter "&lt;filter&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>name</tagname>
+                <tagname>base_dn</tagname>
+                <cmd>aaa authentication-server ldap "&lt;name&gt;" base-dn "&lt;base_dn&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>name</tagname>
+                <tagname>admin_dn</tagname>
+                <cmd>aaa authentication-server ldap "&lt;name&gt;" admin-dn "&lt;admin_dn&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>name</tagname>
+                <tagname>admin_passwd</tagname>
+                <cmd>aaa authentication-server ldap "&lt;name&gt;" admin-passwd "&lt;admin_passwd&gt;"</cmd>
+            </command>
+		</ldap_server>
+    </auth_ldap_servers>
+    <auth_server_name>
+		<server_name>
+		<command mode="1">
+				<tagname>name</tagname>
+			<!--	<cmd>aaa server-group "NoAuthsrvGroup" auth-server "&lt;name&gt;"</cmd>-->
+            <cmd></cmd>
+		</command>
+		</server_name>
+	</auth_server_name>
+    <apgroups_distinct>
+		<apgroup_list>
+		<command mode="1">
+				<tagname>auth_enable</tagname>
+<!--                <cmd ctag="auth_enable" cval="true">aaa authentication captive-portal "NoAuthCPProfile"</cmd>-->
+            <cmd></cmd>
+		</command>
+		<command mode="1">
+				<tagname>auth_enable</tagname>
+    <!--            <cmd ctag="auth_enable" cval="true">aaa authentication captive-portal "NoAuthCPProfile" server-group "NoAuthsrvGroup"</cmd>-->
+            <cmd></cmd>
+		</command>
+		<command mode="1">
+				<tagname>auth_enable</tagname>
+<!--                <cmd ctag="auth_enable" cval="true">user-role logon captive-portal "NoAuthCPProfile"</cmd>-->
+            <cmd></cmd>
+		</command>		
+		<command mode="1">
+				<tagname>auth_enable</tagname>
+				<tagname>ap_group_name</tagname>
+				<cmd ctag="auth_enable" cval="true">ap-group "&lt;ap_group_name&gt;" authorization-profile "default"</cmd>
+		</command>
+		</apgroup_list>
+    </apgroups_distinct>
+
+	<mesh_cluster>
+		<command mode="1">
+			<tagname>cluster_profile_name</tagname>
+			<tagname>new_cluster_profile</tagname>
+			<cmd ctag="new_cluster_profile" cval="true">ap mesh-cluster-profile "&lt;cluster_profile_name&gt;"</cmd>
+		</command>
+
+		<command mode="1">
+			<tagname>cluster_profile_name</tagname>
+			<tagname>cluster_name</tagname>
+			<cmd>ap mesh-cluster-profile "&lt;cluster_profile_name&gt;" cluster "&lt;cluster_name&gt;"</cmd>
+		</command>
+
+		<command mode="1">
+			<tagname>cluster_profile_name</tagname>
+			<tagname>rf_band</tagname>
+			<cmd>ap mesh-cluster-profile "&lt;cluster_profile_name&gt;" rf-band &lt;rf_band&gt;</cmd>
+		</command>
+
+		<command mode="1">
+			<tagname>cluster_profile_name</tagname>
+			<tagname>wpa-hexkey</tagname>
+			<tagname>encryption</tagname>
+			<cmd ctag="encryption" cval="wpa2-psk-aes">ap mesh-cluster-profile "&lt;cluster_profile_name&gt;" wpa-hexkey &lt;wpa-hexkey&gt;</cmd>
+		</command>
+
+		<command mode="1">
+			<tagname>cluster_profile_name</tagname>
+			<tagname>wpa-passphrase</tagname>
+			<tagname>encryption</tagname>
+			<cmd ctag="encryption" cval="wpa2-psk-aes">ap mesh-cluster-profile "&lt;cluster_profile_name&gt;" wpa-passphrase &lt;wpa-passphrase&gt;</cmd>
+		</command>
+		
+		<command mode="1">
+			<tagname>cluster_profile_name</tagname>
+			<tagname>encryption</tagname>
+			<cmd>ap mesh-cluster-profile "&lt;cluster_profile_name&gt;" opmode &lt;encryption&gt;</cmd>
+		</command>
+		
+		<command mode="1">
+			<tagname>ap_group</tagname>
+			<tagname>cluster_profile_name</tagname>
+			<cmd>ap-group "&lt;ap_group&gt;" mesh-cluster-profile "&lt;cluster_profile_name&gt;" priority 7</cmd>
+		</command>
+
+	</mesh_cluster>
+
+</Wizard_data>
+<!-- 
+    <command mode="x"></command>
+    Command Mode as an attribute:
+        1 -> Append and execute last mode
+        2 -> Interactive mode
+        3 -> Append to web_wizard_cmds
+-->

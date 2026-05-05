@@ -1,0 +1,277 @@
+<?xml version="1.0" ?>
+<apwizard>
+	<typedef>
+		<new_ap_group>
+			<ap_group_name></ap_group_name>
+		</new_ap_group>
+		<mesh_cluster>
+			<new_cluster_profile></new_cluster_profile>
+			<cluster_profile_name></cluster_profile_name>
+			<cluster_profile></cluster_profile>
+			<rf_band></rf_band>
+			<encryption></encryption>
+			<wpa-hexkey></wpa-hexkey>
+			<wpa-passphrase></wpa-passphrase>
+		</mesh_cluster>
+
+		<general_params>
+			<ap_type/>
+			<old_ap_name/>
+			<new_ap_name/>
+			<ap_group/>
+			<mac/>
+			<model/>
+			<discovery type='auto'>dhcp</discovery>
+			<discovery type='manual'>
+				<ip_dns></ip_dns>
+			</discovery>
+			<ap_setting type ='dhcp'>dhcp</ap_setting>
+			<ap_setting type ='manual'>
+				<ipaddress/>
+				<netmask/>
+				<gateway/>
+				<dns_server/>
+			</ap_setting>
+			<antenna type='Internal'>Internal</antenna>
+			<antenna type='External'>
+				<external_antenna_type></external_antenna_type>
+				<g_antenna_gain></g_antenna_gain>
+				<a_antenna_gain></a_antenna_gain>
+				<g_antenna_num></g_antenna_num>
+				<a_antenna_num></a_antenna_num>
+			</antenna>
+			<outdoor_ap type='false'>false</outdoor_ap>
+			<outdoor_ap type='true'>
+				<latitude></latitude>
+				<longitude></longitude>
+				<altitude></altitude>
+				<g_bearing></g_bearing>
+				<a_bearing></a_bearing>
+				<g_tilt_angle></g_tilt_angle>
+				<a_tilt_angle></a_tilt_angle>
+			</outdoor_ap>
+		</general_params>
+		<whitelist>
+			<updated></updated>
+			<mac_address size="7"></mac_address>
+			<user_name size="64"></user_name>
+			<description></description>
+			<apgroup></apgroup>
+			<ap_name size="64"></ap_name>
+		</whitelist>
+		<remote_credentials>
+		    <certificate_based></certificate_based>
+			<use_existing></use_existing>
+			<hostIP></hostIP>
+			<ikepsk></ikepsk>
+			<username></username>
+			<password></password>
+			<internal_database></internal_database> 
+		</remote_credentials>
+		<usb_params>
+			<usb_devidentifier></usb_devidentifier>
+			<usb_dialstring></usb_dialstring>
+			<usb_initstring></usb_initstring>
+			<usb_devicetype></usb_devicetype>
+			<usb_username></usb_username>
+			<usb_passwd></usb_passwd>
+		</usb_params>
+		<mesh_portals>
+			<mesh_role></mesh_role>
+		</mesh_portals>
+		<macExist>
+			<mac_address_update></mac_address_update>
+			<mac_add></mac_add>
+			<ap_group></ap_group>
+			<ap_name></ap_name>
+		</macExist>		
+		<final_params>
+			<old_ap_name/>
+		</final_params>
+		<clone_group rowtype='clone_group'>
+			<clone_from_group>default</clone_from_group>
+			<clone_to_group>TestGrp</clone_to_group>
+		</clone_group>
+		<delete_group>
+			<ap_group_name></ap_group_name>
+		</delete_group>
+		<apgroup_list>
+			<auth_enable scope='all'></auth_enable>
+			<ap_group_name>default</ap_group_name>
+		</apgroup_list>
+		<rad_server>
+			<name size="1-32" vregexp="/\s/g">abc2</name>
+			<ip size="7-15" vfunc="validateIP">12.12.12.12</ip>
+			<authport size="1-5" range="1-65535">55</authport>
+			<accport size="1-5" range="1-65536">77</accport>
+			<sharedkey>sss</sharedkey>
+		</rad_server>
+		<ldap_server>
+            <name size="1-32" vregexp="/\s/g"></name>
+			<ip size="7-15" vfunc="validateIP"></ip>
+			<authport size="1-5" range="1-65535"></authport>
+			<key_attr size="1-64" vregexp="/\s/g"></key_attr>
+			<filter size="1-64" vregexp="/\s/g"></filter>
+            <base_dn size="1-64" vregexp="/\s/g"></base_dn>
+			<admin_dn size="1-64" vregexp="/\s/g"></admin_dn>
+			<admin_passwd></admin_passwd>
+		</ldap_server>
+		<server_name>
+			<name size="1-32" vregexp="/\s/g">Internal</name>
+		</server_name>
+</typedef>
+
+<datasrc>
+    <model>
+        <d>-- ANY --</d>
+        <d>AP-41</d>
+        <d>AP-60</d>
+        <d>AP-61</d>
+        <d>AP-65</d>
+        <d>AP-70</d>
+        <d>AP-80-M</d>
+        <d>AP-85</d>
+        <d>AP-92</d>
+        <d>AP-93</d>
+        <d>AP-93H</d>
+        <d>AP-103</d>
+        <d>AP-103H</d>
+        <d>AP-104</d>
+        <d>AP-105</d>
+        <d>AP-114</d>
+        <d>AP-115</d>
+        <d>AP-120</d>
+        <d>AP-120abg</d>
+        <d>AP-121</d>
+        <d>AP-121abg</d>
+        <d>AP-124</d>
+        <d>AP-124abg</d>
+        <d>AP-125</d>
+        <d>AP-125abg</d>
+        <d>AP-134</d>
+        <d>AP-135</d>
+        <d>AP-203H</d>
+        <d>AP-204</d>
+        <d>AP-205</d>
+        <d>AP-205H</d>
+        <d>AP-207</d>
+        <d>AP-224</d>
+        <d>AP-225</d>
+        <d>AP-228</d>
+        <d>AP-274</d>
+        <d>AP-275</d>
+        <d>AP-277</d>
+        <d>AP-303H</d>
+        <d>AP-304</d>
+        <d>AP-305</d>
+        <d>AP-314</d>
+        <d>AP-315</d>
+        <d>AP-324</d>
+        <d>AP-325</d>
+        <d>AP-334</d>
+        <d>AP-335</d>
+        <d>AP-365</d>
+        <d>AP-367</d>
+        <d>AP-DUO</d>
+        <d>RAP-2WG</d>
+        <d>RAP-3WN</d>
+        <d>RAP-3WNP</d>
+        <d>RAP-5</d>
+        <d>RAP-5WN</d>
+        <d>RAP-108</d>
+        <d>RAP-109</d>
+        <d>RAP-155</d>
+        <d>RAP-155P</d>
+    </model>
+    <antenna>
+        <d>Internal</d>
+        <d>External</d>
+    </antenna>
+    <external_antenna_type>
+        <d a_Value="" g_Value="">custom</d>
+        <d a_Value="4.0" g_Value="6.0">AP-ANT-1B</d>
+        <d a_Value="4.0" g_Value="6.0">AP-ANT-1BP</d>
+        <d a_Value="3.0" g_Value="4.0">AP-ANT-14</d>
+        <d a_Value="5.0" g_Value="5.0">AP-ANT-15</d>
+        <d a_Value="6.0" g_Value="">AP-ANT-2</d>
+        <d a_Value="5.0" g_Value="">AP-ANT-3</d>
+        <d a_Value="9.0" g_Value="">AP-ANT-4</d>
+        <d a_Value="9.0" g_Value="">AP-ANT-5</d>
+        <d a_Value="5.0" g_Value="">AP-ANT-6</d>
+        <d a_Value="12.0" g_Value="">AP-ANT-7</d>
+        <d a_Value="5.0" g_Value="">AP-ANT-8</d>
+        <d a_Value="7.0" g_Value="">AP-ANT-9</d>
+        <d a_Value="6.0" g_Value="">AP-ANT-10</d>
+        <d a_Value="3.0" g_Value="">AP-ANT-11</d>
+        <d a_Value="14.0" g_Value="">AP-ANT-12</d>
+        <d a_Value="2.5" g_Value="">AP-ANT-13</d>
+        <d a_Value="4.5" g_Value="3.5">AP-ANT-13B</d>
+        <d a_Value="4.0" g_Value="5.0">AP-ANT-16</d>
+        <d a_Value="6.0" g_Value="5.0">AP-ANT-17</d>
+        <d a_Value="4.5" g_Value="5.5">AP-ANT-45</d>
+        <d a_Value="8.0" g_Value="">AP-ANT-80</d>
+        <d a_Value="8.0" g_Value="">AP-ANT-80D</d>
+        <d a_Value="8.0" g_Value="">AP-ANT-81</d>
+        <d a_Value="12.0" g_Value="">AP-ANT-82</d>
+        <d a_Value="7.0" g_Value="">AP-ANT-83</d>
+        <d a_Value="5.0" g_Value="">AP-ANT-84</d>
+        <d a_Value="15.0" g_Value="">AP-ANT-85</d>
+        <d a_Value="10.0" g_Value="">AP-ANT-86</d>
+        <d a_Value="10.0" g_Value="">AP-ANT-86D</d>
+        <d a_Value="7" g_Value="9.0">AP-ANT-87</d>
+        <d a_Value="10.0" g_Value="">AP-ANT-88</d>
+        <d a_Value="14.0" g_Value="">AP-ANT-89</d>
+        <d a_Value="3.0" g_Value="4.0">AP-ANT-90</d>
+        <d a_Value="5.0" g_Value="5.0">AP-ANT-91</d>
+        <d a_Value="6.0" g_Value="5.0">AP-ANT-92</d>
+        <d a_Value="18.0" g_Value="">AP-ANT-2418</d>
+        <d a_Value="16.0" g_Value="">AP-ANT-5016</d>
+    </external_antenna_type>
+    <g_antenna_num>
+        <d>both</d>
+        <d>1</d>
+        <d>2</d>
+    </g_antenna_num>
+    <a_antenna_num>
+        <d>both</d>
+        <d>1</d>
+        <d>2</d>
+    </a_antenna_num>    
+    <mesh_role>
+        <d>Mesh Portal</d>
+        <d>Mesh Point</d>
+    </mesh_role>
+    <remote_mesh_role>
+        <d>Remote Mesh Portal</d>
+        <d>Mesh Point</d>
+    </remote_mesh_role>
+    <rf_band>
+        <d>a</d>
+        <d>g</d>
+    </rf_band>
+    <encryption>
+        <d>wpa2-psk-aes</d>
+        <d>opensystem</d>
+    </encryption>
+    <usb_devicetype>
+        <d>any</d>
+        <d>acm</d>
+        <d>airprime</d>
+        <d>option</d>
+        <d>sierra</d>
+    </usb_devicetype>
+</datasrc>
+
+<workflow>
+	<ap_group_params></ap_group_params>
+	<ap_group_clone></ap_group_clone>
+	<ap_group_delete></ap_group_delete>
+	<auth_rad_servers type="table" rowtype="rad_server"></auth_rad_servers>
+    <auth_ldap_servers type="table" rowtype="ldap_server"></auth_ldap_servers>
+	<auth_server_name type="table" rowtype="server_name"></auth_server_name>
+	<apgroups_distinct></apgroups_distinct>
+	<mesh_cluster rowtype='mesh_cluster'></mesh_cluster>
+	<sap></sap>
+	<all_sap></all_sap>
+</workflow>
+</apwizard>

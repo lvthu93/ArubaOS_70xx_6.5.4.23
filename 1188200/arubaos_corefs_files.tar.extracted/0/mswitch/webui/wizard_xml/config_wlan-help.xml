@@ -1,0 +1,992 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="../../../AppData/Local/Microsoft/Windows/Temporary Internet Files/Content.Outlook/BAN2XVHD/help.css" type="text/css" charset="UTF-8"?>
+
+<Wizard_data>
+	<config_wlan>
+	
+		<ap_group>
+		<helpText><![CDATA[<DIV>
+	<H3 CLASS="heading2">Specify AP Group & WLAN</h3>	
+		<P CLASS="Body">You can use this wizard to create a new WLAN for an ap-group or edit an existing WLAN. To create a new WLAN enter a name for the WLAN and click the Next button. The new WLAN is automatically assigned to the default AP Group. Alternatively, you can use the following edit options on an existing WLAN:</p>
+		
+		<UL>
+			<LI CLASS="Bulleted">Share</li>
+			<LI CLASS="Bulleted">Copy</li>
+			<LI CLASS="Bulleted">Remove</li>
+			<LI CLASS="Bulleted">Delete</li>
+		</UL>
+		
+		<p class="Body"><b>NOTE</b>: You cannot create or delete an ap-group in the WLAN wizard. To do that you must use the AP Wizard or the advanced GUI. Also, WLAN with  parameters that cannot be mapped to the Wizard components will appear grayed-out in the WebUI. The grayed-out WLANs cannot be edited.</p>
+		
+	<H3 CLASS="heading2">Share</H3>
+	<P CLASS="Body">Select a WLAN from an ap-group and click the <i>Share</i> button. A pop-up window appears with the list of ap-groups. You can select the ap-group to which you want to share the WLAN and click OK. To confirm if the WLAN is shared, click on the ap-group to view the list of shared WLANs.</P>
+	<H3 CLASS="heading2">Copy</H3>
+	<P CLASS="Body">Select a WLAN from an ap-group and click the <i>Copy</i> button. You can edit or associate this WLAN to a different ap-group.</P>	
+	<H3 CLASS="heading2">Remove</H3>
+	<P CLASS="Body">Select a WLAN from an ap-group and click the <i>Remove</i> button. This removes the WLAN from the ap-group and not from the system. The removed WLAN cannot be retrieved from the WLAN wizard.</P>
+	<p class="Body"><b>Note</b>: If the WLAN is shared with only one of the ap-groups that you must delete the WLAN instead of removing.</p>
+	<H3 CLASS="heading2">Delete</H3>
+	<P CLASS="Body">Select a WLAN from an ap-group and click the <i>Delete</i> button to delete a WLAN permanently from the system. All associations of this WLAN will be removed from the system. Any profile associated with this WLAN will be removed unless they are shared.</P>
+		</DIV>
+	
+	<DIV>
+		<H3 CLASS="Heading2">
+		<A NAME="0_pgfId-998296"></A>SSID</H3>
+		<P CLASS="Body">
+		<A NAME="0_pgfId-999422"></A>The service set identifier (SSID) uniquely identifies a  WLAN. Enter a name (up to 32 characters) for this SSID. Spaces are not allowed.</P>
+	</DIV>
+		 ]]></helpText>	
+	
+	</ap_group>    
+   
+	
+	
+		<ssid_vlan>			
+			<helpText><![CDATA[<DIV>
+<!-- SSID and VLAN -->
+<P CLASS="Body">
+<A NAME="0_pgfId-999416"></A>A wireless local area network (WLAN) allows PCs with wireless network interface adapters to communicate with each other and connect to existing wired networks. The WLAN Wizard allows for creation and configuration of new WLAN(s) associated with all ap-group. A total number of eight WLANs are allowed per ap-group, including existing WLANs and new WLANs created using this wizard. Once a WLAN is created and the configuration is pushed to the controller, it can be accessed from the WebUI for further modification using the WLAN Wizard. The following are the basic components that you must configure for any WLAN:</P>
+
+
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998301"></A>Radio Type</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999425"></A>Access points (APs) broadcast the SSID on one or more radio frequency bands. (Radio frequency bands and data transmission methods for wireless networks are specified by IEEE 802.11 standards.) Wireless clients listen for AP broadcasts to find SSIDs. In most cases, you should use the default selection which broadcasts the SSID on all radio bands supported by the APs.</P>
+</DIV>
+
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998302"></A>Broadcast SSID</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999425"></A>Select Yes to display broadcast SSID or No to hide it.</P>
+</DIV>
+
+
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998303"></A>VLAN</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999462"></A>Authenticated clients are placed into one of the VLANs that you created previously.  If you configured the controller to act as the DHCP server for the VLAN, clients will obtain their IP addresses from the controller.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-998316"></A>Select the VLAN to which authenticated clients on this SSID are placed.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005643"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005651"></A><EM CLASS="Bold">
+Note</EM>
+: This selection sets a single VLAN for all users who are allowed on the WLAN. If you have installed the Policy Enforcement Firewall software license, you can override this VLAN setting later on a per-role basis. That is, a user on this WLAN can assume a different user role and VLAN from another user on the WLAN. You can configure the VLAN assignment within the properties for each role; see the &quot;Roles &amp; Policies&quot; step.</P>
+</DIV>
+]]></helpText>				
+		</ssid_vlan>
+
+		<internal_guest>			
+			<helpText><![CDATA[<DIV>
+<!-- INTERNAL/GUEST -->
+<P CLASS="Body">
+<A NAME="0_pgfId-998326"></A>Select <EM CLASS="Bold">
+Internal</EM>
+ to configure a WLAN for internal or employee users. This WLAN is typically configured with strong security, including authentication, user roles, and firewall policies.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005640"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999280"></A>Select <EM CLASS="Bold">
+Guest</EM>
+ to configure a WLAN for guest users. This WLAN is typically configured with no encryption and optional registration and/or authentication through a captive portal page.</P>
+</DIV>
+]]></helpText>			
+		</internal_guest>
+
+		<authentication_encryption type="internal" fips_mode="Enabled">			
+			<helpText><![CDATA[<DIV>
+<!-- AUTHENTICATION AND ENCRYPTION -->
+<P CLASS="Body">
+<A NAME="0_pgfId-999473"></A>You can require a wireless client to <EM CLASS="Emphasis">
+authenticate</EM>
+ itself before it can access the WLAN and its resources. The authentication can be as simple as having the user enter a predetermined passphrase, or  more secure methods that require additional credentials for the wireless client.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005641"></A>&nbsp;</P>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998359"></A>FIPS Mode</H3>
+<P CLASS="Body">This controller is running in FIPS mode. FIPS mode restricts the controller to the use of FIPS certified encryption modes.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-998333"></A>&nbsp;</P>
+</DIV>
+<P CLASS="Body">
+<A NAME="0_pgfId-998363"></A>If you are configuring an Internal WLAN in FIPS mode, you have the following FIPS certified authentication and encryption options:</P>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998339"></A>Strong encryption with authentication</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005773"></A>This option configures Wi-Fi Protected Access 2 (WPA2) authentication with dynamic encryption keys.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005823"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005824"></A>This option uses the following authentication method:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005825"></A>WPA2-Enterprise implements the full IEEE 802.11i standard.</LI>
+</UL>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005830"></A>This option uses the following encryption type:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005834"></A>Advanced Encryption Standard (AES) is an encryption cipher that uses the Cipher Block Chaining Message Authentication Code Protocol (CCMP), per the IEEE 802.11i standard.</LI>
+</UL>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998349"></A>Strong encryption without authentication</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005780"></A>This option configures Wi-Fi Protected Access 2 (WPA2) authentication that requires the wireless user to enter a passphrase to gain access to the WLAN. Choosing this option prompts you for the passphrase that users will need to enter.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005838"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005839"></A>This option uses following authentication method:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005840"></A>WPA2-Personal</LI>
+</UL>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005890"></A>This option uses the following encryption type:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005891"></A>Advanced Encryption Standard is an encryption cipher that uses the Cipher Block Chaining Message Authentication Code Protocol (CCMP), per the IEEE 802.11i standard.</LI>
+</UL>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998359"></A>No encryption</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005794"></A>This option configures an open SSID with no encryption or authentication.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-998333"></A>&nbsp;</P>
+</DIV>
+]]></helpText>			
+		</authentication_encryption>
+		<authentication_encryption type="internal">			
+			<helpText><![CDATA[<DIV>
+<!-- AUTHENTICATION AND ENCRYPTION -->
+<P CLASS="Body">
+<A NAME="0_pgfId-999473"></A>You can require a wireless client to <EM CLASS="Emphasis">
+authenticate</EM>
+ itself before it can access the WLAN and its resources. The authentication can be as simple as having the user enter a predetermined passphrase, or  more secure methods that require additional credentials for the wireless client.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005641"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-998363"></A>If you are configuring an Internal WLAN, you have the following authentication and encryption options:</P>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998339"></A>Strong encryption with authentication</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005773"></A>This option configures Wi-Fi Protected Access (WPA) or WPA2 authentication with dynamic encryption keys. This is the recommended option for most WLAN deployments. However, choosing this option requires configuration of an authentication server for user verification as well as installation and configuration of appropriate client software on all wireless clients.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005823"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005824"></A>This option allows you to select one of the following authentication methods:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005825"></A>WPA2-Enterprise implements the full IEEE 802.11i standard.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005829"></A>WPA Enterprise is based on a subset of the IEEE 802.11i standard.</LI>
+</UL>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005830"></A>This option allows you to select one of the following encryption types:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005834"></A>Advanced Encryption Standard is an encryption cipher that uses the Cipher Block Chaining Message Authentication Code Protocol (CCMP), per the IEEE 802.11i standard.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005853"></A>Temporal Key Integrity Protocol ensures that the encryption key is changed for every data packet.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005854"></A>Mixed AES and TKIP allows the controller to use TKIP encryption with WPA Enterprise or WPA Personal clients and use AES encryption with WPA2-Enterprise or WPA2-Personal clients.</LI>
+</UL>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998349"></A>Strong encryption without authentication</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005780"></A>This option configures Wi-Fi Protected Access (WPA) or WPA2 authentication that requires the wireless user to enter a passphrase to gain access to the WLAN. Choosing this option prompts you for the passphrase that users will need to enter.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005838"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005839"></A>This option allows you to select one of the following authentication methods:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005840"></A>WPA2-Personal</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005844"></A>WPA Personal</LI>
+</UL>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005890"></A>This option allows you to select one of the following encryption types:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005891"></A>Advanced Encryption Standard is an encryption cipher that uses the Cipher Block Chaining Message Authentication Code Protocol (CCMP), per the IEEE 802.11i standard.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005892"></A>Temporal Key Integrity Protocol ensures that the encryption key is changed for every data packet.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005893"></A>Mixed AES and TKIP allows the controller to use TKIP encryption with WPA Enterprise or WPA Personal clients and use AES encryption with WPA2-Enterprise or WPA2-Personal clients.</LI>
+</UL>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998358"></A>Weak encryption</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005787"></A>This option configures Wired Equivalent Protocol (WEP), either static or dynamic, as defined by the original IEEE 802.11 standard. This option is not recommended as a security solution as the protocol is easily compromised; it is included for backward compatibility with older client platforms.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005861"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005864"></A>This option allows you to select one of the following authentication methods:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005865"></A>Static WEP requires configuration of a WEP key.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005866"></A>Dynamic WEP with 802.1x requires configuration.</LI>
+</UL>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998359"></A>No encryption</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005794"></A>This option configures an open SSID with no encryption or authentication.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-998333"></A>&nbsp;</P>
+</DIV>
+]]></helpText>			
+		</authentication_encryption>
+
+		<authentication_encryption type="guest" fips_mode="Enabled">			
+			<helpText><![CDATA[<DIV>
+<!-- AUTHENTICATION AND ENCRYPTION -->
+<P CLASS="Body">
+<A NAME="0_pgfId-999473"></A>You can require a wireless client to <EM CLASS="Emphasis">
+authenticate</EM>
+ itself before it can access the WLAN and its resources. The authentication can be as simple as having the user enter a predetermined passphrase, or  more secure methods that require additional credentials for the wireless client.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005640"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999474"></A>You also specify the type of encryption used to protect the privacy of the data transmitted between the wireless client and the WLAN.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005640"></A>&nbsp;</P>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998359"></A>FIPS Mode</H3>
+<P CLASS="Body">This controller is running in FIPS mode. FIPS mode restricts the controller to the use of FIPS certified encryption modes.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-998333"></A>&nbsp;</P>
+</DIV>
+<P CLASS="Body">
+<A NAME="0_pgfId-998334"></A>If you are configuring a Guest WLAN in FIPS mode, you have the following FIPS certified authentication and encryption options:</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998371"></A>Authentication with user credentials</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005801"></A>This option configures captive portal registration with user credentials checked against an authentication server.</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998392"></A>Guest registration using an email address</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005811"></A>This option configures captive portal registration with no check of user credentials.</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998396"></A>Open access with splash screen</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005815"></A>This option configures a splash screen display for captive portal access. A splash screen is displayed as the initial screen when a user opens the browser. Once the splash screen is displayed, the user can navigate away from it.</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998405"></A>Direct access to the Internet</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005819"></A>This option configures direct guest access to the Internet with no captive portal interface.</P>
+</DIV>
+]]></helpText>			
+		</authentication_encryption>
+
+
+
+		<authentication_encryption type="guest">			
+			<helpText><![CDATA[<DIV>
+<!-- AUTHENTICATION AND ENCRYPTION -->
+<P CLASS="Body">
+<A NAME="0_pgfId-999473"></A>You can require a wireless client to <EM CLASS="Emphasis">
+authenticate</EM>
+ itself before it can access the WLAN and its resources. The authentication can be as simple as having the user enter a predetermined passphrase, or  more secure methods that require additional credentials for the wireless client.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005640"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999474"></A>You also specify the type of encryption used to protect the privacy of the data transmitted between the wireless client and the WLAN.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005640"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-998334"></A>If you are configuring a Guest WLAN, you have the following authentication options:</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998371"></A>Authentication with user credentials</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005801"></A>This option configures captive portal registration with user credentials checked against an authentication server.</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998392"></A>Guest registration using an email address</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005811"></A>This option configures captive portal registration with no check of user credentials.</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998396"></A>Open access with splash screen</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005815"></A>This option configures a splash screen display for captive portal access. A splash screen is displayed as the initial screen when a user opens the browser. Once the splash screen is displayed, the user can navigate away from it.</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-998405"></A>Direct access to the Internet</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005819"></A>This option configures direct guest access to the Internet with no captive portal interface.</P>
+</DIV>
+]]></helpText>			
+		</authentication_encryption>
+
+		<captive_portal type="internal">			
+			<helpText><![CDATA[<DIV>
+<!-- CAPTIVE PORTAL -->
+<P CLASS="Body">You can use captive portal with or without the Policy Enforcement Firewall license installed on the controller. The Policy Enforcement Firewall license provides identity-based security to wired and wireless clients through user roles and firewall rules. You must purchase and install the Policy Enforcement Firewall license on the controller to use identity-based security features. There are differences in how captive portal functions work and how you configure captive portal, depending on whether the license is installed.</P><br />
+<P CLASS="Body">If you have a PEF license installed and you are configuring an Internal WLAN with captive portal enabled, the wizard will generate a new role, &lt;ssid&gt;-logon. Once the WLAN configuration is pushed to the controller, the wizard will associate the new role with the initial user role that you specify in the AAA profile.</P><br />
+<P CLASS="Body">The initial user role, which you specify in the AAA profile in the WebUI, directs clients who associate to the SSID to captive portal whenever the user initiates a Web browser connection. This can be the predefined logon system role. The captive portal authentication profile specifies the captive portal login page and other configurable parameters.</P><br />
+<P CLASS="Body">If you do not have a PEF license installed and you are configuring an Internal WLAN with captive portal enabled, the controller creates an implicit user role with the same name as the captive portal profile, &lt;ssid&gt;-captiveportal-profile. This implicit user role allows only DNS and DHCP traffic between the client and network and directs all HTTP or HTTPS requests to the captive portal. You cannot directly modify the implicit user role or its rules. Upon authentication, captive portal clients are allowed full access to their assigned VLAN. Once the WLAN configuration is pushed to the controller, the wizard will associate the new role with the initial user role that you specify in the AAA profile. This role will not be visible to the user in the wizard.</P><br />
+<P CLASS="Body">For complete details on these new user roles, see the Roles & Policies step.</P><br />
+<P CLASS="Body">For complete details on how to configure captive portal with or without the Policy Enforcement Firewall license installed, see the ArubaOS User Guide.</P><br />
+<H3 CLASS="Heading2">Customizing the Captive Portal Page</H3><br />
+<P CLASS="Body">
+<A NAME="0_pgfId-998421"></A>If you are configuring an Internal WLAN, and either Strong encryption without link-layer authentication, weak encryption (static WEP), or no encryption is enabled, you can enable captive portal and customize the captive portal screen.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-998428"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005918"></A>Selecting the Template tab allows you to specify the logo and text that appears on a default background image, upload a custom background image and apply text, or specify a custom background color and apply text.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005919"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005920"></A>Selecting the Custom HTML tab allows you to upload your own customized HTML pages for the captive portal login and welcome screens.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005916"></A>&nbsp;</P>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1005967"></A>Template</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005968"></A>This tab allows you to:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005969"></A>Superimpose a logo (.jpg or .gif file) onto a default background image (maximum logo dimensions must be 176 pixels wide by 46 pixels high), or specify an image file or RGB color for the background.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005970"></A>Enter text (up to 16K) for the welcome message.</LI>
+</UL>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005965"></A>&nbsp;</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1015355"></A>Custom HTML</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1015359"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007806"></A>You can use your own customized HTML pages for the captive portal login and welcome screens. The login page must include a form element in which a user can enter their username and password for authentication. The  form element can use either the &quot;get&quot; or &quot;post&quot; methods; the &quot;post&quot; method is recommended. The form element's action must reference (absolutely or relatively) &quot;https://&lt;controller_IP&gt;/auth/index.html/u&quot;. For example:</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007808"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007807"></A><CODE CLASS="Courier">
+&lt;FORM method=&quot;post&quot; ACTION=&quot;https://172.16.0.254/auth/index.html/u&quot;&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007809"></A><CODE CLASS="Courier">
+...</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007810"></A><CODE CLASS="Courier">
+&lt;/FORM&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007811"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007812"></A>A recommended option for the form element is to instruct the Internet Explorer browser not to cache form inputs:</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007815"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007816"></A><CODE CLASS="Courier">
+autocomplete=&quot;off&quot;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007817"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007818"></A>The form element's variables can be input using any form control method available such as INPUT, SELECT, TEXTAREA, and BUTTON, however username and password input is required. For example:</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007842"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007854"></A><CODE CLASS="Courier">
+&lt;form action=&quot;login&quot; id=&quot;regform&quot; method=&quot;post&quot; <BR>
+autocomplete=&quot;off&quot; title=&quot;Form used by registered users to login&quot;&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007855"></A><CODE CLASS="Courier">
+</CODE>
+&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007856"></A><CODE CLASS="Courier">
+&lt;div id=&quot;usernamebox&quot;&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007857"></A><CODE CLASS="Courier">
+&lt;label for=&quot;user&quot; accesskey=&quot;u&quot;&gt;USERNAME&lt;/label&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007858"></A><CODE CLASS="Courier">
+&lt;input type=&quot;text&quot; name=&quot;user&quot; id=&quot;user&quot; size=&quot;25&quot; class=&quot;text&quot; accesskey=&quot;u&quot; /&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007859"></A><CODE CLASS="Courier">
+&lt;/div&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007860"></A><CODE CLASS="Courier">
+</CODE>
+&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007861"></A><CODE CLASS="Courier">
+&lt;div id=&quot;passwordbox&quot;&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007862"></A><CODE CLASS="Courier">
+&lt;label for=&quot;password&quot; accesskey=&quot;p&quot;&gt;PASSWORD&lt;/label&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007863"></A><CODE CLASS="Courier">
+&lt;input id=&quot;password&quot; name=&quot;password&quot; type=&quot;password&quot; size=&quot;25&quot; class=&quot;text&quot; accesskey=&quot;p&quot; /&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007864"></A><CODE CLASS="Courier">
+&lt;/div&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007865"></A><CODE CLASS="Courier">
+</CODE>
+&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007868"></A><CODE CLASS="Courier">
+&lt;input type=&quot;hidden&quot; name=&quot;cmd&quot; value=&quot;authenticate&quot; /&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007923"></A><CODE CLASS="Courier">
+&lt;input type=&quot;submit&quot; name=&quot;Login&quot; value=&quot;Log In&quot; class=&quot;button&quot; &gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007933"></A><CODE CLASS="Courier">
+&lt;p&gt;Logging in as a registered user indicates you have read and accepted the &lt;a href=&quot;javascript:void(0)&quot; onclick=&quot;showPolicy();&quot;&gt;Acceptable Use Policy&lt;/a&gt;.&lt;/p&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007941"></A><CODE CLASS="Courier">
+</CODE>
+&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007942"></A><CODE CLASS="Courier">
+&lt;/form&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007943"></A>&nbsp;</P>
+</DIV>
+]]></helpText>
+		</captive_portal>
+
+		<captive_portal type="guest">			
+			<helpText><![CDATA[<DIV>
+<!-- CAPTIVE PORTAL -->
+<P CLASS="Body">You can use captive portal with or without the Policy Enforcement Firewall license installed on the controller. The Policy Enforcement Firewall license provides identity-based security to wired and wireless clients through user roles and firewall rules. You must purchase and install the Policy Enforcement Firewall license on the controller to use identity-based security features. There are differences in how captive portal functions work and how you configure captive portal, depending on whether the license is installed.</P><br />
+<P CLASS="Body">If you have a PEF license installed and you are configuring a Guest WLAN with captive portal enabled, the wizard will generate a new role, &lt;ssid&gt;-guest-logon. Once the WLAN configuration is pushed to the controller, the wizard will associate the new role with the initial user role that you specify in the AAA profile.</P><br />
+<P CLASS="Body">The initial user role, which you specify in the AAA profile in the WebUI, directs clients who associate to the SSID to captive portal whenever the user initiates a Web browser connection. This can be the predefined guest-logon system role. The captive portal authentication profile specifies the captive portal login page and other configurable parameters.</P><br />
+<P CLASS="Body">If you do not have a PEF license installed and you are configuring a Guest WLAN with captive portal enabled, the controller creates an implicit user role with the same name as the captive portal profile, &lt;ssid&gt;-captiveportal-profile. This implicit user role allows only DNS and DHCP traffic between the client and network and directs all HTTP or HTTPS requests to the captive portal. You cannot directly modify the implicit user role or its rules. Upon authentication, captive portal clients are allowed full access to their assigned VLAN. Once the WLAN configuration is pushed to the controller, the wizard will associate the new role with the initial user role that you specify in the AAA profile. This role will not be visible to the user in the wizard.</P><br />
+<P CLASS="Body">For complete details on these new user roles, see the Roles & Policies step.</P><br />
+<P CLASS="Body">For complete details on how to configure captive portal with or without the Policy Enforcement Firewall license installed, see the ArubaOS User Guide.</P><br />
+<H3 CLASS="Heading2">Customizing the Captive Portal Page</H3><br />
+<P CLASS="Body">
+<A NAME="0_pgfId-1005670"></A>If you are configuring a Guest WLAN, and either Authentication with user credentials, guest registration using an email address, or Open access with splash screen is enabled, you can customize the captive portal screen.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005671"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005911"></A>Selecting the Template tab allows you to specify the logo and text that appears on a default background image, upload a custom background image and apply text, or specify a custom background color and apply text.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005912"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005913"></A>Selecting the Custom HTML tab allows you to upload your own customized HTML pages for the captive portal login and welcome screens.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005909"></A>&nbsp;</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-999657"></A>Template</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999729"></A>This tab allows you to:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005941"></A>Superimpose a logo (.jpg or .gif file) onto a default background image (maximum logo dimensions must be 176 pixels wide by 46 pixels high), or specify an image file or RGB color for the background.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005942"></A>Enter text (up to 16K) for the welcome message.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1005943"></A>Enter text (up to 32K) Acceptable Use Policy.</LI>
+</UL>
+<P CLASS="Body">
+<A NAME="0_pgfId-1015366"></A>&nbsp;</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1015367"></A>Custom HTML</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007806"></A>You can use your own customized HTML pages for the captive portal login and welcome. The login page must include a form element in which a user can enter their username and password for authentication. The  form element can use either the &quot;get&quot; or &quot;post&quot; methods; the &quot;post&quot; method is recommended. The form element's action must reference (absolutely or relatively) &quot;https://&lt;controller_IP&gt;/auth/index.html/u&quot;. For example:</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007808"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007807"></A><CODE CLASS="Courier">
+&lt;FORM method=&quot;post&quot; ACTION=&quot;https://172.16.0.254/auth/index.html/u&quot;&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007809"></A><CODE CLASS="Courier">
+...</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007810"></A><CODE CLASS="Courier">
+&lt;/FORM&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007811"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007812"></A>A recommended option for the form element is to instruct the Internet Explorer browser not to cache form inputs:</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007815"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007816"></A><CODE CLASS="Courier">
+autocomplete=&quot;off&quot;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007817"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007818"></A>The form element's variables can be input using any form control method available such as INPUT, SELECT, TEXTAREA, and BUTTON, however username and password input is required. For example:</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007842"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007854"></A><CODE CLASS="Courier">
+&lt;form action=&quot;login&quot; id=&quot;regform&quot; method=&quot;post&quot; <BR>
+autocomplete=&quot;off&quot; title=&quot;Form used by registered users to login&quot;&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007855"></A><CODE CLASS="Courier">
+</CODE>
+&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007856"></A><CODE CLASS="Courier">
+&lt;div id=&quot;usernamebox&quot;&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007857"></A><CODE CLASS="Courier">
+&lt;label for=&quot;user&quot; accesskey=&quot;u&quot;&gt;USERNAME&lt;/label&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007858"></A><CODE CLASS="Courier">
+&lt;input type=&quot;text&quot; name=&quot;user&quot; id=&quot;user&quot; size=&quot;25&quot; class=&quot;text&quot; accesskey=&quot;u&quot; /&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007859"></A><CODE CLASS="Courier">
+&lt;/div&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007860"></A><CODE CLASS="Courier">
+</CODE>
+&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007861"></A><CODE CLASS="Courier">
+&lt;div id=&quot;passwordbox&quot;&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007862"></A><CODE CLASS="Courier">
+&lt;label for=&quot;password&quot; accesskey=&quot;p&quot;&gt;PASSWORD&lt;/label&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007863"></A><CODE CLASS="Courier">
+&lt;input id=&quot;password&quot; name=&quot;password&quot; type=&quot;password&quot; size=&quot;25&quot; class=&quot;text&quot; accesskey=&quot;p&quot; /&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007864"></A><CODE CLASS="Courier">
+&lt;/div&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007865"></A><CODE CLASS="Courier">
+</CODE>
+&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007868"></A><CODE CLASS="Courier">
+&lt;input type=&quot;hidden&quot; name=&quot;cmd&quot; value=&quot;authenticate&quot; /&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007923"></A><CODE CLASS="Courier">
+&lt;input type=&quot;submit&quot; name=&quot;Login&quot; value=&quot;Log In&quot; class=&quot;button&quot; &gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007933"></A><CODE CLASS="Courier">
+&lt;p&gt;Logging in as a registered user indicates you have read and accepted the &lt;a href=&quot;javascript:void(0)&quot; onclick=&quot;showPolicy();&quot;&gt;Acceptable Use Policy&lt;/a&gt;.&lt;/p&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007941"></A><CODE CLASS="Courier">
+</CODE>
+&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007942"></A><CODE CLASS="Courier">
+&lt;/form&gt;</CODE>
+</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007943"></A>&nbsp;</P>
+</DIV>
+]]></helpText>
+		</captive_portal>
+
+		<authentication_server type="internal">			
+			<helpText><![CDATA[<DIV>
+<!-- AUTHENTICATION SERVER -->
+<P CLASS="Body">
+<A NAME="0_pgfId-999281"></A>If you selected some form of authentication for an Internal or Guest WLAN, you can configure one or more RADIUS servers or LDAP servers or select the controller's internal database to be used for authenticating users.</P>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-999675"></A>RADIUS Server</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999742"></A>Configure the following:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999741"></A>Enter a name to identify this server.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999743"></A>IP address for this server.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999744"></A>Authentication port on this server (default value is 1812).</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999745"></A>Accounting port on this server (default vlaue is 1813).</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999746"></A>Shared secret (maximum of 48 characters) between the controller and the authentication server.</LI>
+</UL>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-999675"></A>LDAP Server</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999742"></A>Configure the following:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999741"></A>Name: Enter a name to identify this server.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999743"></A>Host: IP address of the LDAP server.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999744"></A>Base distinguished name: Name of the node that contains the entire user database.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999745"></A>Admin distinguished name: Name of the admin user who has read/search privileges across all the entries in the LDAP database.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999746"></A>Admin password: Administrator's password for this server.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999746"></A>Retype password: Retype the administrator's password.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999746"></A>Auth port: Port number used for authentication.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999746"></A>Key attribute: A string that is used as a key when searching for an LDAP server. (Default: sAMAccountName.)</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999746"></A>Filter: A string that is applied to search for a user in the LDAP database. (Default: (objectclass=*))</LI>
+</UL>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-999676"></A>Internal Database</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999681"></A>When you specify the internal database as the authentication server, the username and password entered at the client are checked against entries in the internal database.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999753"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005743"></A><EM CLASS="Bold">
+Note</EM>
+: You can later add username/password entries into the internal database using the WebUI. For more information, see the section &quot;Configuring the Internal Database&quot; in the ArubaOS User Guide.</P>
+</DIV>
+</DIV>
+]]></helpText>			
+		</authentication_server>
+
+		<authentication_server type="guest">			
+			<helpText><![CDATA[<DIV>
+<!-- AUTHENTICATION SERVER -->
+<P CLASS="Body">
+<A NAME="0_pgfId-999281"></A>If you selected some form of authentication for an Internal or Guest WLAN, you can configure one or more RADIUS servers or LDAP servers or select the controller's internal database to be used for authenticating users.</P>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-999675"></A>RADIUS Server</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999742"></A>Configure the following:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999741"></A>Enter a name to identify this server.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999743"></A>IP address for this server.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999744"></A>Authentication port on this server (default value is 1812).</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999745"></A>Accounting port on this server (default vlaue is 1813).</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999746"></A>Shared secret (maximum of 48 characters) between the controller and the authentication server.</LI>
+</UL>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-999675"></A>LDAP Server</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999742"></A>Configure the following:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999741"></A>Name: Enter a name to identify this server.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999743"></A>Host: IP address of the LDAP server.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999744"></A>Base distinguished name: Name of the node that contains the entire user database.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999745"></A>Admin distinguished name: Name of the admin user who has read/search privileges across all the entries in the LDAP database.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999746"></A>Admin password: Administrator's password for this server.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999746"></A>Retype password: Retype the administrator's password.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999746"></A>Auth port: Port number used for authentication.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999746"></A>Key attribute: A string that is used as a key when searching for an LDAP server. (Default: sAMAccountName.)</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999746"></A>Filter: A string that is applied to search for a user in the LDAP database. (Default: (objectclass=*))</LI>
+</UL>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-999676"></A>Internal Database</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999681"></A>When you specify the internal database as the authentication server, the username and password entered at the client are checked against entries in the internal database.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999753"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005743"></A><EM CLASS="Bold">
+Note</EM>
+: You can later add username/password entries into the internal database using the WebUI. For more information, see the section &quot;Configuring the Internal Database&quot; in the ArubaOS User Guide.</P>
+</DIV>
+</DIV>
+]]></helpText>			
+		</authentication_server>
+
+
+		<role_policy type="internal">
+			<helpText><![CDATA[<DIV>
+<!-- ROLES/POLICIES/RULES -->
+<P CLASS="Body">
+<A NAME="0_pgfId-999282"></A>If you installed the Policy Enforcement Firewall license, you can edit predefined user roles, add new user roles, edit existing firewall policies, or add new firewall policies. In the next step, you apply the user role to an Internal or Guest WLAN user.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999554"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999555"></A>A user role is a grouping of users. All users whose traffic is processed by the controller are placed into a user role. A user role determines the kinds of traffic that a client is allowed or not allowed to send on the network. A user role consists of one or more firewall policies, which are sets of rules that are applied to client traffic received by the controller. All users in a given role will have the same set of firewall policies. Roles also have other parameters associated with them, such as VLAN assignment.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005676"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005677"></A>You can apply the same rule or firewall policy to multiple user roles. For example, a rule can allow HTTP traffic from any client to any destination address; this rule can be part of a firewall policy to permit Web browser traffic. The Web  firewall policy can then be applied to a user role that allows Internet access. Additional firewall policies applied to the same user role can restrict or permit access to specific devices or services.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999575"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999586"></A>There are two types of user roles you need to configure:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999587"></A>the user role for unauthenticated clients: When captive portal is the authentication method, users who are connected to the network but have not yet passed through the captive portal authentication process, are placed into a pre-authenticated or &quot;initial&quot; role. One of the default firewall policies applied to the pre-authenticated role is called &quot;captiveportal&quot; -- this firewall policy causes HTTP and HTTPS traffic to be redirected to the captive portal. The pre-authenticated user role should allow the user only enough network privileges to be able to log into the network and present their authentication credentials. Remember that any user that attempts to connect to the WLAN will have have the network privileges associated with this user role so it is highly recommended that you limit the firewall policies and rules applied to this role.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999591"></A>the user role for authenticated clients: After authentication, users are placed into a post-authentication role. The firewall policies assigned to the post-authentication role determine what authenticated users are able to do on the network.</LI>
+</UL>
+<P CLASS="Body">
+<A NAME="0_pgfId-999290"></A>&nbsp;</P>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1006018"></A>Roles/Policies/Rules</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006019"></A>This tab allows you to configure user roles and their associated policies and rules. In the Roles column, you can add or delete user roles. Selecting a role displays the associated firewall policies. You can add, delete, or modify firewall policies for the role. Selecting a policy displays the associated rules for the policy. You can add, delete, or modify rules for the policy.</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1006020"></A>Role Details</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006021"></A>This tab is a summary of the user roles configured on the controller.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">authenticated:</EM> This is a default role that can be used for authenticated users. It permits all IPv4 traffic for users who are part of this role.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">guest:</EM> This is a default role for guest users. It permits only HTTP, HTTPS, DHCP, ICMP, and DNS for the guest user. To increase security, a "drop" rule for internal network destinations could be added at the beginning.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">guest-logon:</EM> This role is used as the pre-authentication role for guest SSIDs. It allows control traffic, such as DNS, DHCP, and ICMP, and enables captive portal.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">logon:</EM> This is a system role that is normally applied to a user prior to authentication. This applies to wired users and non-802.1x wireless users. The role allows certain control protocols, such as DNS, DHCP, and ICMP, and enables captive portal and VPN termination/passthrough. The logon role should be edited to provide only the required services to a pre-authenticated user. For example, VPN passthrough should be disabled if it is not needed.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">&lt;ssid&gt;-logon:</EM> This user role is automatically created when captive portal is enabled and a Policy Enforcement Firewall license is installed. This is the initial role that a client will be placed in prior to captive portal authentication. By using a different logon role for each SSID, it is possible to enable multiple captive portal profiles with different customization.</P><br />
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1006022"></A>Policy Details</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006023"></A>This tab is a summary of the firewall policies configured on the controller.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006016"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999294"></A>If you are configuring an Internal WLAN, you can create new user roles or policies, and edit available roles and firewall policies.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">allowall:</EM> An "allow all" firewall rule that permits all traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">ap-acl:</EM> This is a policy for internal use. It permits APs to boot up and communicate with the mobility controller. Do not modify.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">captiveportal:</EM> This policy enables Captive Portal authentication. <OL><LI>Any HTTPS traffic destined for the mobility controller will be NATed to port 8081, where the captive portal server will answer.</LI><LI>All HTTP traffic to any destination will be NATed to the mobility controller on port 8080, where an HTTP redirect will be issued.</LI><LI>All HTTPS traffic to any destination will be NATed to the mobility controller on port 8081, where an HTTP redirect will be issued.</LI><LI>All HTTP proxy traffic will be NATed to the mobility controller on port 8088.</LI></OL></P><br />
+<P CLASS="Body"><EM CLASS="Bold">Note:</EM> In order for captive portal to work properly, DNS must also be permitted. This is normally done in the "logon-control" firewall rule.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">control:</EM> Control traffic – apply to untrusted wired ports in order to allow Aruba APs to boot up.<br /><EM CLASS="Bold">Note:</EM> In most cases, wired ports should be made "trusted" when attached to an internal network.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">cplogout:</EM> Used to enable the captive portal "logout" window. If the user attempts to connect to the mobility controller on the standard HTTPS port(443) the client will be NATed to port 8081, where the captive portal server will answer. If this rule is not present, a wireless client may be able to access the mobility controller’s administrative interface.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">dhcp-acl:</EM> Permits all DHCP traffic. If DHCP is not allowed, clients will not be able to request or renew IP addresses.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">dns-acl:</EM> Permits all DNS traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">h323-acl:</EM> Use for H.323 VoIP devices to automatically permit and prioritize H.323 traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">http-acl:</EM> Permits all HTTP traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">https-acl:</EM> Permits all HTTPS traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">icmp-acl:</EM> Permits all ICMP traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">logon-control:</EM> The default pre-authentication role that should be used by all wireless clients. Prohibits the client from acting as a DHCP server. Permits all ICMP, DNS, and DHCP. Also permits IPSEC NAT-T (UDP 4500). Remove NAT-T if not needed.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">noe-acl:</EM> Use for Alcatel NOE VoIP devices to automatically permit and prioritize NOE traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">sip-acl:</EM> Use for SIP VoIP devices to automatically permit and prioritize all SIP control and data traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">skinny-acl:</EM> Use for Cisco Skinny VoIP devices to automatically permit and prioritize VoIP traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">srcnat:</EM> This policy can be used to source-NAT all traffic. Because no NAT pool is specified, traffic that matches this policy will be source NATed to the IP address of the mobility controller.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">stateful-dot1x:</EM> This policy is not used.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">stateful-kerberos:</EM> This policy is not used.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">svp-acl:</EM> Use for Spectralink VoIP devices to automatically permit and prioritize Spectralink Voice Protocol (SVP).</P><br />
+<P CLASS="Body"><EM CLASS="Bold">tftp-acl:</EM> Permits all TFTP traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">validuser:</EM> This firewall rule controls which users will be added to the user-table of the controller through untrusted interfaces. Only IP addresses permitted by this ACL will be admitted to the system for further processing. If a client device attempts to use an IP address that is denied by this rule, the client device will be ignored by the controller and given no network access. You can use this rule to restrict foreign IP addresses from being added to the user-table. This policy should not be applied to any user role; it is an internal system policy.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">vocera-acl:</EM> Use for Vocera VoIP devices to automatically permit and prioritize Vocera traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">vpnlogon:</EM> This policy permits VPN sessions to be established to any destination. IPSEC (IKE, ESP, and L2TP) and PPTP (PPTP and GRE) are supported.</P><br />
+<P CLASS="Body">
+<A NAME="0_pgfId-999599"></A>&nbsp;</P>
+]]></helpText></role_policy>
+
+
+		<role_policy type="guest">
+			<helpText><![CDATA[<DIV>
+<!-- ROLES/POLICIES/RULES -->
+<P CLASS="Body">
+<A NAME="0_pgfId-999282"></A>If you installed the Policy Enforcement Firewall license, you can edit predefined user roles, edit existing firewall policies, or add new firewall policies. In the next step, you apply the user role to an Internal or Guest WLAN user.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999554"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999555"></A>A user role is a grouping of users. All users whose traffic is processed by the controller are placed into a user role. A user role determines the kinds of traffic that a client is allowed or not allowed to send on the network. A user role consists of one or more firewall policies, which are sets of rules that are applied to client traffic received by the controller. All users in a given role will have the same set of firewall policies. Roles also have other parameters associated with them, such as VLAN assignment.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005676"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1005677"></A>You can apply the same rule or firewall policy to multiple user roles. For example, a rule can allow HTTP traffic from any client to any destination address; this rule can be part of a firewall policy to permit Web browser traffic. The Web  firewall policy can then be applied to a user role that allows Internet access. Additional firewall policies applied to the same user role can restrict or permit access to specific devices or services.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999575"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999586"></A>There are two types of user roles you need to configure:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999587"></A>the user role for unauthenticated clients: When captive portal is the authentication method, users who are connected to the network but have not yet passed through the captive portal authentication process, are placed into a pre-authenticated or &quot;initial&quot; role. One of the default firewall policies applied to the pre-authenticated role is called &quot;captiveportal&quot; -- this firewall policy causes HTTP and HTTPS traffic to be redirected to the captive portal. The pre-authenticated user role should allow the user only enough network privileges to be able to log into the network and present their authentication credentials. Remember that any user that attempts to connect to the WLAN will have have the network privileges associated with this user role so it is highly recommended that you limit the firewall policies and rules applied to this role.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999591"></A>the user role for authenticated clients: After authentication, users are placed into a post-authentication role. The firewall policies assigned to the post-authentication role determine what authenticated users are able to do on the network.</LI>
+</UL>
+<P CLASS="Body">
+<A NAME="0_pgfId-999290"></A>&nbsp;</P>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1006018"></A>Roles/Policies/Rules</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006019"></A>This tab allows you to configure user roles and their associated policies and rules. In the Roles column, you can add or delete user roles. Selecting a role displays the associated firewall policies. You can add, delete, or modify firewall policies for the role. Selecting a policy displays the associated rules for the policy. You can add, delete, or modify rules for the policy.</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1006020"></A>Role Details</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006021"></A>This tab is a summary of the user roles configured on the controller.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">guest:</EM> This is a default role for guest users. It permits only HTTP, HTTPS, DHCP, ICMP, and DNS for the guest user. It is recommended that the guest policy only permit traffic to the Internet while blocking traffic to the internal network. To increase security, a "drop" rule for internal network destinations could be added at the beginning.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">guest-logon:</EM> This role is used as the pre-authentication role for guest SSIDs. It allows control traffic, such as DNS, DHCP, and ICMP, and enables captive portal.</P>
+<P CLASS="Body"><EM CLASS="Bold">&lt;ssid&gt;-guest-logon:</EM> This user role is automatically created when captive portal is enabled and a Policy Enforcement Firewall license is installed. This is the initial role that a guest will be placed in prior to captive portal authentication. By using a different guest logon role for each SSID, it is possible to enable multiple captive portal profiles with different customization.</P><br />
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1006022"></A>Policy Details</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006023"></A>This tab is a summary of the firewall policies configured on the controller.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006016"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999336"></A>If you are configuring a Guest WLAN, you can edit the &quot;guest-logon&quot; and &quot;guest&quot; user roles, as well as add or modify the associated firewall policies for these roles.</P><br />
+<P CLASS="Body">
+The following default firewall policies are associated with the guest or guest-logon role:</P><br />
+<P CLASS="Body"><EM CLASS="Bold">captiveportal:</EM> This policy enables Captive Portal authentication. <OL><LI>Any HTTPS traffic destined for the mobility controller will be NATed to port 8081, where the captive portal server will answer.</LI><LI>All HTTP traffic to any destination will be NATed to the mobility controller on port 8080, where an HTTP redirect will be issued.</LI><LI>All HTTPS traffic to any destination will be NATed to the mobility controller on port 8081, where an HTTP redirect will be issued.</LI><LI>All HTTP proxy traffic will be NATed to the mobility controller on port 8088.</LI></OL></P><br />
+<P CLASS="Body"><EM CLASS="Bold">Note:</EM> In order for captive portal to work properly, DNS must also be permitted. This is normally done in the "logon-control" firewall rule.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">dhcp-acl:</EM> Permits all DHCP traffic. If DHCP is not allowed, clients will not be able to request or renew IP addresses.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">dns-acl:</EM> Permits all DNS traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">http-acl:</EM> Permits all HTTP traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">https-acl:</EM> Permits all HTTPS traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">icmp-acl:</EM> Permits all ICMP traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">logon-control:</EM> The default pre-authentication role that should be used by all wireless clients. Prohibits the client from acting as a DHCP server. Permits all ICMP, DNS, and DHCP. Also permits IPSEC NAT-T (UDP 4500). Remove NAT-T if not needed.</P><br />
+<P CLASS="Body">
+The following firewall policies are additional policies that can be added to a guest or guest-logon role:</P><br />
+<P CLASS="Body"><EM CLASS="Bold">allowall:</EM> An "allow all" firewall rule that permits all traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">ap-acl:</EM> This is a policy for internal use. It permits APs to boot up and communicate with the mobility controller. Do not modify.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">control:</EM> Control traffic – apply to untrusted wired ports in order to allow Aruba APs to boot up.<br /><EM CLASS="Bold">Note:</EM> In most cases, wired ports should be made "trusted" when attached to an internal network.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">cplogout:</EM> Used to enable the captive portal "logout" window. If the user attempts to connect to the mobility controller on the standard HTTPS port(443) the client will be NATed to port 8081, where the captive portal server will answer. If this rule is not present, a wireless client may be able to access the mobility controller’s administrative interface.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">h323-acl:</EM> Use for H.323 VoIP devices to automatically permit and prioritize H.323 traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">noe-acl:</EM> Use for Alcatel NOE VoIP devices to automatically permit and prioritize NOE traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">sip-acl:</EM> Use for SIP VoIP devices to automatically permit and prioritize all SIP control and data traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">skinny-acl:</EM> Use for Cisco Skinny VoIP devices to automatically permit and prioritize VoIP traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">srcnat:</EM> This policy can be used to source-NAT all traffic. Because no NAT pool is specified, traffic that matches this policy will be source NATed to the IP address of the mobility controller.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">stateful-dot1x:</EM> This policy is not used.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">stateful-kerberos:</EM> This policy is not used.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">svp-acl:</EM> Use for Spectralink VoIP devices to automatically permit and prioritize Spectralink Voice Protocol (SVP).</P><br />
+<P CLASS="Body"><EM CLASS="Bold">tftp-acl:</EM> Permits all TFTP traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">validuser:</EM> This firewall rule controls which users will be added to the user-table of the controller through untrusted interfaces. Only IP addresses permitted by this ACL will be admitted to the system for further processing. If a client device attempts to use an IP address that is denied by this rule, the client device will be ignored by the controller and given no network access. You can use this rule to restrict foreign IP addresses from being added to the user-table. This policy should not be applied to any user role; it is an internal system policy.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">vocera-acl:</EM> Use for Vocera VoIP devices to automatically permit and prioritize Vocera traffic.</P><br />
+<P CLASS="Body"><EM CLASS="Bold">vpnlogon:</EM> This policy permits VPN sessions to be established to any destination. IPSEC (IKE, ESP, and L2TP) and PPTP (PPTP and GRE) are supported.</P><br />
+]]></helpText></role_policy>
+
+
+		<role_assignment type="internal">			
+			<helpText><![CDATA[<DIV>
+<!-- ROLE ASSIGNMENT -->
+<P CLASS="Body">
+<A NAME="0_pgfId-999285"></A>If you installed the Policy Enforcement Firewall license, you can select a user role for an Internal WLAN user.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999283"></A>&nbsp;</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999365"></A>Pre-authentication role: The pre-authentication role is automatically assigned by the wizard. You cannot assign this role. If you selected captive portal authentication, the wizard auto-assigns the &lt;ssid&gt;-logon user role, which is the active role for users prior to captive portal authentication.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999402"></A>Authenticated role: Designates the user role that is active for users after authentication. If captive portal was enabled with an active PEF licenese, the automatically created role, &lt;ssid&gt;-logon, will display in the authenticated role drop-down list</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-999405"></A>Server-derived role: If you are using a RADIUS server or the controller's internal database to authenticate users, you can select from the following:</LI>
+<P CLASS="Indented">
+<A NAME="0_pgfId-999406"></A>Literal Value: Designates a literal value returned by the authentication server for the user role.</P>
+<P CLASS="Indented">
+<A NAME="0_pgfId-999410"></A>Custom rules: Derives a user role from one or more values returned by the authentication server.</P>
+</UL>
+</DIV>
+]]></helpText>
+		</role_assignment>
+
+		<role_assignment type="guest">			
+			<helpText><![CDATA[<DIV>
+<!-- ROLE ASSIGNMENT -->
+<P CLASS="Body">
+<A NAME="0_pgfId-999396"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999361"></A>If you are configuring a Guest WLAN, the &quot;guest-logon&quot; and &quot;guest&quot; user roles are applied to pre-authentication and authenticated users, respectively. If captive portal was enabled with an active PEF licenese, the automatically created role, &lt;ssid&gt;-guest-logon, will display in the pre-authentication-role drop-down list.</P>
+</DIV>
+]]></helpText>			
+		</role_assignment>
+		
+		<config_WLAN_finish>			
+			<helpText><![CDATA[<DIV>
+<!-- WLAN CONFIGURED -->
+<P CLASS="Body"><A NAME="0_pgfId-1007967"></A>Click the<strong> again</strong>  link to return to the top level page of the WLAN Wizard to add multiple WLANs (up to 8) before clicking finish and prior to pushing the configuration(s) to the controller. </P>
+<P CLASS="Body"><A NAME="0_pgfId-1007965"></A>Click <strong>Finish</strong> to apply the changes. A page displays stating that the configuration has been pushed successfully. Optionally, click on the <strong>Printable config summary</strong> link to display a WLAN Configuration Summary that can be printed. Optionally, click on the <strong>Commands that were pushed</strong> link to display a list of CLI commands that were executed. Click <strong>Close</strong> to return to the Configuration page.<br />
+</P>
+<P CLASS="Body"> <A NAME="0_pgfId-1007967"></A>Click <strong> Cancel</strong> to return to the top level page of the WebUI section from which you launched the WLAN  Wizard. Any configuration changes you have entered into the wizard until this point are cleared and not saved.<br />
+</P>
+<P CLASS="Body"> <A NAME="0_pgfId-1007991"></A>Click <strong> Back</strong> to return to the previous configuration step within the WLAN  Wizard.</P>
+<br />
+<P CLASS="Body">&nbsp;</P>
+<br />
+</DIV>
+]]></helpText>			
+		</config_WLAN_finish>
+
+</config_wlan>	
+</Wizard_data>

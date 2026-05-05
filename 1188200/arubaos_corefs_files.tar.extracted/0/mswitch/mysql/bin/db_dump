@@ -1,0 +1,15 @@
+#!/bin/sh
+cd $1
+
+DB_BACK=/flash/db-back
+
+for i in *; do
+	if [ ! -d $i ]; then
+		continue
+	fi
+	if [ $i = mysql ]; then
+		continue
+	fi
+	> ${DB_BACK}.$i
+	mysqldump -uroot --opt --port=3307 --socket=/tmp/dbbk_mysql.sock $i >> ${DB_BACK}.$i
+done

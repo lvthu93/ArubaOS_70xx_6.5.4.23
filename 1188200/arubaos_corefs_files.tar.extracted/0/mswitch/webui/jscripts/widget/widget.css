@@ -1,0 +1,151 @@
+.content-tabs ul
+{
+list-style-image:none;
+list-style-position:outside;
+list-style-type:none;
+float:left;
+padding:0px 0px 0px 0px;
+margin: 0px 0px 0px 0px;
+bottom:0pt;
+}
+.content-tabs ul li{
+float: left;
+padding:0px 0px 0px 0px;
+}
+.content-tabs ul a {
+display: block;
+text-decoration: none;
+padding: 2px 5px 2px 5px;
+color:#000;
+line-height: 16px;
+border-left:0px;
+border-right: 1px solid #A3A5A6;
+border-top: 1px solid #A3A5A6;
+border-bottom: 1px solid #A3A5A6;
+background:#eeeeee;
+}
+.content-tabs ul a.left {
+display: block;
+text-decoration: none;
+padding: 2px 5px 2px 5px;
+color:#000;
+line-height: 16px;
+border-left:1px solid #A3A5A6;
+border-right: 1px solid #A3A5A6;
+border-top: 1px solid #A3A5A6;
+border-bottom: 1px solid #A3A5A6;
+background:#eeeeee;
+}
+.content-tabs ul a.leftselected
+{
+border-left:1px solid #A3A5A6;
+border-right: 1px solid #A3A5A6;
+border-top: 1px solid #A3A5A6;
+background:#f3f2f2;
+padding-top: 1px;
+margin-bottom:1px;
+border-bottom:1px solid #f3f2f2;
+}
+.content-tabs ul a.selected {
+border-left:0px;
+border-right: 1px solid #A3A5A6;
+border-top: 1px solid #A3A5A6;
+background:#f3f2f2;
+padding-top: 1px;
+margin-bottom:1px;
+border-bottom:1px solid #f3f2f2;
+}
+div.left
+{
+float:left;
+z-index:20;
+font-size:12px;
+position:relative;
+margin-bottom:-1px;
+}
+div.right{
+float:right;
+padding: 0  0 0 0;
+margin:0 6px 0 0;
+}
+#tab-content
+{
+margin:-1px 0px 0px 0px;
+padding:0px 0px 0px 0px;
+border:1px solid;
+border-color:#A3A5A6;
+clear:both;
+overflow:auto;
+background:#f3f2f2;
+width:800px;
+height:415px;
+}
+#tab-title
+{
+width:800px;
+height:22px;
+}
+input.tbCheckbox
+{
+border: 0px;
+}
+.configTB
+{
+font-size:10px;
+}
+table.configTB  td
+{
+padding-bottom: 1px;
+}
+table.configTB tr.title
+{
+font-weight:bold;
+padding:0px 0px 0px 0px;
+margin:0px 0px 0px 0px;
+}
+table.configTB input.title
+{
+font-weight:bold;
+width:113px;
+}
+table.configTB input.data
+{
+width:113px;
+}
+table.configTB td.tbHeader
+{
+background:#eeeeee;
+padding-left:5px;
+}
+table.configTB td.table-title
+{
+background:#bbcfe7;
+}
+table.configTB td.table-title-str
+{
+margin:0px 0px 0px 5px;
+}
+table.configTB td
+{
+border-right:1px solid #FFFFFF;
+font-family:verdana,sans-serif;
+}
+table.configTB th
+{
+text-align:left;
+font-weight:normal;
+}
+.fieldHeader
+{
+padding: 0px 0px 0px 0px;
+margin:0px 0px 0px 0px;
+}
+tBody
+{
+padding: 0px 0px 0px 0px;
+margin:0px 0px 0px 0px;
+}
+.tHeaderTitle
+{
+margin: 0px 0px 5px 5px;
+}

@@ -1,0 +1,13 @@
+#!/bin/sh
+#
+# arg1 usb bus number
+# arg2 usb device number
+# arg3 usb kernel name
+
+if [ $1 -eq 1 ]; then 
+  echo usb\/$2\/$3
+else   
+  num=`expr $1 \* 100 + $2`
+  echo usb\/$num\/$3
+fi
+

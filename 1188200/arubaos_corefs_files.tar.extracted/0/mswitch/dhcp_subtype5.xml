@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+  <dhcpopt82>
+    <link_selection>
+      <param>
+        <type>var</type>
+        <val>vlanip</val>
+      </param>
+    </link_selection>
+  </dhcpopt82>

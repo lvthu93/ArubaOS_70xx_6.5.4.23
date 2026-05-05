@@ -1,0 +1,409 @@
+@import url(global.2_0.css);
+#factory-defaults p {
+padding: 5px;
+margin: 0;
+}
+#reboot-message {
+text-align: center;
+font-size: 14px;
+}
+#reboot-message #cancelled, #BootPartition-edit, #configfile-edit {
+display: none;
+}
+#reboot-time {
+font-weight: bold;
+color: #f00;
+}
+.port-small {
+width: 16px;
+height: 16px;
+font-weight: bold;
+}
+.port-gig {
+width: 32px;
+height: 16px;
+font-weight: bold;
+}
+#boot-information {
+width: 500px;
+}
+#port-selection {
+background-color: #ccc;
+margin-bottom: 15px;
+width: 100%;
+}
+#port-selection #switch-layout {
+border-collapse: collapse;
+width: 100%;
+}
+#port-selection #switch-layout td {
+background-color: #fff;
+border-bottom: 1px solid #999;
+padding: 5px;
+}
+#port-selection #switch-layout td:first-child {
+border-right: 1px solid #999;
+}
+#port-selection table {
+width: 100%;
+}
+#port-selection #switch-layout table.module td {
+padding: 0;
+border: 0;
+white-space: nowrap;
+}
+* html #port-selection table.module td {
+padding: 0;
+}
+td.portscell {
+text-align: right;
+}
+#port-selection #switch-layout table.module td.selectclearallcell {
+padding: 3px;
+text-align: center;
+}
+.port-group {
+padding: 3px 0;
+margin: 0;
+text-align: right;
+}
+.gigport-button {
+background-color: #f6f6f6;
+width: 40px;
+height: 16px;
+}
+.xgport-button {
+background-color: #f6f6f6;
+width: 60px;
+height: 16px;
+}
+.port-button {
+background-color: #f6f6f6;
+width: 36px;
+height: 16px;
+}
+.xggigport-button {
+background-color: #f6f6f6;
+width: 64px;
+height: 18px;
+}
+.supervisor-card {
+text-align: center;
+font-size: 13px;
+}
+#portDetails {
+margin-bottom: 15px;
+width: 470px;
+}
+#selection-options {
+margin-bottom: 15px;
+width: 500px;
+}
+#vlan-details {
+width: 250px;
+}
+#vlan-edit {
+width: 100%;
+float: left;
+}
+#addedit-vlan #port-selection {
+clear: left;
+}
+#upgrade-image, #commands-container {
+width: 100%;
+margin-bottom: 15px;
+}
+#commands-container textarea {
+width: 100%;
+margin: 5px;
+}
+#newcontract, #commands {
+display: none;
+}
+#logging-config {
+margin-right: 40%;
+min-width: 350px;
+}
+#access-methods, #newcontract, #bandwidth-contract, #policies, #hosts, #add {
+width: 70%;
+}
+tr.access-disabled td {
+color: #aaa;
+}
+.profilelabel {
+font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
+font-size: 12px;
+}
+.profilelabel a {
+color: #000;
+}
+.profilelabel a:link {
+text-decoration: none;
+background-color: transparent;
+color: #000;
+}
+.profilelabel a:visited {
+color: #000;
+}
+.profilelabel a:link.active {
+text-decoration: none;
+background-color: transparent;
+color: #adc3dc;
+}
+.profilelabel a:visited.active {
+color: #adc3dc;
+}
+.profilelabel a:hover {
+text-decoration: none;
+background-color: #adc3dc;
+cursor: pointer;
+color: #fff;
+}
+h2.profiledetailtitle {
+font-size: 15px;
+font-weight: bold;
+}
+#parInleEditAGD,
+#parInleEdit {
+background-color : #FFFFFF;
+border:2px solid #E9E9E9;
+padding:1% 1% 1% 1%;
+z-index: 10;
+margin-top: -6px;
+}
+#editSatsCont div {
+padding-right:60px;
+}
+#edit2ndCont {
+margin-bottom:40px;
+}
+#nameContAGD ,
+#editDesAGDCont ,
+#editStatusAGDCont,
+#nameCont,
+#editDesCont,
+#editSatsCont,
+#editDisVlanCont {
+padding-bottom :5px;
+}
+#nameContAGD div {
+padding-right: 100px;
+}
+#nameCont div {
+padding-right: 86px;
+}
+#editDesAGDCont div {
+padding-right: 70px;
+}
+#editDesCont div {
+padding-right: 55px;
+}
+#editStatusAGDCont div {
+padding-right: 95px;
+}
+#editSatsCont div {
+padding-right: 79px;
+}
+#editDisVlanCont div{
+padding-right: 32px;
+}
+#nameCont div,
+#editDesCont div,
+#editSatsCont div,
+#editDisVlanCont div,
+#nameContAGD div,
+#editDesAGDCont div,
+#editStatusAGDCont div,
+#editIpAGDCont {
+float:left;
+}
+.nameDiv {
+font-weight :bold;
+background-color : #FFFFFF;
+border: 2px solid #E9E9E9;
+padding:10px;
+border-bottom:2px solid #ffffff;
+z-index:100;
+position: relative;
+color:black !important;
+cursor: default !important;
+}
+.addNewAG {
+font-weight :bold;
+background-color : #FFFFFF;
+border: 2px solid #E9E9E9;
+padding:10px;
+border-top:2px solid #ffffff;
+z-index:100;
+color:black !important;
+margin-top: -2px;
+}
+.multipleContainer {
+width : 50%;
+margin-right: 15px;
+}
+option {height:18px;}
+.listinput{
+font-size: 10px;
+padding-left: 5px;
+font-style:italic;
+border:none;
+border-bottom:1px solid #666666;
+left: 1px;
+position: relative;
+top: -74px;
+width: 82%;
+}
+#edit2stContVlans,
+#edit2stContRoles,
+#edit2stContServiceId {
+width:31%;
+float:left;
+border-right:1px solid black;
+height: 95px;
+}
+#editIpAGDCont,
+#edit1stSubContAGD{
+width:47%;
+float:left;
+border-right:1px solid black;
+height: 95px;
+padding-left:2%;
+padding-right:2%;
+}
+#edit1stSubContAGD {
+padding-left:1%;
+}
+#editIpAGDCont {
+padding-right:0%;
+}
+#edit2stContRoles,
+#edit2stContServiceId {
+padding-left: 1%;
+}
+#editIpAGDCont,
+#edit2stContServiceId {
+border-right:0px solid black;
+}
+#edit3rdCont,
+#edit2nContAGD {
+float:right;
+margin-top: 0px;
+padding-right: 1%;
+}
+.tableHeadDiv {
+border-collapse: collapse;
+margin: 0;
+padding: 0;
+width: 100%;
+max-height: 145px;
+overflow: hidden;
+min-height: 50px;
+}
+.tableHeadDivMaxHeight {
+max-height: 145px;
+}
+.tableHead {
+border-collapse: collapse;
+margin: 0;
+padding: 0;
+width: 100%;
+}
+.tableBodyDiv {
+margin: 0;
+padding: 0;
+border-collapse: collapse;
+width: 100%   ;
+max-height: 125px;
+overflow-y: scroll;
+overflow-x:hidden;
+min-height: 30px;
+}
+.tableBodyDivMaxHeight {
+max-height: 125px;
+}
+.tableBody {
+border-collapse: collapse;
+margin: 0;
+padding: 0;
+width: 101%;
+}
+.nameDivHA {
+font-weight :bold;
+background-color : #FFFFFF;
+border: 2px solid #E9E9E9;
+padding:10px;
+border-bottom:2px solid #ffffff;
+z-index:100;
+position: relative;
+color:black !important;
+cursor: default !important;
+height:10px;
+}
+#edit2stContHA,
+#edit2stContIPAdd,
+#edit3stContInpTxt {
+width:30%;
+float:left;
+border-right:1px solid black;
+height: 75px;
+}
+#edit3stContInpTxt {
+border-right:0px solid black;
+width:35%;
+}
+#haGroupTable {
+width:99.95%;
+}
+.spanHrtThrsInt{
+width:130px;
+float:left;
+}
+#nameContHA,
+#editIPAddCont,
+#editIPVersionCont,
+#editRoleCont{
+padding-bottom :5px;
+}
+#nameContHA div ,
+#editRoleCont div,
+#editIPVersionCont div,
+#editIPAddCont div {
+width:150px;
+float:left;
+}
+#edit2stContIPAdd {
+padding-left: 1%;
+}
+#edit2ndContHA {
+margin-bottom:0px;
+}
+#edit3rdContHA{
+float:right;
+padding-right: 1%;
+}
+.cpbw_divHA{
+margin-top:3px;
+}
+.addNewHA {
+font-weight :bold;
+}
+#parInleEditHA {
+background-color : #FFFFFF;
+border:2px solid #E9E9E9;
+padding:5px;
+z-index: 10;
+margin-top: -4px;
+}
+#policy-config-table tr td {
+padding: 15px 2px 2px 15px;
+}
+#policy-search-table tr td{
+padding:4px;
+}
+#policyTable .selectedRow{
+background-color :#ccc;
+}
+#policyApplyTable tr td {
+padding-left : 4px;
+}

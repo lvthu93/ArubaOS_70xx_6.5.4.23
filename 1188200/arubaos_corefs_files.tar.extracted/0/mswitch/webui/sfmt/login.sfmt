@@ -1,0 +1,78 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<title>Login</title>
+<style type="text/css">
+<%@ /mswitch/webui/sfmt/webui_login.css %>
+</style>
+<script>
+function init_focus() {
+var f = document.getElementById("login-form");
+if (!f) return;
+var x;
+if ((x = f.elements["uid"])) {
+x.disabled = false;
+x.focus();
+}
+if ((x = f.elements["passwd"])) x.disabled = false;
+if ((x = f.elements["login"])) x.disabled = false;
+var ua = "", bneedxml = false;
+if (window && window.navigator) {
+ua = window.navigator.userAgent.toLowerCase();
+}
+if (ua.indexOf("windows") >= 0 && ua.indexOf("mozilla/") >= 0 && ua.indexOf("(compatible; msie") >= 0) {
+try {
+var x = new ActiveXObject("MsXML2.XMLHTTP.4.0");
+var y = new ActiveXObject("MsXml2.DOMDocument");
+if (x && y) {
+bneedxml = false;
+}
+else {
+bneedxml = true;
+}
+}
+catch (e) {
+bneedxml = true;
+}
+}
+if ((x = f.elements["needxml"])) {
+x.value = bneedxml ? "1" : "0";
+}
+}
+function set_action() {
+var f = document.getElementById("login-form");
+if (!f) return;
+f.action = f.elements["realaction"].value;
+}
+function checkError() {
+var f = document.getElementById("reason");
+if (!f) return;
+if("" != f.innerHTML)
+f.style.display = "";
+}
+function loginValidation(){
+var LoginForm = document.getElementById("login-form");
+if("" == LoginForm.uid.value)
+{
+alert("Please provide User Name");
+document.forms[0].uid.focus();
+return;
+}
+else if("" == LoginForm.passwd.value)
+{
+alert("Please provide Password");
+document.forms[0].passwd.focus();
+return;
+}
+LoginForm.submit();
+}
+function convertHTMLTag(s) {
+return s == null ? "" : s.replace(/\&/g, "&amp;").replace(/\</g, "&lt;").replace(/\>/g, "&gt;").replace(/\"/g, "&quot;").replace(/\'/g, "&#39;");
+}
+</script>
+</head>
+<body onload="init_focus()">
+<%@ /mswitch/webui/sfmt/login_content.sfmt %>
+</body>
+</html>

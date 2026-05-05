@@ -1,0 +1,39 @@
+#title ul {
+margin-top: -3px;
+}
+#content-scroll {
+height: expression(document.body.clientHeight - (100) + "px");
+}
+#sidebar, #sidebar-edit {
+height: expression(document.body.clientHeight - (102) + "px");
+}
+#new_guest {
+height: expression(document.body.clientHeight - (30) + "px");
+}
+a.tfirst,
+a.tfirst-grey {
+margin-left: expression(document.body.clientWidth/2 - (70) + "px");
+}
+input.comp-code,
+input.charg-code {
+width: 94px;
+}
+.radio_text {
+margin-top: 4px;
+}
+.guest_add_table .radio_text{
+margin-top: 4px;
+}
+.guest_add_table .radio_button{
+height: 6px;
+margin-top: 8px;
+}
+a.b-send-email {
+display: block;
+text-align: center;
+}
+.warning-header ,
+.new-guest-header {
+line-height: 17px;
+height: 19px;
+}

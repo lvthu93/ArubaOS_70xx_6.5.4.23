@@ -1,0 +1,11 @@
+<html>
+<script>
+var msg = "<% js_message %>";
+alert(msg);
+function loaded() {
+parent.VIA.displayPage();
+}
+</script>
+<body onload="loaded()">
+</body>
+</html>

@@ -1,0 +1,104 @@
+# This file is used by the Nanny Process to spawn of tasks and keep them running.
+# In case any of the following processes exits, it will be restarted by nanny.
+# Each line must start with RESTART, REBOOT, FOREVER or ONETIME.
+# RESTART - Restart processes upto 8 times only. After that the machine reboots.
+# REBOOT  - The machine reboots incase the process exits/dies.
+# FOREVER - The process is restarted infinite number of times in case it dies/exits.
+# ONETIME - After the process is spawned initially - nothing is done if it dies/exits.
+# CONSOLE - A bit overloaded; like FOREVER, but runs process with /dev/console 
+#           on stdin,out,err. Not intended for anything but fpweb, fpcli.
+# on your mswitch please look at the file /var/log/oslog/PROCESSES.log
+#
+# Nanny Monitoring Infrastructure
+#       From now onwards there will be three  more columns per row
+#       Eg. CONSOLE /mswitch/bin/arci-cli-helper Nanny 60 5 <---
+#       Nanny => delimiter for process argument
+#       60 (Number) => Time out value for process to be declared non-responsive
+#       5 (Number)  => Chances allowed per process before a process is declared is restarted/box reloaded,
+#                      depending on cli "process monitoring log/restart" and process attribute CONSOLE/RESTART...
+#       By default Nanny will log a message. 
+#
+# XXX Executable name needs to be less than 15 characters or nanny won't be able to process the core file
+#ONETIME /mswitch/bin/nebtest
+#CONSOLE /mswitch/bin/fpweb
+RESTART /mswitch/bin/dbstart
+CONSOLE /mswitch/bin/arci-cli-helper
+CONSOLE /mswitch/bin/fpcli
+FOREVER /mswitch/bin/packet_filter
+FOREVER /mswitch/bin/certmgr
+RESTART /mswitch/bin/cryptoPOST
+RESTART /mswitch/bin/sbConsoled 0 /dev/ttyS2
+#RESTART /mswitch/bin/msgHandler -g
+RESTART /mswitch/bin/gsmmgr
+RESTART /mswitch/bin/pubsub
+RESTART /mswitch/bin/cfgm
+RESTART /mswitch/bin/syslogdwrap
+RESTART /mswitch/bin/aaa
+REBOOT  /mswitch/bin/fpapps
+FOREVER /mswitch/bin/pim
+FOREVER /mswitch/bin/apimagemgr
+FOREVER /mswitch/bin/licensemgr
+RESTART /mswitch/bin/isakmpd
+FOREVER /mswitch/bin/wms -l 5
+FOREVER /mswitch/bin/profmgr
+FOREVER /mswitch/bin/msghh
+FOREVER /mswitch/bin/rfm
+FOREVER /mswitch/bin/auth
+FOREVER /mswitch/bin/stm
+#FOREVER /mswitch/bin/rtpa
+RESTART /mswitch/bin/udbserver
+FOREVER /mswitch/bin/dhcpdwrap
+FOREVER /mswitch/bin/rsyncwrap
+#FOREVER /mswitch/bin/dhcpdproxy
+FOREVER /mswitch/bin/radvdwrap
+RESTART /mswitch/bin/mobileip
+RESTART /mswitch/bin/phonehome
+RESTART /mswitch/bin/hwMon
+RESTART /mswitch/bin/sbHeartbeat -t 1 -m 40
+FOREVER /mswitch/bin/snmpd
+FOREVER /mswitch/bin/trapd
+FOREVER /mswitch/bin/ntpwrap
+FOREVER /mswitch/bin/dbsync
+#RESTART /mswitch/bin/vpncfgs
+FOREVER /mswitch/bin/slb
+FOREVER /sbin/klogd -n
+FOREVER /usr/sbin/rngd --no-drng=1 --foreground
+FOREVER /mswitch/bin/resolvwrap
+FOREVER /mswitch/bin/resolv_hostname
+RESTART /etc/ssh/sshd -D -f /etc/ssh/sshd_config
+FOREVER /mswitch/bin/cts
+RESTART /mswitch/bin/dbbk periodic-backup 10800
+RESTART	/mswitch/bin/qpdq
+RESTART /mswitch/bin/httpd_wrap
+RESTART /mswitch/bin/l2tpd -D
+RESTART /mswitch/bin/pptpd -f
+FOREVER /mswitch/bin/fw_visibility
+FOREVER /mswitch/bin/ospf
+FOREVER /mswitch/bin/lldpd
+FOREVER /usr/sbin/dnsmasq -d -o
+RESTART /mswitch/bin/util_proc
+# PORF_TODO: pktTraceLogd too is a problematic one... Keep an eye on it.
+# FOREVER /mswitch/bin/pktTraceLogd 0
+RESTART /mswitch/bin/cpsec
+FOREVER /usr/sbin/mem_mon -v -t 5
+FOREVER /mswitch/bin/spectrum
+FOREVER /mswitch/bin/iapmgr
+FOREVER /mswitch/bin/mdns
+FOREVER /mswitch/bin/extifmgr -w 10 -c 10
+FOREVER /mswitch/bin/arm
+RESTART /mswitch/bin/actagent
+RESTART /mswitch/bin/actservice
+RESTART /mswitch/bin/dds
+RESTART /mswitch/bin/ipstm
+RESTART /mswitch/bin/ha_mgr
+RESTART /mswitch/bin/dogma
+FOREVER /mswitch/bin/ucm
+FOREVER /mswitch/bin/bocmgr
+FOREVER /mswitch/bin/ofa
+FOREVER /mswitch/bin/ip_flow_export
+FOREVER /mswitch/bin/web_cc
+FOREVER /mswitch/bin/central_agent
+FOREVER /mswitch/bin/survival
+FOREVER /mswitch/bin/hcm
+FOREVER /mswitch/bin/cert_dwnld
+FOREVER /mswitch/bin/ble_relay

@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Created-By: 1.5.0_11 (Sun Microsystems Inc.)
+
+Name: com/sshtools/j2ssh/transport/cipher/TripleDesCbc.class
+SHA1-Digest: oO3siJN2l1Vc3Bs8nyUgrhZ2h5I=
+
+Name: com/sshtools/j2ssh/transport/cipher/BlowfishCbc.class
+SHA1-Digest: BQNYsCUY+vzldjIjalViabncKO4=
+

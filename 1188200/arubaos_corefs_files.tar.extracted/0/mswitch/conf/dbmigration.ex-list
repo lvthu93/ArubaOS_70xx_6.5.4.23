@@ -1,0 +1,56 @@
+# $Id: //depot/margot/services-ctrl/dbbk/dbbk.ex-list#1 $
+#
+# MySQL to PGSQL DB migration exclusion list
+#
+# Entry format
+# <db-name>[.<table-name>]
+#
+# <db-name>: it skips a migration of specified database altogether
+# <db-name>.<table-name>: it will skip migration of table only.
+#
+
+mysql
+test
+wms.probe_sta_table
+wms.event_type_table
+wms.global_user_table
+wms.building
+wms.floor
+wms.access_point_power_level
+wms.suggested_access_point
+wms.area
+wms.rra_calibration
+wms.rra_ha
+wms.active_plan
+wms.sap_ng
+wms.dap_ng
+wms.area_ng
+wms.floor_ng
+wms.bldg_ng
+wms.sap_xg
+wms.dap_xg
+wms.area_xg
+wms.floor_xg
+wms.building_xg
+wms.campus_xg
+wms.plan_info_updated
+wms.http_config
+wms.http_session
+userdbv3.boc_db_version
+userdbv3.boc_dhcp_pool
+userdbv3.boc_list
+userdbv3.boc_master_info
+userdbv3.boc_static_info
+userdbv3.device_config
+userdbv3.devid_cache_version
+userdbv3.hosp_userinfo
+userdbv3.http_session_key
+userdbv3.local_img_switches
+userdbv3.local_img_upgrade
+gapdb.version
+gapdb.auto_prov_id
+iapdb
+#licensedb
+
+
+# EOF

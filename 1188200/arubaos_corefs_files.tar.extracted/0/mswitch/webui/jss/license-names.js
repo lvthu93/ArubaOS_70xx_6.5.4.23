@@ -1,0 +1,11 @@
+var LIC_SW="WLAN Switch",LIC_IDS="RF Protect",
+LIC_RFD="RF Director",LIC_SGW="Policy Enforcement Firewall",
+LIC_RAP="Remote APs",LIC_ESI="External Services Interface",
+LIC_CIM="Client Integrity Module",LIC_ADV_AAA="External Services Interface",
+LIC_RRA="Auto Radio Resource Alloc",LIC_ARM="Adaptive Radio Management",
+LIC_VPN="VPN Server",LIC_WIRED_1X="Wired 802.1x",LIC_SEC_JACK="Secure Access",
+LIC_E_SERIES="Wired Grid Points",LIC_XSEC="xSec Module",LIC_MMC_AP="MMC AP",
+LIC_NETGEAR_AP="Netgear AP",LIC_ORTRONICS_AP="Ortronics AP",
+LIC_VOICE="Voice Services Module",LIC_RUK_VPN="Remote AP VPN Termination",
+LIC_APDEV="AP Developers Module",LIC_LOCAPI="Location API",
+LIC_MESHVIS="Mesh Visulization";

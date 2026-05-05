@@ -1,0 +1,124 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<link href="/clilib/monitor.css" rel="stylesheet" type="text/css"/>
+<title>Monitoring</title>
+<script src="/clilib/ext-lib.js"></script>
+<script src="/clilib/jsxw-widgets.js"></script>
+<script src="/clilib/jsxw-search-helper.js"></script>
+<script src="/jscripts/monitor/station.js"></script>
+<script src="./monitor.common.js"></script>
+<script src="./monitor.voice.js"></script>
+<script src="./custom-reports.js"></script>
+<style type="text/css">
+h3.wr {
+padding-right: 2em;
+}
+</style>
+</head>
+<body>
+<div id="headercontent">
+<div id="pageheader">
+</div>
+<div id="globalnavcontainer"></div>
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0" width=100%>
+<tr class="main">
+<td class="main-tree">
+<div id="sidenavcontainer"></div>
+<div style="bottom: 0;margin-bottom: 10px;margin-left: 15px;padding-top: 10px;"><script>document.write(ArciHelper.genCopyrightFooter());</script></div>
+</td>
+<td class="main-content">
+<table border="0" width="100%" cellspacing="0" cellpadding="0">
+<tr><td>
+<div id="titlenbuttons">
+<h2 class="sectiontitle" id="title-name">
+Voice &gt; Status
+</h2>
+<div id="toppagebuttons"></div>
+</div>
+</td></tr>
+<tr valign=top ><td>
+<div id="am-refresh-control" style="display: none" width=50%>
+<table width="100%" class="nsc" cellpadding="0" cellspacing="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3>Refresh</h3>
+</div>
+<form onSubmit="VMH.refreshDo(); return false;">
+<div style="padding: 2px;">
+Refresh every
+<select id="am-refresh-interval"
+onChange="VMH.refreshIntervalChange(this)">
+<option value="-1">No refreshing</option>
+<option value="5">5 seconds</option>
+<option value="10">10 seconds</option>
+<option value="30" selected>30 seconds</option>
+<option value="60">1 minute</option>
+<option value="300">5 minutes</option>
+</select>, or
+<input type="submit" class="button" value="Refresh Now"></input>
+<input type="button" class="button" value="Stop"
+onClick="VMH.refreshStop()"></input>
+@ <span id="am-refresh-last-updated-time">&nbsp;</span>
+</div>
+</form>
+<div id="warning-message"
+style="padding: 2px; border: 2px solid #c00; background-color: #fdd; display: none;">
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td id="protocol_area" width=50%>
+<table width="100%" class="nsc" cellpadding="0" cellspacing="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3>Protocol</h3>
+</div>
+</td>
+</tr><tr>
+<td style="padding: 2px;" class="nsc">
+<select name="protocol" onchange="VMH.onChangeProtocol();">
+<option value=''>ALL</option>
+<option value='h323'>H323</option>
+<option id='noe'value='noe'>NOE</option>
+<option id='sccp'value='sccp'>SCCP</option>
+<option id='sip'value='sip'>SIP</option>
+<option id='svp'value='svp'>SVP</option>
+<option id='vocera'value='vocera'>Vocera</option>
+<option id='skype4b'value='skype4b'>Skype4B</option>
+</select>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr><td colspan=2 width=100% align=center>
+<div id="display-area"></div>
+</td></tr>
+<tr><td colspan=2>
+<div id="control-area">
+</div>
+</td></tr>
+<tr><td colspan=2>
+<div id="data-area">
+</div>
+</td></tr>
+</table>
+</td>
+</tr>
+</table>
+</div>
+</body>
+<script>
+JsxwUserAgent.checkBrowser();
+MVH.init();
+</script>
+</html>

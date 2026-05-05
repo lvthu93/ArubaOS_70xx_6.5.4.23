@@ -1,0 +1,11 @@
+Signature-Version: 1.0
+Created-By: 1.5.0_11 (Sun Microsystems Inc.)
+SHA1-Digest-Manifest-Main-Attributes: 5gbd+l/+Pq+kADWA3pN4NO+HMoo=
+SHA1-Digest-Manifest: JC9LE0/yg/yNX5qixIgbHBoYUWI=
+
+Name: com/sshtools/j2ssh/transport/cipher/TripleDesCbc.class
+SHA1-Digest: SbaAos3ema2ga3okQ8LtOi8h4jU=
+
+Name: com/sshtools/j2ssh/transport/cipher/BlowfishCbc.class
+SHA1-Digest: Gga8TdyIkUCgGEGl5luHK4FBlxA=
+

@@ -1,0 +1,144 @@
+P.body {
+margin: 3px;
+padding: 1px;
+font-family: Verdana, Helvetica, Arial, sans-serif;
+font-size: 11px;
+text-align: left;
+}
+th {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 11px;
+font-weight: bold;
+text-decoration: none;
+}
+td {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 11px;
+font-weight: normal;
+text-decoration: none;
+}
+a:link {
+text-decoration: underline;
+}
+a:hover {
+color: #b03900;
+text-decoration: underline;
+}
+h1 {
+font-size: 1.3em;
+font-family: Verdana, Helvetica, Arial, sans-serif;
+font-weight: bold;
+text-align: left;
+color: #000000;
+}
+h2 {
+font-size: 1.2em;
+font-family: Verdana, Helvetica, Arial, sans-serif;
+font-weight: bold;
+text-align: left;
+color:#000000;
+}
+h3 {
+font-size: 1em;
+font-family: Verdana, Helvetica, Arial, sans-serif;
+font-weight: bold;
+text-align: left;
+color:#000000;
+}
+code {
+font-family: "Courier New", Courier, monospace;
+font-size: 11px;
+font-weight: bold;
+color: #333333;
+text-decoration: none;
+background-color: #EEEEEE;
+margin-left: 5px;
+}
+b {
+font-family: Verdana, Helvetica, Arial, sans-serif;
+font-size: 11px;
+text-align: left;
+font-weight:bold;
+}
+.GUIButton{
+font-family: Verdana, Helvetica, Arial, sans-serif;
+font-size: 11px;
+font-weight:bold;
+color:#006699;
+}
+.note {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 10px;
+font-weight: normal;
+color: #333333;
+text-decoration: none;
+border-top-width: thin;
+border-bottom-width: thin;
+border-top-style: solid;
+border-bottom-style: solid;
+border-top-color: #FF9900;
+border-bottom-color: #FF9900;
+font-style: normal;
+}
+.subhead {
+font-family: Arial, Helvetica, sans-serif;
+font-size: 11px;
+font-style: italic;
+font-weight: bold;
+color: #363636;
+}
+ul {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 11px;
+font-weight: normal;
+text-decoration: none;
+}
+ul#level1{
+margin-top: 5px;
+margin-right: 0px;
+margin-bottom: 5px;
+margin-left: -20px !important;
+margin-left: 20px ;
+list-style-position: outside;
+list-style-type:disc;
+}
+ul#level2{
+margin-top: 5px;
+margin-right: 0px;
+margin-bottom: 5px;
+margin-left: -25px;
+list-style-position: outside;
+list-style-type:square;
+}
+ol {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 11px;
+font-weight: normal;
+text-decoration: none;
+}
+ol#step1{
+margin-top: 5px;
+margin-right: 0px;
+margin-bottom: 5px;
+margin-left: -20px !important;
+margin-left: 20px ;
+list-style-position: outside;
+list-style-type:decimal;
+}
+ul#step2{
+margin-top: 5px;
+margin-right: 0px;
+margin-bottom: 5px;
+margin-left: -20px;
+list-style-position: outside;
+list-style-type:lower-alpha;
+}
+li {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 11px;
+font-weight: normal;
+padding-top: 3px;
+padding-right: 0px;
+padding-bottom: 0px;
+padding-left: 4px;
+}

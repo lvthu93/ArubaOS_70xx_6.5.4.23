@@ -1,0 +1,27 @@
+#!/bin/sh
+
+echo "Make User flash file system"
+mke2fs -q -j /dev/hdc3
+e2fsck -y /dev/hdc3
+
+echo "Mount User flash"
+mkdir -p /userflash
+mount /dev/hdc3 /userflash
+
+echo "Clean User flash"
+rm -rf /userflash/*
+sync
+sync
+
+echo "Copy files to User flash"
+cp -a /flash/* /userflash
+
+echo "Flush out files to User flash"
+sync
+sync
+
+echo "Unmount User flash"
+umount /userflash
+rm -rf /userflash
+
+echo "Done backing up partition three!"

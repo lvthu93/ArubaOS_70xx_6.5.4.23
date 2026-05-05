@@ -1,0 +1,130 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Switch General Configuration</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<link href="/clilib/switchconfig.css" rel="stylesheet" media="screen" type="text/css" />
+<script src="/clilib/ext-lib.js"></script>
+<script src="/jscripts/switch_main_tree.js"></script>
+<script src="/jscripts/profile.js"></script>
+<script src="/jscripts/sapcfg.js"></script>
+<script src="/jscripts/authcfg.js"></script>
+<script src="/jscripts/l2tp_config.js"></script>
+<script src="/jscripts/password_policy_cfg.js"></script>
+<script src="/jscripts/cpseccfg.js"></script>
+<script src="/jscripts/voice.js"></script>
+<script src="/jscripts/wmscfg.js"></script>
+<script src="/jscripts/cfgmcfg.js"></script>
+<script src="/jscripts/rsyncwrap.js"></script>
+<script src="/jscripts/mdnscfg.js"></script>
+<script src="/jscripts/extifcfg.js"></script>
+<script src="/jscripts/dragdroptable.js"></script>
+<script src="/jscripts/openflow_profile.js"></script>
+<script type="text/javascript">
+var rowMoved = false;
+function initT1Tbl(){
+if(document.getElementById('t1')){
+var t1Tbl = document.getElementById('t1');
+var tld = 2;
+t1Tbl.addEventListener("mousemove", ommove);
+t1Tbl.addEventListener("mouseup", omup);
+var ddT1Table = new ddTbl();
+ddT1Table.cRowDrop = function(tbl, cdRow, mvd) {
+if( mvd && tbl.id == "t1"){
+pos = function (){
+for(var i=0;i<customMethods["server_group_prof"].tbl[tld].tableObj.dataArr.length;i++){
+if(customMethods["server_group_prof"].tbl[tld].tableObj.dataArr[i].Name == cdRow.cells[0].textContent)
+return i;
+}
+}
+var temp = customMethods["server_group_prof"].tbl[tld].tableObj.dataArr[parseInt(pos())];
+customMethods["server_group_prof"].tbl[tld].tableObj.dataArr.splice(parseInt(pos()),1);
+customMethods["server_group_prof"].tbl[tld].tableObj.dataArr.splice(parseInt((cdRow.rowIndex - 2)),0,temp);
+rowMoved = true;
+}
+WebUtil.clickTriggerHandler(cdRow);
+cdRow.style.border = "none";
+}
+ddT1Table.initDragDropTbl(t1Tbl);
+}
+}
+function initT2Tbl(){
+if(document.getElementById('t2')){
+var t2Tbl = document.getElementById('t2');
+var tld = 3;
+t2Tbl.addEventListener("mousemove", ommove);
+t2Tbl.addEventListener("mouseup", omup);
+var ddT2Table = new ddTbl();
+ddT2Table.cRowDrop = function(tbl, cdRow, mvd) {
+if( mvd && tbl.id == "t2"){
+pos1 = function (){
+for(var i=0;i<customMethods["server_group_prof"].tbl[tld].tableObj.dataArr.length;i++){
+if(customMethods["server_group_prof"].tbl[tld].tableObj.dataArr[i].Priority == cdRow.cells[0].textContent)
+return i;
+}
+}
+var temp = customMethods["server_group_prof"].tbl[tld].tableObj.dataArr[parseInt(pos1())];
+customMethods["server_group_prof"].tbl[tld].tableObj.dataArr.splice(parseInt(pos1()),1);
+customMethods["server_group_prof"].tbl[tld].tableObj.dataArr.splice(parseInt((cdRow.rowIndex - 2)),0,temp);
+}
+WebUtil.clickTriggerHandler(cdRow);
+cdRow.style.border = "none";
+}
+ddT2Table.initDragDropTbl(t2Tbl);
+}
+}
+</script>
+</head>
+<body>
+<div id="pageheader">
+</div>
+<div id="globalnavcontainer">
+</div>
+<div id="headerbuttons">
+<a id="btn_commitchanges" href="javascript:void(ArciHelper.commitChanges())"></a>
+</div>
+<div id="globallinks">
+</div>
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0">
+<tbody>
+<tr class="main">
+<td class="main-tree">
+<div id="sidenavcontainer"></div>
+<div id="emailSupport"><script>document.write(ArciHelper.genCopyrightFooter());</script></div>
+</td>
+<td class="main-content">
+<div id="filterbar"></div>
+<div id="displayArea"></div>
+<div id="displayArea1" style="position:absolute;display:none"></div>
+</td>
+<td class="main-content1" align='center'>
+<div id="displayArea2" style="display:none">
+<table border='5' cellspacing='20'><tr><td>Retrieving Data.......</td></tr></table></div>
+</td>
+</tr>
+</table>
+</div>
+<div id="footer">
+<COMMENT>
+<div id='debugSection'></div>
+</COMMENT>
+<div id="overDiv" style="position: absolute; visibility: hidden; z-index: 1000;color:#000000;"></div>
+</body>
+</html>
+<script>
+JsxwUserAgent.checkBrowser();
+ArciHelper.setTitle("All Profile Management");
+ArciHelper.setGlobalNavListII("Configuration");
+SwitchMainTree.setNavTree('Configuration');
+ArciNavList.setActive("All Profiles");
+ProfileMgr.checkMode();
+</script>
+<script src="/clilib/overlibmws.js"></script>
+<script src="/jscripts/reference.js"></script>
+<script src="/screens/wmsi/chlist.js"></script>
+<script src="/jscripts/rcountrycode.js"></script>
+<script src="/jscripts/cert_mgr.js"></script>

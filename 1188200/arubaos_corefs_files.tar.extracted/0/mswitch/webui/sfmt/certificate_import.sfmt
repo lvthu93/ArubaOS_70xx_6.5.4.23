@@ -1,0 +1,116 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Switch Configuration</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<link href="/clilib/switchconfig.css" rel="stylesheet" media="screen" type="text/css" />
+<style type="text/css">
+.cpthumbnail {
+float: left;
+margin-right: 5px;
+border: 4px solid #f6f6f6;
+width: 150px;
+}
+.cpthumbnails input {
+display: none;
+}
+.cpthumbnails img {
+cursor: pointer;
+display: block;
+}
+.cpthumbnailchoice {
+float: left;
+border: 4px solid #0c0;
+margin-right: 5px;
+width: 150px;
+}
+</style>
+<script src="/clilib/ext-lib.js"></script>
+<script src="/jscripts/switch_main_tree.js"></script>
+<script src="/jscripts/command_actions.js"></script>
+<script src="/jscripts/config_switch_header.js"></script>
+<script src="/jscripts/rfsm_config.js"></script>
+<script src="/jscripts/capputil.js"></script>
+</head>
+<body>
+<div id="pageheader">
+</div>
+<div id="globalnavcontainer">
+</div>
+<div id="headerbuttons">
+<a id="btn_commitchanges" href="javascript:void(ArciHelper.commitChanges())"></a>
+</div>
+<div id="globallinks">
+</div>
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0">
+<tbody>
+<tr class="main">
+<td class="main-tree">
+<div id="sidenavcontainer">
+</div>
+</td>
+<td class="main-content">
+<div id="displayArea">
+<h2 class='sectiontitle' align='left'><em>Management > Certificates > </em> Upload Captive Portal Certificate</h2>
+<script language='javascript'>
+document.write( ConfigSwitchHeader.getCertificateHeaderHTML("cert") );
+function checkFilename(elt) {
+vm = document.getElementsByName("Upload")[0];
+vm.disabled = (elt.value=="");
+}
+</script>
+<div id='tabcontentscontainer' align='left'> <DIV class=confirmcontainer ><DIV class=containerheader><div align='left'> <H4> The certificate must be in base64-encoded X.509 PEM format, and must contain both the private and public keys in a single file.  After the certificate is uploaded, the management module of the controller will restart. This will shutdown all Web Server connections.</H4></div> </DIV>
+<div id="certificatecontent">
+<form method="post" action="certificate_import.html"
+enctype="multipart/form-data">
+<input type="hidden" name="opcode" value="import-certificate"/>
+<table class="datatable" style="margin-bottom: 10px;"
+cellpadding="0" cellspacing="0">
+<colgroup>
+<col width="25%">
+<col width="75%">
+</colgroup>
+<tbody>
+<tr class="darkrow">
+<td>File to be imported</td>
+<td><input type="file" name="certfile" onChange='checkFilename(this);' onkeyup='checkFilename(this);'/></td>
+</tr>
+<tr class="lightrow">
+<td colspan="2" alight="center">
+<input class="gold button" type=SUBMIT name="Upload" DISABLED
+value="Upload" >
+</td>
+</tr>
+</tbody>
+</table>
+</form>
+<div id="customstatus">
+<table><tbody><tr><td><% custom-status %></td></tr></tbody></table>
+</div>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="footer">
+<script>
+document.write(ArciHelper.genCopyrightFooter());
+</script>
+</div>
+<script>
+JsxwUserAgent.checkBrowser();
+ArciHelper.setTitle("Captive Portal Certificates");
+ArciHelper.setGlobalNavListII("Configuration");
+SwitchMainTree.setNavTree("Configuration");
+ArciNavList.setActive('Certificates');
+</script>
+<COMMENT>
+<div id='debugSection'></div>
+</COMMENT>
+</body>
+</html>

@@ -1,0 +1,8 @@
+show ap spectrum debug status
+show ap spectrum debug monitors
+show ap spectrum channel-summary
+show ap spectrum channel-metrics
+show ap spectrum device-list
+show ap spectrum device-history
+show ap spectrum device-log
+show ap spectrum ap-list

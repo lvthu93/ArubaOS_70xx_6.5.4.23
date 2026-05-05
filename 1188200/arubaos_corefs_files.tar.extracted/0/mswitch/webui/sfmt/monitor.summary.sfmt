@@ -1,0 +1,735 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<title>Monitoring</title>
+<script>
+<%@ /mswitch/webui/jss/license-names.js %>
+<%@ /mswitch/webui/wmsi/oemdefs-ii.js %>
+<%@ /mswitch/webui/jss/arci.js %>
+<%@ /mswitch/webui/jss/xmlrpc.js %>
+<%@ /mswitch/webui/wmsi/event-types.js %>
+<%@ /mswitch/webui/wmsi/monitor-nav.js %>
+document.title = "Monitoring";
+function JsspCore() {
+this.sgmlEsc = function(s) {
+return s == null ? "" : s.replace(/\&/g, "&amp;").replace(/\</g, "&lt;").replace(/\>/g, "&gt;").replace(/\"/g, "&quot;").replace(/\'/g, "&#39;");
+}
+this.sgmlEntityEncode = this.sgmlEntityEncode2 = this.sgmlEntityEncode3 = this.sgmlEsc;
+this.jsEsc = function(s) {
+return s == null ? "" : s.replace(/\\/g, "\\\\").replace(/\"/g, "\\\"").replace(/\r/g, "\\r").replace(/\n/g, "\\n");
+}
+this.trim = function(s) {
+s = (s && s.length > 0) ? s.replace("&#32;", " ") : null;
+return s == null || s.length <= 0 ? null : s.replace(/^[ \t\r\n]+/, "").replace(/[ \t\r\n]+$/, "");
+}
+}
+JsspCore = new JsspCore();
+function MonitorSummary() {
+this.osName = "<% oem_controller_osname %>";
+this.swName = "<% oem_controller_name %>";
+this.swNamePl = "<% oem_controller_name_pl %>";
+this.nvs = new Array();
+this.nv = function(n) {
+var v = this.nvs[n]; return v ? v : 0;
+}
+this.parse = function() {
+var cd, a = this.nvs = new Array(), b, ct;
+var v, s = "<a href='/screens/switch/", w = "<a href='/screens/wmsi/", u, d = "</a>";
+if ((cd = this.cdc.c2cd["arci basic-info"])) {
+Arci.setInfo(cd);
+}
+if ((cd = this.cdc.c2cd["show profile-errors"])) {
+Arci.setAlerts(cd);
+}
+if ((cd = this.cdc.c2cd["show control-plane-security"])) {
+Arci.setAlerts(cd, false, "autocert");
+}
+if ((cd = this.cdc.c2cd["show whitelist-db cpsec-status"])) {
+Arci.setAlerts(cd, false, "unapproved");
+}
+if ((cd = this.cdc.c2cd["arci localip-warnings"])) {
+Arci.setAlerts(cd, true);
+}
+if((cd = this.cdc.c2cd["arci ap-limit-warnings"])) {
+Arci.setAlerts(cd, true);
+}
+if((cd = this.cdc.c2cd["centralizedlicwarn"])) {
+Arci.setAlerts(cd, true);
+}
+if ((cd = this.cdc.c2cd["show keys all"])) {
+Arci.setKeys(cd);
+}
+var e = this.essids = new Array();
+if ((cd = this.cdc.c2cd["show ap essid"]) && (ct = cd.namedTable("ESSID Summary"))) {
+for (var i = 0, l = ct.rows.length; i < l; i++)
+e[e.length] = ct.rows[i][0];
+}
+this.crs = new Array();
+if ((cd = this.cdc.c2cd["arci custom-reports"]) && (ct = cd.namedTable("custom-reports"))) {
+for (var i = 0, l = ct.rows.length; i < l; i++) {
+var r = ct.rows[i];
+if (r[1] != "plog") continue;
+var c = this.crs[this.crs.length] = new Object();
+c.name = r[0]; c.url = r[2];
+}
+}
+Arci.slw = null;
+Arci.salw = null;
+if ((cd = this.cdc.c2cd["arci localip-warnings"])) {
+if(cd.ok && cd.error != null) {
+Arci.slw = cd.error;
+}
+}
+if((cd = this.cdc.c2cd["arci ap-limit-warnings"])) {
+if(cd.ok && cd.error != null) {
+Arci.salw = cd.error;
+}
+}
+if ((cd = this.cdc.c2cd["show switches summary"])) {
+u = s + "switch_mon.html?mode=nwswitches&status=";
+var tstr = "'>";
+var v = "number of local switches that are ";
+var branch = "number of branch switches that are ";
+var up = v + "up", dw = v + "down";
+var upB = branch + "up", dwB = branch + "down";
+var upCount = 1;
+var downCount = 0;
+for (var i = 0, l = cd.getNumData(); i < l; i++) {
+var v = cd.data[i].v.toLowerCase();
+if (v.match(up)) {
+upCount +=parseInt(v.split(":")[1]);
+} else if(v.match(upB)) {
+upCount +=parseInt(v.split(":")[1]);
+} else if (v.match(dw)) {
+downCount += parseInt(v.split(":")[1]);
+} else if (v.match(dwB)) {
+downCount += parseInt(v.split(":")[1]);
+}
+}
+a["n-up-switches"] = u + "up" + tstr + upCount + d;
+a["n-down-switches"] = u + "down" + tstr + downCount + d;
+}
+v = "n-routers";
+a[v] = 0;
+if ((cd = this.cdc.c2cd["show wms routers"]) && (ct = cd.getTable(0))) {
+a[v] = ct.rows ? ct.rows.length - 1 : 0;
+}
+u = s + "switch_mon.html?mode=wmsr'>";
+a[v] = u + a[v] + d;
+if ((cd = this.cdc.c2cd["show ap database-summary"]) && (ct = cd.getTable(0))) {
+a["n-unprovisioned"] = cd.namedVal("Unprovisioned Access Points");
+a["n-rpf-disconnected"] = cd.namedVal("Unconnected RFprotect Sensors");
+a["dupl"] = cd.namedVal("Duplicated AP Name");
+var apUpix=1, apDownix=2, rapUpix=5, rapDownix=6;
+var wirelessAP = [];
+var wiredAP = [];
+var totalAP = [];
+for (var i=0, l=ct.rows.length; i < l; i++) {
+var r = ct.rows[i];
+switch (r[0]) {
+case "Access Points":
+wirelessAP["up"] = parseInt(r[apUpix]);
+wirelessAP["down"] = parseInt(r[apDownix]);
+wirelessAP["ipsecUp"] = parseInt(r[rapUpix]);
+wirelessAP["ipsecDown"] = parseInt(r[rapDownix]);
+break;
+case "Air Monitors":
+u = w + "monitor.am.html?mode=";
+a["am-up"] = u + "ams&status=up'>" + r[apUpix] + d;
+a["am-down"] = u + "ams&status=down'>" + r[apDownix] + d;
+a["am-ipsec-up"] = u + "strams&status=up'>" + r[rapUpix] + d;
+a["am-ipsec-down"] = u + "strams&status=down'>" + r[rapDownix] + d;
+break;
+case "Spectrum Monitors":
+a["spm-up"] = r[apUpix];
+a["spm-down"] = r[apDownix];
+a["spm-ipsec-up"] = r[rapUpix];
+a["spm-ipsec-down"] = r[rapDownix];
+break;
+case "Wired Access Points":
+wiredAP["up"] = parseInt(r[apUpix]);
+wiredAP["down"] = parseInt(r[apDownix]);
+wiredAP["ipsecUp"] = parseInt(r[rapUpix]);
+wiredAP["ipsecDown"] = parseInt(r[rapDownix]);
+break;
+case "Mesh Portals":
+u = w + "monitor.mesh.html?mode=ampp&role=";
+a["mpp-up"] = u + "portal&status=up'>" + r[apUpix] + d;
+a["mpp-down"] = u + "portal&status=down'>" + r[apDownix] + d;
+break;
+case "Mesh Points":
+u = w + "monitor.mesh.html?mode=ampp&role=";
+v = "mp-up"; a[v] = u + "point&status=up'>" + r[apUpix] + d;
+v = "mp-down"; a[v] = u + "point&status=down'>" + r[apDownix] + d;
+break;
+}
+}
+totalAP["up"] = wiredAP["up"] + wirelessAP["up"];
+totalAP["down"] = wiredAP["down"] + wirelessAP["down"];
+totalAP["ipsecUp"] = wiredAP["ipsecUp"] + wirelessAP["ipsecUp"];
+totalAP["ipsecDown"] = wiredAP["ipsecDown"] + wirelessAP["ipsecDown"];
+u = s + "switch_mon.html?mode=";
+a["vap-up"] = u + "nwaps&status=up'>" + totalAP["up"] + d;
+a["vap-down"] = u + "nwaps&status=down' class='alerttext'>" + totalAP["down"] + d;
+a["vap-ipsec-up"] = u + "nwstrapaps&status=up'>" + totalAP["ipsecUp"]  + d;
+a["vap-ipsec-down"] = u + "nwstrapaps&status=down'>" + totalAP["ipsecDown"] + d;
+}
+if ((cd = this.cdc.c2cd["show wms monitor-summary"]) && (ct = cd.getTable(0))) {
+for (var i=0, l=ct.rows.length; i < l; i++) {
+var r = ct.rows[i];
+switch (r[0]) {
+case "Interfering APs":
+u = w + "reports.html?mode=ap-active-interfering'>";
+a["ap-interfering-m"] = u + r[1] + d;
+a["ap-interfering-h"] = u + r[2] + d;
+a["ap-interfering-a"] = u + r[3] + d;
+break;
+case "Rogue APs":
+u = w + "reports.html?mode=ap-active-rogue'>";
+a["ap-unsecure-m"] = u + r[1] + d;
+a["ap-unsecure-h"] = u + r[2] + d;
+a["ap-unsecure-a"] = u + r[3] + d;
+break;
+case "Disabled Rogue APs":
+u = w + "reports.html?mode=ap-active-dos'>";
+a["ap-dos-m"] = u + r[1] + d;
+a["ap-dos-h"] = u + r[2] + d;
+a["ap-dos-a"] = u + r[3] + d;
+break;
+case "Known Interfering APs":
+u = w + "reports.html?mode=ap-active-known-interfering'>";
+a["ap-known-interfering-m"] = u + r[1] + d;
+a["ap-known-interfering-h"] = u + r[2] + d;
+a["ap-known-interfering-a"] = u + r[3] + d;
+break;
+case "Suspected Rogue APs":
+u = w + "reports.html?mode=ap-active-suspect-rogue'>";
+a["ap-suspect-unsecure-m"] = u + r[1] + d;
+a["ap-suspect-unsecure-h"] = u + r[2] + d;
+a["ap-suspect-unsecure-a"] = u + r[3] + d;
+break;
+case "Valid Clients":
+u = w + "reports.html?mode=sta-active-valid'>";
+a["sta-valid-m"] = u + r[1] + d;
+a["sta-valid-h"] = u + r[2] + d;
+a["sta-valid-a"] = u + r[3] + d;
+break;
+case "Interfering Clients":
+u = w + "reports.html?mode=sta-active-interfering'>";
+a["sta-interfering-m"] = u + r[1] + d;
+a["sta-interfering-h"] = u + r[2] + d;
+a["sta-interfering-a"] = u + r[3] + d;
+break;
+case "Disabled Rogue Clients":
+u = w + "reports.html?mode=sta-custom&mode-title=Disabled Rogue Clients&obj-type=sta&rsta-type=dos&status=up'>";
+a["sta-dos-m"] = u + r[1] + d;
+a["sta-dos-h"] = u + r[2] + d;
+a["sta-dos-a"] = u + r[3] + d;
+break;
+}
+}
+}
+if ((cd = this.cdc.c2cd["db"])) {
+this.evt = new Array();
+if ((ct = cd.namedTable("events"))) {
+for (var i = 0; i < ct.rows.length; i++) {
+r = ct.rows[i];
+this.evt[r[0] + "." + r[1]] = parseInt(r[2]);
+}
+}
+v = "load-balancing";
+a["e-" + v + "-m"] = this.evtlnk(v, "m");
+a["e-" + v + "-h"] = this.evtlnk(v, "h");
+a["e-" + v + "-a"] = this.evtlnk(v, "a");
+v = "interference";
+a["e-" + v + "-m"] = this.evtlnk(v, "m");
+a["e-" + v + "-h"] = this.evtlnk(v, "h");
+a["e-" + v + "-a"] = this.evtlnk(v, "a");
+v = "bandwidth-exceeded";
+a["e-" + v + "-m"] = this.evtlnk(v, "m");
+a["e-" + v + "-h"] = this.evtlnk(v, "h");
+a["e-" + v + "-a"] = this.evtlnk(v, "a");
+v = "error-threshold";
+a["e-" + v + "-m"] = this.evtlnk(v, "m");
+a["e-" + v + "-h"] = this.evtlnk(v, "h");
+a["e-" + v + "-a"] = this.evtlnk(v, "a");
+v = "dos";
+a["e-" + v + "-m"] = this.evtlnk(v, "m");
+a["e-" + v + "-h"] = this.evtlnk(v, "h");
+a["e-" + v + "-a"] = this.evtlnk(v, "a");
+v = "impersonation";
+a["e-" + v + "-m"] = this.evtlnk(v, "m");
+a["e-" + v + "-h"] = this.evtlnk(v, "h");
+a["e-" + v + "-a"] = this.evtlnk(v, "a");
+v = "signature-pattern-matches";
+a["e-" + v + "-m"] = this.evtlnk(v, "m");
+a["e-" + v + "-h"] = this.evtlnk(v, "h");
+a["e-" + v + "-a"] = this.evtlnk(v, "a");
+v = "policy-violations";
+a["e-" + v + "-m"] = this.evtlnk(v, "m");
+a["e-" + v + "-h"] = this.evtlnk(v, "h");
+a["e-" + v + "-a"] = this.evtlnk(v, "a");
+v = "unauthorized-devices-detected";
+a["e-" + v + "-m"] = this.evtlnk(v, "m");
+a["e-" + v + "-h"] = this.evtlnk(v, "h");
+a["e-" + v + "-a"] = this.evtlnk(v, "a");
+}
+if ((cd = this.cdc.c2cd["show country"])) {
+a["sw-country"] = cd.namedVal("Country");
+a["sw-model"] = cd.namedVal("Model");
+a["sw-hardware"] = cd.namedVal("Hardware");
+}
+if ((cd = this.cdc.c2cd["hostname"])) {
+a["hostname"] = cd.namedVal("hostname");
+}
+if ((cd = this.cdc.c2cd["systime"])) {
+a["systime"] = cd.src;
+}
+if ((cd = this.cdc.c2cd["show version"])) {
+var re1 =new RegExp(/(.*) \(MODEL: (.*)\), Version (.*)/);
+var re2 =new RegExp(/(.*) uptime is (.*)/);
+var lines = cd.src.split("\n");
+for (var i=0; i<lines.length; i++) {
+var arr=null;
+if (arr=lines[i].match(re1)) {
+a["sw-airos"] = arr[2];
+a["sw-version"] = arr[3];
+}
+else if (arr=lines[i].match(re2)) {
+a["sw-uptime"] = arr[2];
+}
+}
+}
+if ((cd = this.cdc.c2cd["show datapath utilization"])) {
+var cpuload = 0;
+try {
+var temp = cd["data"][0]["v"].match(/system (.*)%\,/);
+cpuload = temp.length ? temp[1] : 0;
+} catch(e) {
+;
+}
+a["sw-util"] = cpuload;
+}
+if ((cd = this.cdc.c2cd["show interface vlan 1"])) {
+if (cd.data && cd.data.length > 3) {
+var w = cd.data[1].v.split(" ");
+a["sw-mac"] = w && w.length > 7 ? w[7] : "";
+w = cd.data[3].v.split(" ");
+a["sw-netmask"] = w && w.length > 5 ? w[5] : "";
+}
+}
+if ((cd = this.cdc.c2cd["show interface loopback"])) {
+if (cd.data && cd.data.length > 2) {
+var w = cd.data[1].v.split(" ");
+a["sw-mac"] = w && w.length > 5 ? w[5] : "";
+w = cd.data[2].v.split(" ");
+a["sw-netmask"] = w && w.length > 5 ? w[5] : "";
+}
+}
+u = s + "switch_mon.html?mode=";
+if ((cd = this.cdc.c2cd["show ap blacklist-clients"]) && (ct = cd.namedTable("Blacklisted Clients"))) {
+a["n-dos-clients"] = u + "blacklist'>" + ct.rows.length + d;
+}
+var ns = new Array("show wlan-ap-count type access-point",
+"show wlan-ap-count type air-monitor",
+"show wlan-ap-count type ap-monitor",
+"show wlan-ap-count type spectrum-monitor",
+"show wlan-ap-count type secure-access");
+for (var i = 0, l = ns.length; i < l; i++) {
+if ((cd = this.cdc.c2cd[ns[i]])) {
+var ls = ns[i].split(" "), n;
+switch (ls[3]) {
+case "access-point": n = "aps"; break;
+case "air-monitor": n = "ams"; break;
+case "ap-monitor": n = "apms"; break;
+case "spectrum-monitor": n = "spms"; break;
+case "secure-access": n = "gps"; break;
+}
+a["n-local-" + n] = parseInt(cd.getVal(0));
+}
+}
+var apCount = Number(a["n-local-aps"]) + Number(a["n-local-gps"]);
+a["n-local-aps"] = u + "wlan'>" + Number(apCount) + d;
+a["n-local-ams"] = u + "lams'>" + (a["n-local-ams"] + a["n-local-apms"]) + d;
+a["n-local-spms"] = a["n-local-spms"];
+a["n-local-gps"] = u + "lgps'>" + a["n-local-gps"] + d;
+if ((cd = this.cdc.c2cd["show mux state"]) && (ct = cd.namedTable("MUX State"))) {
+a["n-local-muxes"] = u + "muxes'>" + ct.rows.length + d;
+}
+if (cd = this.cdc.c2cd["show user-table rows 1 1"]) {
+var str = cd.data[0].v, total_client=0;
+if(str.match(new RegExp("User Entries: (.*)/(.*)"))) {
+total_client = RegExp.$2;
+}
+a["n-users"] = u + "clients'>" + total_client + d;
+}
+if ((cd = this.cdc.c2cd["show aaa state configuration"]) && (ct = cd.namedTable("Authentication State"))) {
+for (var i = 0, il = ct.rows.length; i < il; i++) {
+var r = ct.rows[i], vv;
+if (r[0] == "Switch IP") a["sw-ip"] = r[1];
+if (r[0] == "Switch IPv6") a["sw-ipv6"] = r[1];
+}
+}
+if ((cd = this.cdc.c2cd["show mobility-managers"])) {
+for (var i = 0; i < cd.data.length; i++) {
+v = cd.data[i].v;
+a["mms-sync-timestamp"] = "";
+if (v.indexOf("MMS config sync state") >= 0) {
+if (v.match(new RegExp(/MMS config sync state:[\ \t]+([^ \t]*)/)))
+a["mms-sync-state"] = RegExp.$1;
+if (v.match(new RegExp(/Last Cfg sync result:[\ \t]+([^ \t]*)/)))
+a["mms-last-sync-result"] = RegExp.$1;
+}
+else if (v.match(new RegExp(/Automatic config update:[\ \t]+(.*)/)))
+a["mms-cfg-update"] = RegExp.$1;
+else if (v.match(new RegExp(/MMS config ID:[\ \t]+(.*)/)))
+a["mms-cfg-id"] = RegExp.$1;
+else if (v.match(new RegExp(/Controller config ID:[\ \t]+(.*)/)))
+a["mms-controller-cfg-id"] = RegExp.$1;
+else if (v.match(new RegExp(/Config update success:[\ \t]+(.*)/)))
+a["mms-successful-cfg-update"] = RegExp.$1;
+else if (v.match(new RegExp(/Config update failures:[\ \t]+(.*)/)))
+a["mms-failed-cfg-update"] = RegExp.$1;
+}
+}
+}
+this.genTable = function(id, title, n_cols, rows) {
+n_cols = (n_cols - 1) * 2;
+var out ="<table class='datatable' cellspacing='0' style='width:401px'>";
+out+="<thead><tr><td colspan="+n_cols+" style='padding:0px'><h3>"+title+"</h3></td></tr></thead><tbody>";
+for (var i = 0, il = rows.length; i < il; i++) {
+var r = rows[i];
+out += "<tr>";
+for (var j = 0, jl = r.length; j < jl - 1; j += 2) {
+var c = r[j], t = r[j+1], cp = "";
+if (c) c = " class='" + c + "'";
+else if (j == 0) c = " class='labelcell'";
+else c = " bgcolor=\"#ffffff\"";;
+if (j == jl - 2 && j != n_cols) cp = " colspan='" + ((n_cols-j)/2+1) + "'";
+out += "<td nowrap" + c + cp + ">" + t + "</td>";
+}
+out += "</tr>";
+}
+out += "</tbody></table>";
+var x = document.getElementById(id);
+if (x) x.innerHTML = out;
+}
+this.show = function(id, b) {
+var x = document.getElementById(id);
+if (x) x.style.display = b ? "" : "none";
+}
+this.evtlnk = function(cat, which) {
+var ec = WmEventCategories[cat];
+var url = "/screens/wmsi/events.html?mode=event-custom&mode-title=";
+var cnt = 0, n
+if (ec == null) {
+url += "unknown";
+cnt = 0;
+}
+else {
+url += ec.title;
+cnt = 0;
+for (var i = 0; i < ec.types.length; i++) {
+url += "&type=" + ec.types[i];
+switch (which) {
+case "a":
+if ((n = this.evt[ec.types[i] + ".a"]) != null)
+cnt += n;
+case "h":
+if ((n = this.evt[ec.types[i] + ".h"]) != null)
+cnt += n;
+case "m":
+if ((n = this.evt[ec.types[i] + ".m"]) != null)
+cnt += n;
+break;
+}
+}
+}
+return "<a href=\"" + url + "\">" + cnt + "</a>";
+}
+this.networkSummary = function() {
+var t = this, d, n = null, c, r, u;
+r = new Array();
+r[r.length] = new Array(
+"lh", "&nbsp;", "lh", "Total<br>Up", "lh", "Total<br>Down",
+"lh", "IPSEC<br>Up", "lh", "IPSEC<br>Down");
+r[r.length] = new Array(
+n, "WLAN " + this.swNamePl, n, t.nv("n-up-switches"), n, t.nv("n-down-switches"));
+r[r.length] = new Array(
+n, "Access Points", n, t.nv("vap-up"), n, t.nv("vap-down"),
+n, t.nv("vap-ipsec-up"), n, t.nv("vap-ipsec-down"));
+r[r.length] = new Array(
+n, "Mesh Portals", n, t.nv("mpp-up"), n, t.nv("mpp-down"));
+r[r.length] = new Array(
+n, "Mesh Points", n, t.nv("mp-up"), n, t.nv("mp-down"));
+r[r.length] = new Array(
+n, "Air Monitors", n, t.nv("am-up"), n, t.nv("am-down"),
+n, t.nv("am-ipsec-up"), n, t.nv("am-ipsec-down"));
+if (Arci.lics[LIC_IDS]) {
+r[r.length] = new Array(
+n, "Spectrum Monitors", n, t.nv("spm-up"), n, t.nv("spm-down"),
+n, t.nv("spm-ipsec-up"), n, t.nv("spm-ipsec-down"));
+}
+c = n;
+if ((u = t.nv("n-unprovisioned")) > 0) {
+c = "alertcell";
+if (Arci.perm.canRead("Configuration"))
+u = "<a class='alerttext' href='/screens/switch/config_approv.html?mode=actionprogramap&class=unprovisioned'>" + u + "</a>";
+}
+r[r.length] = new Array(
+c, "Unprovisioned Access Points", null, u);
+c = n;
+if ((u = t.nv("dupl")) > 0) {
+c = "alertcell";
+u = "<a class='alerttext' href='/screens/switch/config_approv.html?mode=actionprogramap&class=duplicates'>" + u + "</a>";
+}
+r[r.length] = new Array(
+c, "Duplicate AP Name", null, u);
+this.genTable("summaryNetwork", "WLAN Network Status", 5, r);
+r = new Array();
+r[r.length] = new Array(
+"lh", "&nbsp;", "lh", "Last 5 Min", "lh", "Last Hour", "lh", "All");
+r[r.length] = new Array(
+n, "Load Balancing Events", n, t.nv("e-load-balancing-m"),
+n, t.nv("e-load-balancing-h"),  n, t.nv("e-load-balancing-a"));
+r[r.length] = new Array(
+n, "Interference Events", n, t.nv("e-interference-m"),
+n, t.nv("e-interference-h"),  n, t.nv("e-interference-a"));
+r[r.length] = new Array(
+n, "Bandwidth Exceeded", n, t.nv("e-bandwidth-exceeded-m"),
+n, t.nv("e-bandwidth-exceeded-h"),  n, t.nv("e-bandwidth-exceeded-a"));
+r[r.length] = new Array(
+n, "Error Threshold Exceeded", n, t.nv("e-error-threshold-m"),
+n, t.nv("e-error-threshold-h"),  n, t.nv("e-error-threshold-a"));
+r = new Array();
+r[r.length] = new Array(
+"lh", "&nbsp;", "lh", "Last 5 Min", "lh", "Last Hour", "lh", "All");
+r[r.length] = new Array(
+n, "Denial of Service Attacks", n, t.nv("e-dos-m"),
+n, t.nv("e-dos-h"),  n, t.nv("e-dos-a"));
+r[r.length] = new Array(
+n, "Impersonation Attacks", n, t.nv("e-impersonation-m"),
+n, t.nv("e-impersonation-h"),  n, t.nv("e-impersonation-a"));
+r[r.length] = new Array(
+n, "Signature Pattern Matches", n, t.nv("e-signature-pattern-matches-m"),
+n, t.nv("e-signature-pattern-matches-h"),  n, t.nv("e-signature-pattern-matches-a"));
+r[r.length] = new Array(
+n, "Policy Violations", n, t.nv("e-policy-violations-m"),
+n, t.nv("e-policy-violations-h"),  n, t.nv("e-policy-violations-a"));
+r[r.length] = new Array(
+n, "Unauthorized Devices Detected", n, t.nv("e-unauthorized-devices-detected-m"),
+n, t.nv("e-unauthorized-devices-detected-h"),  n, t.nv("e-unauthorized-devices-detected-a"));
+this.genTable("summaryAPs", "WLAN Attack Summary", 4, r);
+r = new Array();
+r[r.length] = new Array(
+"lh", "&nbsp;", "lh", "Last 5 Min", "lh", "Last Hour", "lh", "All");
+r[r.length] = new Array(
+n, "Rogue APs Detected", n, t.nv("ap-unsecure-m"),
+n, t.nv("ap-unsecure-h"),  n, t.nv("ap-unsecure-a"));
+r[r.length] = new Array(
+n, "Rogue APs Disabled", n, t.nv("ap-dos-m"),
+n, t.nv("ap-dos-h"),  n, t.nv("ap-dos-a"));
+r[r.length] = new Array(
+n, "Suspected Rogue APs", n, t.nv("ap-suspect-unsecure-m"),
+n, t.nv("ap-suspect-unsecure-h"),  n, t.nv("ap-suspect-unsecure-a"));
+r[r.length] = new Array(
+n, "Interfering APs Detected", n, t.nv("ap-interfering-m"),
+n, t.nv("ap-interfering-h"),  n, t.nv("ap-interfering-a"));
+r[r.length] = new Array(
+n, "Known Interfering APs", n, t.nv("ap-known-interfering-m"),
+n, t.nv("ap-known-interfering-h"),  n, t.nv("ap-known-interfering-a"));
+r = new Array();
+r[r.length] = new Array(
+n, "Routers Detected", n, t.nv("n-routers"));
+r = new Array();
+r[r.length] = new Array(
+"lh", "&nbsp;", "lh", "Last 5 Min", "lh", "Last Hour", "lh", "All");
+r[r.length] = new Array(
+n, "Valid Clients", n, t.nv("sta-valid-m"),
+n, t.nv("sta-valid-h"),  n, t.nv("sta-valid-a"));
+r[r.length] = new Array(
+n, "Interfering Clients", n, t.nv("sta-interfering-m"),
+n, t.nv("sta-interfering-h"),  n, t.nv("sta-interfering-a"));
+r[r.length] = new Array(
+n, "Disabled Rogue Clients", n, t.nv("sta-dos-m"),
+n, t.nv("sta-dos-h"),  n, t.nv("sta-dos-a"));
+this.show("network-summary", true);
+this.show("controller-summary", false);
+if (Arci.isMaster && Arci.lics[LIC_IDS] == false) {
+this.show("summaryAPs", false);
+this.show("stitle", false);
+}
+if (Arci.lics[LIC_IDS] == false && Arci.lics[LIC_SW] == false) {
+this.show("summaryRouter", false);
+}
+}
+this.controllerSummary = function() {
+var bsw = Arci.lics[LIC_SW];
+var n = document.getElementById("summary-name");
+if (n) n.innerHTML = Arci.sgmlEsc(bsw ? this.swName : "Mux");
+var t = this, d, n = null, c, r;
+r = new Array();
+r[r.length] = new Array(n, this.swName + " Name", n, t.nv("hostname"));
+r[r.length] = new Array(n, this.swName + " Model", n, t.nv("sw-model"));
+r[r.length] = new Array(n, "Country", n, t.nv("sw-country"));
+r[r.length] = new Array(n, "Hardware", n, t.nv("sw-hardware"));
+r[r.length] = new Array(n, this.osName + " Version", n, t.nv("sw-version"));
+r[r.length] = new Array(n, "IP Address", n, t.nv("sw-ip"));
+r[r.length] = new Array(n, "IPv6 Address", n, (t.nv("sw-ipv6") == 0) ? "" : t.nv("sw-ipv6"));
+r[r.length] = new Array(n, "MAC Address", n, t.nv("sw-mac"));
+if (!Arci.isMaster && Arci.mstip != "127.0.0.1")
+r[r.length] = new Array(n, "Master IP Address", n, Arci.mstip);
+if (!bsw && Arci.isMux && Arci.muxip != "0.0.0.0")
+r[r.length] = new Array(n, "Mux Server Address", n, Arci.muxip);
+this.genTable(
+"summaryControllerInfo", (bsw ? "WLAN " + this.swName : "Mux") + " Information",
+2, r);
+r = new Array();
+r[r.length] = new Array(n, "Current System Time", n, t.nv("systime"));
+r[r.length] = new Array(n, this.swName + " Up Time", n, t.nv("sw-uptime"));
+r[r.length] = new Array(n, this.swName + " Utilization", n, t.nv("sw-util") + " % ");
+if (bsw) {
+r[r.length] = new Array(n, "Access Points", n, t.nv("n-local-aps"));
+r[r.length] = new Array(n, "Air Monitors", n, t.nv("n-local-ams"));
+if (Arci.lics[LIC_IDS]) {
+r[r.length] = new Array(n, "Spectrum Monitors", n, t.nv("n-local-spms"));
+}
+r[r.length] = new Array(n, "Tunneled Node Ports", n, t.nv("n-local-muxes"));
+r[r.length] = new Array(n, "Enterprise Clients", n, t.nv("n-users"));
+r[r.length] = new Array(n, "Blacklisted Clients", n, t.nv("n-dos-clients"));
+}
+this.genTable(
+"summaryControllerStatus", (bsw ? "WLAN " + this.swName : "Mux") + " Status",
+2, r);
+if (!Arci.isEms)
+this.show("summaryMms", false);
+else {
+r = new Array();
+r[r.length] = new Array(n, "MMS Config Update", n, t.nv("mms-cfg-update"));
+r[r.length] = new Array(n, "MMS Config Sync. State", n, t.nv("mms-sync-state"));
+r[r.length] = new Array(n, "Last MMS Sync. Result", n, t.nv("mms-last-sync-result"));
+if (t.nv("mms-sync-timestamp") != "")
+r[r.length] = new Array(n, "Sync. Timestamp", n, t.nv("mms-sync-timestamp"));
+r[r.length] = new Array(n, "MMS Configuration ID", n, t.nv("mms-cfg-id"));
+r[r.length] = new Array(n, this.swName + " Configuration ID", n, t.nv("mms-controller-cfg-id"));
+r[r.length] = new Array(n, "No. of Configuration Updates Success", n, t.nv("mms-successful-cfg-update"));
+r[r.length] = new Array(n, "No. of Configuration Updates Failures", n, t.nv("mms-failed-cfg-update"));
+this.genTable("summaryMms", "MMS Information", 2, r);
+}
+this.show("network-summary", false);
+this.show("controller-summary", true);
+}
+this.main = function() {
+var bnw = window.location.search != "?mode=summary";
+var r = "opcode=monitor-summary-data";
+if (!bnw) r += "&operand=controller-summary";
+var r = XmlRpc.httpGet(null, r, false);
+this.cdc = XmlRpc.parseCliAruba(r.responseXML);
+this.parse();
+var t = this;
+Arci.setGlobalNavList("Monitoring");
+if (bnw && (Arci.isEms || !Arci.isMaster))
+bnw = false;
+if (bnw) {
+monitorSetNavList("Network Summary", t.swName, t.swNamePl, t.essids, t.crs, Arci.lics);
+this.networkSummary(true);
+if (Arci.role == "root" || Arci.role == "read-only") {
+var r = XmlRpc.httpGet("/screens/cmnutil/execCommandReturnResult.xml", "show license-usage ap", false);
+var myDoc = r.responseXML;
+var tableNode = null;
+if (myDoc != null) {
+tableNode = myDoc.childNodes[0];
+for (var n = 0; n < tableNode.childNodes.length; n++) {
+var attr = tableNode.childNodes[n].getAttribute("tn");
+if (attr == "AP Usage") {
+for (var i = 0; i < tableNode.childNodes[n].childNodes.length; i++) {
+var str = tableNode.childNodes[n].childNodes[i].firstChild.firstChild.nodeValue;
+if (str == "Total APs") {
+var count = Number(tableNode.childNodes[n].childNodes[i].lastChild.lastChild.nodeValue);
+if (count > 2000) {
+Arci.alerts.push("APs exceeded 2K");
+}
+break;
+}
+}
+break;
+}
+}
+}
+}
+}
+else {
+window.location.href = "/screens/switch/switch_mon.html?mode=wlan"
+}
+}
+}
+</script>
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<style type="text/css">
+<%@ /mswitch/webui/jss/monitor.css %>
+td.lh {
+background-color: #ddd;
+padding: 2px 7px 2px 2px;
+border-bottom: 1px solid #fff;
+}
+</style>
+</head>
+<body>
+<div id="headercontent">
+<div id="pageheader">
+</div>
+<div id="globalnavcontainer"></div>
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0">
+<tr class="main">
+<td class="main-tree">
+<div id="sidenavcontainer"></div>
+<div style="bottom: 0;margin-bottom: 10px;margin-left: 15px;padding-top: 10px;"><script>Arci.copyright()</script></div>
+</td>
+<td class="main-content">
+<div id="displayArea">
+<div id="overviewcontent" style="border-top:0px">
+<table width="100%" class="layouttable" id='network-summary' style='display:none'>
+<tr>
+<td valign="top" nowrap="true">
+<h2 class="sectiontitle">Network Summary</h2>
+</td>
+</tr>
+<tr>
+<td valign="top" nowrap="true">
+<div id="summaryNetwork">
+</div>
+</td>
+</tr>
+</table>
+<table width="100%" class="layouttable" id='controller-summary' style='display:none'>
+<tr>
+<td valign="top" nowrap="true">
+<h2 class="sectiontitle"><span id='summary-name'></span> Summary</h2>
+</td>
+</tr>
+<tr>
+<td valign="top" nowrap="true">
+<div id="summaryControllerInfo">
+</div>
+<div id="summaryControllerStatus">
+</div>
+<div id="summaryMms">
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</body>
+<script>
+var ms = new MonitorSummary();
+ms.main();
+</script>
+</html>

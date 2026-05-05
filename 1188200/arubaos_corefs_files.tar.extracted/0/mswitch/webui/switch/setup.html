@@ -1,0 +1,46 @@
+<HTML>
+<head>
+<title>Aruba OS Setup Wizard</title>
+<script type="text/javascript" src="/clilib/jsxw-stdlib.js"></script>
+<script type="text/javascript" src="/clilib/jsxw-xmlrpc.js"></script>
+<script type="text/javascript" src="/jscripts/oemdefs.js"></script>
+<script type="text/javascript" src="/jscripts/webutil.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/util.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/framework.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/control_mode.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/basicinfo.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/commandbuilder.js"></script>
+<link type="text/css" rel="Stylesheet" href="/clilib/wizard.css" />
+<link type="text/css" rel="Stylesheet" href="/clilib/widgets.css" />
+</head>
+</body>
+<table border=0 cellspacing=0 cellpadding=0 >
+<tr>
+<td colspan=2 width=950px height=50px background="/images/setup-wizard-banner.gif">
+<table border=0 cellspacing=3 cellpadding=0 width=100%><tr>
+<td align=left><img src="/images/setup-wizard-banner-title.gif"></td>
+<td align=right><img height=45px width=120px src="/images/setup-wizard-logo.gif"></td>
+</tr></table>
+</td>
+</tr>
+<tr><td colspan=2 id=taskpanel>task</td></tr>
+<tr>
+<td width=35%>
+<div>
+<ul id=tablist>
+<li><a href='javascript:void(0);' class=active>Workflow</a></li>
+<li><a href='javascript:void(0);' >Help</a></li>
+</ul>
+</div>
+<div class="tabcontentscontainer">
+<div id="subtaskpanel"></div>
+</div>
+</td>
+<td><table border=0 cellspacing=0 cellpadding=0><tr><td id="mainpanel">main panel</td></tr><tr><td id="navpanel">navigation panel</td></tr></td>
+</tr>
+</table>
+<script>
+SetupWizard.initWizard();
+</script>
+</body>
+</HTML>

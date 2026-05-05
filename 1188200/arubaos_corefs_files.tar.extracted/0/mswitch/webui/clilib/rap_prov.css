@@ -1,0 +1,221 @@
+#panel input.text-input {
+margin-left: 0;
+margin-top: 5px;
+border-color: #91A8BA;
+}
+input.input-checkbox {
+vertical-align: top;
+}
+div.step img {
+vertical-align: bottom;
+}
+#panel input.radio, input.radio-next, input.input-checkbox {
+margin:0 3px 0 0;
+*margin-left: -5px;
+*margin-right: 0px;
+background: transparent;
+border: transparent;
+*vertical-align: middle;
+}
+#panel ul, #panel li {
+list-style:none;
+margin-left: 0;
+padding-left: 0;
+line-height: 20px;
+}
+#panel, .c-body, .buttonPE, .layout-table, .t_table, .dialog{
+font-family: verdana;
+font-size: 11px;
+}
+.blue {
+color: #004BA3;
+}
+.underlined {
+text-decoration: underline;
+}
+.step {
+display: none;
+}
+.buttonPE {
+display: block;
+float: left;
+height: 18px;
+padding: 0 12px;
+line-height: 17px;
+border: 1px solid;
+text-decoration: none;
+margin: 0;
+cursor: pointer;
+}
+.buttonPE-active{
+background-color: transparent;
+border-color: #fff #90b5d0 #90b5d0 #fff;
+color: #000;
+}
+.buttonPE-disabled {
+color: #849eb1 !important;
+border-color: #849eb1 !important;
+cursor: default;
+}
+.buttonPE-pressed {
+border-color: #8aafcb #fff #fff #8aafcb !important;
+background-color: #9ec1db;
+}
+#step2_button_import,
+#step2_button_delete {
+margin-right: 5px;
+}
+#step2_button_add {
+margin-right: 23px;
+}
+#step2_button_gt,
+#step2_button_lt,
+#step2_button_gtgt,
+#step2_button_ltlt {
+width: 15px;
+padding-left: auto;
+padding-right: auto;
+margin-bottom: 5px;
+}
+#step2_button_gt, #step2_button_lt {
+*width: 43px;
+*padding-left: 16px;
+}
+.step2_raps_list{
+width: 302px;
+height: 136px;
+background-color: white;
+overflow: auto;
+}
+.step2_raps_list_full{
+width: 420px;
+height: 140px;
+background-color: white;
+overflow: auto;
+}
+#step3_button_add,
+#step3_button_edit {
+margin-right: 5px;
+}
+#step3_button_up,
+#step3_button_down {
+width: 32px;
+padding-left: 4px;
+padding-right: 4px;
+margin-bottom: 5px;
+}
+#step3_button_up, #step3_button_down {
+*width: 43px;
+}
+#step3_serversList {
+overflow: auto;
+background-color: white;
+width: 175px;
+height: 110px;
+}
+.disabled {
+border-color: #A3A5A6 !important;
+color: #A3A5A6 !important;
+cursor: default !important;
+}
+.dialog {
+position: absolute;
+background-color: #E0EFFA;
+width: 220px;
+border: solid 1px;
+border-color: #fff #68A4CC #68A4CC #fff;
+padding: 10px;
+top: 20px;
+}
+.dialogWraper {
+position: relative;
+}
+#add_rap {
+left: 82px;
+}
+#auth_dialog {
+*width: 240px;
+}
+#edit_dialog {
+left: 53px;
+}
+div.dialog .buttonPE {
+float: right;
+margin-left: 6px;
+}
+div.dialog_body {
+padding-bottom: 15px;
+}
+div.dialog_header {
+border-bottom: 1px dotted #A4B2C2;
+padding-bottom: 8px;
+margin-bottom: 10px;
+}
+.pattern {
+display: none;
+}
+.t_table {
+background-color: white;
+width: 100%;
+}
+.t_row_marked {
+background-color: #0483C6;
+color: white;
+}
+#step1_show, #step1_hide, #step6_again {
+cursor: pointer;
+}
+#step1_bottom_table .t_cell_0 {
+width: 120px;
+height: 20px;
+}
+#step1_bottom_table .t_cell_1 {
+width: 124px;
+}
+#step1_bottom_table .t_cell_2 {
+width: 170px;
+*width: 168px;
+}
+#edit_dialog {
+width:225px;
+*width:250px;
+}
+.step6_finish {
+width: 500px;
+height: 200px;
+background-color: white;
+overflow: auto;
+}
+#step3_known_servers_list {
+width: 220px;
+height: 100px;
+margin-top: 5px;
+background-color: white;
+overflow: auto;
+}
+div.step6 .t_cell_0 {
+width: 120px;
+}
+div.step6 .t_cell_1 {
+width: 100px;
+}
+div.step6 .t_cell_2 {
+width: 274px;
+*width: 272px;
+}
+#rapsList, #rapsListGroupDefault, #step3_serversList {
+outline: 1px solid #7F9DB9;
+}
+#rapsListFull, #step6_table{
+border-bottom: 1px solid #7F9DB9;
+border-right: 1px solid #7F9DB9;
+border-left: 1px solid #7F9DB9;
+}
+.table-header {
+border-top: 1px solid #7F9DB9;
+border-right: 1px solid #7F9DB9;
+border-left: 1px solid #7F9DB9;
+}
+.table-header, #rapsListFull .t_table, #step6_table .t_table {
+border-collapse: collapse;
+}

@@ -1,0 +1,28 @@
+authorize {
+	preprocess
+	chap
+	mschap
+	suffix
+	eap {
+		ok = return
+	}
+	files
+	pap
+}
+authenticate {
+	Auth-Type PAP {
+		pap
+	}
+	Auth-Type CHAP {
+		chap
+	}
+	Auth-Type MS-CHAP {
+		mschap
+	}
+	eap
+}
+post-auth {
+	Post-Auth-Type REJECT {
+		attr_filter.access_reject
+	}
+}

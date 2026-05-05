@@ -1,0 +1,295 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Switch Configuration</title>
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<link href="/clilib/global.2_0.css" rel="stylesheet" media="screen" type="text/css" />
+<style type="text/css">
+.cpthumbnails {
+position: relative;
+}
+.cpthumbnail {
+float: left;
+margin-right: 5px;
+border: 4px solid #f6f6f6;
+width: 150px;
+}
+.cpthumbnails input {
+display: none;
+}
+.cpthumbnails img {
+cursor: pointer;
+display: block;
+}
+.cpthumbnailchoice {
+float: left;
+border: 4px solid #0c0;
+margin-right: 5px;
+width: 150px;
+}
+</style>
+<script src="/clilib/ext-lib.js"></script>
+<script src="/jscripts/switch_main_tree.js"></script>
+<script src="/jscripts/profile.js"></script>
+<script src="/jscripts/authcfg.js"></script>
+<script type="text/javascript" language="JavaScript1.1">
+function choose_design(ch) {
+col = document.getElementsByName("defaultchoice");
+for (i=0; i<col.length; i++) {
+col[i].parentNode.className = (col[i].id == ch) ? "cpthumbnailchoice" : "cpthumbnail";
+col[i].checked = (col[i].id == ch) ? true : false;
+}
+}
+function showoptions(ch) {
+if (ch.match("default")) {
+ch="default";
+}
+div_arr = new Array('no', 'default', 'custom');
+for (i=0; i<div_arr.length; i++) {
+idname = div_arr[i] + 'options';
+elt = document.getElementById(idname);
+elt.style.display = (ch == div_arr[i]) ? 'block' : 'none';
+}
+switch(ch) {
+case 'default':
+setEnabledStatus('custombgcolor', true);
+setEnabledStatus('custombg', true);
+setEnabledStatus('logo', false);
+break;
+case 'custom':
+setEnabledStatus('custombgcolor', false);
+setEnabledStatus('custombg', false);
+setEnabledStatus('logo', true);
+break;
+default :
+break;
+}
+}
+function setEnabledStatus(id, value) {
+elt = document.getElementById(id);
+elt.disabled = value;
+}
+function profileSelect(elt, fname) {
+vm = document.getElementsByName(fname)[0];
+vm.value=elt.options[elt.selectedIndex].value;
+location.replace(location.pathname+"?profile="+vm.value);
+}
+function showProfileOptions(id, fname) {
+cplist = profileHelper.showAll("cp_auth");
+vm = document.getElementsByName(fname)[0];
+if (cplist.length> 0) {
+psel = document.getElementsByName(id)[0];
+psel.options.length=0;
+for (var i=0; i<cplist.length; i++) {
+psel.options[psel.options.length]=new Option(cplist[i], cplist[i]);
+if (cplist[i] == vm.value) {
+psel.selectedIndex = i;
+}
+}
+}
+}
+function showProfileSelect(id, fname, forReset) {
+cplist = profileHelper.showAll("cp_auth");
+vm = document.getElementsByName(fname)[0];
+var buf = "<sel"+"ect name='profile_selection' ";
+buf += " onChange='profileSelect(this,\""+fname+"\")'>";
+for (var i=0; i<cplist.length; i++) {
+buf += "<opt"+"ion value='"+cplist[i]+"'";
+if (cplist[i] == vm.value) {
+buf += " SELECTED";
+}
+buf += ">"+cplist[i]+"</opt"+"ion>";
+}
+buf += " </sel" + "ect>";
+var ar = document.getElementById(id);
+ar.innerHTML = buf;
+vm1 = document.getElementsByName("defaultchoice");
+for (var i=0; i<vm1.length; i++) {
+if (vm1[i].checked) {
+if (!forReset) {
+savedchoice = i;
+choose_design(vm1[i].id);
+showoptions(vm1[i].id);
+} else {
+choose_design(vm1[savedchoice].id);
+showoptions(vm1[savedchoice].id);
+}
+break;
+}
+}
+area = document.getElementById("buttonsarea");
+if (area) {
+var buf = "<inp"+"ut type='submit' value='Submit' class='button' /> <in"+"put type='reset' value='Reset' class='button' />";
+var l=location;
+buf += "<a href='"+l.protocol+"//";
+buf += l.hostname;
+buf += "/cgi-bin/login?profile="+vm.value+"' target='captiveportal'>View CaptivePortal</a>";
+area.innerHTML = buf;
+}
+}
+</script>
+</head>
+<body onload='showProfileSelect("profilearea", "cp_profile")'>
+<div id="pageheader">
+</div>
+<div id="globalnavcontainer">
+</div>
+<div id="headerbuttons">
+<a id="btn_commitchanges" href="javascript:void(ArciHelper.commitChanges())"></a>
+</div>
+<div id="globallinks">
+</div>
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0">
+<tbody>
+<tr class="main">
+<td class="main-tree">
+<div id="sidenavcontainer"></div>
+<div id="emailSupport"><script>document.write(ArciHelper.genCopyrightFooter());</script></div>
+</td>
+<td class="main-content">
+<div id="displayArea">
+<h2 class='sectiontitle' align='left'><em>Management > Captive Portal > </em> Customize Login Page</h2>
+<ul id="tablist">
+<li id="header-up">
+<a class="active" href="/screens/auth/captiveportal_customize.html">Customize</a>
+</li>
+<li id="header-up">
+<a href="/screens/auth/captiveportal_import.html">Upload</a>
+</li>
+</ul>
+<div id="tabcontentscontainer">
+<form action="captiveportal_customize.html" method="post" enctype="multipart/form-data" onreset="showProfileSelect('profilearea', 'cp_profile', true);">
+<input type=hidden name="cp_profile" value="<% cp-profile-value %>" >
+<table class="datatable" style="margin-bottom: 10px; border-collapse: collapse;">
+<colgroup>
+<col width="25%">
+<col width="75%">
+</colgroup>
+<tr>
+<td>Profile:</td>
+<td id=profilearea>
+</td>
+</tr>
+<tr>
+<th colspan="2">Customize the look of your Captive Portal</th>
+</tr>
+<tr class="darkrow">
+<td>Page Design:<br />
+(Click your choice.)</td>
+<td>
+<div class="cpthumbnails">
+<div class="cpthumbnail">
+<input type="radio" name="defaultchoice" id="default1" value="THEME_DEFAULT1" <% cp-theme1-value %> />
+<label for="default1"><img src="/images/cpthumb_default1.jpg" alt="Default #1" title="Default #1" onclick="choose_design('default1');showoptions('default');" /></label>
+</div>
+<div class="cpthumbnail">
+<input type="radio" name="defaultchoice" id="default2" value="THEME_DEFAULT2" <% cp-theme2-value %>/>
+<label for="default2"><img src="/images/cpthumb_default2.jpg" alt="Default #2" title="Default #2" onclick="choose_design('default2');showoptions('default');" /></label>
+</div>
+<div class="cpthumbnail" id="customthumb">
+<input type="radio" name="defaultchoice" id="custom" value="THEME_CUSTOM" <% cp-custom-value %> />
+<label for="custom"><img src="/images/cpthumb_custom.gif" alt="Custom" title="Custom" onclick="choose_design('custom');showoptions('custom');" /></label>
+</div>
+</div></td>
+</tr>
+<tr class="lightrow">
+<td>Page text (in HTML format):<br />
+(Size limited to 16K)</td>
+<td><textarea name="logintext" cols="50" rows="5" style="width: 95%; margin: 5px;"><% login-text %></textarea></td>
+</tr>
+</table>
+<table class="datatable" style="margin-bottom: 10px; border-collapse: collapse;">
+<tr>
+<th>Additional options </th>
+</tr>
+<tr>
+<td style="padding: 0">
+<div id="nooptions" style="display: block; padding: 3px;">More options will be made available here when you have chosen a page design from the choices above.</div>
+<div name="defaultoptions" id="defaultoptions" style="display: none;"><table style="width: 100%; border-collapse: collapse;">
+<colgroup>
+<col width="25%" />
+<col width="75%" />
+</colgroup>
+<tr>
+<td>Upload your own logo:<br />
+(Logo dimensions must be 176px wide by 46px high or smaller.)</td>
+<td style="border-right: 0;"><input type="file" name="logo" id="logo" size="50" /></td>
+</tr>
+</table></div>
+<div name="customoptions" id="customoptions" style="display: none;"><table style="width: 100%; border-collapse: collapse;">
+<colgroup>
+<col width="25%" />
+<col width="75%" />
+</colgroup>
+<tr class="lightrow">
+<td>Upload your own custom background:<br />
+(File must be a JPEG image.)</td>
+<td style="border-right: 0;"><input type="file" name="custombg" id="custombg" size="50" />
+<br />
+Valid only if selecting the "custom" page design above.</td>
+</tr>
+<tr class="darkrow">
+<td>Custom page background color:<br />
+(Input format: #xxxxxx hex-color.)</td>
+<td style="border-right: 0;"><input type="text" name="custombgcolor" id="custombgcolor" size="7" maxlength="7" onblur="if (this.value.substr(0, 1) != '#') { this.value = '#' + this.value; }" />
+<br />
+Valid only if selecting the "custom" page design above.</td>
+</tr>
+</table></div>
+</td>
+</tr>
+</table>
+<table class="datatable" style="margin-bottom: 10px; border-collapse: collapse;">
+<colgroup>
+<col width="25%">
+<col width="75%">
+</colgroup>
+<tr>
+<th colspan="2">Edit your Acceptable Use Policy</th>
+</tr>
+<tr class="darkrow">
+<td>Policy Text (in HTML format):<br />
+(Size limited to 32K)</td>
+<td><textarea name="policytext" cols="50" rows="7" style="width: 95%; margin: 5px;"><% policy-text %></textarea></td>
+</tr>
+</table>
+<div id="buttonsarea" style="text-align: center;">
+</div>
+</form>
+<div id="errstatus">
+<table>
+<tbody>
+<tr>
+<td>
+<% custom-status %>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<script>
+JsxwUserAgent.checkBrowser();
+ArciHelper.setTitle("Configuration");
+ArciHelper.setGlobalNavListII("Configuration");
+SwitchMainTree.setNavTree('Captive Portal');
+ArciNavList.setActive('Captive Portal');
+</script>
+<COMMENT>
+<div id='debugSection'></div>
+</COMMENT>
+</body>
+<script>
+var msg = "<% flash-warning %>";
+if (msg && msg.length > 0) {
+alert(msg);
+}
+</script>
+</html>

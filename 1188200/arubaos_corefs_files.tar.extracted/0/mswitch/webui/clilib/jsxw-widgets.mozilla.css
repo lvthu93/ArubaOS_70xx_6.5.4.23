@@ -1,0 +1,18 @@
+SPAN.button-up, SPAN.button-down, SPAN.button-hover {
+cursor: pointer;
+}
+SPAN.tbutton-up, SPAN.tbutton-down, SPAN.tbutton-hover {
+cursor: pointer;
+}
+TD.tab-passive-head, TD.tab-passive-tail, TD.tab-passive, TD.tab-active {
+cursor: pointer;
+}
+SPAN.tvText, TD.tvText, IMG.tvImg {
+cursor: pointer;
+}
+DIV.tvNodeSel, TABLE.tvNodeSel, DIV.tvNodeSelHover, TABLE.tvNodeSelHover {
+font-weight: normal;
+}
+DIV.tvLeafSel, TABLE.tvLeafSel, DIV.tvLeafSelHover, TABLE.tvLeafSelHover {
+font-weight: normal;
+}

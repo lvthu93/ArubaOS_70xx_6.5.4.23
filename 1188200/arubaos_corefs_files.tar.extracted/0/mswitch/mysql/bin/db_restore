@@ -1,0 +1,12 @@
+#!/bin/sh
+cd $1
+
+DB_BACK=/flash/db-back
+
+for i in /flash/db-back.*; do
+	test ! -f && continue
+	z=`echo $i | sed 's;/flash/db-back\.;;`
+	mysql --database=$z -uroot < $i
+done
+#XXX
+exit 0

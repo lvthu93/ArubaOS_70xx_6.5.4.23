@@ -1,0 +1,1817 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- vim:set ts=4 sw=4 et: -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="unqualified" attributeFormDefault="unqualified">
+	<xs:simpleType name="globalFilterOperator">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="and"/>
+			<xs:enumeration value="or"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="sortOrder">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="asc"/>
+			<xs:enumeration value="desc"/>
+		</xs:restriction>
+	</xs:simpleType>
+    <xs:simpleType name="keywords">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="this"/>
+        </xs:restriction>
+    </xs:simpleType>
+	<!-- possible operators to filter fields        -->
+	<xs:simpleType name="comparativeOperator">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="equals"/>
+			<xs:enumeration value="not_equals"/>
+			<xs:enumeration value="contains"/>
+			<xs:enumeration value="matches"/>
+			<xs:enumeration value="greater_than"/>
+			<xs:enumeration value="greater_than_or_equal"/>
+			<xs:enumeration value="less_than"/>
+			<xs:enumeration value="less_than_or_equal"/>
+			<xs:enumeration value="range"/>
+			<xs:enumeration value="last_x_secs"/>
+			<xs:enumeration value="in_list"/>
+			<!-- range:- begin,end and the begin/end values are inclusive -->
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="operators">
+		<xs:list itemType="comparativeOperator"/>
+	</xs:simpleType>
+	<xs:simpleType name="dataType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="mac_address"/>
+			<xs:enumeration value="case_insensitive_string"/>
+			<xs:enumeration value="case_sensitive_string"/>
+			<xs:enumeration value="ip_address"/>
+			<xs:enumeration value="unsigned_int_8"/>
+			<xs:enumeration value="unsigned_int_16"/>
+			<xs:enumeration value="unsigned_int_32"/>
+			<xs:enumeration value="unsigned_int_64"/>
+			<xs:enumeration value="signed_int_8"/>
+			<xs:enumeration value="signed_int_16"/>
+			<xs:enumeration value="signed_int_32"/>
+			<xs:enumeration value="signed_int_64"/>
+			<xs:enumeration value="enum"/>
+			<xs:enumeration value="time"/>
+			<xs:enumeration value="timestamp"/>
+			<xs:enumeration value="fixed_size_array"/>
+			<xs:enumeration value="field_array"/>
+			<xs:enumeration value="two_dimensional_array"/>
+			<xs:enumeration value="variable_size_array"/>
+			<xs:enumeration value="bitmask"/>
+		</xs:restriction>
+		<!-- time:- is an unsigned integer representing number of milliseconds.
+				this is used to display fields like ap_time:=2 hr, 43 m, 21 s -->
+		<!-- timestamp:- represents unix timestamp, used for fields like wms_event_timestamp -->
+		<!-- fixed_size_array:- bounded array of values - size of the array is known upfront, decided 
+				at compile time from the number of array indices -->
+		<!-- two_dimensional_array:- number of columns for each row is known upfront, decided 
+				at compile time from the number of array indices. The number of rows vary on the data set and is
+				known at run-time -->
+		<!-- variable_size_array:- unbounded array of values - size of the array is determined at run-time, 
+				everytime backend need to communicate to the UI, the array details  -->
+	</xs:simpleType>
+	<xs:complexType name="dataTypeCapabilites">
+		<xs:sequence>
+			<xs:element name="type" type="dataType"/>
+			<xs:element name="is_sortable" type="xs:boolean"/>
+			<xs:element name="default_sort_order" type="sortOrder" minOccurs="0"/>
+			<xs:element name="is_filterable" type="xs:boolean"/>
+			<xs:element name="permitted_operators" type="operators" minOccurs="0"/>
+			<xs:element name="is_a_stat_trendable" type="xs:boolean"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="dataTypeCapabilityList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="data_type_cap_entry" type="dataTypeCapabilites"/>
+		</xs:sequence>
+	</xs:complexType>
+    <xs:simpleType name="ssmObject">
+        <xs:union memberTypes="ssmPrimaryObject ssmAncillaryObject"/>
+    </xs:simpleType>
+    <xs:complexType name="ssmObjectEntry">
+        <xs:sequence>
+            <xs:element name="name" type="ssmObject"/>
+            <xs:element name="oid_name" type="xs:string"/>
+            <xs:element name="include_file_base_name" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="ssmObjectList">
+        <xs:sequence maxOccurs="unbounded">
+            <xs:element name="ssm_object_entry" type="ssmObjectEntry"/>
+        </xs:sequence>
+    </xs:complexType>
+	<xs:complexType name="categoryEntry">
+		<xs:sequence>
+			<xs:element name="name" type="fieldCategory"/>
+			<xs:element name="display_name" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="categoryList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="category_entry" type="categoryEntry"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="mergedColGroupEntry">
+		<xs:sequence>
+			<xs:element name="name" type="mergedColumnGroup"/>
+			<xs:element name="display_name" type="xs:string"/>
+            <xs:element name="column_group" type="colGroupList"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="colGroupList">
+		<xs:list itemType="columnGroup"/>
+	</xs:simpleType>
+	<xs:complexType name="colGroupEntry">
+		<xs:sequence>
+			<xs:element name="name" type="columnGroup"/>
+			<xs:element name="display_name" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="mergedColumnGroupList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="merged_column_group_entry" type="mergedColGroupEntry"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="columnGroupList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="column_group_entry" type="colGroupEntry"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="operatorEntry">
+		<xs:sequence>
+			<xs:element name="name" type="comparativeOperator"/>
+			<xs:element name="display_name" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="operatorList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="operator_entry" type="operatorEntry"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="module">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="stm"/>
+			<xs:enumeration value="wms"/>
+			<xs:enumeration value="auth"/>
+            <xs:enumeration value="mon_ssm"/>
+            <xs:enumeration value="ssm_deamon"/>
+            <xs:enumeration value="amp"/>
+            <xs:enumeration value="mdns"/>
+            <xs:enumeration value="fw_visibility"/>
+            <xs:enumeration value="location_server"/>
+            <xs:enumeration value="ucm"/>
+            <xs:enumeration value="mon_ofa"/>
+            <xs:enumeration value="ofa"/>
+            <xs:enumeration value="hwmon"/>
+            <xs:enumeration value="fpapps"/>
+            <xs:enumeration value="trapd"/>
+            <xs:enumeration value="licensemgr"/>
+            <xs:enumeration value="hcm"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="fieldCategory">
+		<xs:restriction base="xs:string">
+            <xs:enumeration value="list_cols"/>
+            <xs:enumeration value="list_tab_cols"/>
+            <xs:enumeration value="default_cols"/>
+			<xs:enumeration value="info"/>
+			<xs:enumeration value="hardware"/>
+			<xs:enumeration value="network"/>
+			<xs:enumeration value="config"/>
+			<xs:enumeration value="rf_stats"/>
+			<xs:enumeration value="mac_stats"/>
+			<xs:enumeration value="misc"/>
+			<xs:enumeration value="classification_details"/>
+			<xs:enumeration value="detector_ap"/>
+			<xs:enumeration value="wve_ids"/>
+            <xs:enumeration value="air_quality"/>
+            <xs:enumeration value="to_from_client_stats"/>
+            <xs:enumeration value="tx_rx_stats"/>
+            <xs:enumeration value="poe_details"/>
+            <xs:enumeration value="details"/>
+            <xs:enumeration value="quality"/>
+            <xs:enumeration value="prioritization"/>
+            <xs:enumeration value="threats"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="columnGroup">
+		<xs:restriction base="xs:string">
+            <xs:enumeration value="to_client"/>
+			<xs:enumeration value="from_client"/>
+			<xs:enumeration value="promiscous"/>
+			<xs:enumeration value="client_match"/>
+			<xs:enumeration value="main_board_temp"/>
+			<xs:enumeration value="interface_board_temp"/>
+			<xs:enumeration value="amp_board_temp"/>
+            <xs:enumeration value="wlan_stats"/>
+			<xs:enumeration value="endpoint_stats"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="mergedColumnGroup">
+		<xs:restriction base="xs:string">
+            <xs:enumeration value="to_from_client"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="unit">
+		<xs:restriction base="xs:string">
+        <xs:enumeration value="bps"/>
+        <xs:enumeration value="dBm"/>
+        <xs:enumeration value="dB"/>
+        <xs:enumeration value="W"/>
+        <xs:enumeration value="mW"/>
+        <xs:enumeration value="C"/>
+        <xs:enumeration value="RPM"/>
+        <xs:enumeration value="kbps"/>
+        <xs:enumeration value="Mbps"/>
+        <xs:enumeration value="msec"/>
+        <xs:enumeration value="sec"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="displayFormatting">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="kmg"/>
+			<xs:enumeration value="kmg_rate"/>
+			<xs:enumeration value="watt"/>
+			<xs:enumeration value="custom_processing"/>
+			<xs:enumeration value="custom_formatting"/>
+			<xs:enumeration value="percent_bar_kmg"/>
+            <xs:enumeration value="decimal2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--
+    <xs:complexType name="enumDetailsEntry">
+		<xs:sequence>
+			<xs:element name="value" type="xs:integer"/>
+			<xs:element name="identifier" type="xs:string" minOccurs="0"/>
+            <xs:choice>
+                <xs:sequence>
+                    <xs:element name="display_string" type="xs:string"/>
+                    <xs:element name="color_code" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+                <xs:element name="image" type="xs:string"/>
+            </xs:choice>
+		</xs:sequence>
+	</xs:complexType>
+    -->
+	<xs:complexType name="enumDetailsEntry">
+		<xs:sequence>
+			<xs:element name="value" type="xs:integer"/>
+			<xs:element name="identifier" type="xs:string" minOccurs="0"/>
+            <xs:element name="display_string" type="xs:string" minOccurs="0"/>
+            <xs:element name="fd_display_string" type="xs:string" minOccurs="0"/>
+            <xs:element name="breakdown_display_string" type="xs:string" minOccurs="0"/>
+            <xs:element name="color_code" type="xs:string" minOccurs="0"/>
+            <xs:element name="image" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="enumInfo">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="enum_details_entry" type="enumDetailsEntry"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="bitmaskEntry">
+		<xs:sequence>
+			<xs:element name="bit_position" type="xs:integer"/>
+			<xs:element name="identifier" type="xs:string"/>
+			<xs:element name="display_string" type="xs:string"/>
+			<xs:element name="field_name" type="field" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="bitmaskInfo">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="bitmask_details_entry" type="bitmaskEntry"/>
+		</xs:sequence>
+	</xs:complexType>
+    <xs:complexType name="equalWidthBuckets">
+		<xs:sequence>
+			<xs:element name="start_range" type="xs:integer"/>
+			<xs:element name="increments" type="xs:integer"/>
+			<xs:element name="num_buckets" type="xs:integer"/>
+		</xs:sequence>
+	</xs:complexType>
+    <xs:simpleType name="integerList">
+        <xs:list itemType="xs:integer"/>
+    </xs:simpleType>
+    <xs:complexType name="variableWidthBuckets">
+        <xs:sequence>
+            <xs:element name="buckets" type="integerList"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:simpleType name="bucketsType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="equal_width_buckets"/>
+            <xs:enumeration value="variable_width_buckets"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:complexType name="bucketDetails">
+        <xs:sequence>
+            <xs:element name="bucket_type" type="bucketsType"/>
+            <xs:element name="variable_width_buckets" type="variableWidthBuckets" minOccurs="0"/>
+            <xs:element name="equal_width_buckets" type="equalWidthBuckets" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+	<xs:complexType name="rangeEntry">
+		<xs:sequence>
+			<xs:element name="start_range" type="xs:integer"/>
+			<xs:element name="end_range" type="xs:integer"/>
+			<xs:element name="color_code" type="xs:string" minOccurs="0"/>
+			<xs:element name="display_string" type="xs:string" minOccurs="0"/>
+			<xs:element name="image" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="rangeList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="range_entry" type="rangeEntry"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="histInfo">
+		<xs:sequence>
+			<xs:element name="query_params" type="bucketDetails"/>
+			<xs:element name="range_list" type="rangeList" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="columnMapList">
+		<xs:list itemType="columnMap"/>
+	</xs:simpleType>
+    <xs:simpleType name="columnMap">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="bytes"/>
+            <xs:enumeration value="data_throughput"/>
+            <xs:enumeration value="data_throughput_2_4_ghz"/>
+			<xs:enumeration value="data_throughput_5_ghz"/>
+        </xs:restriction>
+    </xs:simpleType>
+	<xs:complexType name="arrayIndex">
+		<xs:sequence>
+			<xs:element name="identifier" type="xs:string" minOccurs="0"/>
+			<xs:element name="display_string" type="xs:string"/>
+			<xs:element name="fd_display_string" type="xs:string" minOccurs="0"/>
+			<xs:element name="color_code" type="xs:string"/>
+			<xs:element name="field_name" type="field" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="arrayIndices">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="array_index" type="arrayIndex"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="fieldDisplayProperties">
+		<xs:sequence>
+			<xs:element name="display_string" type="xs:string"/>
+			<xs:element name="display_only_percent_value" type="xs:boolean" minOccurs="0"/>
+			<xs:element name="default_filter_operator" type="comparativeOperator" minOccurs="0"/>
+			<xs:element name="min_length_in_chars" type="xs:integer" minOccurs="0"/>
+			<xs:element name="category" type="fieldCategory" minOccurs="0"/>
+			<xs:element name="column_group" type="columnGroup" minOccurs="0"/>
+			<xs:element name="formatting" type="displayFormatting" minOccurs="0"/>
+			<xs:element name="unit" type="unit" minOccurs="0"/>
+			<xs:element name="sorting" type="field" minOccurs="0"/>
+			<xs:element name="histogram_details" type="histInfo" minOccurs="0"/>
+			<xs:element name="column_mapping_key" type="columnMapList" minOccurs="0"/>
+			<xs:element name="text_color_code" type="xs:string" minOccurs="0"/>
+            <xs:element name="override_display_string" type="overrideDisplayString" minOccurs="0"/>
+			<xs:element name="color_code" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="overrideDisplayString">
+		<xs:sequence>
+			<xs:element name="display_props" type="overrideDisplayProps" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="overrideDisplayProps">
+		<xs:sequence>
+			<xs:element name="device_type" type="xs:string"/>
+			<xs:element name="display_string" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="field">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="logging_interval"/>
+            <xs:enumeration value="logging_interval_in_millis"/>
+            <xs:enumeration value="sys_up_time"/>
+			<xs:enumeration value="ap_eth_mac_address"/>
+			<xs:enumeration value="ap_deployment_mode"/>
+            <xs:enumeration value="radio_generic_mode"/>
+            <xs:enumeration value="radio_mode"/>
+			<xs:enumeration value="ap_model"/>
+			<xs:enumeration value="ap_serial_number"/>
+			<xs:enumeration value="ap_name"/>
+			<xs:enumeration value="ap_group"/>
+			<xs:enumeration value="ap_boot_time"/>
+			<xs:enumeration value="ap_uptime"/>
+			<xs:enumeration value="ap_status"/>
+			<xs:enumeration value="ap_provisioned"/>
+			<xs:enumeration value="ap_un_provisioned"/>
+			<xs:enumeration value="ap_ip_address"/>
+			<xs:enumeration value="ap_standby_ip"/>
+			<xs:enumeration value="ap_standby"/>
+			<xs:enumeration value="ap_a_ant_gain"/>
+			<xs:enumeration value="ap_g_ant_gain"/>
+			<xs:enumeration value="master_ip"/>
+			<xs:enumeration value="lms_ip"/>
+			<xs:enumeration value="radio_number"/>
+			<xs:enumeration value="radio_phy_type"/>
+			<xs:enumeration value="radio_ht_phy_type"/>
+			<xs:enumeration value="radio_band"/>
+			<xs:enumeration value="radio_bssid"/>
+			<xs:enumeration value="bssid"/>
+			<xs:enumeration value="ssid"/>
+			<xs:enumeration value="sta_mac_address"/>
+                        <xs:enumeration value="anonymous_mac_address"/>
+                        <xs:enumeration value="sta_location_x_by_1000"/>
+                        <xs:enumeration value="sta_location_y_by_1000"/>
+                        <xs:enumeration value="campus_id"/>
+                        <xs:enumeration value="campus_name"/>
+                        <xs:enumeration value="building_id"/>
+                        <xs:enumeration value="building_name"/>
+                        <xs:enumeration value="floor_id"/>
+                        <xs:enumeration value="floor_name"/>
+                        <xs:enumeration value="floor_latitude_by_1000"/>
+                        <xs:enumeration value="floor_longitude_by_1000"/>
+                        <xs:enumeration value="floor_img_path"/>
+                        <xs:enumeration value="floor_img_width"/>
+                        <xs:enumeration value="floor_img_height"/>
+			<xs:enumeration value="user_uuid"/>
+			<xs:enumeration value="client_ip_address"/>
+			<xs:enumeration value="client_phy_type"/>
+			<xs:enumeration value="client_ht_phy_type"/>
+			<xs:enumeration value="openflow_state"/>
+			<xs:enumeration value="client_user_name"/>
+			<xs:enumeration value="client_user_name_ref"/>
+			<xs:enumeration value="client_user_name_addr"/>
+			<xs:enumeration value="client_dev_type"/>
+            <xs:enumeration value="client_role_name"/>
+            <xs:enumeration value="blocked_client_role_name"/>
+			<xs:enumeration value="client_host_name"/>
+			<xs:enumeration value="vlan_id"/>
+			<xs:enumeration value="vlan_flags"/>
+			<xs:enumeration value="channel"/>
+			<xs:enumeration value="channel_str"/>
+			<xs:enumeration value="max_eirp"/>
+			<xs:enumeration value="ap_quality"/>
+			<xs:enumeration value="eirp"/>
+			<xs:enumeration value="eirp_10x"/>
+			<xs:enumeration value="noise_floor"/>
+			<xs:enumeration value="arm_ch_qual"/>
+            <xs:enumeration value="client_health"/>
+            <xs:enumeration value="total_moves"/>
+            <xs:enumeration value="successful_moves"/>
+            <xs:enumeration value="steer_capability"/>
+			<xs:enumeration value="rx_phy_events"/>
+			<xs:enumeration value="channel_busy"/>
+			<xs:enumeration value="channel_free"/>
+			<xs:enumeration value="channel_interference"/>
+			<xs:enumeration value="tx_time"/>
+			<xs:enumeration value="rx_me_time"/>
+			<xs:enumeration value="rx_other_time"/>
+			<xs:enumeration value="rx_time"/>
+			<xs:enumeration value="current_channel_utilization"/>
+			<xs:enumeration value="spectrum_channel_utilization"/>
+			<xs:enumeration value="tx_frames_received_for_transmit"/>
+			<xs:enumeration value="tx_frames_dropped"/>
+			<xs:enumeration value="tx_frames_transmitted"/>
+			<xs:enumeration value="tx_bytes_received"/>
+			<xs:enumeration value="tx_bytes_dropped"/>
+			<xs:enumeration value="tx_bytes_transmitted"/>
+			<xs:enumeration value="tx_data_throughput"/>
+			<xs:enumeration value="tx_data_throughput_2_4_ghz"/>
+			<xs:enumeration value="tx_data_throughput_5_ghz"/>
+			<xs:enumeration value="tx_time_received"/>
+			<xs:enumeration value="tx_time_dropped"/>
+			<xs:enumeration value="tx_time_transmitted"/>
+			<xs:enumeration value="tx_data_received_for_transmit"/>
+            <xs:enumeration value="tx_data_received_for_transmit_2_4_ghz"/>
+            <xs:enumeration value="tx_data_received_for_transmit_5_ghz"/>
+			<xs:enumeration value="tx_data_dropped"/>
+            <xs:enumeration value="tx_data_dropped_2_4_ghz"/>
+            <xs:enumeration value="tx_data_dropped_5_ghz"/>
+			<xs:enumeration value="tx_data_dropped_qualitative"/>
+			<xs:enumeration value="tx_data_transmitted"/>
+			<xs:enumeration value="tx_data_transmitted_2_4_ghz"/>
+			<xs:enumeration value="tx_data_transmitted_5_ghz"/>
+			<xs:enumeration value="tx_data_retried"/>
+			<xs:enumeration value="tx_data_retried_qualitative"/>
+			<xs:enumeration value="tx_data_transmitted_retried"/>
+			<xs:enumeration value="tx_time_data_received"/>
+            <xs:enumeration value="tx_time_data_received_2_4_ghz"/>
+            <xs:enumeration value="tx_time_data_received_5_ghz"/>
+			<xs:enumeration value="tx_time_data_dropped"/>
+			<xs:enumeration value="tx_time_data_transmitted"/>
+			<xs:enumeration value="tx_data_bytes_received_for_transmit"/>
+			<xs:enumeration value="tx_data_bytes_dropped"/>
+			<xs:enumeration value="tx_data_bytes_transmitted"/>
+            <xs:enumeration value="tx_data_bytes_transmitted_2_4_ghz"/>
+            <xs:enumeration value="tx_data_bytes_transmitted_5_ghz"/>
+            <xs:enumeration value="tx_bcast_data"/>
+            <xs:enumeration value="tx_ucast_data"/>
+            <xs:enumeration value="tx_mcast_data"/>
+            <xs:enumeration value="tx_bcast_data_2_4_ghz"/>
+            <xs:enumeration value="tx_ucast_data_2_4_ghz"/>
+            <xs:enumeration value="tx_mcast_data_2_4_ghz"/>
+            <xs:enumeration value="tx_bcast_data_5_ghz"/>
+            <xs:enumeration value="tx_ucast_data_5_ghz"/>
+            <xs:enumeration value="tx_mcast_data_5_ghz"/>
+            <xs:enumeration value="tx_avg_data_rate"/>
+            <xs:enumeration value="tx_avg_data_rate_2_4_ghz"/>
+            <xs:enumeration value="tx_avg_data_rate_5_ghz"/>
+			<xs:enumeration value="tx_mgmt"/>
+			<xs:enumeration value="rx_promisc_total"/>
+			<xs:enumeration value="rx_promisc_good"/>
+			<xs:enumeration value="rx_promisc_bad"/>
+			<xs:enumeration value="rx_promisc_bytes"/>
+			<xs:enumeration value="rx_promisc_data"/>
+			<xs:enumeration value="rx_promisc_data_bytes"/>
+			<xs:enumeration value="rx_frames_others"/>
+			<xs:enumeration value="rx_bytes_others"/>
+			<xs:enumeration value="rx_data_others"/>
+			<xs:enumeration value="rx_data_bytes_others"/>
+			<xs:enumeration value="rx_frames"/>
+			<xs:enumeration value="rx_bytes"/>
+			<xs:enumeration value="rx_data_throughput"/>
+			<xs:enumeration value="rx_data_throughput_2_4_ghz"/>
+			<xs:enumeration value="rx_data_throughput_5_ghz"/>
+			<xs:enumeration value="rx_data"/>
+            <xs:enumeration value="rx_data_2_4_ghz"/>
+            <xs:enumeration value="rx_data_5_ghz"/>
+			<xs:enumeration value="rx_data_retried"/>
+			<xs:enumeration value="rx_data_retried_qualitative"/>
+			<xs:enumeration value="rx_data_retried_2_4_ghz"/>
+			<xs:enumeration value="rx_data_retried_5_ghz"/>
+            <xs:enumeration value="rx_time_data"/>
+            <xs:enumeration value="rx_time_data_2_4_ghz"/>
+            <xs:enumeration value="rx_time_data_5_ghz"/>
+			<xs:enumeration value="rx_data_bytes"/>
+            <xs:enumeration value="rx_data_bytes_2_4_ghz"/>
+            <xs:enumeration value="rx_data_bytes_5_ghz"/>
+			<xs:enumeration value="rx_bcast_data"/>
+			<xs:enumeration value="rx_ucast_data"/>
+			<xs:enumeration value="rx_mcast_data"/>
+            <xs:enumeration value="rx_bcast_data_2_4_ghz"/>
+            <xs:enumeration value="rx_ucast_data_2_4_ghz"/>
+            <xs:enumeration value="rx_mcast_data_2_4_ghz"/>
+            <xs:enumeration value="rx_bcast_data_5_ghz"/>
+            <xs:enumeration value="rx_ucast_data_5_ghz"/>
+            <xs:enumeration value="rx_mcast_data_5_ghz"/>
+            <xs:enumeration value="rx_avg_data_rate"/>
+            <xs:enumeration value="rx_avg_data_rate_2_4_ghz"/>
+            <xs:enumeration value="rx_avg_data_rate_5_ghz"/>
+			<xs:enumeration value="total_data_throughput"/>
+			<xs:enumeration value="total_data_throughput_2_4_ghz"/>
+			<xs:enumeration value="total_data_throughput_5_ghz"/>
+			<xs:enumeration value="total_bcast_data"/>
+			<xs:enumeration value="total_mcast_data"/>
+			<xs:enumeration value="total_ucast_data"/>
+            <xs:enumeration value="total_bcast_data_2_4_ghz"/>
+            <xs:enumeration value="total_ucast_data_2_4_ghz"/>
+            <xs:enumeration value="total_mcast_data_2_4_ghz"/>
+            <xs:enumeration value="total_bcast_data_5_ghz"/>
+            <xs:enumeration value="total_ucast_data_5_ghz"/>
+            <xs:enumeration value="total_mcast_data_5_ghz"/>
+			<xs:enumeration value="total_data_frames"/>
+			<xs:enumeration value="total_data_bytes"/>
+			<xs:enumeration value="total_data_type_dist"/>
+			<xs:enumeration value="total_data_type_dist_2_4_ghz"/>
+			<xs:enumeration value="total_data_type_dist_5_ghz"/>
+			<xs:enumeration value="tx_data_type_dist"/>
+			<xs:enumeration value="tx_data_type_dist_2_4_ghz"/>
+			<xs:enumeration value="tx_data_type_dist_5_ghz"/>
+			<xs:enumeration value="rx_data_type_dist"/>
+			<xs:enumeration value="rx_data_type_dist_2_4_ghz"/>
+			<xs:enumeration value="rx_data_type_dist_5_ghz"/>
+            <xs:enumeration value="avg_data_rate"/>
+            <xs:enumeration value="avg_data_rate_2_4_ghz"/>
+            <xs:enumeration value="avg_data_rate_5_ghz"/>
+            <xs:enumeration value="avg_data_rate_qualitative"/>
+			<xs:enumeration value="snr"/>
+            <xs:enumeration value="snr_qualitative"/>
+			<xs:enumeration value="association_flags"/>
+			<xs:enumeration value="speed"/>
+			<xs:enumeration value="max_negotiated_rate"/>
+			<xs:enumeration value="speed_qualitative"/>
+			<xs:enumeration value="ap_count"/>
+			<xs:enumeration value="ap_count_down"/>
+			<xs:enumeration value="ap_count_up"/>
+			<xs:enumeration value="ap_count_low_usage"/>
+			<xs:enumeration value="radio_count"/>
+			<xs:enumeration value="radio_count_2_4_ghz"/>
+			<xs:enumeration value="radio_count_5_ghz"/>
+			<xs:enumeration value="sta_count"/>
+			<xs:enumeration value="sta_count_qualitative"/>
+			<xs:enumeration value="sta_count_2_4_ghz"/>
+			<xs:enumeration value="sta_count_5_ghz"/>
+			<xs:enumeration value="vap_count"/>
+			<xs:enumeration value="ssid_count"/>
+			<xs:enumeration value="tx_data_frame_rate_dist"/>
+			<xs:enumeration value="rx_data_frame_rate_dist"/>
+			<xs:enumeration value="tx_data_frame_rate_dist_2_4_ghz"/>
+			<xs:enumeration value="rx_data_frame_rate_dist_2_4_ghz"/>
+			<xs:enumeration value="tx_data_frame_rate_dist_5_ghz"/>
+			<xs:enumeration value="rx_data_frame_rate_dist_5_ghz"/>
+			<xs:enumeration value="tx_data_bytes_rate_dist"/>
+			<xs:enumeration value="rx_data_bytes_rate_dist"/>
+			<xs:enumeration value="connection_type_classification"/>
+			<xs:enumeration value="wms_probe_type"/>
+			<xs:enumeration value="mon_ap"/>
+			<xs:enumeration value="mon_bssid"/>
+			<xs:enumeration value="mon_ssid"/>
+			<xs:enumeration value="mon_ap_type"/>
+			<xs:enumeration value="mon_radio_phy_type"/>
+			<xs:enumeration value="mon_radio_band"/>
+			<xs:enumeration value="mon_ap_classification"/>
+			<xs:enumeration value="mon_ap_status"/>
+			<xs:enumeration value="mon_is_ibss"/>
+			<xs:enumeration value="mon_ap_encr"/>
+			<xs:enumeration value="mon_ap_encr_auth"/>
+			<xs:enumeration value="mon_ap_encr_cipher"/>
+			<xs:enumeration value="mon_ap_is_dos"/>
+			<xs:enumeration value="mon_ap_current_channel"/>
+			<xs:enumeration value="mon_ht_sec_channel"/>
+			<xs:enumeration value="mon_ap_match_conf_level"/>
+			<xs:enumeration value="mon_ap_match_type"/>
+			<xs:enumeration value="mon_ap_match_method"/>
+			<xs:enumeration value="mon_ap_match_name"/>
+			<xs:enumeration value="mon_ap_match_time"/>
+			<xs:enumeration value="mon_ap_create_time"/>
+			<xs:enumeration value="mon_sta"/>
+			<xs:enumeration value="mon_sta_mac_address"/>
+			<xs:enumeration value="mon_sta_status"/>
+			<xs:enumeration value="mon_sta_classification"/>
+			<xs:enumeration value="mon_sta_phy_type"/>
+			<xs:enumeration value="mon_sta_is_ap"/>
+			<xs:enumeration value="mon_sta_create_time"/>
+			<xs:enumeration value="mon_ap_count"/>
+			<xs:enumeration value="mon_sta_count"/>
+			<xs:enumeration value="probe"/>
+			<xs:enumeration value="probe_count"/>
+			<xs:enumeration value="probe_bssid"/>
+			<xs:enumeration value="probe_ap_name"/>
+			<xs:enumeration value="probe_ip_address"/>
+			<xs:enumeration value="probe_radio_phy_type"/>
+			<xs:enumeration value="wms_event_type"/>
+			<xs:enumeration value="wms_event_db_id"/>
+			<xs:enumeration value="wms_event_name"/>
+			<xs:enumeration value="wms_event_target"/>
+			<xs:enumeration value="wms_event_target_type"/>
+			<xs:enumeration value="wms_event_feature_type"/>
+			<xs:enumeration value="wms_event_threat_level"/>
+			<xs:enumeration value="wms_event_feature_action"/>
+			<xs:enumeration value="wms_event_occurences"/>
+			<xs:enumeration value="wms_event_details"/>
+			<xs:enumeration value="wms_event_timestamp"/>
+			<xs:enumeration value="wms_event_setting"/>
+			<xs:enumeration value="wms_event_wve"/>
+			<xs:enumeration value="wms_event_count"/>
+			<xs:enumeration value="fqln"/>
+			<xs:enumeration value="fqln_campus"/>
+			<xs:enumeration value="fqln_bldg"/>
+			<xs:enumeration value="fqln_floor"/>
+            <xs:enumeration value="system_mac"/>
+            <xs:enumeration value="switch_ip"/>
+            <xs:enumeration value="switch_ip_mask"/>
+            <xs:enumeration value="switch_default_gw"/>
+            <xs:enumeration value="chasis_serial_number"/>
+            <xs:enumeration value="lif_name"/>
+            <xs:enumeration value="lif_admin_state"/>
+            <xs:enumeration value="lif_oper_state"/>
+            <xs:enumeration value="lif_link_state"/>
+            <xs:enumeration value="lif_status"/>
+            <xs:enumeration value="lif_mtu"/>
+            <xs:enumeration value="lif_eth_slot"/>
+            <xs:enumeration value="lif_eth_module"/>
+            <xs:enumeration value="lif_eth_port"/>
+            <xs:enumeration value="ssm_lif_eth_speed"/>
+            <xs:enumeration value="ssm_lif_eth_duplexity"/>
+            <xs:enumeration value="lif_eth_speed"/>
+            <xs:enumeration value="lif_eth_duplexity"/>
+            <xs:enumeration value="lif_eth_media"/>
+            <xs:enumeration value="lif_port_id"/>
+            <xs:enumeration value="lif_eth_capability"/>
+            <xs:enumeration value="lif_poe_capable"/>
+            <xs:enumeration value="lif_sub_type"/>
+            <xs:enumeration value="is_mux_port"/>
+            <xs:enumeration value="poe_status"/>
+            <xs:enumeration value="ssm_poe_port_enable"/>
+            <xs:enumeration value="poe_port_enable"/>
+            <xs:enumeration value="ssm_poe_port_ppl"/>
+            <xs:enumeration value="poe_port_ppl"/>
+            <xs:enumeration value="ssm_poe_port_priority"/>
+            <xs:enumeration value="poe_port_priority"/>
+            <xs:enumeration value="poe_port_ps_pd_status"/>
+            <xs:enumeration value="poe_port_ps_pd_status_code"/>
+            <xs:enumeration value="poe_port_ps_pd_class"/>
+            <xs:enumeration value="poe_port_ps_pd_pwr"/>
+            <xs:enumeration value="poe_lc_power_management_mode"/>
+            <xs:enumeration value="poe_lc_power_budget"/>
+            <xs:enumeration value="poe_lc_power_budget_watts"/>
+            <xs:enumeration value="poe_lc_power_guard_band"/>
+            <xs:enumeration value="poe_lc_power_consumed"/>
+            <xs:enumeration value="system_power_consumed"/>
+            <xs:enumeration value="total_power_consumed"/>
+            <xs:enumeration value="ifstat_rx_bytes"/>
+            <xs:enumeration value="ifstat_tx_bytes"/>
+            <xs:enumeration value="ifstat_rx_ucast"/>
+            <xs:enumeration value="ifstat_rx_bcast"/>
+            <xs:enumeration value="ifstat_rx_mcast"/>
+            <xs:enumeration value="ifstat_tx_ucast"/>
+            <xs:enumeration value="ifstat_tx_bcast"/>
+            <xs:enumeration value="ifstat_tx_mcast"/>
+            <xs:enumeration value="ifstat_total_ucast"/>
+            <xs:enumeration value="ifstat_total_bcast"/>
+            <xs:enumeration value="ifstat_total_mcast"/>
+            <xs:enumeration value="ifstat_rx_frames"/>
+            <xs:enumeration value="ifstat_tx_frames"/>
+            <xs:enumeration value="ifstat_tx_collisions"/>
+            <xs:enumeration value="ifstat_rx_crc_errors"/>
+            <xs:enumeration value="ifstat_rx_align_errors"/>
+            <xs:enumeration value="ifstat_rx_errors"/>
+            <xs:enumeration value="ifstat_total_errors"/>
+            <xs:enumeration value="ifstat_tx_usage"/>
+            <xs:enumeration value="ifstat_rx_usage"/>
+            <xs:enumeration value="ifstat_error_dist"/>
+            <xs:enumeration value="ifstat_data_type_dist"/>
+            <xs:enumeration value="firmware"/>
+            <xs:enumeration value="platform_model"/>
+			<xs:enumeration value="radio_count_potential_issues"/>
+			<xs:enumeration value="radio_count_low_usage"/>
+			<xs:enumeration value="radio_count_high_noise_floor_2_4_ghz"/>
+			<xs:enumeration value="radio_count_high_noise_floor_5_ghz"/>
+			<xs:enumeration value="radio_count_busy_channel_2_4_ghz"/>
+			<xs:enumeration value="radio_count_busy_channel_5_ghz"/>
+			<xs:enumeration value="radio_count_high_interfernce_2_4_ghz"/>
+			<xs:enumeration value="radio_count_high_interference_5_ghz"/>
+			<xs:enumeration value="radio_count_low_data_rate_2_4_ghz"/>
+			<xs:enumeration value="radio_count_low_data_rate_5_ghz"/>
+			<xs:enumeration value="radio_count_high_client_density_2_4_ghz"/>
+			<xs:enumeration value="radio_count_high_client_density_5_ghz"/>
+			<xs:enumeration value="sta_count_potential_issues"/>
+			<xs:enumeration value="sta_count_low_usage"/>
+			<xs:enumeration value="sta_count_active"/>
+			<xs:enumeration value="sta_count_low_data_rate_2_4_ghz"/>
+			<xs:enumeration value="sta_count_low_data_rate_5_ghz"/>
+			<xs:enumeration value="sta_count_low_snr_2_4_ghz"/>
+			<xs:enumeration value="sta_count_low_snr_5_ghz"/>
+			<xs:enumeration value="sta_count_low_speed_2_4_ghz"/>
+			<xs:enumeration value="sta_count_low_speed_5_ghz"/>
+			<xs:enumeration value="sys_avg_fan_speed"/>
+			<xs:enumeration value="sys_fan_status"/>
+			<xs:enumeration value="sys_psu_0_cat"/>
+			<xs:enumeration value="sys_psu_1_cat"/>
+			<xs:enumeration value="sys_avg_temp"/>
+			<xs:enumeration value="sys_max_temp"/>
+			<xs:enumeration value="sys_power_perct"/>
+			<xs:enumeration value="sys_fan_speed_perct"/>
+			<xs:enumeration value="sys_temp_perct"/>
+			<xs:enumeration value="airgroup_server_key"/>
+			<xs:enumeration value="airgroup_server_ip_address"/>
+			<xs:enumeration value="airgroup_server_host_name"/>
+			<xs:enumeration value="airgroup_server_role_name"/>
+			<xs:enumeration value="airgroup_service_name"/>
+			<xs:enumeration value="airgroup_server_conn_type"/>
+			<xs:enumeration value="airgroup_device_type"/>
+			<xs:enumeration value="airgroup_user_group"/>
+			<xs:enumeration value="airgroup_server_count"/>
+			<xs:enumeration value="airgroup_server_accessibility"/>
+			<xs:enumeration value="airgroup_server_near_or_far"/>
+			<xs:enumeration value="airgroup_cppm_device_type"/>
+			<xs:enumeration value="airgroup_shared_user_list"/>
+			<xs:enumeration value="airgroup_shared_group_list"/>
+			<xs:enumeration value="airgroup_shared_role_list"/>
+			<xs:enumeration value="airgroup_shared_location"/>
+            <xs:enumeration value="tunnel_dest_ip"/>
+            <xs:enumeration value="slot_number"/>
+            <xs:enumeration value="stack_node_name"/>
+            <xs:enumeration value="stack_node_mac_address"/>
+            <xs:enumeration value="stack_node_slot_num"/>
+            <xs:enumeration value="stack_node_state"/>
+            <xs:enumeration value="stack_node_role"/>
+            <xs:enumeration value="stack_node_serial"/>
+            <xs:enumeration value="stack_node_firmware_ver"/>
+            <xs:enumeration value="stack_topo_key"/>
+            <xs:enumeration value="stack_topo_root_mac"/>
+            <xs:enumeration value="stack_topo_root_ifname"/>
+            <xs:enumeration value="stack_topo_nbr_mac"/>
+            <xs:enumeration value="stack_topo_nbr_ifname"/>
+			<xs:enumeration value="fw_session_count"/>
+            <xs:enumeration value="fw_session_id"/>
+            <xs:enumeration value="fw_session_type"/>
+            <xs:enumeration value="fw_denied_session"/> 
+            <xs:enumeration value="blocked_user_name"/>  
+            <xs:enumeration value="dev_type"/>  
+            <xs:enumeration value="blk_event_name"/>  
+            <xs:enumeration value="fw_blk_web_cc_rep"/>  
+			<xs:enumeration value="fw_web_cc_md5_0"/>
+			<xs:enumeration value="fw_web_cc_md5_1"/>
+			<xs:enumeration value="web_cc_cat"/>
+            <xs:enumeration value="fw_web_cc_cat_id"/>
+            <xs:enumeration value="blk_web_cc_cat"/>
+			<xs:enumeration value="fw_web_cc_rep"/>
+            <xs:enumeration value="fw_web_cc_url_prefix"/>
+            <xs:enumeration value="blk_web_cc_rep"/>
+            <xs:enumeration value="blk_web_cc_url_prefix"/>
+			<xs:enumeration value="fw_session_direction"/>
+			<xs:enumeration value="fw_src_ip"/>
+			<xs:enumeration value="fw_client_ip"/>
+			<xs:enumeration value="fw_client_display_name"/>
+			<xs:enumeration value="fw_ip_protocol"/>
+			<xs:enumeration value="app_id"/>
+			<xs:enumeration value="app_name"/>
+			<xs:enumeration value="app_category_id"/>
+			<xs:enumeration value="app_category_name"/>
+			<xs:enumeration value="app_display_name"/>
+			<xs:enumeration value="fw_dest_id"/>
+			<xs:enumeration value="fw_dest_name"/>
+			<xs:enumeration value="fw_dest_display_name"/>
+			<xs:enumeration value="fw_dest_alias_id"/>
+			<xs:enumeration value="fw_dest_alias_name"/>
+			<xs:enumeration value="fw_dest_alias_display_name"/>
+			<xs:enumeration value="fw_ingress_id"/>
+			<xs:enumeration value="fw_ingress_name"/>
+			<xs:enumeration value="fw_uplink_vlan"/>
+			<xs:enumeration value="fw_tx_pkts"/>
+			<xs:enumeration value="fw_tx_bytes"/>
+			<xs:enumeration value="fw_rx_pkts"/>
+			<xs:enumeration value="fw_rx_bytes"/>
+			<xs:enumeration value="fw_total_pkts"/>
+			<xs:enumeration value="fw_total_bytes"/>
+			<xs:enumeration value="client_auth_type"/>
+			<xs:enumeration value="client_auth_subtype"/>
+			<xs:enumeration value="client_encrypt_type"/>
+			<xs:enumeration value="client_conn_type"/>
+			<xs:enumeration value="client_conn_port"/>
+			<xs:enumeration value="client_fwd_mode"/>
+			<xs:enumeration value="airgroup_status"/>
+            <xs:enumeration value="ucc_status"/>
+            <xs:enumeration value="ucc_sample_ts"/>
+            <xs:enumeration value="mos"/>
+            <xs:enumeration value="final_mos"/>
+            <xs:enumeration value="ucc_score"/>
+            <xs:enumeration value="ucc_quality"/>
+            <xs:enumeration value="mos_quality"/>
+            <xs:enumeration value="avg_delay"/>
+            <xs:enumeration value="avg_jitter"/>
+            <xs:enumeration value="avg_packet_loss"/>
+            <xs:enumeration value="final_avg_delay"/>
+            <xs:enumeration value="final_avg_jitter"/>
+            <xs:enumeration value="final_avg_packet_loss"/>
+            <xs:enumeration value="delay"/>
+            <xs:enumeration value="jitter"/>
+            <xs:enumeration value="packet_loss"/>
+            <xs:enumeration value="tx_rate"/>
+            <xs:enumeration value="tx_drop"/>
+            <xs:enumeration value="tx_retry"/>
+            <xs:enumeration value="rx_retry"/>
+            <xs:enumeration value="rx_rate"/>
+            <xs:enumeration value="sta_event"/>
+            <xs:enumeration value="ucc_score_vs_ch"/>
+            <xs:enumeration value="mos_score_vs_ch"/>
+            <xs:enumeration value="sta_roaming"/>
+            <xs:enumeration value="ho_delay"/>
+            <xs:enumeration value="cdr_id"/>
+            <xs:enumeration value="ucc_call_id"/>
+            <xs:enumeration value="dest_ip"/>
+            <xs:enumeration value="bw_required"/>
+            <xs:enumeration value="start_time"/>
+            <xs:enumeration value="call_duration"/>
+            <xs:enumeration value="cac_status"/>
+            <xs:enumeration value="call_state"/>
+            <xs:enumeration value="term_reason"/>
+            <xs:enumeration value="alg"/>
+            <xs:enumeration value="codec"/>
+            <xs:enumeration value="media_type"/>
+            <xs:enumeration value="direction"/>
+            <xs:enumeration value="unsteerable_reason"/>
+            <xs:enumeration value="client_name"/>
+            <xs:enumeration value="dialled_number"/>
+            <xs:enumeration value="client_wmm"/>
+            <xs:enumeration value="modified_wmm"/>
+            <xs:enumeration value="client_dscp"/>
+            <xs:enumeration value="modified_dscp"/>
+            <xs:enumeration value="qos_correction"/>
+            <xs:enumeration value="ucc_ch_interference"/>
+            <xs:enumeration value="max_concurrent_calls"/>
+            <xs:enumeration value="total_calls"/>
+            <xs:enumeration value="total_bad_calls"/>
+            <xs:enumeration value="total_unknown_calls"/>
+            <xs:enumeration value="call_over_threshold"/>
+            <xs:enumeration value="call_denied"/>
+            <xs:enumeration value="is_ch_util_threshold_reached"/>
+            <xs:enumeration value="ch_util_threshold_time"/>
+            <xs:enumeration value="ucc_quality_good"/>
+            <xs:enumeration value="ucc_quality_fair"/>
+            <xs:enumeration value="ucc_quality_poor"/>
+            <xs:enumeration value="ucc_quality_no_data"/>
+            <xs:enumeration value="mos_quality_good"/>
+            <xs:enumeration value="mos_quality_fair"/>
+            <xs:enumeration value="mos_quality_poor"/>
+            <xs:enumeration value="mos_quality_no_data"/>
+            <xs:enumeration value="ucc_client_health"/>
+            <xs:enumeration value="ucc_connection_type"/>
+			<!--"openflow"/-->
+            <xs:enumeration value="flow_key"/>
+            <xs:enumeration value="flow_inport"/>
+            <xs:enumeration value="flow_eth_type"/>
+            <xs:enumeration value="flow_vlan"/>
+            <xs:enumeration value="flow_src_mac"/>
+            <xs:enumeration value="flow_dst_mac"/>
+            <xs:enumeration value="flow_src_ip"/>
+            <xs:enumeration value="flow_dst_ip"/>
+            <xs:enumeration value="flow_protocol"/>
+            <xs:enumeration value="flow_src_port"/>
+            <xs:enumeration value="flow_dst_port"/>
+            <xs:enumeration value="flow_actions"/>
+            <xs:enumeration value="flow_sessions"/>
+            <xs:enumeration value="flow_packets"/>
+            <xs:enumeration value="session_key"/>
+            <xs:enumeration value="session_user_role"/>
+            <xs:enumeration value="session_user_client"/>
+            <xs:enumeration value="session_ap"/>
+            <xs:enumeration value="session_src_ip"/>
+            <xs:enumeration value="session_dst_ip"/>
+            <xs:enumeration value="session_protocol"/>
+            <xs:enumeration value="session_src_port"/>
+            <xs:enumeration value="session_dst_port"/>
+            <xs:enumeration value="session_packets"/>
+            <xs:enumeration value="mos_connection_type"/>
+            <xs:enumeration value="server_name"/> 
+            <xs:enumeration value="main_temp_sensor_index"/>
+            <xs:enumeration value="temp_sensor_index"/>
+            <xs:enumeration value="temp_sensor_name"/>
+            <xs:enumeration value="fan_sensor_index"/>
+            <xs:enumeration value="fan_sensor_name"/>
+            <xs:enumeration value="max_temp_sensors"/>
+            <xs:enumeration value="temp_low_thrs"/>
+            <xs:enumeration value="temp_medium_thrs"/>
+            <xs:enumeration value="temp_high_thrs"/>
+            <xs:enumeration value="max_fan_sensors"/>
+            <xs:enumeration value="fan_low_thrs"/>
+            <xs:enumeration value="fan_medium_thrs"/>
+            <xs:enumeration value="fan_high_thrs"/>
+            <xs:enumeration value="sys_total_mem"/>
+            <xs:enumeration value="sys_avail_mem"/>
+            <xs:enumeration value="sys_cache_mem"/>
+            <xs:enumeration value="sys_load"/>
+            <xs:enumeration value="sys_user_load"/>
+            <xs:enumeration value="sys_idle_load"/>
+            <xs:enumeration value="sys_flash_total_mem"/>
+            <xs:enumeration value="sys_flash_used_mem"/>
+            <xs:enumeration value="sys_flash_free_mem"/>
+            <xs:enumeration value="sys_name"/>
+            <xs:enumeration value="sys_model_name"/>
+            <xs:enumeration value="sys_serial"/>
+            <xs:enumeration value="sys_mac_start"/>
+            <xs:enumeration value="sys_mac_end"/>
+            <xs:enumeration value="sys_boot_time"/>
+            <xs:enumeration value="sys_sw_ver"/>
+            <xs:enumeration value="sys_rom_ver"/>
+            <xs:enumeration value="sys_default_part"/>
+            <xs:enumeration value="sys_sw_ver_part0"/>
+            <xs:enumeration value="sys_sw_buildno_part0"/>
+            <xs:enumeration value="sys_sw_label_part0"/>
+            <xs:enumeration value="sys_sw_build_date_part0"/>
+            <xs:enumeration value="sys_sw_ver_part1"/>
+            <xs:enumeration value="sys_sw_buildno_part1"/>
+            <xs:enumeration value="sys_sw_label_part1"/>
+            <xs:enumeration value="sys_sw_build_date_part1"/>
+            <xs:enumeration value="sys_reboot_time"/>
+            <xs:enumeration value="sys_reboot_reason"/>
+            <xs:enumeration value="temp_sensors_val"/>
+            <xs:enumeration value="fan_sensors_val"/>
+            <xs:enumeration value="system_total_memory"/>
+            <xs:enumeration value="system_available_memory"/>
+            <xs:enumeration value="system_cached_memory"/>
+            <xs:enumeration value="cpuload_system"/>
+            <xs:enumeration value="cpuload_user"/>
+            <xs:enumeration value="cpuload_idle"/>
+            <xs:enumeration value="internal_flash_used_memory"/>
+            <xs:enumeration value="internal_flash_free_memory"/>
+            <xs:enumeration value="internal_flash_total_memory"/>
+            <xs:enumeration value="cpu_temperature"/>
+            <xs:enumeration value="card_temperature"/>
+            <xs:enumeration value="cpu_temperature_valid_bit"/>
+            <xs:enumeration value="card_temperature_valid_bit"/>
+            <xs:enumeration value="fan_speed_A"/>
+            <xs:enumeration value="fan_speed_B"/>
+            <xs:enumeration value="fan_speed_C"/>
+            <xs:enumeration value="fan_speed_D"/>
+            <xs:enumeration value="fan_speed_E"/>
+            <xs:enumeration value="fan_max_speed_A"/>
+            <xs:enumeration value="fan_max_speed_B"/>
+            <xs:enumeration value="fan_max_speed_C"/>
+            <xs:enumeration value="fan_max_speed_D"/>
+            <xs:enumeration value="fan_max_speed_E"/>
+            <xs:enumeration value="fan_speed_high_mark_A"/>
+            <xs:enumeration value="fan_speed_high_mark_B"/>
+            <xs:enumeration value="fan_speed_high_mark_C"/>
+            <xs:enumeration value="fan_speed_high_mark_D"/>
+            <xs:enumeration value="fan_speed_high_mark_E"/>
+            <xs:enumeration value="fan_speed_low_mark_A"/>
+            <xs:enumeration value="fan_speed_low_mark_B"/>
+            <xs:enumeration value="fan_speed_low_mark_C"/>
+            <xs:enumeration value="fan_speed_low_mark_D"/>
+            <xs:enumeration value="fan_speed_low_mark_E"/>
+            <xs:enumeration value="fan_speed_medium_mark_A"/>
+            <xs:enumeration value="fan_speed_medium_mark_B"/>
+            <xs:enumeration value="fan_speed_medium_mark_C"/>
+            <xs:enumeration value="fan_speed_medium_mark_D"/>
+            <xs:enumeration value="fan_speed_medium_mark_E"/>
+            <xs:enumeration value="fan_speed_A_valid_bit"/>
+            <xs:enumeration value="fan_speed_B_valid_bit"/>
+            <xs:enumeration value="fan_speed_C_valid_bit"/>
+            <xs:enumeration value="fan_speed_D_valid_bit"/>
+            <xs:enumeration value="fan_speed_E_valid_bit"/>
+            <xs:enumeration value="q3_remote2_temp"/>
+            <xs:enumeration value="q4_remote1_temp"/>
+            <xs:enumeration value="u21_local_temp"/>
+            <xs:enumeration value="port_1_temp"/>
+            <xs:enumeration value="port_0_temp"/>
+            <xs:enumeration value="j3_ddrD_temp"/>
+            <xs:enumeration value="j1_ddrC_temp"/>
+            <xs:enumeration value="j4_ddrB_temp"/>
+            <xs:enumeration value="j2_ddrA_temp"/>
+            <xs:enumeration value="q36_remote2_temp"/>
+            <xs:enumeration value="u29_remote1_temp"/>
+            <xs:enumeration value="u44_local_temp"/>
+            <xs:enumeration value="q1_remote1_temp"/>
+            <xs:enumeration value="q2_remote2_temp"/>
+            <xs:enumeration value="u24_local_temp"/>
+            <xs:enumeration value="amp_processor_card_temp"/>
+            <xs:enumeration value="amp_processor_card_temp_valid_bit"/>
+            <xs:enumeration value="amp_mobility_processor_temp"/>
+            <xs:enumeration value="amp_mobility_processor_temp_valid_bit"/>
+            <xs:enumeration value="fan_speed_M3mk1"/>
+            <xs:enumeration value="fan_speed_M3mk1_valid_bit"/>
+            <xs:enumeration value="fan_max_speed_M3mk1"/>
+            <xs:enumeration value="fan_speed_high_mark_M3mk1"/>
+            <xs:enumeration value="fan_speed_medium_mark_M3mk1"/>
+            <xs:enumeration value="fan_speed_low_mark_M3mk1"/>
+            <xs:enumeration value="q3_remote2_temp_valid_bit"/>
+            <xs:enumeration value="q4_remote1_temp_valid_bit"/>
+            <xs:enumeration value="u21_local_temp_valid_bit"/>
+            <xs:enumeration value="port_1_temp_valid_bit"/>
+            <xs:enumeration value="port_0_temp_valid_bit"/>
+            <xs:enumeration value="j3_ddrD_temp_valid_bit"/>
+            <xs:enumeration value="j1_ddrC_temp_valid_bit"/>
+            <xs:enumeration value="j4_ddrB_temp_valid_bit"/>
+            <xs:enumeration value="j2_ddrA_temp_valid_bit"/>
+            <xs:enumeration value="q36_remote2_temp_valid_bit"/>
+            <xs:enumeration value="u29_remote1_temp_valid_bit"/>
+            <xs:enumeration value="u44_local_temp_valid_bit"/>
+            <xs:enumeration value="q1_remote1_temp_valid_bit"/>
+            <xs:enumeration value="q2_remote2_temp_valid_bit"/>
+            <xs:enumeration value="u24_local_temp_valid_bit"/>
+            <xs:enumeration value="controller_name"/>
+            <xs:enumeration value="controller_model_no"/>
+            <xs:enumeration value="country"/>
+            <xs:enumeration value="serial_number"/>
+            <xs:enumeration value="mac_address_start"/>
+            <xs:enumeration value="mac_address_end"/>
+            <xs:enumeration value="boottime_timestamp"/>
+            <xs:enumeration value="software_version"/>
+            <xs:enumeration value="rom_version"/>
+            <xs:enumeration value="slot_no"/>
+            <xs:enumeration value="max_ports"/>
+            <xs:enumeration value="ports_admin_state"/>
+            <xs:enumeration value="ports_oper_state"/>
+            <xs:enumeration value="controller_ip_ipv4"/>
+            <xs:enumeration value="controller_ip_ipv6"/>
+            <xs:enumeration value="uplink_priority"/>
+            <xs:enumeration value="uplink_port"/>
+            <xs:enumeration value="vlan_desc"/>
+            <xs:enumeration value="uplink_status"/>
+            <xs:enumeration value="wan_status"/>
+            <xs:enumeration value="uplink_tx_pkts"/>
+            <xs:enumeration value="uplink_rx_pkts"/>
+            <xs:enumeration value="uplink_tx_bytes"/>
+            <xs:enumeration value="uplink_rx_bytes"/>
+            <xs:enumeration value="default_boot_partition"/>
+            <xs:enumeration value="partition_0_software_version"/>
+            <xs:enumeration value="partition_0_build_number"/>
+            <xs:enumeration value="partition_0_label"/>
+            <xs:enumeration value="partition_0_builton"/>
+            <xs:enumeration value="partition_1_software_version"/>
+            <xs:enumeration value="partition_1_build_number"/>
+            <xs:enumeration value="partition_1_label"/>
+            <xs:enumeration value="partition_1_builton"/>
+            <xs:enumeration value="deployment_mode"/>
+            <xs:enumeration value="event_date"/>
+            <xs:enumeration value="event_time"/>
+            <xs:enumeration value="event_timestamp"/>
+            <xs:enumeration value="event"/>
+            <xs:enumeration value="trapq_event_index"/>
+            <xs:enumeration value="cbl_total_count"/>
+            <xs:enumeration value="cbl_enabled_count"/>
+            <xs:enumeration value="cbl_license"/>
+            <xs:enumeration value="cbl_license_status"/>
+            <xs:enumeration value="cbl_license_key"/>
+            <xs:enumeration value="license_server_ip"/>
+            <xs:enumeration value="licenses_expiry_date"/>
+            <xs:enumeration value="last_contacted_date"/>
+            <xs:enumeration value="centralized_licensing_availability"/>
+            <xs:enumeration value="cl_license_type"/>
+            <xs:enumeration value="cl_license_total"/>
+            <xs:enumeration value="cl_license_used"/>
+            <xs:enumeration value="cl_license_remaining"/>
+            <xs:enumeration value="cl_hostname"/>
+            <xs:enumeration value="cl_ip_address"/>
+            <xs:enumeration value="cl_access_points"/>
+            <xs:enumeration value="cl_rf_protect"/>
+            <xs:enumeration value="cl_next_gen_pef"/>
+            <xs:enumeration value="cl_webcc"/>
+            <xs:enumeration value="cl_last_updated"/>
+            <xs:enumeration value="license_role"/>
+            <xs:enumeration value="ip_probe_key"/>
+            <xs:enumeration value="probe_ip"/>
+            <xs:enumeration value="src_intf"/>
+            <xs:enumeration value="avg_rtt"/>
+            <xs:enumeration value="min_rtt"/>
+            <xs:enumeration value="max_rtt"/>
+			<!--xs:enumeration value="mon_ap_ip_address"/-->
+			<!--xs:enumeration value="mon_ap_configured_channel"/-->
+			<!--xs:enumeration value="mon_ap_power_level"/-->
+            <xs:enumeration value="comp_link"/>
+            <xs:enumeration value="tot_bytes_uncomp"/>
+            <xs:enumeration value="tot_bytes_comp"/>
+            <xs:enumeration value="comp_savings"/>
+            <xs:enumeration value="master_l3redundancy_key"/>
+            <xs:enumeration value="master_l3redundancy_role"/>
+            <xs:enumeration value="master_l3redundancy_ip"/>
+            <xs:enumeration value="master_l3redundancy_status"/>
+            <xs:enumeration value="uplink_avg_jitter"/>
+            <xs:enumeration value="uplink_min_jitter"/>
+            <xs:enumeration value="uplink_max_jitter"/>
+            <xs:enumeration value="uplink_mos_quality"/>
+            <xs:enumeration value="fw_ip_rep_thrt_msk"/>
+            <xs:enumeration value="fw_ip_geo_ctry_code"/>
+            <xs:enumeration value="fw_country_code_threat_mask"/>
+            <xs:enumeration value="fw_ip_rep_thrt_desc"/>
+            <xs:enumeration value="fw_ip_geo_ctry_code_alpha_2"/>
+            <xs:enumeration value="fw_ip_geo_ctry_desc"/>
+            <xs:enumeration value="fw_country_code_app_category"/>
+            <xs:enumeration value="client_phyc_ht_type"/>
+            <xs:enumeration value="client_phyc_nss"/>
+            <xs:enumeration value="client_phyc_d11_supt"/>
+		</xs:restriction>
+	</xs:simpleType>
+    <xs:simpleType name="ssmPrimaryObject">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="vlan"/>
+            <xs:enumeration value="lif"/>
+            <xs:enumeration value="sysinfo"/>
+            <xs:enumeration value="lco"/>
+            <xs:enumeration value="stack_node"/>
+            <xs:enumeration value="stack_topo"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ssmAncillaryObject">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="poe_pcfg"/>
+            <xs:enumeration value="poe_stat"/>
+            <xs:enumeration value="poe_ctrl"/>
+            <xs:enumeration value="ifstat"/>
+            <xs:enumeration value="sys_stats"/>
+        </xs:restriction>
+    </xs:simpleType>
+	<xs:simpleType name="fieldList">
+		<xs:list itemType="field"/>
+	</xs:simpleType>
+	<xs:complexType name="fieldEntry">
+		<xs:sequence>
+			<xs:element name="field_name" type="fieldList"/>
+			<xs:element name="data_type" type="dataType"/>
+			<xs:element name="base_type" type="dataType" minOccurs="0"/>
+			<xs:choice>
+				<!-- use this element if the field is a constant -->
+				<xs:element name="is_a_constant" type="xs:boolean" default="true"/>
+				<!-- use this element if the field is either a property or a stat -->
+				<xs:sequence>
+					<xs:element name="is_a_statistic" type="xs:boolean"/>
+					<xs:element name="count_of_device" type="deviceType" minOccurs="0"/>
+					<xs:element name="percent_of" type="field" minOccurs="0"/>
+				</xs:sequence>
+			</xs:choice>
+			<xs:choice minOccurs="0">
+				<xs:element name="enum_details" type="enumInfo"/>
+				<xs:element name="array_details" type="arrayIndices"/>
+				<xs:element name="bitmask_details" type="bitmaskInfo"/>
+				<xs:element name="two_dimensional_array_details" type="arrayIndices"/>
+			</xs:choice>
+			<xs:element name="display_props" type="fieldDisplayProperties" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="fieldEntryList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="field_entry" type="fieldEntry"/>
+		</xs:sequence>
+	</xs:complexType>
+    <xs:simpleType name="string_list">
+        <xs:list itemType="xs:string"/>
+    </xs:simpleType>
+	<xs:complexType name="moduleEntry">
+		<xs:sequence>
+			<xs:element name="module" type="module"/>
+			<xs:element name="papi_port" type="xs:string"/>
+            <xs:element name="config" type="string_list" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="moduleList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="module_entry" type="moduleEntry"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="deviceType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="network"/>
+			<xs:enumeration value="ap"/>
+			<xs:enumeration value="radio"/>
+			<xs:enumeration value="sta"/>
+			<xs:enumeration value="user"/>
+			<xs:enumeration value="ssid"/>
+			<xs:enumeration value="vap"/>
+            <xs:enumeration value="vlan"/>
+            <xs:enumeration value="port"/>
+            <xs:enumeration value="linecard"/>
+            <xs:enumeration value="stack_node"/>
+            <xs:enumeration value="stack_topo_neighbor"/>
+            <xs:enumeration value="tunnel"/>
+            <xs:enumeration value="system"/>
+			<xs:enumeration value="mon_bssid"/>
+			<xs:enumeration value="mon_sta"/>
+			<xs:enumeration value="probe"/>
+			<xs:enumeration value="wms_event"/>
+			<xs:enumeration value="wms_event_type_info"/>
+			<xs:enumeration value="wms_gap"/>
+			<xs:enumeration value="airgroup_user"/>
+			<xs:enumeration value="airgroup_server"/>
+			<xs:enumeration value="airgroup_cppm"/>
+			<xs:enumeration value="fw_visibility_rec"/>
+            <xs:enumeration value="fw_web_cc_agg_denied_session_log"/>
+            <xs:enumeration value="fw_ip_reputation_geo_location"/>
+            <xs:enumeration value="fw_traffic_by_country_and_application"/>
+			<xs:enumeration value="fw_ip_reputation_table"/>
+			<xs:enumeration value="fw_geo_location_table"/>
+			<xs:enumeration value="fw_web_cc_info"/>
+			<xs:enumeration value="fw_web_cc_category_names"/>
+			<xs:enumeration value="fw_user"/>
+			<xs:enumeration value="fw_application"/>
+			<xs:enumeration value="fw_application_category"/>
+			<xs:enumeration value="fw_destination"/>
+			<xs:enumeration value="fw_destination_alias"/>
+			<xs:enumeration value="fw_ingress"/>
+			<xs:enumeration value="network_and_ap"/>
+			<xs:enumeration value="ap_and_radio"/>
+			<xs:enumeration value="radio_and_vap"/>
+			<xs:enumeration value="vap_and_sta"/>
+			<xs:enumeration value="user_and_sta"/>
+			<xs:enumeration value="ssid_and_vap"/>
+			<xs:enumeration value="mon_bssid_and_mon_sta"/>
+			<xs:enumeration value="mon_bssid_and_probe"/>
+			<xs:enumeration value="mon_sta_and_probe"/>
+			<xs:enumeration value="wms_event_and_mon_bssid"/>
+			<xs:enumeration value="wms_event_and_mon_sta"/>
+			<xs:enumeration value="wms_event_and_probe"/>
+			<xs:enumeration value="wms_event_type_info_and_wms_event"/>
+			<xs:enumeration value="wms_gap_and_probe"/>
+			<xs:enumeration value="network_and_system"/>
+			<xs:enumeration value="network_and_airgroup_user"/>
+			<xs:enumeration value="network_and_airgroup_server"/>
+			<xs:enumeration value="network_and_hwmon_stats"/>
+			<xs:enumeration value="airgroup_user_and_airgroup_server"/>
+			<xs:enumeration value="linecard_and_port"/>
+<!--
+			<xs:enumeration value="stack_node_and_linecard"/>
+-->
+			<xs:enumeration value="system_and_linecard"/>
+			<xs:enumeration value="fw_user_and_fw_visibility_rec"/>
+			<xs:enumeration value="fw_web_cc_category_names_and_fw_visibility_rec"/>
+            <xs:enumeration value="fw_web_cc_agg_denied_session_log_and_fw_visibility_rec"/>
+            <xs:enumeration value="fw_application_and_fw_visibility_rec"/>
+			<xs:enumeration value="fw_application_category_and_fw_visibility_rec"/>
+			<xs:enumeration value="fw_destination_and_fw_visibility_rec"/>
+			<xs:enumeration value="fw_destination_alias_and_fw_visibility_rec"/>
+			<xs:enumeration value="fw_ip_reputation_table_and_fw_visibility_rec"/>
+			<xs:enumeration value="fw_geo_location_table_and_fw_visibility_rec"/>
+			<xs:enumeration value="fw_ip_reputation_table_and_fw_ip_reputation_geo_location"/>
+			<xs:enumeration value="fw_geo_location_table_and_fw_ip_reputation_geo_location"/>
+			<xs:enumeration value="fw_visibility_rec_and_fw_traffic_by_country_and_application"/>
+			<xs:enumeration value="fw_geo_location_table_and_fw_traffic_by_country_and_application"/>
+			<xs:enumeration value="fw_application_category_and_fw_traffic_by_country_and_application"/>
+			<xs:enumeration value="fw_ip_reputation_geo_location_and_fw_visibility_rec"/>
+			<xs:enumeration value="fw_ingress_and_fw_visibility_rec"/>
+			<xs:enumeration value="network_and_fw_visibility_rec"/>
+            <xs:enumeration value="sta_and_fw_visibility_rec"/>
+            <xs:enumeration value="building"/>
+            <xs:enumeration value="campus"/>
+            <xs:enumeration value="floor"/>
+            <xs:enumeration value="campus_and_building"/>
+            <xs:enumeration value="building_and_floor"/>
+			<xs:enumeration value="ucc_session_record"/>
+			<xs:enumeration value="ucc_ap"/>
+            <xs:enumeration value="network_and_ucc_session_record"/>
+            <xs:enumeration value="openflow_flow_record"/>
+            <xs:enumeration value="openflow_session_record"/>
+            <xs:enumeration value="openflow_flow_session_record"/>
+			<xs:enumeration value="hwmon_temp_sensor_descs"/>
+			<xs:enumeration value="hwmon_fan_sensor_descs"/>
+			<xs:enumeration value="hwmon_sensor_descs"/>
+			<xs:enumeration value="hwmon_sys_info"/>
+			<xs:enumeration value="hwmon_sensor_stats"/>
+			<xs:enumeration value="hwmon_stats"/>
+            <xs:enumeration value="uplink_vlan"/>
+            <xs:enumeration value="controller_ip"/>
+            <xs:enumeration value="controller_ports"/>
+            <xs:enumeration value="controller_info"/>
+            <xs:enumeration value="trapq_events"/>
+			<xs:enumeration value="licensing_info"/>
+			<xs:enumeration value="cl_licensing_info"/>
+			<xs:enumeration value="cbl_licensing_info"/>
+			<xs:enumeration value="cl_licensing_details"/>
+			<xs:enumeration value="ip_probe"/>
+			<xs:enumeration value="wan_compression"/>
+			<xs:enumeration value="master_l3redundancy_status"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="deviceTypeList">
+		<xs:list itemType="deviceType"/>
+	</xs:simpleType>
+	<xs:simpleType name="dataSource">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="memory"/>
+			<xs:enumeration value="database"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="valueType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="simple"/>
+			<xs:enumeration value="computed_from_other_fields"/>
+			<xs:enumeration value="conditionally_computed_from_other_fields"/>
+			<xs:enumeration value="simple_value_derived_from_related_device"/>
+			<xs:enumeration value="computed_value_derived_from_related_device"/>
+		</xs:restriction>
+	</xs:simpleType>
+    <xs:simpleType name="ssmObjectReferenceType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="forward"/>
+            <xs:enumeration value="backward"/>
+            <xs:enumeration value="singleton"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:complexType name="ssmValueDerivation">
+        <xs:sequence>
+            <xs:element name="ssm_object_id" type="ssmAncillaryObject"/>
+            <xs:element name="ssm_field_expression" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="ssmField">
+        <xs:choice>
+            <xs:element name="ssm_field_id" type="xs:string"/>
+            <xs:element name="ssm_field_value_derivation" type="ssmValueDerivation"/>
+        </xs:choice>
+    </xs:complexType>
+	<xs:complexType name="simpleValueEntry">
+		<xs:sequence>
+			<!-- use the following element if the source is different from the device source -->
+			<xs:element name="source" type="dataSource" minOccurs="0"/>
+            <xs:element name="ssm_field" type="ssmField" minOccurs="0"/>
+			<xs:element name="sql_text" type="xs:string" minOccurs="0"/>
+            <xs:element name="sql_text_opt" type="xs:string" minOccurs="0"/>
+			<xs:element name="is_a_running_counter" type="xs:boolean" minOccurs="0"/>
+			<xs:element name="filter" type="filterDefinition" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="computedValueEntry">
+		<xs:sequence>
+			<!-- use the following element if the source is different from the device source -->
+			<xs:element name="source" type="dataSource" minOccurs="0"/>
+			<!-- expression is made of fieldnames and operands like +,-,*,/,%, example: rx_other_time is computed from rx_time - rx_me_time -->
+			<xs:element name="expression" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="condComputedValueEntry">
+		<xs:sequence>
+			<!-- use the following element if the source is different from the device source -->
+			<xs:element name="source" type="dataSource" minOccurs="0"/>
+			<!-- expression is made of fieldnames and operands like +,-,*,/,%, example: rx_other_time is computed from rx_time - rx_me_time -->
+			<xs:element name="conditional_expression" type="xs:string"/>
+			<xs:element name="true_expression" type="xs:string"/>
+			<xs:element name="false_expression" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="aggregate">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="none"/>
+			<xs:enumeration value="mapped"/>
+			<xs:enumeration value="count"/>
+			<xs:enumeration value="count_distinct"/>
+			<xs:enumeration value="sum"/>
+			<xs:enumeration value="max"/>
+			<xs:enumeration value="min"/>
+			<xs:enumeration value="average"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="aggregateList">
+		<xs:list itemType="aggregate"/>
+	</xs:simpleType>
+	<xs:complexType name="simpleValueDerivedFromRelatedDeviceEntry">
+		<xs:sequence>
+			<xs:element name="related_device" type="deviceType"/>
+            <xs:element name="display_related_device_in_ui" type="xs:boolean" minOccurs="0"/>
+			<xs:element name="agg" type="aggregate"/>
+			<xs:element name="field_name" type="field" minOccurs="0"/>
+			<xs:element name="filter" type="filterDefinition" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="computedValueDerivedFromRelatedDeviceEntry">
+		<xs:sequence>
+			<xs:element name="related_device" type="deviceType"/>
+            <xs:element name="display_related_device_in_ui" type="xs:boolean" minOccurs="0"/>
+			<xs:element name="agg" type="aggregate"/>
+			<!-- use of expression is similar to usage in computedValueEntry-->
+			<xs:element name="expression" type="xs:string" minOccurs="0"/>
+			<xs:element name="filter" type="filterDefinition" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="valueDerivation">
+		<xs:sequence>
+			<xs:element name="type_of_value" type="valueType"/>
+			<xs:choice>
+				<xs:element name="simple_value" type="simpleValueEntry"/>
+				<xs:element name="computed_value" type="computedValueEntry"/>
+				<xs:element name="conditionally_computed_value" type="condComputedValueEntry"/>
+				<xs:element name="simple_value_derived_from_related_device" type="simpleValueDerivedFromRelatedDeviceEntry"/>
+				<xs:element name="computed_value_derived_from_related_device" type="computedValueDerivedFromRelatedDeviceEntry"/>
+			</xs:choice>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="fieldInfo">
+		<xs:sequence>
+			<xs:element name="field_name" type="field"/>
+			<xs:element name="ignore_in_xc" type="xs:boolean" minOccurs="0"/>
+			<xs:element name="ignore_in_lc" type="xs:boolean" minOccurs="0"/>
+			<xs:element name="is_hidden_from_user" type="xs:boolean" minOccurs="0"/>
+            <xs:element name="qualitative_field" type="field" minOccurs="0"/>
+            <xs:element name="display_field" type="field" minOccurs="0"/>
+			<!-- specify it here if the field owner is different from the device owner -->
+			<xs:element name="owner" type="module" minOccurs="0"/>
+			<xs:element name="xc_owner" type="module" minOccurs="0"/>
+			<xs:element name="value_derivation" type="valueDerivation"/>
+			<xs:element name="drilldown_dist_by_device_list" type="deviceTypeList" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="fieldInfoList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="field" type="fieldInfo"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="deviceDerivation">
+		<xs:sequence>
+			<xs:element name="derived_from_device" type="deviceType"/>
+			<xs:element name="field" type="field"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="dbTableInfo">
+		<xs:sequence>
+			<xs:element name="table_name" type="xs:string"/>
+			<xs:element name="table_canonical_name" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+    <xs:complexType name="deviceFieldCategoryList">
+        <xs:sequence maxOccurs="unbounded">
+            <xs:element name="field_category_entry" type="deviceFieldCategoryEntry"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="deviceFieldCategoryEntry">
+        <xs:sequence>
+            <xs:element name="name" type="fieldCategory"/>
+            <xs:element name="is_default" type="xs:boolean"/>
+            <xs:element name="is_list_tab_fields" type="xs:boolean" minOccurs="0"/>
+            <xs:element name="fields" type="fieldList"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="groupByFieldInfoList">
+        <xs:sequence maxOccurs="unbounded">
+            <xs:element name="group_by_field_info" type="groupByFieldInfo"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="groupByFieldInfo">
+        <xs:sequence>
+            <xs:element name="group_by_field" type="field"/>
+            <xs:element name="fields" type="fieldList"/>
+            <xs:element name="group_by_aggregates" type="aggregateList"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="groupBy">
+        <xs:sequence>
+			<xs:element name="group_by_fields" type="fieldList" minOccurs="0"/>
+            <xs:element name="group_by_field_info_list" type="groupByFieldInfoList"/>
+        </xs:sequence>
+    </xs:complexType>
+	<xs:simpleType name="instanceDataStructure">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="tree"/>
+			<xs:enumeration value="fixed_size_array"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="deviceInfo">
+		<xs:sequence>
+			<xs:element name="device_type" type="deviceType"/>
+			<xs:element name="owner" type="module"/>
+			<xs:element name="xc_owner" type="module" minOccurs="0"/>
+			<xs:element name="ignore_in_xc" type="xs:boolean" minOccurs="0"/>
+			<xs:element name="ignore_in_lc" type="xs:boolean" minOccurs="0"/>
+			<xs:element name="source" type="dataSource"/>
+			<xs:element name="num_stat_snapshots" type="xs:integer" minOccurs="0"/>
+            <xs:element name="ssm_object_id" type="ssmPrimaryObject" minOccurs="0"/>
+            <xs:element name="ssm_object_qualification" type="xs:string" minOccurs="0"/>
+            <xs:element name="instance_data_structure" type="instanceDataStructure" minOccurs="0"/>
+			<xs:element name="do_not_store_trends" type="xs:boolean" minOccurs="0"/>
+			<xs:element name="db_info" type="dbTableInfo" minOccurs="0"/>
+			<xs:element name="device_fields" type="fieldInfoList"/>
+			<xs:element name="name_fields" type="fieldList" minOccurs="0"/>
+			<xs:element name="key_field" type="field" minOccurs="0"/>
+            <xs:element name="group_by" type="groupBy" minOccurs="0"/>
+            <xs:element name="field_category_list" type="deviceFieldCategoryList" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="deviceList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="device_entry" type="deviceInfo"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="relationshipType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="parent"/>
+			<xs:enumeration value="associated_1_to_n"/>
+			<xs:enumeration value="associated_n_to_m"/>
+			<xs:enumeration value="collection_of"/>
+			<!-- parent:- STA is contained by a VAP. If VAP is deleted, associated STA's are deleted too-->
+			<!-- associated_1_to_n:- one instance of deviceType 'A' is assciated to 'n' instances of deviceType 'B' -->
+			<!-- associated_n_to_m:- one instance of deviceType 'A' is assciated to 'n' instances of deviceType 'B' and
+  			      one instance of deviceType 'B' is assciated to 'm' instances of deviceType 'A' -->
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="deviceRelationship">
+		<xs:sequence>
+			<xs:element name="device_relationship_type" type="deviceType"/>
+			<xs:element name="device" type="deviceType"/>
+			<xs:element name="relationship" type="relationshipType"/>
+			<xs:element name="related_to_device" type="deviceType"/>
+            <xs:choice minOccurs="0">
+                <xs:element name="collection_of_field" type="field"/>
+                <xs:sequence>
+                    <xs:element name="device_field" type="xs:string"/>
+                    <xs:element name="related_to_device_field" type="xs:string"/>
+                </xs:sequence>
+            </xs:choice>
+			<xs:element name="owner" type="module"/>
+			<xs:element name="xc_owner" type="module" minOccurs="0"/>
+			<xs:element name="ignore_in_xc" type="xs:boolean" minOccurs="0"/>
+			<xs:element name="ignore_in_lc" type="xs:boolean" minOccurs="0"/>
+			<xs:element name="source" type="dataSource"/>
+			<xs:element name="relationship_table_info" type="dbTableInfo" minOccurs="0"/>
+			<xs:element name="sql_text" type="xs:string" minOccurs="0"/>
+            <xs:element name="sql_text_opt" type="xs:string" minOccurs="0"/>
+			<xs:element name="device_relationship_fields" type="fieldInfoList" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="deviceRelationshipList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="device_relationship" type="deviceRelationship"/>
+		</xs:sequence>
+	</xs:complexType>
+    <xs:complexType name="ssmAncillaryObjectRelationship">
+        <xs:sequence>
+            <xs:element name="ssm_ancillary_object" type="ssmAncillaryObject"/>
+            <xs:element name="ssm_primary_object" type="ssmPrimaryObject"/>
+            <xs:element name="ssm_object_ref_type" type="ssmObjectReferenceType"/>
+            <xs:element name="ssm_ref_oid" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="ssmAncillaryObjectRelationshipList">
+        <xs:sequence maxOccurs="unbounded">
+            <xs:element name="ssm_ancillary_object_relationship" type="ssmAncillaryObjectRelationship"/>
+        </xs:sequence>
+    </xs:complexType>
+	<xs:complexType name="meta_model">
+		<xs:sequence>
+			<xs:element name="data_type_capability_list" type="dataTypeCapabilityList"/>
+			<xs:element name="module_list" type="moduleList"/>
+			<xs:element name="merged_column_group_list" type="mergedColumnGroupList"/>
+			<xs:element name="column_group_list" type="columnGroupList"/>
+			<xs:element name="category_list" type="categoryList"/>
+			<xs:element name="operator_list" type="operatorList"/>
+			<xs:element name="field_list" type="fieldEntryList"/>
+			<xs:element name="device_list" type="deviceList"/>
+			<xs:element name="device_relationship_list" type="deviceRelationshipList"/>
+            <xs:element name="ssm_object_list" type="ssmObjectList"/>
+            <xs:element name="ssm_ancillary_object_relationship_list" type="ssmAncillaryObjectRelationshipList"/>
+			<xs:element name="root_device" type="deviceType"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="aruba_model" type="meta_model"/>
+	<xs:simpleType name="queryType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="list"/>
+			<xs:enumeration value="trend"/>
+			<xs:enumeration value="distribution"/>
+			<xs:enumeration value="histogram"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="paginationInfo">
+		<xs:sequence>
+			<xs:element name="key_value" type="xs:string" minOccurs="0"/>
+			<xs:element name="start_row" type="xs:integer"/>
+			<xs:element name="num_rows" type="xs:integer"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="columnFilterList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="column_filter_entry" type="columnFilter"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="columnFilter">
+		<xs:sequence>
+			<xs:element name="column_name" type="field"/>
+			<xs:element name="filter" type="filterDefinition"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="listQuery">
+		<xs:sequence>
+		    <xs:element name="device_type" type="deviceType"/>
+			<xs:element name="requested_columns" type="fieldList"/>
+			<xs:element name="total_rows_aggregates" type="aggregateList" minOccurs="0"/>
+			<xs:element name="filtered_rows_aggregates" type="aggregateList" minOccurs="0"/>
+			<xs:element name="group_by_aggregates" type="aggregateList" minOccurs="0"/>
+			<xs:element name="column_filters" type="columnFilterList" minOccurs="0"/>
+			<xs:element name="sort_by_field" type="field" minOccurs="0"/>
+			<xs:element name="sort_order" type="sortOrder" minOccurs="0"/>
+			<xs:element name="pagination" type="paginationInfo" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="trendQuery">
+		<xs:sequence>
+			<xs:element name="device_type" type="deviceType"/>
+			<xs:element name="instance" type="xs:string" minOccurs="0"/>
+			<xs:element name="trending_fields" type="fieldList"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="distributionQuery">
+		<xs:sequence>
+			<xs:element name="device_type" type="deviceType"/>
+			<xs:element name="dist_by_field" type="field"/>
+			<xs:element name="group_by_aggregate" type="aggregate" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="histogramQuery">
+		<xs:sequence>
+			<xs:element name="device_type" type="deviceType"/>
+			<xs:element name="field" type="field"/>
+			<xs:element name="group_by_aggregate" type="aggregate" minOccurs="0"/>
+			<xs:element name="bucket_spec" type="bucketDetails"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="filterItem">
+        <xs:choice>
+            <xs:sequence>
+                <xs:element name="related_device" type="deviceType" minOccurs="0"/>
+                <xs:element name="field_name" type="field"/>
+                <xs:element name="comp_operator" type="comparativeOperator"/>
+                <xs:element name="value" type="xs:string"/>
+                <!--
+                   For the matches operator, value2 is the mask; for the
+                   range operator, value2 is the upper limit.
+                -->
+                <xs:element name="value2" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+			<xs:element name="filter" type="filterDefinition"/>
+        </xs:choice>
+	</xs:complexType>
+	<xs:complexType name="filterItemList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="filter_item_entry" type="filterItem"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="filterDefinition">
+		<xs:sequence>
+			<xs:element name="global_operator" type="globalFilterOperator"/>
+			<xs:element name="filter_list" type="filterItemList"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="queryRequest">
+		<xs:sequence>
+			<xs:element name="qname" type="xs:string"/>
+			<xs:element name="desc" type="xs:string" minOccurs="0"/>
+			<xs:element name="type" type="queryType"/>
+			<xs:choice>
+				<xs:element name="list_query" type="listQuery"/>
+				<xs:element name="trend_query" type="trendQuery"/>
+				<xs:element name="distribution_query" type="distributionQuery"/>
+				<xs:element name="histogram_query" type="histogramQuery"/>
+			</xs:choice>
+			<xs:element name="filter" type="filterDefinition" minOccurs="0"/>
+			<xs:element name="group_by" type="fieldList" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="queryList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="query" type="queryRequest"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="aruba_queries" type="queryList"/>
+	<xs:simpleType name="queryResult">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="success"/>
+			<xs:enumeration value="failure"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="columnList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="column_name" type="field"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="row">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="value" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="rowList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="row" type="row"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="listResponse">
+		<xs:sequence>
+			<xs:element name="header" type="columnList"/>
+            <xs:element name="total_row_count" type="xs:integer" minOccurs="0"/>
+            <xs:element name="filtered_row_count" type="xs:integer" minOccurs="0"/>
+			<xs:element name="pagination" type="paginationInfo" minOccurs="0"/>
+			<xs:element name="total_rows_aggregate_row" type="row"/>
+			<xs:element name="filtered_rows_aggregate_row" type="row"/>
+			<xs:element name="rows" type="rowList"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="trendResponse">
+		<xs:sequence>
+			<xs:element name="instance_fields" type="columnList" minOccurs="0"/>
+			<xs:element name="trend_fields" type="columnList"/>
+			<xs:element name="latest_snapshot_time" type="xs:string"/>
+            <xs:sequence maxOccurs="unbounded">
+                <xs:element name="instance_values" type="row" minOccurs="0"/>
+                <xs:element name="trend_values" type="rowList"/>
+            </xs:sequence>
+        </xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="valueCount">
+		<xs:sequence>
+			<xs:element name="value" type="xs:string"/>
+			<xs:element name="count" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="valueCountList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="entry" type="valueCount"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="distributionResponse">
+		<xs:sequence>
+			<xs:element name="dist_by_field" type="field"/>
+			<xs:element name="entries" type="valueCountList"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="valueList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="value" type="xs:integer"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="histogramResponse">
+		<xs:sequence>
+			<xs:element name="field" type="field"/>
+			<xs:element name="bucket_spec" type="bucketDetails"/>
+			<xs:element name="below_range_bucket_present" type="xs:boolean"/>
+			<xs:element name="above_range_bucket_present" type="xs:boolean"/>
+			<xs:element name="invalid_value_bucket_present" type="xs:boolean"/>
+			<xs:element name="values" type="valueList"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="queryResponse">
+		<xs:sequence>
+			<xs:element name="qname" type="xs:string"/>
+			<xs:element name="type" type="queryType"/>
+			<xs:element name="result" type="queryResult"/>
+			<xs:element name="status_msg" type="xs:string" minOccurs="0"/>
+			<xs:choice minOccurs="0">
+				<xs:element name="list_response" type="listResponse"/>
+				<xs:element name="trend_response" type="trendResponse"/>
+				<xs:element name="distribution_response" type="distributionResponse"/>
+				<xs:element name="histogram_response" type="histogramResponse"/>
+			</xs:choice>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="queryResponseList">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="response" type="queryResponse"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="aruba_query_response" type="queryResponseList"/>
+</xs:schema>

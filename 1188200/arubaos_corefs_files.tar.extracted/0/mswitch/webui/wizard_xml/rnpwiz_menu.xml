@@ -1,0 +1,112 @@
+<?xml version="1.0" ?>
+<Wizard_data>
+	<task>
+    <config_rnprofile title="Remote Node Profile">  
+        <subtask>
+            <rnprofile_basic_info title="Basic Info" panelFunc="rnpwizBasicinfo" >
+			<headerTitle>Specify Basic Info for Remote Node Group</headerTitle>
+            <headerText>help string.</headerText>
+            <helpText></helpText>           
+                        <!-- all data here is inherited from basicinfo -->
+             </rnprofile_basic_info>
+        </subtask>     
+         
+         <subtask>
+            <rnprofile_management title="Managment" panelFunc="rnpwizManagement" >
+            <headerText>help string.</headerText>
+            <helpText></helpText>           
+                        <!-- all data here is inherited from basicinfo -->
+            </rnprofile_management>
+         </subtask>
+         
+        <subtask>
+            <rnprofile_networking title="Networking" panelFunc="rnpwizNetworking" >
+            <headerText>help string.</headerText>
+            <helpText></helpText>           
+                        <!-- all data here is inherited from basicinfo -->
+            </rnprofile_networking>
+        </subtask>
+        <subtask>
+            <rnprofile_port title="Port" panelFunc="rnpwizPort" >
+            <headerText>help string.</headerText>
+            <helpText></helpText>   
+            </rnprofile_port>
+        </subtask>
+        <subtask>
+            <rnprofile_routing title="Routing" panelFunc="rnpwizRouting" >
+            <headerText>help string.</headerText>
+            <helpText></helpText>                        
+             </rnprofile_routing>
+        </subtask>
+         
+         <subtask>
+            <rnprofile_snmp title="SNMP" panelFunc="rnpwizSNMP" >
+            <headerTitle>"Specify Basic Info for Remote Node Group"</headerTitle>
+            <headerText>help string.</headerText>
+            <helpText></helpText>          
+                        
+             </rnprofile_snmp>
+        </subtask>
+         <!--SysLog and SNMP are not required, Commented for Controller -->
+         
+         <!-- <subtask>
+            <rnprofile_logging title="Logging" panelFunc="rnpwizLogging" >
+            <headerTitle></headerTitle>
+            <headerText>help string.</headerText>
+            <helpText></helpText>           
+                        
+            </rnprofile_logging>
+         </subtask>-->
+        
+         <subtask>
+        <rnprofile_finish title="Finish" panelFunc="bocfinish" >
+				<headerTitle><![CDATA[Specification of <span id='header_formula'></span> is Complete]]></headerTitle>
+				<headerText><![CDATA[The settings you have specified for each step are shown below.]]></headerText>
+            </rnprofile_finish>
+        </subtask>
+
+	</config_rnprofile>
+    </task>
+    <task>
+    <config_rnpnodes title="Remote Nodes">
+        <subtask>
+            <rnpnodes_basic_info title="Remote Node List" panelFunc="rnoteNodeList" >
+				<headerTitle></headerTitle>
+				<headerText>Specify the Remote Nodes.</headerText>
+				<helpText></helpText>
+            </rnpnodes_basic_info>
+        </subtask>
+        
+         <subtask>
+            <rnpnodes_finish title="Finish" panelFunc="rnpFinalFinish" >
+                <headerTitle><![CDATA[Specification of <span id='header_formula'></span> is Complete]]></headerTitle>
+                <headerText><![CDATA[The settings you have specified for each step are shown below.]]></headerText>
+            </rnpnodes_finish>
+        </subtask>
+    </config_rnpnodes>
+    </task>
+    
+	
+	<common_controls>
+		<buttons>
+		<but_delete>Delete</but_delete>
+		<but_add>Add</but_add>
+		<but_apply>Apply</but_apply>
+		<but_cancel>Cancel</but_cancel>
+		<but_back>Back</but_back>
+		<but_next>Next</but_next>
+		<but_done>Done</but_done>
+		<but_new>New</but_new>
+		<but_ok>OK</but_ok>
+		<but_continue>Continue</but_continue>
+		<but_browse>Browse</but_browse>
+		</buttons>
+		<tabs>
+			<wrk_tab>Workflow</wrk_tab>
+			<help_tab>Help</help_tab>
+		</tabs>
+	</common_controls>
+	<final_finish_top_title_progress><![CDATA[Configuration in Progress...]]></final_finish_top_title_progress>
+	<final_finish_top_content_progress><![CDATA[The Configuration you have specified is being pushed for Remote Node Profile...]]></final_finish_top_content_progress>
+    <final_finish_top_img_progress><![CDATA[/images/progress-animated.gif]]></final_finish_top_img_progress>
+</Wizard_data>

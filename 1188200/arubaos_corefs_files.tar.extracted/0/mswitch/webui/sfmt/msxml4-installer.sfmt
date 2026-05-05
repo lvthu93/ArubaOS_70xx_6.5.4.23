@@ -1,0 +1,24 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+</head>
+<body>
+<object id="MSXML4"
+classid="clsid: 88d969c0-f192-11d4-a65f-0040963251e5"
+codebase="/clilib/msxml4.cab#version=4,20,9818,0"
+type="application/x-oleobject" style="display: none">
+</object>
+MS XML4 Active X Control is not installed on this machine.<br>
+If you're using Windows XP Service Pack 2,
+and there is a warning box above, click on it,
+then choose &quot;Install ActiveX Control...&quot;<br>
+Once installation is done, click <a href="<EMWEB_STRING C='
+if (wa_is_guest_provisioning_user(ewsContext)) {
+return EMWEB_GUEST_PROVISIONING_URL;
+}
+else {
+return EMWEB_LOGIN_SUCCESSFUL_URL;
+}
+'>">here</a> to proceed.
+</body>
+</html>

@@ -1,0 +1,16 @@
+if (typeof(categories)=="undefined") categories=new Array();
+var params=new Array();
+var category=new Array();
+params["SMTP Server"]=new ProfileParm("smtp_server","prof","iptext","0.0.0.0","smtp-server","SMTP Server","","0","SMTP server that email will be sent through. IP-Address of SMTP server. ","0.0.0.0",null,null,null,null,null);
+if (category[""]==null) category[""] = new Array();
+category[""]["SMTP Server"]=params["SMTP Server"];
+var selections=new Array(1, 65535);
+params["SMTP Port"]=new ProfileParm("smtp_port","prof","inttext","25","smtp-port","SMTP Port","","0","Port number for SMTP. Range: 1-65535.  Default:  25. Port number. ","25",null,null,null,null,selections);
+if (category[""]==null) category[""] = new Array();
+category[""]["SMTP Port"]=params["SMTP Port"];
+var opts=new Array();
+opts["single"]=true;
+var guest_access_email_profile = new ProfileBuilder("prof","guest-access-email","Guest-access Email Profile",null,category,opts);
+builders["guest_access_email_profile"]=guest_access_email_profile;
+if (categories[""]==null) categories[""] = new Array();
+categories[""]["guest_access_email_profile"]=guest_access_email_profile;

@@ -1,0 +1,122 @@
+.buttonPE {
+cursor: pointer;
+display: block;
+float: left;
+height: 18px;
+padding: 0 12px;
+line-height: 17px;
+margin-right: 5px;
+border: 1px solid;
+}
+.buttonPE-active{
+background-color: transparent;
+border-color: #fff #90b5d0 #90b5d0 #fff;
+color: #000;
+}
+.buttonPE-disabled {
+border-color: #C2C5C6 !important;
+color: #C2C5C6 !important;
+}
+.buttonPE-pressed {
+border-color: #8c969c #fff #fff #8c969c !important;
+background-color: #d7dadd;
+}
+.wips_rogue_ssid_button_remove,
+.wips_rogue_ssid_button_add {
+float: right;
+margin-right: 0;
+}
+.buttonPE.winf_ssid {
+width: 52px;
+padding: 0;
+text-align: center;
+margin-bottom: 10px;
+float: left;
+}
+.buttonPE.ssid_offer {
+width: 84px;
+padding: 0;
+text-align: center;
+float: left;
+background-color: #E5EBEF;
+}
+.buttonPE.ssid_offer:first-child {
+margin-bottom: 10px;
+}
+a.next,
+a.cancel,
+a.exit,
+a.not-exit {
+display: block;
+}
+a.next,
+a.back,
+a.finish,
+a.cancel,
+a.close {
+float: right;
+width: 53px;
+height: 20px;
+}
+a.next,
+a.finish,
+a.back {
+margin-right: 10px;
+}
+a.next {
+background: url('/images/apwizard_button-next_and_cancel.gif');
+}
+a.next:hover {
+background-position: -53px;
+}
+a.back {
+background: url('/images/apwizard_button-back.gif');
+}
+a.back:hover {
+background-position: -53px;
+}
+a.cancel {
+background: url('/images/apwizard_button-next_and_cancel.gif') -106px;
+}
+a.cancel:hover {
+background-position: -159px;
+}
+a.close {
+background: url('/images/apwizard_button-close.gif') !important;
+}
+a.close:hover {
+background-position: -53px !important;;
+}
+a.finish {
+background: url('/images/apwizard_wizard-button-finish.gif');
+}
+a.finish:hover {
+background: url('/images/apwizard_wizard-button-finish-roll.gif');
+}
+a.close {
+background: url('/images/apwizard_button-close.gif');
+}
+a.close:hover {
+background-position: -53px;
+}
+a.exit,
+a.not-exit {
+float: right;
+}
+a.exit {
+width: 70px;
+height: 20px;
+background: url('/images/apwizard_button-exit_and_notExit.gif');
+margin-right: 10px;
+}
+a.exit:hover {
+background-position: -70px;
+}
+a.not-exit {
+width: 85px;
+height: 20px;
+background: url('/images/apwizard_button-exit_and_notExit.gif') -140px;
+}
+a.not-exit:hover {
+background-position: -225px;
+}

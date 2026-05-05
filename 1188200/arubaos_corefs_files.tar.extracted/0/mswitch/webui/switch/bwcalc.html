@@ -1,0 +1,296 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="text/html; charset=iso-8859-1" http-equiv="Content-Type"/>
+<title>VoIP AP Bandwidth Calculator</title>
+<meta content="text/html; charset=iso-8859-1" http-equiv="Content-Type"/>
+<link type="image/x-icon" href="favicon.ico" rel="shortcut icon"/>
+<link type="text/css" media="screen" rel="stylesheet" href="/clilib/switchconfig.css">
+<link type="text/css" media="screen" rel="stylesheet" href="/clilib/bwcalc.styles.css">
+<link type="text/css" media="screen" rel="stylesheet" href="/clilib/bwcalc_help.css">
+<script src="/clilib/ext-lib.js"></script>
+<script src="/jscripts/switch_main_tree.js"></script>
+<script src="/jscripts/config_switch_header.js"></script>
+</head>
+<body>
+<div id="pageheader">
+<img src='/images/section-configuration.gif'>
+</div>
+<div id="globalnavcontainer">
+</div>
+<div id="headerbuttons">
+<a id="btn_commitchanges" href="javascript:void(ArciHelper.commitChanges())"></a>
+</div>
+<div id="globallinks">
+</div>
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0">
+<tbody>
+<tr class="main">
+<td class="main-tree">
+<div id="sidenavcontainer"></div>
+<div id="emailSupport"><script>document.write(ArciHelper.genCopyrightFooter());</script></div>
+</td>
+<td class="main-content">
+<div id="filterbar"></div>
+<div id="displayArea">
+<h2 class="sectiontitle" align="left">
+<em> Management > </em> VoIP AP Bandwidth Calculator
+</h2>
+<div id="mainContainer">
+<script src="/jscripts/wizard/jquery-1.2.3.js" type="text/javascript"></script>
+<script src="/jscripts/widget/jquery.sparkline.js" type="text/javascript"></script>
+<script src="/jscripts/widget/jquery.dimensions.js" type="text/javascript"></script>
+<script src="/jscripts/widget/jquery.tooltip.js" type="text/javascript"></script>
+<script src="/jscripts/bwcalc_main.js" type="text/javascript"></script>
+<script src="/jscripts/bwcalc_utilites.js" type="text/javascript"></script>
+<script src="/jscripts/bwcalc_formula.js" type="text/javascript"></script>
+<script>
+var url = new String(window.location);
+if (url.indexOf('testSuite') > 0) {
+var suite  = url.substr(url.indexOf('testSuite') + 10);
+$(document).ready(function() {
+window[suite].run();
+});
+}
+</script>
+<div class="content-tabs">
+<ul>
+<li><a href="#" class="first selected" id="single_application_tab">Single Application</a></li>
+<li><a href="#" id="multiple_applications_tab">Multiple Applications</a></li>
+</ul>
+</div>
+<div id="leftContainer">
+<div class="inside-content">
+<div id="single_application">
+<div class="app_header">VoIP AP Bandwidth Calculator</div>
+<div class="single_app_body">
+<div id="single_app_informer">
+<div class='chart_not_ready'>Specify wireless environment and application parameters below.</div>
+<div class='chart_ready' style="display:none;">
+<table class='blue bold'>
+<tr>
+<td>Calls capacity:</td>
+<td class='informer_total_calls'></td>
+</tr>
+<tr>
+<td>Available bandwidth:</td>
+<td class='informer_avaible_bw'></td>
+</tr>
+</table>
+</div>
+</div>
+<div class='line-separator'><span class='app-block-header'>Wireless</span></div>
+<table id="simple_wireless_table">
+<tr>
+<td class="c1">Band:</td>
+<td>
+<select id='band' class='band'>
+<option>- Select -</option>
+</select>
+</td>
+</tr>
+<tr>
+<td >Spectrum:</td>
+<td>
+<select id='spectrum' class='spectrum'>
+<option>- Select -</option>
+</select>
+</td>
+</tr>
+<tr>
+<td>Transmit rate:</td>
+<td>
+<select id='rate' class='rate'>
+<option>- Select -</option>
+</select>
+</td>
+</tr>
+</table>
+<div class='line-separator'><span class='app-block-header'>Application</span></div>
+<table id="simple_application_table">
+<tr>
+<td>Protocol:</td>
+<td>
+<select id='protocol' class='protocol'>
+<option>- Select -</option>
+</select>
+</td>
+</tr>
+<tr>
+<td>Codec:</td>
+<td>
+<select class='codec'>
+<option>- Select -</option>
+</select>
+</td>
+</tr>
+<tr>
+<td>Sample:</td>
+<td>
+<select class='sample'>
+<option>- Select -</option>
+</select>
+</td>
+</tr>
+<tr>
+<td>Overhead:</td>
+<td>
+<p>
+<input class='checkbox checkbox_overhead' type='checkbox' />
+<input class='input overhead disabled' type='text' size='4'></input> <span class="disabled">Kbps</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>RTCP:</td>
+<td>
+<input class='checkbox checkbox_rtcp' type='checkbox' />
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div id="multiple_application" style="display:none;">
+<div class="app_header">VoIP AP Bandwidth Calculator</div>
+<div class="multiple_app_body">
+<div id="multiple_app_informer">
+<div class='informer_text'>
+Specify parameters for new application.
+</div>
+<div class='informer_results' style="display:none;">
+<div class='informer_status line-separator'>
+<span class='app-block-header'></span>
+</div>
+<div class='results_bandwidth float_left'>
+<span class='informer_total_bw blue bold'>Total avaible bandwidth: <span></span>&nbsp;Mbps</span><br />
+<span class='informer_used_bw blue bold'>Current projected usage: <span></span>&nbsp;Mbps</span>
+</div>
+<div class='results_unused float_left blue'></div>
+<div id="multi_chart" class='results_chart float_left'>
+</div>
+<div class='results_used float_left blue'></div>
+</div>
+</div>
+<div class='line-separator' id='wireless_fields'>
+<span class='app-block-header multiple_wireless_span'>Wireless</span>
+<span class='app-block-header'>
+<span class='left_padd_5'>Band:</span>
+<select class='band'>
+<option>- Select -</option>
+</select>
+<span class='left_padd_5'>Spectrum:</span>
+<select class='spectrum'>
+<option>- Select -</option>
+</select>
+<span class='left_padd_5'>Transmit rate:</span>
+<select class='rate'>
+<option>- Select -</option>
+</select>
+</span>
+</div>
+<div class='line-separator'><span class='app-block-header'>Applications</span></div>
+<div class='app_scroll'>
+<table class="multiple_app_table pattern">
+<tr>
+<td rowspan=2 class="c0"><input type='checkbox' class='checkbox enable_app' /></td>
+<td class="c1">Name:</td>
+<td class="c2"><input type='text' class='input name' size='15' /></td>
+<td class="c3">Codec:</td>
+<td class="c4">
+<select class='codec'>
+<option>- Select -</option>
+</select>
+</td>
+<td class="c5">Overhead:</td>
+<td class="c6"><input type='text' class='input overhead' size='3' /></td>
+<td class="c7">Kbps</td>
+<td class="c8" />
+<td class='details c9'><span class='emulate_link details_button'>details</span></td>
+</tr>
+<tr>
+<td class="c1">Protocol:</td>
+<td class="c2">
+<select class='protocol'>
+<option>- Select -</option>
+</select>
+</td>
+<td class="c3">Sample:</td>
+<td class="c4">
+<select class='sample'>
+<option>- Select -</option>
+</select>
+</td>
+<td class="c5">Calls:</td>
+<td class="c6"><input type='text' class='input calls' size='3' /></td>
+<td class="c7">&nbsp;&nbsp;RTCP:</td>
+<td class="c8"><input type='checkbox' class='checkbox checkbox_rtcp' /></td>
+<td class='remove c9'><span class='emulate_link delete_button' title='Delete application'>x</span></td>
+</tr>
+</table>
+</div>
+<span id='add_multi_app' class='emulate_link' title='Add new application'>Add</span>
+</div>
+</div>
+</div>
+</div>
+<div id="rightContainer">
+<div id='helpSingle' class="inside-content">
+</div>
+<div id='helpMulti' class="inside-content" style='display: none;'>
+</div>
+</div>
+<div id='multi_tooltip' style='display:none;'>
+<table>
+<tr>
+<td>Sample size:</td>
+<td><span class='slen'></span>&nbsp;bytes</td>
+</tr>
+<tr>
+<td>Total length:</td>
+<td><span class='flen'></span>&nbsp;bytes</td>
+</tr>
+<tr>
+<td>Frames per second:</td>
+<td><span class='fps'></span>&nbsp;kbps</td>
+</tr>
+<tr>
+<td>Unidirectional Bw:</td>
+<td><span class='ub'></span>&nbsp;kbps</td>
+</tr>
+<tr>
+<td>Overhead (others):</td>
+<td><span class='oh'></span>&nbsp;kbps</td>
+</tr>
+<tr>
+<td>Bandwidth required:</td>
+<td><span class='br'></span>&nbsp;kbps</td>
+</tr>
+<tr>
+<td>Usage App:</td>
+<td><span class='app'></span>&nbsp;kbps</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div id="displayArea1" style="position:absolute;display:none"></div>
+</td>
+<td class="main-content1" align='center'>
+<div id="displayArea2" style="display:none">
+<table border='5' cellspacing='20'><tr><td>Retrieving Data.......</td></tr></table></div>
+</td>
+</tr>
+</table>
+</div>
+<COMMENT>
+<div id='debugSection'></div>
+</COMMENT>
+</body>
+</html>
+<script>
+JsxwUserAgent.checkBrowser();
+ArciHelper.setGlobalNavListII("Configuration");
+SwitchMainTree.setNavTree('Configuration');
+ConfigControllerUrl.checkMode();
+</script>

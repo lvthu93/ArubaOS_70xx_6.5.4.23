@@ -1,0 +1,795 @@
+<!DOCTYPE html
+PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title></title>
+<link rel="stylesheet" type="text/css" href="/clilib/page_header.css" />
+<link rel="stylesheet" type="text/css" href="/clilib/wips_main.css" />
+<link rel="stylesheet" type="text/css" href="/clilib/wizard_help.css" />
+<script type="text/javascript">
+var IE = document.all && !(window.opera && document.getElementById);
+if (IE) {
+var re = /msie (\d)/;
+var ie_version = parseInt(re.exec(navigator.userAgent.toLowerCase())[1]);
+if (ie_version == 7) document.write("<link rel='stylesheet' href='/clilib/wips_main-ie7.css' type='text/css'>");
+if (ie_version == 8) document.write("<link rel='stylesheet' href='/clilib/wips_main-ie8.css' type='text/css'>");
+}
+</script>
+<script src="/clilib/ext-lib.js"></script>
+</head>
+<body>
+<div id="cmd-div" style="height:0px;"></div>
+<div id="exit_popup" style="display: none;">
+<span class="exit-head"><strong>Exit now?</strong></span>
+<div class="exit-message">
+<p>
+Cancelling the Wizard will discard all settings specified so far, exit and return
+to the Configuration screen.
+</p>
+<p>
+Select the desired action below.
+</p>
+</div>
+<span class="answer">
+<a href="#" class="not-exit" onclick="$('#exit_popup').hide(); $('#exit_popup').removeShadow(); $.unblockUI();"></a>
+<a href="#" class="exit"></a>
+</span>
+</div>
+<div id="intrusion_warning_popup" class="warning_popup" style="display: none;">
+<div class="header">WARNING: Additional Detecion Features are Recommended</div>
+<div class="warning-icon">
+<img src="/images/warning-icon-apwizard_large.gif" alt="warning" />
+</div>
+<div class="body">
+<p>
+Based on your current WLAN configuration, it is recommended that the following features be enabled:
+</p>
+<div id="intrusion_warning_list"></div>
+<p>
+What do you want to do?
+</p>
+<table>
+<tr>
+<td width="16">
+<input checked="checked" type="radio" name="intrusion_warning" id="continue-enabled" value="continue-enabled" />
+</td>
+<td>
+<label for="continue-enabled">Enable these features and continue on to the next Wizard step.</label>
+</td>
+</tr>
+<tr>
+<td>
+<input type="radio" name="intrusion_warning" id="continue-disabled" value="continue-disabled" />
+</td>
+<td>
+<label for="continue-disabled">Leave these features as disabled and continue on to the next Wizard step.</label>
+</td>
+</tr>
+<tr>
+<td>
+<input type="radio" name="intrusion_warning" id="dismiss" value="dismiss" />
+</td>
+<td>
+<label for="dismiss">Dismiss this dialog and change the settings manually.</label>
+</td>
+</tr>
+</table>
+</div>
+<div class="footer">
+<input type="button" id="intrusion_warning_ok" value="OK" />
+</div>
+</div>
+<div id="protection_warning_popup" class="warning_popup" style="display: none;">
+<div class="header">WARNING: Detection &amp; Protection Features are Inconsistent</div>
+<div class="warning-icon">
+<img src="/images/warning-icon-apwizard_large.gif" alt="warning" />
+</div>
+<div class="body">
+<p>
+One or more of the protection features you have enabled require a corresponding detection feature to be enabled.
+</p>
+<div id="protection_warning_list"></div>
+<p>
+What do you want to do?
+</p>
+<table>
+<tr>
+<td width="16">
+<input checked="checked" type="radio" name="protection_warning" id="p-continue-enabled" value="continue-enabled" />
+</td>
+<td>
+<label for="p-continue-enabled">
+Retain the protection features you have specified, and automatically enable whatever detection features are needed.
+</label>
+</td>
+</tr>
+<tr>
+<td>
+<input type="radio" name="protection_warning" id="p-continue-disabled" value="continue-disabled" />
+</td>
+<td>
+<label for="p-continue-disabled">
+Disable any protection features not supported by the currently-enabled detection features.
+</label>
+</td>
+</tr>
+<tr>
+<td>
+<input type="radio" name="protection_warning" id="p-dismiss" value="dismiss" />
+</td>
+<td>
+<label for="p-dismiss">Dismiss this dialog and change the settings manually.</label>
+</td>
+</tr>
+</table>
+</div>
+<div class="footer">
+<input type="button" id="protection_warning_ok" value="OK" />
+</div>
+</div>
+<div id="fccRules_warning_popup" class="warning_popup" style="display: none;">
+<div class="header">WARNING:</div>
+<div class="warning-icon">
+<img src="/images/warning-icon-apwizard_large.gif" alt="warning" />
+</div>
+<div class="body">
+<table>
+<tr>
+<td>
+<label for="p-dismiss">The Federal Communications Commission ("FCC") and some third parties have
+alleged that, under certain circumstances, use of containment functionality
+violates 47 U.S.C. Section 333 and/or other FCC rules, regulations or policies.
+Before using any containment functionality, you should determine whether your
+intended use is allowed under the applicable rules, regulations and policies.
+Company shall not be liable for any claims, sanctions, or other direct, indirect,
+special, consequential or incidental damages related to your use of containment
+functionality.</label>
+</td>
+</tr>
+</table>
+</div>
+<div class="footer">
+<input type="button" id="fccRules_warning_cancel" value="Cancel"/>
+<input type="button" id="fccRules_warning_ok" value="OK" />
+</div>
+</div>
+<div id="error" style="display: none;" onclick="$(this).hide();"></div>
+<div id="pageheader"></div>
+<div id="globalnavcontainer"></div>
+<div id="page-title"><span id="page-title-wizards">Wizards &gt; </span>Configure WIP</div>
+<div id="sidebar" >
+<table id="menu-tabs-t" cellspacing="0" >
+<tr>
+<td class='tab addSeparator tab1'>
+<div class="marker"></div><span>Workflow</span>
+</td>
+<td class='tab unselect' id="help-tab">
+<img class="marker marker-img" src="/images/apwizard_help.gif" alt="" /><span>Help</span>
+</td>
+</tr>
+</table>
+<div id="menu">
+<div class="menu-item  template">
+<div class="menu-marker"><span class="num">1</span></div>
+<p><span class="menu-text">Menu text</span></p>
+<p class="p-menu-text-little"><span class="menu-text-little"></span></p>
+</div>
+</div>
+<div id="help">
+<div id="help-content">
+</div>
+</div>
+</div>
+<div id="content-wrapper">
+<div id="c-header">
+<span id="c-header-title"></span>
+</div>
+<div id="c-body">
+<span id="c-header-text"></span>
+<div id='c-panel'></div>
+<div id='loading-panel'>
+Loading ...
+</div>
+</div>
+<div id="c-header-help" style="display: none">
+<span id="c-header-title-help"></span>
+</div>
+<div id="c-body-help" style="display: none">
+<span id="c-body-help-header"></span>
+<div id="c-body-help-content" class="more">
+</div>
+<span id="c-body-help-footer"></span>
+</div>
+<div id="c-footer">
+<div id="bottom-nav">
+<a href="#" class="cancel"></a>
+<a href="#" class="next"></a>
+<a href="#" class="finish" style='display: none'></a>
+<a href="#" class="close" style='display: none'></a>
+<a href="#" class="back" style='display: none'></a>
+</div>
+</div>
+</div>
+<div id='pclist' style="display: none">
+<div id="wips_rogue" style="display: none;">
+<br />
+<table class="layout-table">
+<tr>
+<td>
+<div class='rogue_list css_wips_list'></div>
+</td>
+</tr>
+<tr>
+<td style="padding-top: 10px;">
+<div class="buttonPE" id="rogue_button_new">New</div>
+<div class="buttonPE" id="rogue_button_delete">Delete</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="wips_policy" style="display: none;">
+<br />
+<table class="layout-table">
+<tr>
+<td>
+<div class='policy_list css_wips_list'></div>
+</td>
+<td style="width: 15px; margin: 0 auto;" />
+<td>
+<div class='policy_apgroups_list css_wips_list'></div>
+</td>
+</tr>
+<tr>
+<td style="padding-top: 10px;">
+<div class="buttonPE" id="policy_button_new">New</div>
+<div class="buttonPE" id="policy_button_clone">Clone</div>
+<div class="buttonPE" id="policy_button_delete">Delete</div>
+</td>
+<td />
+<td style="padding-top: 10px;">
+<div class="buttonPE" id="apgroup_button_add">Add</div>
+<div class="buttonPE" id="apgroup_button_remove">Remove</div>
+</td>
+<td />
+</tr>
+</table>
+</div>
+<div id="wips_infrastructure" style="display: none;"><br />
+<div class="winf_selector">
+<input name="winf" type="radio" value="winf_aruba" class="winf_aruba" checked="checked"/><span> All Dell APs</span><br />
+<input name="winf" type="radio" value="winf_multi" class="winf_multi"/><span> Multi-vendor</span><br />
+</div>
+<div class="winf_multi_wrapper" style="display: none;"> <br />
+Use controls below to specify the auth/encyption methods,
+SSIDs, and channels in use in your network(s).<br /><br />
+Auth/encryption methods:
+<div class="winf-encryp-meth"><ul style="margin-top: 8px;">
+<li>
+<input name="winf_encmethod_WPA2" type="checkbox" class="winf_encmethod"/><span> WPA-2</span>
+</li>
+<li>
+<input name="winf_encmethod_WPA" type="checkbox" class="winf_encmethod"/><span> WPA</span>
+</li>
+<li>
+<input name="winf_encmethod_WEP" type="checkbox" class="winf_encmethod"/><span> WEP</span>
+</li>
+<li>
+<input name="winf_encmethod_open" type="checkbox" class="winf_encmethod"/><span> Open</span>
+</li>
+</ul></div><div style="clear:both;"><br/></div>
+<table class="layout-table">
+<tr>
+<td>
+<div class='winf_ssid_list css_wips_list'></div>
+</td>
+<td style="width: 6px; margin: 0 auto;" />
+<td style="width: 60px;">
+<div class="buttonPE winf_ssid winf_ssid_add">Add</div>
+<div class="buttonPE winf_ssid winf_ssid_remove">Remove</div>
+</td>
+</tr>
+</table><br />
+Channels:
+<div class="winf_channel_line_caption"><ul>
+<li>
+<div class="caption">a:</div>
+</li>
+<li>
+<span>36</span><br/>
+<input name="winf_channel_a_36" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>40</span><br/>
+<input name="winf_channel_a_40" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>44</span><br/>
+<input name="winf_channel_a_44" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>48</span><br/>
+<input name="winf_channel_a_48" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>52</span><br/>
+<input name="winf_channel_a_52" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>56</span><br/>
+<input name="winf_channel_a_56" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>60</span><br/>
+<input name="winf_channel_a_60" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>64</span><br/>
+<input name="winf_channel_a_64" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>100</span><br/>
+<input name="winf_channel_a_100" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>104</span><br/>
+<input name="winf_channel_a_104" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>108</span><br/>
+<input name="winf_channel_a_108" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>112</span><br/>
+<input name="winf_channel_a_112" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>116</span><br/>
+<input name="winf_channel_a_116" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>120</span><br/>
+<input name="winf_channel_a_120" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>124</span><br/>
+<input name="winf_channel_a_124" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>128</span><br/>
+<input name="winf_channel_a_128" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>132</span><br/>
+<input name="winf_channel_a_132" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>136</span><br/>
+<input name="winf_channel_a_136" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>140</span><br/>
+<input name="winf_channel_a_140" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>149</span><br/>
+<input name="winf_channel_a_149" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>153</span><br/>
+<input name="winf_channel_a_153" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>157</span><br/>
+<input name="winf_channel_a_157" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>161</span><br/>
+<input name="winf_channel_a_161" type="checkbox" class="winf_channel_a"/>
+</li>
+<li>
+<span>165</span><br/>
+<input name="winf_channel_a_165" type="checkbox" class="winf_channel_a"/>
+</li>
+</ul></div><div style="clear:both;"></div>
+<div class="winf_channel_line_caption"><ul>
+<li>
+<div class="caption">b/g:</div>
+</li>
+<li>
+<span>1</span><br/>
+<input name="winf_channel_g_1" type="checkbox" class="winf_channel_g"/>
+</li>
+<li>
+<span>2</span><br/>
+<input name="winf_channel_g_2" type="checkbox" class="winf_channel_g"/>
+</li>
+<li>
+<span>3</span><br/>
+<input name="winf_channel_g_3" type="checkbox" class="winf_channel_g"/>
+</li>
+<li>
+<span>4</span><br/>
+<input name="winf_channel_g_4" type="checkbox" class="winf_channel_g"/>
+</li>
+<li>
+<span>5</span><br/>
+<input name="winf_channel_g_5" type="checkbox" class="winf_channel_g"/>
+</li>
+<li>
+<span>6</span><br/>
+<input name="winf_channel_g_6" type="checkbox" class="winf_channel_g"/>
+</li>
+<li>
+<span>7</span><br/>
+<input name="winf_channel_g_7" type="checkbox" class="winf_channel_g"/>
+</li>
+<li>
+<span>8</span><br/>
+<input name="winf_channel_g_8" type="checkbox" class="winf_channel_g"/>
+</li>
+<li>
+<span>9</span><br/>
+<input name="winf_channel_g_9" type="checkbox" class="winf_channel_g"/>
+</li>
+<li>
+<span>10</span><br/>
+<input name="winf_channel_g_10" type="checkbox" class="winf_channel_g"/>
+</li>
+<li>
+<span>11</span><br/>
+<input name="winf_channel_g_11" type="checkbox" class="winf_channel_g"/>
+</li>
+<li>
+<span>12</span><br/>
+<input name="winf_channel_g_12" type="checkbox" class="winf_channel_g"/>
+</li>
+<li>
+<span>13</span><br/>
+<input name="winf_channel_g_13" type="checkbox" class="winf_channel_g"/>
+</li>
+<li>
+<span>14</span><br/>
+<input name="winf_channel_g_14" type="checkbox" class="winf_channel_g"/>
+</li>
+</ul></div><div style="clear:both;"><br /></div>
+<input name="winf_11n" type="checkbox" class="winf_11n"/><span> 802.11n active</span><br />
+</div>
+</div>
+<div id="wips_intrusion" style="display: none;">
+<table class="layout-table intrusion_struct">
+<tr>
+<td style="width: 220px; margin: 0 auto;">
+<br /><p class="intrusion_title clickMadeChange">
+<span class="read_only">Intrusion Detection for Infrastructure:</span>
+<span class="edit_mode">Revert to standard settings</span>
+</p>
+</td>
+<td style="width: 65px; margin: 0 auto;" />
+<td>
+<br /><p class="intrusion_custom_title clickMadeChange">
+<span class="read_only">Allow custom settings</span>
+<span class="edit_mode">Custom Settings for Infrastructure:</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<div class="vertical_slider_component" />
+</td>
+<td />
+<td>
+<div class='custom_settings_list_component' />
+</td>
+</tr>
+</table>
+<table class="layout-table intrusion_clients">
+<tr>
+<td style="width: 220px; margin: 0 auto;">
+<br /><p class="intrusion_title clickMadeChange">
+<span class="read_only">Intrusion Detection for Clients:</span>
+<span class="edit_mode">Revert to standard settings</span>
+</p>
+</td>
+<td style="width: 65px; margin: 0 auto;" />
+<td>
+<br /><p class="intrusion_custom_title clickMadeChange">
+<span class="read_only">Allow custom settings</span>
+<span class="edit_mode">Custom Settings for Clients:</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<div class="vertical_slider_component" />
+</td>
+<td />
+<td>
+<div class='custom_settings_list_component' />
+</td>
+</tr>
+</table>
+</div>
+<div id="special_ssid_offer" style="display: none;">
+<table class="layout-table">
+<tr>
+<td>
+<div class='ssid_offer css_wips_list'></div>
+</td>
+<td style="width: 6px; margin: 0 auto;" />
+<td>
+<div>
+<div class="buttonPE ssid_offer ssid_btn_add">Add SSID</div>
+<div class="buttonPE ssid_offer ssid_btn_remove">Remove SSID</div>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="special_ssid_offer_dialog" style="display: none;">
+<span>SSID: </span><br />
+<input type="text" class="text-input ssid_dialog" />
+</div>
+<div id="wips_protection" style="display: none;">
+<table class="layout-table protection">
+<tr>
+<td style="width: 220px; margin: 0 auto;">
+<br /><p class="protection_title clickMadeChange" style='display:none'>
+<span class="read_only" style='display:none'>Protection for Infrastructure:</span>
+<span class="edit_mode" style='display:none'>Revert to standard settings</span>
+</p>
+<p><span>Settings for Infrastructure:</span></p>
+</td>
+<td style="width: 65px; margin: 0 auto;" />
+<td>
+<br /><p class="protection_custom_title clickMadeChange" style='display:none'>
+<span class="read_only" style='display:none'>Allow custom settings</span>
+<span class="edit_mode" style='display:none'>Custom Settings for Infrastructure:</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<div class='custom_settings_list_component' />
+</td>
+<td>
+<div class="vertical_slider_component"  style='display:none'/>
+</td>
+<td />
+</tr>
+</table>
+<table class="layout-table protection_clients">
+<tr>
+<td style="width: 220px; margin: 0 auto;">
+<br /><p class="protection_title clickMadeChange" style='display:none'>
+<span class="read_only" style='display:none'>Protection for Clients:</span>
+<span class="edit_mode" style='display:none'>Revert to standard settings</span>
+</p>
+<p><span>Settings for Clients:</span></p>
+</td>
+<td style="width: 65px; margin: 0 auto;" />
+<td>
+<br /><p class="protection_custom_title clickMadeChange" style='display:none'>
+<span class="read_only" style='display:none'>Allow custom settings</span>
+<span class="edit_mode" style='display:none'>Custom Settings for Clients:</span>
+</p>
+</td>
+</tr>
+<tr>
+<td>
+<div class='custom_settings_list_component' />
+</td>
+<td>
+<div class="vertical_slider_component"  style='display:none'/>
+</td>
+<td />
+</tr>
+</table>
+<div style="margin-top: 25px;">
+<div style=" float:left; width:300px;">
+<div class="wips_protection_div_link">
+<span class="folded">Containment methods</span>
+<span class="unfolded">Hide containment methods</span>
+</div>
+<div class="wips_protection_containment" style="display: none;">
+<table style="margin-top: 10px;">
+<tr>
+<td style="width:200px;" class="titles">
+<div>Wired containment:</div>
+<div>Wireless containment:</div>
+</td>
+<td>
+<div>
+<select class="wips_protection_containment_wired">
+<option value="true" selected="selected">On</option>
+<option value="false">Off</option>
+</select></div>
+<div>
+<select class="wips_protection_containment_wireless">
+<option>none</option>
+<option>deauth-only</option>
+<option selected="selected">tarpit-non-valid-sta</option>
+<option>tarpit-all-sta</option>
+</select>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div style="display:none" class="wips_protection_containment_restore">
+<br />
+<div class="buttonPE wips_protection_containment_restore_btn">Restore default settings</div>
+</div>
+</div>
+</div>
+<div id="finish" style="display: none;">
+<p>
+<div class="wips_finish_summaryview"></div>
+<p>
+To display the summary information in a separate window so you can print or save it, <a class="popup-settings" href="#">click here</a>.
+</p>
+<br />
+<p>
+<img src="/images/wizard-finish-arrow.gif" />
+To repeat steps 2-5 for another policy, click <a href="#" class="wips_repeat_link">again</a>.
+</p>
+<p>
+<img src="/images/wizard-finish-arrow.gif" />
+To complete the Wizard and apply the settings you have specified, click the <strong>Finish</strong> button below.
+</p>
+</p>
+</div>
+<div id="finish_complete" style="display: none;">
+<div id="applying_process">
+<div class="header">
+Applying configuration settings...
+</div>
+<div class="content">
+The settings specified in this Wizard session are being pushed to the Controller.
+</div>
+<div class="image">
+<img src="/images/progressbar.gif" alt="progress bar" border="0" style="width: 218px;" />
+</div>
+</div>
+<div id="applying_finish" style="display: none;">
+<div id="error_container" style="display: none;">
+<div class="warning-message">
+<img class="warning" src="/images/gpp_warning-icon.gif" alt="warning" />
+One or more errors ocured during the configuration process. <a href="#">More...</a>
+</div>
+<p>Error log:</p>
+<div id="error_log"></div>
+</div>
+<p>
+<a href="#" id="finish_sum_disp_switch">Show configuration summary</a>
+</p>
+<div id="finish_complete_summary" class="wips_finish_summaryview" style="display: none"></div>
+<p>
+<img src="/images/wizard-finish-arrow.gif" />
+To return to the Configuration tab, click the <strong>Close</strong> button below.
+</p>
+</div>
+</div>
+</div>
+<div id="rogue_tbl_cell_popUp_apsnumber" style="display: none;">
+<div class="rogue_apsnumber_atleast_container">
+<input name="at" type="radio" value="least" class="rogue_apsnumber_atleast"/>
+<span class="span-for-radio"> At least</span>
+</div>
+<div>
+<input name="at" type="radio" value="most" class="rogue_apsnumber_atmost"/>
+<span class="span-for-radio"> At most</span><br />
+</div>
+<input name="number" type="text" style = "width: 50px; margin-top: 10px;" class="rogue_apsnumber_number"/>
+</div>
+<div id="rogue_tbl_cell_popUp_signal" style="display: none;">
+<table class="rogue_signal_table" width="100%">
+<tr><td>Min:</td><td style="text-align: right;">Max:</td></tr>
+<tr>
+<td width="50%">
+<input name="min" type="text" style="width: 23px" class="rogue_signal_min"/>
+</td>
+<td style="text-align: right;">
+<input name="max" type="text" style="width: 23px;" class="rogue_signal_max"/>
+</td>
+</tr>
+<tr>
+<td colspan="2"><div class="snr_help">(0-100)</div></td>
+</tr>
+</table>
+</div>
+<div id="delete_row" style="display: none">
+<div class="wrap-pre">OK to delete <span class="delete_item_name"></span> ?</div>
+</div>
+<div id="rogue_tbl_cell_popUp_ssid" style="display: none;">
+<div class='wips_rogue_ssid_list css_wips_list'></div>
+<div class="buttonPE wips_rogue_ssid_button_remove">Remove</div><br />
+<input type="text" class="text-input wips_rogue_rule_name" />
+<div class="buttonPE wips_rogue_ssid_button_add">Add</div>
+<div class="ssid_match">
+<div class="wips_rogue_ssid_is_container">
+<input name="at" type="radio" value="least" class="wips_rogue_ssid_is" checked="checked"/>
+<span class="span-for-radio"> Matches</span><br />
+</div>
+<input name="at" type="radio" value="most" class="wips_rogue_ssid_isnot"/>
+<span class="span-for-radio"> Does Not Match</span><br />
+</div>
+</div>
+<div id="policy_new" style="display: none;">
+<span>Name: </span><br />
+<input type="text" class="text-input wips_name" />
+</div>
+<div id="policy_clone" style="display: none;">
+<span>Name: </span><br />
+<input type="text" class="text-input wips_clone_name" />
+</div>
+<div id="apgroup_add" style="display: none;">
+<span>Check the AP Groups you wish the policy <span class="selectedWIPSName"></span>&nbsp;to apply to:</span><br />
+<div id='aGroupsList' class='wips_apgroup_add_list'>
+<div style="display: none;" class="item-template">
+<div class="modalNames">
+<input type="checkbox" class="wdl_checkbox" />
+<label></label>
+</div>
+</div>
+</div>
+</div>
+<div id="winf_ssid_new" style="display: none;">
+<span>SSID: </span><br />
+<input type="text" class="text-input winf_ssid_name" />
+</div>
+<script type="text/javascript" src="/jscripts/wizard/jquery-1.3.2.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/ui.core.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.ajaxq-0.0.1.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/oopLib.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.catchClick.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.clickAway.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.tablePlugin_wips.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.maxlength.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.preventSelection.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.allowSelection.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.popUpComponent.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.tablePlugin.popUpField.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.tablePlugin.ckeckboxField.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.tablePlugin.selectField.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.xml2json.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.button.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.filestyle.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.verticalSlider.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.settingsList.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.settingsList.ssidExtension.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.dropshadow.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.blockUI.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/common.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/events.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/libs.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/datamodel.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/wips_page.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/model/xml.loadAjaxDelegate.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/model/xml.basic.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/model/xml.page.rogue.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/model/xml.page.policies.assigned_apgroups.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/model/xml.page.dp_features.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/model/xml.page.profiles.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/model/xml.page.setupdata.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/summary_builder.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/page/rogue.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/page/policies.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/page/winf.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/page/intrusion.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/page/protection.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/page/finish.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wips/page/fcomplete.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/framework.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/commandbuilder.js"></script>
+</body>
+</html>
+<script>
+JsxwUserAgent.checkBrowser();
+ArciHelper.getBasicInfo();
+ArciHelper.setGlobalNavListII("Configuration");
+var confB=document.getElementById("config");
+confB.style.display="none";
+</script>

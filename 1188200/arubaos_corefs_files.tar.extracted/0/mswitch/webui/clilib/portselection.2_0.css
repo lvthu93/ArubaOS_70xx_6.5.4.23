@@ -1,0 +1,75 @@
+#port-selection {
+background-color: #ccc;
+margin-bottom: 15px;
+width: 530px;
+}
+#port-selection #switch-layout {
+border-collapse: collapse;
+width: 100%;
+}
+#port-selection #switch-layout td {
+background-color: #fff;
+border-bottom: 1px solid #999;
+padding: 5px;
+width: 50%;
+}
+#port-selection #switch-layout td:first-child {
+border-right: 1px solid #999;
+}
+#port-selection table {
+}
+#port-selection #switch-layout table.module td {
+padding: 0;
+border: 0;
+white-space: nowrap;
+}
+* html #port-selection table.module td {
+padding: 0;
+}
+.portscell {
+text-align: right;
+}
+.selectclearallcell {
+padding: 3px;
+text-align: center;
+}
+.port-group {
+padding: 3px 0;
+margin: 0;
+text-align: right;
+}
+.gigport-button {
+background-color: #f6f6f6;
+width: 40px;
+height: 20px;
+}
+.xgport-button {
+background-color: #f6f6f6;
+width: 60px;
+height: 20px;
+}
+.port-button {
+background-color: #f6f6f6;
+width: 20px;
+height: 20px;
+}
+.supervisor-card {
+text-align: center;
+font-size: 13px;
+}
+#lc1, #lc2, #lc3, #lc4 {
+text-align: center;
+}
+#port-selection800 {
+background-color: #fff;
+margin-bottom: 15px;
+width: 400px;
+border-bottom: 1px solid #999;
+}
+#port-selection800 table {
+width: 275px;
+margin: 0 auto;
+}
+#port-selection800 td {
+text-align: center;
+}

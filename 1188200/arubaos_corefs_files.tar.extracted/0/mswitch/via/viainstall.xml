@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<via_platform>
+<platform id=win32>
+    <os>windows</os>
+    <version>version.txt</version>
+    <setup>ansetup.msi</setup>
+</platform>
+
+<platform id=win64>
+    <os>windows</os>
+    <version>version.txt</version>
+    <setup>ansetup.msi</setup>
+</platform>
+
+
+<platform id=osx>
+    <os>Mac</os>
+    <version>version.txt</version>
+    <setup>macviainstaller.pkg</setup>
+</platform>
+
+<platform id=ios>
+    <os>ios</os>
+    <version>version.txt</version>
+    <setup>viaplugin.ipa</setup>
+</platform>
+
+</via_platform>

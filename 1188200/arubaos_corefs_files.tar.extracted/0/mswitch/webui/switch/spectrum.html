@@ -1,0 +1,370 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link type="image/x-icon" href="favicon.ico" rel="shortcut icon" />
+<link type="text/css" media="screen" rel="stylesheet" href="/clilib/global.2_0.css">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="history/history.css" />
+<title>Spectrum Analysis</title>
+<script src="/screens/wmsi/chlist.js" language="javascript"></script>
+<script src="/jscripts/rcountrycode.js" language="javascript"></script>
+<script src="/jscripts/oemdefs.js" language="javascript"></script>
+<script src="/clilib/ext-lib.js" language="javascript"></script>
+<script src="/jscripts/monitor/swfobject.js" language="javascript"></script>
+<script src="/jscripts/monitor/AC_OETags.js" language="javascript"></script>
+<script src="history/history.js" language="javascript"></script>
+<style>
+body {
+margin: 0px;
+font-family: Verdana, sans-serif, Arial, Helvetica, Tahoma;
+font-size: 11px;
+}
+#logout {
+float: right;
+align: right;
+display: inline;
+padding-right: 15px;
+}
+#globalnavcontainer {
+height: 20px;
+width: 100%;
+padding: 1px 0px;
+background-color: #ffffff;
+border-bottom: 1px solid #CCCCCC;
+}
+#globalnavcontainer ul {
+padding: 0px;
+margin: 0px;
+background-color: #FFFFFF;
+color: #ffffff;
+}
+#globalnavcontainer globalactionslist {
+background-color: #ffffff;
+display: inline;
+float: right;
+}
+#globalnavcontainer ul li {
+display: inline;
+padding: 0px;
+margin: 0px;
+white-space: nowrap;
+background-color: #959494;
+}
+#globalnavcontainer ul li a#last {
+border-right: 1px solid #cccccc;
+}
+#globalnavcontainer ul li.selected {}
+#globalnavcontainer ul li.selected a {
+background-color: #ffffff;
+color: #f5953f;
+cursor: default;
+font-weight: bold;
+border-top: 2px solid #5275ac;
+}
+#globalnavcontainer ul li#glnav-warn a {
+padding: 3px 11px 3px;
+background-color: #ffffff;
+color: #ff0000;
+text-decoration: none;
+float: left;
+}
+#globalnavcontainer ul li#glnav-mms a {
+padding: 3px 11px 3px;
+background-color: #ffffff;
+color: #0000ff;
+text-decoration: none;
+float: left;
+border-right: 1px solid #FFFFFF;
+}
+#globalnavcontainer ul li a {
+padding: 3px 11px 4px;
+background-color: #f3f3f3;
+color: #000000;
+text-decoration: none;
+float: left;
+border-right: 1px solid #CCCCCC;
+border-top: 1px solid #CCCCCC;
+}
+#globalnavcontainer ul li a:hover {
+background-color: #FFFFFF;
+}
+#globalnavcontainer ul li#glnav-warn:hover {
+background-color: #f5953f;
+color: #ff0000;
+}
+#globalnavcontainer ul li#glnav-mms:hover {
+background-color: #f5953f;
+color: #ff0000;
+}
+#datastream {
+height: 5px;
+}
+</style>
+<script language="JavaScript" type="text/javascript">
+var heightPercentage = 0;
+if (screen.height <= 768) {
+heightPercentage = 87;
+} else {
+heightPercentage = 89.4;
+}
+var requiredMajorVersion = 10;
+var requiredMinorVersion = 0;
+var requiredRevision = 0;
+var JS_VIEW_DASHBOARDS = 0;
+var JS_VIEW_MONITORS = 1;
+var JS_VIEW_LOGS = 2;
+var openPage = JS_VIEW_DASHBOARDS;
+var preferenceChange = false;
+function getCookie() {
+var name = "SESSION" + "=";
+var ca = document.cookie.split(';');
+for (var i = 0; i < ca.length; i++) {
+var c = ca[i].trim();
+if (c.indexOf(name) == 0) return c.substring(name.length, c.length);
+}
+return "";
+}
+function setPreferenceChange() {
+preferenceChange = true;
+}
+function resetPreferenceChange() {
+preferenceChange = false;
+}
+function saveSpectrumPreferenceChange(ev) {
+if (preferenceChange) {
+var e = ev || window.event;
+var confirmStr = "Spectrum Analysis preferences were modified but not saved. Leaving this page will discard any changes.";
+if (e) {
+e.returnValue = confirmStr;
+}
+return confirmStr;
+}
+}
+function getTheURL() {
+return window.location.href;
+}
+function enableSpectrumTabs() {
+var ul = document.getElementById("globalnavlist");
+ul.style.visibility = 'visible';
+}
+function disableSpectrumTabs() {
+var ul = document.getElementById("globalnavlist");
+ul.style.visibility = 'hidden';
+}
+function selectCurrent(idx) {
+var allowedViews = ["view0", "view1", "view2"];
+for (var i = 0; i < allowedViews.length; i++) {
+var tab = document.getElementById(allowedViews[i]);
+if (tab) {
+tab.className = idx == i ? "selected" : "";
+}
+}
+}
+function flexSwitchView(idx) {
+document.getElementById("Spectrum").changeViewByIndex(idx);
+}
+function getCountryInfo() {
+var cc = "US";
+var ccinfo = RfPlanChannelList.cc[cc];
+for (var i = 0; i < countryCode.cc.length; i++) {
+if (countryCode.cc[i] == cc) {
+ccinfo.name = countryCode.domains[i];
+break;
+}
+}
+return ccinfo;
+}
+window.onbeforeunload = saveSpectrumPreferenceChange;
+</script>
+</head>
+<body>
+<div id="pageheader"></div>
+<div id="globalnavcontainer">
+<ul id="globalnavlist">
+<li id="view0" class="selected">
+<a title="Spectrum Dashboards" href="#" onClick="javascript: flexSwitchView(JS_VIEW_DASHBOARDS);">Spectrum Dashboards</a>
+</li>
+<li id="view1">
+<a title="Spectrum Monitors" href="#" onClick="javascript: flexSwitchView(JS_VIEW_MONITORS);">Spectrum Monitors</a>
+</li>
+<li id="view2">
+<a title="Logs" href="#" onClick="javascript: flexSwitchView(JS_VIEW_LOGS);">Session Log</a>
+</li>
+</ul>
+<div id="globalactionslist">
+<div id="logout">
+</div>
+</div>
+</div>
+<div id="bodycontainer" style="min-height:10px;padding-top:0px;">
+<table class="body" cellspacing="0" cellpadding="0">
+<tbody>
+<tr class="main">
+<td id="mainpanel" class="main-content">
+<div id="spectrum-placeholder"></div>
+<script language="JavaScript" type="text/javascript">
+var ul = document.getElementById("globalnavlist");
+ul.style.visibility = 'hidden';
+var hasProductInstall = DetectFlashVer(6, 0, 65);
+function checkForTheFlashPlayerVersion() {
+var tempArray;
+var tempString;
+var versionArray;
+var versionStr = GetSwfVer();
+if (versionStr == -1) {
+flashPlayerVersion = -1;
+return true;
+}
+tempArray = versionStr.split(" ");
+var tempArray = versionStr.split(" ");
+var tempString;
+var versionArray;
+if (tempArray.length == 2) {
+tempString = tempArray[1];
+versionArray = tempString.split(",");
+browserType = "IE";
+} else {
+versionArray = versionStr.split(".");
+browserType = "NOTIE";
+}
+flashPlayerVersion = versionArray[0] + "." + versionArray[1] + "." + versionArray[2];
+if (versionArray.length > 3)
+flashPlayerVersion = flashPlayerVersion + "." + versionArray[3];
+if (versionArray[0] < 10) {
+return false;
+} else {
+return true;
+}
+}
+var hasRequestedVersion = DetectFlashVer(requiredMajorVersion, requiredMinorVersion, requiredRevision);
+var versionCheck = checkForTheFlashPlayerVersion();
+var userReadWarnings = "no";
+var urlArray = window.location.href.split('?');
+var args = urlArray[1];
+if (args == "warning=Continue") {
+userReadWarnings = "yes";
+}
+if (versionCheck && flashPlayerVersion != -1) {
+var MMPlayerType = (isIE == true) ? "ActiveX" : "PlugIn";
+var MMredirectURL = window.location;
+document.title = document.title.slice(0, 47) + " - Flash Player Installation";
+var MMdoctitle = document.title;
+if (userReadWarnings == "yes") {
+AC_FL_RunContent(
+"src", "playerProductInstall",
+"FlashVars", "MMredirectURL=" + MMredirectURL + '&MMplayerType=' + MMPlayerType + '&MMdoctitle=' + MMdoctitle + "&openPage=" + openPage,
+"width", "100%",
+"height", "100%",
+"align", "middle",
+"id", "Spectrum",
+"quality", "high",
+"bgcolor", "#ffffff",
+"name", "Spectrum",
+"allowScriptAccess", "sameDomain",
+"type", "application/x-shockwave-flash",
+"pluginspage", "https://www.adobe.com/go/getflashplayer"
+);
+}
+} else {
+var innerHtml = " <br><br><br><br><br><br><br><table align='center' >";
+if (flashPlayerVersion != -1) {
+innerHtml += "<tr> <td> Currently Installed Flash Player version : <font color='red'> <b> " + flashPlayerVersion + " </b> </font> </td>  </tr>";
+innerHtml += "<tr> <td> Spectrum needs flash player version <b> 10.0 </b> or above . Please <a href=https://get.adobe.com/flashplayer/ target='_blank' >click</a> here to install the latest flash player. </td> </tr>";
+innerHtml += "<tr> <td> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> </td> </tr>";
+innerHtml += "<tr> <td> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> </td> </tr>";
+} else {
+innerHtml += "<tr><td><br>Adobe Flash Player <b> 10.0 </b> or above  is required to use Spectrum. Please <a href=https://get.adobe.com/flashplayer/ target='_blank'>click</a> here to install the latest flash player. ";
+innerHtml += "<tr> <td> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> </td> </tr>";
+innerHtml += "<tr> <td> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> </td> </tr>";
+}
+innerHtml += "</table>";
+document.write(innerHtml);
+}
+if (versionArray[0] >= 10 && versionArray[1] > 0 && userReadWarnings == "no") {
+innerHtml = "<table align='center'> ";
+innerHtml += "<tr height='200'> <td> Currently Installed Flash Player version : <font color='red'> <b> " + flashPlayerVersion + " </b> </font> </td>  </tr>";
+innerHtml += "<tr> <td> <font color='red'><b>Warning:</b></font> Removing focus from the spectrum window may cause Flash player " + flashPlayerVersion + " to stop updating the spectrum views, in order to reduce CPU usage. When you restore focus to the spectrum window you will see rapid updating of the spectrum views as the display catches up. Recorded data will be inaccurate if you navigate away from the spectrum window during a recording. Flash 10.0 does not have this issue. </td> </tr>";
+innerHtml += "<tr> <td align ='center'>    <form name='input' action='spectrum.html' method='get'> ";
+innerHtml += "                   <br> <br> <br> <input class='button' name='warning' type='submit' value='Continue' size='30' /> ";
+innerHtml += "                             </form>";
+innerHtml += "</td> </tr> </table> ";
+innerHtml += "<br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> <br> ";
+document.write(innerHtml);
+}
+</script>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<script type="text/javascript">
+function resizewin() {
+var handle = document.getElementById("Spectrum");
+var theWidth, theHeight;
+var minimumHeight, minimumWidth;
+if (window.innerWidth) {
+theWidth = window.innerWidth;
+} else if (document.documentElement && document.documentElement.clientWidth) {
+theWidth = document.documentElement.clientWidth;
+} else if (document.body) {
+theWidth = document.body.clientWidth;
+}
+if (window.innerHeight) {
+theHeight = window.innerHeight;
+} else if (document.documentElement && document.documentElement.clientHeight) {
+theHeight = document.documentElement.clientHeight;
+} else if (document.body) {
+theHeight = document.body.clientHeight;
+}
+theWidth = theWidth;
+theHeight = (theHeight * heightPercentage) / 100;
+minimumHeight = screen.height * 0.66;
+minimumWidth = screen.width * 0.60;
+if (theHeight < minimumHeight) {
+handle.height = minimumHeight;
+} else {
+handle.height = theHeight;
+}
+if (theWidth < minimumWidth) {
+handle.style.width = minimumWidth + "px";
+} else {
+handle.style.width = "100%";
+}
+document.getElementById("bodycontainer").style.minHeight = "10px";
+}
+if (versionCheck) {
+window.onresize = resizewin;
+}
+</script>
+<script type="text/javascript">
+ArciHelper.getBasicInfo();
+WebUtil.getHeader("Spectrum Analysis");
+var vm = document.getElementById("logout");
+var disp_str = (oem_shortname.toLowerCase().match("dell")) ? "Log Out" : "Log out " + ArciHelper.user;
+vm.innerHTML = "<a title='Logout' href='/logout.html'>" + disp_str + "</a>"
+if (versionCheck && flashPlayerVersion != -1) {
+var ul = document.getElementById("globalnavlist");
+if (versionArray[0] >= 10 && versionArray[1] > 0 && userReadWarnings == "no") {
+ul.style.visibility = 'hidden';
+} else {
+var flashvars = {};
+var params = {};
+params.quality = "high";
+params.bgcolor = "#FFFFFF";
+var attributes = {};
+attributes.id = "Spectrum";
+attributes.name = "Spectrum";
+var spectrum_swf_path = "/screens/switch/Spectrum.swf";
+swfobject.embedSWF(
+spectrum_swf_path,
+"spectrum-placeholder",
+"100%", "100%", "9.0.0",
+false, flashvars,
+params, attributes,
+function() {
+resizewin();
+});
+}
+}
+</script>
+</body>
+</html>

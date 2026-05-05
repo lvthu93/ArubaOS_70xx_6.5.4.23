@@ -1,0 +1,126 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Switch Configuration</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<link href="/clilib/switchconfig.css" rel="stylesheet" media="screen" type="text/css" />
+<style type="text/css" media="screen">
+#gc_preview {
+z-index:5000;
+background-color:#fff;
+position:absolute;
+border:1px solid black;
+}
+</style>
+<script src="/clilib/ext-lib.js"></script>
+<script src="/jscripts/switch_main_tree.js"></script>
+<script src="/jscripts/config_switch_header.js"></script>
+<script type="text/javascript">
+function gpUtil() {
+this.changed = false;
+this.onImgError = function() {
+var vm = document.getElementById("companyLogo");
+vm.innerHTML = "Upload your Company Logo here...";
+}
+this.onEmptyPolicy = function() {
+var divPolicy = document.getElementById("newPolicyText");
+var newpolicyText = document.getElementsByName("gpPolicy")[0];
+if(newpolicyText.value == "") divPolicy.innerHTML = "Paste your Terms and Condition Text here...";
+else divPolicy.innerHTML = newpolicyText.value;
+}
+this.showPreview = function() {
+this.onEmptyPolicy();
+var tWidth = 600;
+var vm = document.getElementById("gc_preview");
+vm.style.top = "25px";
+vm.style.left = "25px";
+vm.style.display='block';
+}
+this.hidePreview = function() {
+var vm = document.getElementById("gc_preview");
+vm.style.display='none';
+}
+}
+gpUtil = new gpUtil();
+</script>
+</head>
+<body>
+<div id="pageheader">
+</div>
+<div id="globalnavcontainer">
+</div>
+<div id="headerbuttons">
+<a id="btn_commitchanges" href="javascript:void(ArciHelper.commitChanges())"></a>
+</div>
+<div id="globallinks">
+</div>
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0">
+<tbody>
+<tr class="main">
+<td class="main-tree">
+<div id="sidenavcontainer"></div>
+<div id="emailSupport"><script>document.write(ArciHelper.genCopyrightFooter());</script></div>
+</td>
+<td class="main-content">
+<div id="displayArea">
+<h2 class='sectiontitle' align='left'><em>Security > Access Control > </em> Customize Guest Access Page</h2>
+<div id="sectioncontent">
+<script language='javascript'>
+document.write( ConfigSwitchHeader.getAccessControlsHeaderHTML("ga") );
+</script>
+<div id='tabcontentscontainer'>
+<form method='post' action='guestprovisioning_customize.html' enctype='multipart/form-data'>
+<table class="datatable"><tbody>
+<th colspan='3'>Customize the look of your Guest Access Pass</th>
+<tr><td colspan='2'>Upload your company logo</td>
+<td><input type='file' name='gpLogo' id='gpLogo' class='button' /></td></tr>
+<tr><td colspan='3'>&nbsp;</td></tr>
+<tr><td>&nbsp;</td>
+<td>Username</td><td>[username]</td></tr>
+<tr><td>&nbsp;</td>
+<td>Password</td><td>[password]</td></tr>
+<tr><td>&nbsp;</td>
+<td>Expiration date/time</td><td>[date/time]</td></tr>
+<tr><td colspan='3'>&nbsp;</td></tr>
+<tr><td colspan='2' valign='middle'>Policy text (in HTML format)</td>
+<td><textarea name='gpPolicy' id='gpPolicy' rows='15' cols='60' onChange=''><% gc_policyText %></textarea></td></tr>
+<tr><td colspan='3' align='center'>
+<input type='Submit' class='button' value=' Submit ' onClick='' />&nbsp;
+<input type='Reset' class='button' value=' Reset ' onClick='' />&nbsp;
+<input type='button' class='button' value=' Preview Pass ' onClick='gpUtil.showPreview()' /></td></tr>
+</tbody></table>
+</form>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<div id='gc_preview' style="display:none">
+<table width='600px' class='datatable'><tbody>
+<tr><td colspan='3' align='right' class='labelcell'><input type='button' class='button' value=' X ' style='cursor:pointer' onClick='gpUtil.hidePreview()' /></td></tr>
+<tr><td colspan='3'><div id='companyLogo'><img src='<% gc_logo %>' border='0' width='100%' height='100px' onError='gpUtil.onImgError()' /></div></td></tr>
+<tr><td colspan='3'>&nbsp</td></tr>
+<tr><td width='25px'>&nbsp;</td><td width='30%'>Username</td><td>[Username]</td></tr>
+<tr><td width='25px'>&nbsp;</td><td width='30%'>Password</td><td>[********]</td></tr>
+<tr><td width='25px'>&nbsp;</td><td width='30%'>Expiration date/time</td><td>[date/time]</td></tr>
+<tr><td colspan='3'>&nbsp</td></tr>
+<tr><td colspan='3' align='left'><b>Terms and Conditions</b></td></tr>
+<tr><td colspan='3' align='justify'><div id='newPolicyText'></div></td></tr>
+</tbody></table>
+</div>
+</div>
+<script>
+JsxwUserAgent.checkBrowser();
+ArciHelper.setGlobalNavListII("Configuration");
+SwitchMainTree.setNavTree('Configuration');
+ArciNavList.setActive('AccControl');
+</script>
+<COMMENT>
+<div id='debugSection'></div>
+</COMMENT>
+</body>
+</html>

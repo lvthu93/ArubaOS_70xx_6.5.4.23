@@ -1,0 +1,102 @@
+.helpBody {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 1em;
+color: #000000;
+text-decoration:none;
+margin-left: 5px;
+line-height: 130%;
+}
+.level1Bullet {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 1em;
+color: #000000;
+margin-left: 3px;
+line-height: 130%;
+list-style-type:square;
+list-style-position:inside;
+}
+.level2Bullet {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 1em;
+margin-left: 10px;
+line-height: 130%;
+list-style-position: inside;
+list-style-type:square;
+color: #666666;
+}
+.level2Bullet span {
+color:#000000;
+}
+.WizardStepHead {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 1.3em;
+font-weight: bold;
+color: #000033;
+margin-top: 4px;
+margin-left: 4px;
+padding-bottom:5px;
+}
+.GUIFieldName {
+font-family: Arial, Helvetica, sans-serif;
+font-size: 1.1em;
+font-weight: bold;
+line-height: 130%;
+text-decoration: none;
+margin-right: 1px;
+padding-right: 1px;
+}
+.level1Numbered {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 1em;
+margin-left: 5px;
+line-height: 130%;
+list-style-position: inside;
+}
+.level2Numbered {
+font-family: Arial, Helvetica, sans-serif;
+font-size: 1.1em;
+margin-left: 10px;
+line-height: 130%;
+list-style-position: inside;
+}
+.tabName {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 1em;
+font-weight: bold;
+line-height: 130%;
+color: #000066;
+}
+.subHead {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 1.15em;
+font-style: italic;
+font-weight: bold;
+margin-left: 5px;
+margin-top:3px;
+margin-bottom:2px;
+}
+.noteHead {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 1.1em;
+font-weight: bold;
+line-height: 130%;
+color: #0066CC;
+padding-right: 3px;
+}
+.GUIbutton {
+font-family: Arial, Helvetica, sans-serif;
+font-size: 1.1em;
+font-weight: bold;
+}
+.stephead {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 1em;
+color: #000000;
+margin-left: 5px;
+line-height: 130%;
+font-weight: bold;
+padding-top: 1px;
+padding-bottom: 1px;
+margin-top: 1px;
+margin-bottom: 1px;
+}

@@ -1,0 +1,52 @@
+# deletes binaries that are no longer needed from
+# initramfs to reclaim some space
+#!/bin/sh
+
+mach=`/mswitch/bin/platid -i`
+
+
+if [ "$mach" = "A7005" ] || [ "$mach" = "A7010" ] || [ "$mach" = "A7030" ] || [ "$mach" = "A7024" ] || [ "$mach" = "A7008" ]; then
+    rm -f /mswitch/bin/sos.72*
+    # retain the platform specific sos elf image
+    if [ "$mach" = "A7010" ]; then
+        rm -f /mswitch/bin/sos.7005.elf
+	rm -f /mswitch/bin/sos.7030.elf
+        rm -f /mswitch/bin/sos.7024.elf
+	rm -f /mswitch/bin/sos.7008.elf
+    elif [ "$mach" = "A7005" ]; then
+        rm -f /mswitch/bin/sos.7010.elf
+	rm -f /mswitch/bin/sos.7030.elf
+        rm -f /mswitch/bin/sos.7024.elf
+	rm -f /mswitch/bin/sos.7008.elf
+    elif [ "$mach" = "A7030" ]; then
+        rm -f /mswitch/bin/sos.7010.elf
+	rm -f /mswitch/bin/sos.7005.elf
+        rm -f /mswitch/bin/sos.7024.elf
+	rm -f /mswitch/bin/sos.7008.elf
+    elif [ "$mach" = "A7024" ]; then
+        rm -f /mswitch/bin/sos.7010.elf
+	rm -f /mswitch/bin/sos.7030.elf
+        rm -f /mswitch/bin/sos.7005.elf
+	rm -f /mswitch/bin/sos.7008.elf
+    else
+        rm -f /mswitch/bin/sos.7005.elf
+	rm -f /mswitch/bin/sos.7010.elf
+        rm -f /mswitch/bin/sos.7030.elf
+	rm -f /mswitch/bin/sos.7024.elf
+    fi
+    rm -f /lib/*.a
+else
+	# now move the loaded binaries
+	rm -f /mswitch/bin/pinot*.img
+	rm -f /mswitch/bin/sos.elf
+	rm -f /mswitch/bin/cpboot
+	rm -f /mswitch/bin/ncfg_upgrader
+	# remove lcci.bin on non-nebbiolo platforms
+	if [ "$mach" != "A6000" ]; then
+	  rm -f /mswitch/bin/lcci.bin
+	fi
+fi
+ 
+# calculate how much space initramfs took up
+/usr/sbin/ramfs_size  >> /dev/null
+

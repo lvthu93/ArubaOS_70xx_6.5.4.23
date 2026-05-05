@@ -1,0 +1,331 @@
+<?xml version="1.0"?>
+<?xml-stylesheet href="apwizard_help.css" type="text/css" charset="UTF-8"?>
+<AP_Wizard_data>
+
+    <ap_to_configure>
+
+        <help><helpText>
+            <![CDATA[<DIV>
+                <div>
+                <p class="WizardStepHead">AP to Configure</p>
+            <p class="helpBody">This screen allows you to select APs to be provisioned (configured) for your network. You can select:</p>
+            <ul>
+                <li class="level1Bullet">APs that are new/unprovisioned</li>
+                <li class="level1Bullet">APs in a particular AP Group</li>
+                <li class="level1Bullet">APs meeting specified search criteria</li>
+                <li class="level1Bullet">All APs</li>
+            </ul>
+                <p><span CLASS="noteHead">Note</span>: <span class="helpBody">The APs will be listed only if they are connected to the controller.</span></p>
+            <p class="subHead">APs that are new/unprovisioned</p>
+                <p class="helpBody">You can view the APs that are new and have not been provisioned before. Each of the APs are displayed with the following details: </p>
+                <ul>
+                    <li class="level1Bullet">Serial Number</li>
+                    <li class="level1Bullet">MAC Address</li>
+                    <li class="level1Bullet">Type (For example, 65, 85, 125, etc.)</li>
+                </ul>
+                <p class="helpBody">To avoid viewing a stale AP list fetched from the browser cache, click the <span CLASS="Emphasis">Refresh</span> link to clear the display box and retrieve the fresh list of APs. </p>
+            <p class="subHead">APs in a particular AP Group</p>
+                <p class="helpBody">Select this option to view APs added to pre-defined groups. Click on a group name in the <i>AP Groups</i> box to view the APs defined in that group. The APs are listed with the following details: </p>
+                </p>
+            <ul>
+            <li class="level1Bullet">AP Name</li>
+            <li class="level1Bullet">AP Type (For example, 65, 85, 125, etc.)</li>
+            </ul>
+            <p class="subHead">APs meeting specified search criteria</p>
+                <p class="helpBody">You can search APs using the following search option:</p>
+                <ul>
+                    <li class="level1Bullet">Name: You can either specify a name or few characters of the name and a wild card character (* - asterisk).</li>
+                    <li class="level1Bullet">MAC Address: Specify the MAC address of the AP</li>
+                    <li class="level1Bullet">Deployment: You can select APs that are already deployed in one of the following scenarios:
+                                  <ul>
+                    <li class="level2Bullet">LAN </li>
+                    <li class="level2Bullet">Remote </li>
+                    <li class="level2Bullet">LAN Mesh </li>
+                    <li class="level2Bullet">Remote mesh</li>
+                                  </ul>
+                                  </li>
+                            </ul>
+
+                <li class="level1Bullet">AP Group: You can select APs that are added to pre-defined AP groups.</li>
+                </ul>
+                
+                <p class="helpBody">Click <b>Find Now</b> button after specifying the values.</p>
+            <p class="subHead">All APs</p>
+                <p class="helpBody">This option will list all the APs connected to the controller.</p>
+                </div>
+                </DIV> ]]>
+        </helpText></help>
+    </ap_to_configure>
+
+    <ap_to_configure_whitelist>
+        <help> <helpText>
+      <![CDATA[<DIV><div>
+                <p class="WizardStepHead">RAP Whitelist</p>
+            <p class="subHead">List of Approved RAPs</p>
+        <p class="helpBody">There are two methods to create a list of approved RAPs. You can either add the RAPs one by one by entering its MAC address, Name, and description or you can import a CSV file with all the details. The entries in the CSV file must follow the following format</p>
+        <code>mac-address,user-name,description</code>
+        <p class="subHead">To import a CSV file:</p>
+            <ol>
+                <li class="level1Bullet">Click the Import button and select the CSV file from your system.</li>
+                <li class="level1Bullet">Click OK to import the date. After you import the CSV file the list of MAC IDs are displayed in &quot;RAPs assigned to Groups other than &lt;group-name&gt; (&lt;value&gt;):&quot; box.</li>
+                <li class="level1Bullet">Select a MAC Id and click the &gt; character to add the RAP to the selected group. You can click the Show Usernames &amp; Descriptions link to see more details about the RAP.</li>
+                <li class="level1Bullet">Click Next to continue.</li>
+            </ol>
+           </div>
+                </DIV> ]]>
+        </helpText></help>
+    </ap_to_configure_whitelist>
+    
+    <rap_auth>
+        <help> <helpText>
+     <![CDATA[<DIV><div>    
+        <p class="WizardStepHead">Authentication</p>
+        <p class="Body">Select an authentication server that will be used to authenticate the selected RAPs. You can either configure a new Radius server or select from existing servers. By default, the Internal server is available.</p>
+    </div></DIV> ]]>
+        </helpText></help>
+    </rap_auth>
+    
+    <user_instruction>
+        <help> <helpText>
+     <![CDATA[<DIV><div>
+        <p class="WizardStepHead">Instructions for Users</p>
+        <p class="helpBody">This page allows you to create specific instructions for home users to perform provision or setting up authentication for RAPs. To do this:</p>
+        <ol>
+            <li class="level1Bullet">Select Generate provisioning instructions for users checkbox.</li>
+            <li class="level1Bullet">Enter the IP address or the hostname of master controller.</li>
+            <li class="level1Bullet">Enter instructions in plain text in the Instructions Text box.</li>
+            <li class="level1Bullet">Click Generate &amp; Save file. This creates a PDF with all the details.</li>
+            <li class="level1Bullet">Click Next to finish.</li>
+        </ol>    
+     </div></DIV> ]]>
+        </helpText></help>
+    </user_instruction>
+    
+    <ap_deployment>
+        <help> <helpText>
+            <![CDATA[<DIV><div>
+                <p class="WizardStepHead">Deployment Scenario</p>
+                <p class="helpBody">This screen allows you to select the deployment scenario for the APs.</p>
+        
+        <p class="subHead">LAN</p>
+        <p class="helpBody">Select this option if you wish to deploy APs in a LAN.</p>
+        
+        <p class="subHead">Remote</p>
+        <p class="helpBody">Select this option if you wish deploy the APs in a remote location (for example remote office, remote site, etc). Remote APs connect to a controller using Layer-2 Tunneling Protocol and Internet Protocol Security (L2TP/IPSec). AP control and 802.11 data traffic are carried through this tunnel. Secure Remote Access Point Service extends the corporate office to the remote site. Remote users can use the same features as corporate office users. </p>
+        <p class="helpBody">In the remote deployment scenario, you can choose to either bulk provision the RAPs and configure provision settings to allow users to provision RAPs at home.</p>
+        
+        <p class="subHead">LAN Mesh</p>
+        <p class="helpBody">Select this option if you wish to use the APs as part of a LAN mesh network. Using mesh, you can bridge multiple Ethernet LANs or you can extend your wireless coverage. As traffic traverses across mesh APs, the mesh network automatically reconfigures around broken or blocked paths. This self-healing feature provides increased reliability and redundancy: the network continues to operate if an AP goes faulty or a connection fails.</p>
+        
+                <p class="subHead">Remote Mesh</p>
+        <p class="helpBody">Select this option if you wish to use the APs as part of a mesh network in a remote location.</p>
+                </ul>
+                </div>
+                </DIV> ]]>
+        </helpText></help>
+
+    </ap_deployment>
+
+    <ap_group>
+
+        <help> <helpText>
+            <![CDATA[<DIV><div>
+                <p class="WizardStepHead">Specify AP Group</p>
+                <p class="helpBody">An AP group is a set of APs to which the same configuration can be applied. There is an AP group called “default” to which all APs discovered by the controller are assigned by default. You can use the  default AP group to configure features that are applied to all APs.</p>
+                <p class="helpBody">You can also create additional AP groups to which you assign APs. However, an AP can belong to only one AP group at a time. For example, you can create an AP group “Victoria” that consists of the APs that are installed in a company’s location in British Columbia. You can create another AP group “Toronto” that consists of the APs in Ontario. You could configure the “Toronto” AP group with different information than the APs in the “Victoria” AP group.</p>
+                <p><span CLASS="noteHead">Note:</span><span CLASS="noteBody">The options on this screen depend on the options selected in step 2 AP Deployment Scenario.</span></p>
+        
+        <p class="subHead">Campus or Remote Deployment</p>
+        <p class="helpBody">To associate all APs to an AP Group</p>
+        <ol>
+            <li class="level1Bullet">Select the <b>Specify AP Group for all APs being configured</b> option.</li>
+            <li class="level1Bullet">Select a group from the AP Group list.
+            <ol>
+                <li class="level2Bullet">To create a new AP Group, click the <b>New</b> button and enter a name for the AP Group.</li>
+            </ol>
+            </li>
+        </ol>
+        <p class="helpBody">To specify AP Groups individually to each APs</p>
+        <ol>
+            <li class="level1Bullet">Select the <b>Specify AP Group on a per-AP basis</b> option.</li>
+            <li class="level1Bullet">Click an AP name and then select the AP group from the drop down list in the AP Group column.</li>
+        </ol>
+        
+
+
+        <p class="subHead">Mesh or Remote Mesh Deployment</p>
+        <p class="helpBody">In a Mesh or Remote Mesh deployment, you can select a group to which all the APs will be associated. To select an AP Group:</p>
+                <ul>
+                    <li class="level1Bullet">Select an existing AP group to which the AP will be associated.</li>
+            <li class="level1Bullet">To create a new AP Group
+            <ul>
+                <li class="level1Bullet">Click the <b>New</b> button and enter a name for the group in the text box. Click the OK button to confirm.</li>
+                        <li class="level1Bullet">The newly created group will be listed in the drop down list box of the AP Group field.</li>
+            </ul>
+            </li>
+                </ul>
+
+                </div>
+                </DIV> ]]>
+        </helpText> </help>
+
+    </ap_group>
+
+    <controller>
+
+        <help> <helpText>
+        <![CDATA[<DIV>
+            <div>
+            <p class="WizardStepHead">Specify Controller</p>
+            <p class="helpBody">This screen allows you to associate the APs to a controller in your network.  You can associate APs to controllers automatically or manually by specifying the controller’s IP address.</p>
+            <p class="subHead">Automatic</p>
+            <p class="helpBody">In this mode, the APs automatically associate themselves to the controllers to which they are connected.</p>
+            <p class="subHead">Manual</p>
+            <p class="helpBody">There are two options in the manual mode:</p>
+            <ul>
+            <li class="level1Bullet"><span class="GUIFieldName">For all APs</span>
+            <ul>
+            <li>Enter the IP address of the controller in the text box. All the APs selected for provisioning will be associated with this controller.</li>
+            </ul>
+            </li>
+            <li class="level1Bullet"><span class="GUIFieldName">On a per-AP basis</span>
+            <ul>
+            <li>This option lists all the APs selected for provisioning. The APs are displayed with the MAC address and type. Click on a MAC address and enter the controller’s IP address in the text box under the Controller column.</li>
+            </ul>
+            </li>
+            </ul>
+            </div>
+            </DIV> ]]>
+    </helpText>
+    </help>
+    </controller>
+
+
+
+
+    <ap_settings>
+
+        <help>  <helpText>
+            <![CDATA[<DIV><div>
+                <p class="WizardStepHead">Specify AP Settings</p>
+                <p class="helpBody">You can use this screen to specify networking, physical values to the APs. These values will be used in provisioning the APs. </p>
+                <p class="subHead">Network Tab</p>
+                <p class="helpBody">You can set your APs to use a DHCP server or manually enter the following values:</p>
+                <ul>
+                <li class="level1Bullet">IP Address</li>
+                <li class="level1Bullet">Netmask</li>
+                <li class="level1Bullet">Gateway</li>
+                <li class="level1Bullet">DNS Server</li>
+                </ul>
+                <p class="subHead">Antenna Tab</p>
+                <p class="helpBody">You can specify the type of external antennas supported by the APs and the following parameters:</p>
+        <p class="helpBody">Select External from the list box in Antenna column.</p>
+        <ul>
+            <li class="level1Bullet">External Type</li>
+            <li class="level1Bullet">Port (a)</li>
+            <li class="level1Bullet">Port (g)</li>
+            <li class="level1Bullet">Gain (a)</li>
+            <li class="level1Bullet">Gain (g)</li>
+        </ul>
+                <p class="subHead">Outdoor Tab</p>
+        <p class="helpBody">This tab allows you to configure the co-ordinates for the outdoor APs.</p>
+                <ul>
+                <li class="level1Bullet"><span class="GUIFieldName">Latitude and Longitude</span>: Provision the AP with the latitude and longitude coordinates of the installation location. This allows you to more easily identify the AP for inventory and troubleshooting purposes. </li>
+                <li class="level1Bullet"><span class="GUIFieldName">Bearing and Tilt</span>: Identify a “radio line of sight” between the antennas for optimum performance. The radio line of sight involves the area along a link through which the bulk of the radio signal power travels. </li>
+                <li class="level1Bullet"><span class="GUIFieldName">Altitude</span>: Identify the minimum antenna height required to ensure a reliable mesh link.</li>
+                </ul>
+                <p class="helpBody">For more detailed outdoor deployment information, refer to the Installation Guide that came with your outdoor AP.</p>
+                </div>
+                </DIV> ]]>
+        </helpText></help>
+
+    </ap_settings>
+
+    <mesh_settings>
+
+        <help> <helpText>
+            <![CDATA[<DIV><div>
+                <p class="WizardStepHead">Specify Mesh Settings</p>
+                <p class="helpBody">This screen is displayed if the deployment scenario is selected as Mesh or Remote Mesh.
+                A mesh network must contain at least one mesh portal. You can use this screen to assign one or all the APs as Mesh Portals.</p>
+                <p class="subHead">Mesh Portals</p>
+                <p class="helpBody">The mesh portal (MPP) is the gateway between the wireless mesh network and the enterprise wired LAN. You configure an Aruba AP to perform the mesh portal role, which uses its wired interface to establish a link to the wired LAN. You can deploy multiple mesh portals to support redundant mesh paths (mesh links between neighboring mesh points that establish the best path to the mesh portal) from the wireless mesh network to the wired LAN. Mesh portals are also known as mesh nodes, a generic term used to describe APs configured for mesh.</p>
+
+            <p class="subHead">To assign an AP as a Mesh Portal</p>
+                <ol>
+                <li class="level1Bullet">Click the AP Name </li>
+                <li class="level1Bullet">Select Mesh Portal from the drop down list box in the Operational Mode column.</li>
+                <li class="level1Bullet">Click the Reset button to clear your selections. </li>
+                </ol>
+        
+                <p class="subHead">Mesh Point</p>
+                <p class="helpBody">The mesh point (MP) is an Aruba AP configured for mesh and assigned the mesh point role. Depending on the AP model, configuration parameters, and how it was provisioned, the mesh point can perform multiple tasks. The mesh point can provide traditional Aruba WLAN services (such as client connectivity, intrusion detection system (IDS) capabilities, user role association, LAN-to-LAN bridging, and Quality of Service (QoS) for LAN-to-mesh communication) to clients on one radio and perform mesh backhaul/network connectivity on the other radio. The mesh point can also provide LAN-to-LAN Ethernet bridging by sending tagged/untagged VLAN traffic across a mesh backhaul/network to a mesh portal. </p>
+                <p class="helpBody">Mesh points use one of their wireless interfaces to carry traffic and reach the controller. Mesh points are also aware of potential neighbors in case the current mesh link is no longer preferred or available. Mesh points are also known as mesh nodes, a generic term used to describe APs configured for mesh.</p>
+                
+                <p class="subHead">Mesh Private VLAN (MPV)</p>
+                <p class="helpBody">Mesh point sends the DHCP frames tagged with the MPV. It learns the MPV value from the association response when it joins the mesh. On the RMP all the frames tagged with the MPV are sent to the controller. The MPV should be chosen so that it is different from any user VLAN that is bridged using the mesh network. A DHCP pool for the MPV should be setup on the controller or to the server connected to the controller on the MPV Vlan.</p>           
+               
+           <p class="WizardStepHead">Mesh Profiles</p>
+                <p class="helpBody">The mesh profile consists of a radio profile and a cluster profile. </p>
+                <p class="helpBody">Aruba provides a “default” version of the radio and cluster profiles with default values for most parameters. You can use the “default” version of a profile or create a new instance of a profile which you can then edit as you need. You can change the values of any parameter in a profile. You have the flexibility of applying the “default” versions of profiles in addition to customizing profiles that are necessary for the AP or AP group to function.</p>
+                <p class="helpBody">If you assign a profile to an individual AP, the values in the profile override the profile assigned to the AP group to which the AP belongs.</p>
+                <p><span CLASS="noteHead">Note</span>: <span class="helpBody">You can apply only one cluster profile to an Ap-group. The priority of the cluster profile is hard coded as 7.</span></p>
+                <p class="helpBody">You can use this screen to configure the following mesh profiles:</p>
+                <p class="subHead">Cluster Profile</p>
+                <p class="helpBody">The mesh cluster configuration gets pushed from the controller to the mesh portal and the other mesh points, which allows them to inherit the characteristics of the mesh cluster of which they are a member. Mesh nodes are grouped according to a mesh cluster profile that contains the MSSID, authentication methods, security credentials, and cluster priority. Cluster profiles, including the “default” profile, are not applied until you provision your AP’s for mesh.</p>
+                <p class="helpBody">Since the mesh cluster profile provides the framework of the mesh network, you must define and configure the mesh cluster profile before configuring an AP to operate as a mesh node. You can use either the “default” cluster profile or create your own.</p>
+        
+         <p class="subHead">To create a cluster profile</p>
+                <p class="helpBody">You can either use an existing profile or create a new profile for your APs. A radio profile contains the following fields:</p>
+                <ul>
+                <li class="level1Bullet"><span CLASS="GUIFieldName">Profile</span>: Allows you to select an existing radio profile.</li>
+                <li class="level1Bullet"><span CLASS="GUIFieldName">Cluster Name</span>: Indicates the mesh cluster name. The name can have a maximum of 32 characters, which is used as the MSSID. When you create a new cluster profile, it is a member of the “aruba-mesh” cluster. 
+                
+                Default: <span CLASS="DefaultValue">Mesh cluster named “aruba-mesh.”</span></li>
+                <li class="level1Bullet"><span CLASS="GUIFieldName">Backhaul via</span>: Indicates the band for mesh operation for multi-band radios. Select <strong>a</strong> or <strong>g</strong>.</li>
+                <li class="level1Bullet"><span CLASS="GUIFieldName">Encryption</span>: Configures the data encryption, which can be either opensystem (no authentication or encryption) or wpa2-psk-aes (WPA2 with AES encryption using a preshared key). Aruba recommends selecting wpa2-psk-aes and entering a passphrase (see WPA Passphrase). Keep the passphrase in a safe place. Default: <span CLASS="DefaultValue">opensystem</span>. </li>
+                <li class="level1Bullet"><span CLASS="GUIFieldName">WPA Key</span>: You can enter either a passphrase or a hex key as the WPA Key.
+                <ul>
+                <li class="level1Bullet">Passphrase: Sets the WPA password that generates the PSK. </li>
+                <li class="level1Bullet">Hex Key: Configures a WPA pre-shared key.</li>
+                </ul>
+                </li>
+                </ul>
+               
+                </div>
+                </DIV> ]]>
+        </helpText></help>
+
+    </mesh_settings>
+
+    <mesh_profile>
+
+        <help> <helpText>
+            <![CDATA[<DIV><div>
+              
+                
+                </div>
+                </DIV> ]]>
+        </helpText></help>
+
+    </mesh_profile>
+
+    <remote_credentials>
+
+        <help> <helpText>
+            <![CDATA[<DIV><div>
+                <p class="WizardStepHead">Specify Credentials for Remote AP Access</p>
+                <p class="helpBody">You can use this screen to specify credentials to access remote APs.</p>
+                <ul>
+                <li class="level1Bullet"><span CLASS="GUIFieldName">IKE Pre-shared Key</span>: You can either use the existing key or specify a new one by selecting the Enter Key option.</li>
+                </ul>
+                <p class="subHead">Credential Assignment</p>
+                <p class="helpBody">You can assign single credential information to all APs or specify credential information for each of the APs.</p>
+                <p class="helpBody">If you enable the check box, the credential information will be stored in the local database of the controller.</p>
+                </div>
+                </DIV> ]]>
+        </helpText></help>
+
+    </remote_credentials>
+
+</AP_Wizard_data>

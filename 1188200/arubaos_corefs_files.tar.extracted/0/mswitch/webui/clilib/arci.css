@@ -1,0 +1,238 @@
+body {
+font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
+font-size: 12px;
+margin: 0;
+padding: 0;
+}
+td, p, li, ul, ol, h1, h2, h3, h4, h5 {
+font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
+font-size: 12px;
+}
+img {
+border: 0;
+}
+table.body {
+width: 100%;
+border: 0;
+border-bottom: 2px solid #EE7D00;
+}
+TABLE.body-w {
+width: 100%;
+height: 100%;
+border: 0;
+}
+TD.title {
+background-color: #eee;
+color: #000;
+padding: 10px;
+border-bottom: 2px solid #333;
+vertical-align: top;
+}
+DIV.jumpToTop {
+font-size: smaller;
+margin-top: 0.5ex;
+}
+TD.main {
+width: 100%;
+border-bottom: 2px solid #EE7D00;
+vertical-align: top;
+padding: 10px 10px 10px 20px;
+}
+TD.main-w {
+height: 100%;
+width: 100%;
+border-bottom: 2px solid #EE7D00;
+vertical-align: top;
+}
+TD.main-tree {
+vertical-align: top;
+padding: 5px 5px 5px 10px;
+}
+TD.main-content {
+width: 90%;
+vertical-align: top;
+padding: 5px;
+}
+DIV.div-main, PRE.div-main {
+border-bottom: 2px solid #EE7D00;
+padding: 5px;
+}
+DIV.table-main, PRE.table-main {
+height: 100%;
+padding: 5px;
+overflow: auto;
+}
+a:link,  a:active, a.jumpLink:link, a.jumpLink:active {
+color: #000;
+text-decoration: underline;
+background-color: transparent;
+}
+a:visited, a.jumpLink:visited {
+color: #000;
+}
+h3 {
+margin: 15px 0 0 -10px;
+}
+h3 a:link{
+color: #333;
+text-decoration: none;
+}
+h3 a:visited {
+color: #333;
+}
+h3 a:link .underline, h3 a:hover {
+text-decoration: underline;
+color: #ee7d00;
+}
+h3 a:visited .underline {
+color: #ee7d00;
+}
+.copyright {
+padding: 5px 10px;
+font-size: 11px;
+}
+.copyright a:link {
+text-decoration: none;
+color: #000;
+}
+.copyright a:visited {
+color: #000;
+}
+.copyright a:hover {
+text-decoration: underline;
+color: #555;
+}
+.gold-title {
+background-color: #EE7D00;
+}
+.gold-box {
+background-color: #666;
+color: #fff;
+padding: 5px;
+}
+.gold-grid th a.jumplink:link {
+color: #fff;
+text-decoration: none;
+}
+.gold-grid th a.jumplink:visited {
+color: #fff;
+}
+.gold-box td a.jumplink {
+color: #000;
+}
+table.gold-grid {
+border-width: 1px 0 1px 1px;
+border-style: solid;
+border-color: #999;
+font-size: 12px;
+}
+table.gold-grid th {
+background-color: #666;
+color: #fff;
+font-size: 12px;
+font-weight: bold;
+text-align: left;
+padding: 3px;
+}
+table.gold-grid td {
+padding: 2px 3px;
+border-right: 1px solid #999;
+}
+TABLE TR.row-invalid {
+background-color: #FFF2E5;
+font-style: italic;
+background-color: #c00;
+}
+table tr.row-odd {
+background-color: #f6f6f6;
+}
+table tr.row-even {
+background-color: #fff;
+}
+table tr.row-group-by {
+background-color: #ccc;
+}
+table tr.row-selected, table tr.row-even-selected, table tr.row-odd-selected {
+background-color: #ee7d00;
+}
+SPAN.sortable-arrow-link, #jsxw-pointer-cursor {
+cursor: hand;
+}
+SPAN.active-sortable-arrow-link, #jsxw-pointer-cursor {
+cursor: hand;
+color: #ee7d00;
+}
+SPAN.link, #jsxw-pointer-cursor {
+cursor: pointer;
+text-decoration: underline;
+}
+input {
+border: 1px solid #999;
+background-color: #fff;
+font: verdana, arial, helvetica, sans-serif;
+}
+input:focus {
+background-color: #fff2e5;
+border: 1px solid #666;
+}
+input.checkbox {
+border: 0;
+background: none;
+}
+select {
+font-size: 11px;
+}
+input.gold {
+background-color: #333;
+color: #fff;
+border: 1px ridge #333;
+}
+#globallinks {
+position: absolute;
+right: 0;
+top: 0;
+background-color: #fff;
+color: #000;
+font-weight: bold;
+padding: 4px 4px 6px 8px;
+border-left: 4px solid #ee7d00;
+}
+#globallinks a {
+color: #000;
+font-weight: normal;
+margin: 0 3px;
+}
+.title-name {
+margin: 8px 0 0 10px;
+font-size: 16pt;
+font-weight: bold;
+padding: 0;
+}
+.title-path {
+border-bottom: 2px solid #ee7d00;
+background-color: #333;
+color: #fff;
+padding: 5px 10px;
+border-top: 2px solid #fff;
+margin: 0;
+font-size: 9pt;
+}
+.title-path a:link {
+color: #fff;
+}
+.title-path a:visited {
+color: #fff;
+}
+.main-tree {
+background-color: #eee;
+border-right: 2px solid #ccc;
+}
+.detailscell {
+border-left: 3px solid #ee7d00;
+}
+.details {
+background-color: #e3e3e3;
+border-bottom: 3px double #666;
+margin: -2px -3px;
+padding: 3px;
+}

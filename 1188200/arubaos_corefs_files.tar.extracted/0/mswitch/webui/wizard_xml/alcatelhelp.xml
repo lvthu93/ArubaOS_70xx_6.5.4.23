@@ -1,0 +1,1164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="help.css" type="text/css" charset="UTF-8"?>
+
+<Wizard_data>
+        <config_boc>
+                <boc_basic_info>
+			<helpText><![CDATA[
+                                <!-- BASIC BOC INFO -->
+<h1>Branch Office Controller (BOC)</h1>
+<p>Start the wizard by providing basic configuration details for the BOC.</p>
+<h2>Basic Info</h2>
+<ul id="level1">
+	<li><span class="GUIButton">Name</span>: Enter a name (up to 63 characters) for this BOC. The name appears in login and CLI prompts.<p></p></li>
+          <li><span class="GUIButton">Country Code</span>: The country code determines the IEEE 802.11 wireless transmission spectrum in which the BOC and APs operate.
+          	<p>You are responsible for assigning the correct country code and for changing it if the BOC is moved to another country. BOCs, which are used in a specific country such as the U.S. or Israel, only have one country code available for selection. Improper country code assignment disrupts wireless transmissions. Most countries impose penalties or sanctions for operators of wireless networks with devices set to improper country codes.</p>
+     </li>
+          <li><span class="GUIButton">Date and Time</span>:Manually set the date and time or specify the IP address of an NTP server from which the BOC obtains its date and time settings. Set the GMT timezone.</li>        
+                        ]]></helpText>			
+                </boc_basic_info>
+                <boc_master_info>
+			<helpText><![CDATA[
+                                 <!-- SPECIFY BOC MASTER CONTROLLER INFO -->
+								<h1>Specify the BOC Master Controller Info</h1>
+<p>The BOC master controller communicates with local controllers. All controllers in the network must share the same key in order to communicate.</p>
+<li><span class="GUIButton">IP address of BOC master controller:</span>
+	Enter an IP address of the BOC master controller in dotted-decimal format.<p></p> </li>
+<li><span class="GUIButton">Shared Key:</span>
+	Enter a string that all controllers in this network share. The range is 6 to 64 characters.<p></p></li>
+<li><span class="GUIButton">Retype Shared Key:</span>
+	Enter the shared key string again.<p></p></li>
+ 
+                        ]]></helpText>			
+                </boc_master_info>
+                <boc_uplink>
+			<helpText><![CDATA[
+                                <!-- INSERT BOC UPLINK PAGE INFO -->
+	<h1>Specify Uplink Information</h1>
+<p>Specify whether the BOC uplink connects through a wired port or a cellular modem.</p>
+<h1>Uplink through a Cellular Modem</h1>								
+<li>Select Cell if you want the BOC uplink to connect to a cellular modem.</li>	
+<h1>Uplink through a Wired Port</h1>								
+<li>Select Wired. Select Static IP address, PPPoE (Point-to-Point Protocol over Ethernet) or DHCP (an address assigned through a DHCP server). Depending on the selected uplink type, enter the uplink port, VLAN and username if prompted.</li>								
+	        ]]></helpText>			
+                </boc_uplink>
+                <config_boc_finish>
+			<helpText><![CDATA[
+	<h1>View BOC Setup Summary</h1>
+<p>You can view deployment, BOC master controller and uplink setup information. Click Finish to reboot the system.</p>
+	        ]]></helpText>			
+                </config_boc_finish>
+       </config_boc>
+	<config_controller>
+		<basic_info>			
+			<helpText><![CDATA[
+<!-- BASIC INFO -->
+<h1>Switch</h1>
+<p>Start the wizard by providing basic configuration details for the Switch.</p>
+<h2>Basic Info</h2>
+<ul id="level1">
+	<li><span class="GUIButton">Name</span>: Enter a name (up to 63 characters) for this Switch. The name appears in login and CLI prompts.</li>
+          <li><span class="GUIButton">Country Code</span>: The country code determines the IEEE 802.11 wireless transmission spectrum in which the Switch and APs will operate.
+          	<p>You are responsible for assigning the correct country code and for changing it if the Switch is moved to another country. Switches designated for use in a specific country, such as the U.S or Israel, will only have one country code available for selection from the drop-down list. Improper country code assignment can disrupt wireless transmissions. Most countries impose penalties and sanctions for operators of wireless networks with devices set to improper country codes.</p>
+     </li>
+          <li>Password for user <b>admin</b>: Enter a passphrase (up to 32 characters) for the admin user to log into the Switch.</li>
+          <li>Password for Enable Mode: Enter a passphrase (up to 15 characters) for the admin user to access the command line interface (CLI) Enable mode. The <b>@</b> symbol is not allowed.</li>
+          <li>Date and Time: You can set the date and time on the Switch using one of the following methods:
+                    <UL id="level2">
+                              <li>Manually set the date and time, and GMT time zone.</LI>
+                              <li>Specify the IP address of an NTP server from which the Switch will obtain its date and time settings.</LI>
+                    </UL>
+          </li>
+          
+</ul>
+
+]]></helpText>			
+		</basic_info>
+		<controller_mode>			
+			<helpText><![CDATA[
+<!-- Switch MODE -->
+<h2>Switch Mode</h2>
+<p>You can configure your Switch to be:</p>
+<ul id="level1">
+	<li><span class="GUIButton">Standalone</span>: Use this mode if this is the only Switch on the network.</li>
+          <li><span class="GUIButton">Master</span>: Use this mode if this Switch will manage other Switches in the network. Since this Switch will communicate with local Switches, you are prompted for a key that must be the same for all Switches in the network.</li>
+          <li><span class="GUIButton">Local</span>: Use this mode if this Switch will be managed by a master Switch in the network. Since this Switch will communicate with the master Switch, you are prompted for the key entered on the master Switch. You also need to enter the IP address of the master Switch that will manage this Switch.</li>
+</ul>
+]]></helpText>			
+		</controller_mode>	
+        <vlan_IpAddress role="master/standalone">
+            <helpText><![CDATA[
+<!-- VLANs & IP INTERFACES -->
+<h2>VLANs and IP Interfaces</h2>
+<p>Configure VLANs and IP interface for the Switch</p>
+<h3>VLAN 1</h3>
+<p>The Switch requires an IP address to communicate with APs. The Switch takes its IP address from VLAN 1. Select the VLAN 1 entry to modify the IP address and netmask.</P>
+
+<h3>New VLANs</h3>
+<p>Each authenticated client is placed into a VLAN, which determines the client's DHCP server, IP address, and layer-2 connection. You can group wireless clients into separate VLANs; for example, you can place authorized employee clients into one VLAN and guest clients into another VLAN.</P>
+<p>&nbsp;</P>
+<p>Typically, the VLANs into which wireless users will be placed already exist on the wired network, for example a &quot;Sales&quot; VLAN or a &quot;Finance&quot; VLAN. In this scenario, create VLANs on the Switch with the same ID and IP addresses as the existing VLANs. You do not need to assign ports on the Switch to these VLANs. To connect the Switch to an uplink switch or router, create a VLAN with the same ID as the VLAN on the switch or router. In the Ports configuration page, you need to add the physical port that will connect to the switch or router to this VLAN. Configure the port as a trunk port to carry traffic for all VLANs on the Switch.</P>
+
+<p class="note">NOTE: In the above scenario, wired and wireless clients must have a default gateway on a switch or router in the wired network.</P>
+
+<p>In a less typical scenario, the VLANs into which the wireless users will be placed can exist on the Switch itself and nowhere else in the wired network. In addition to creating the VLANs on the Switch (and enabling DHCP), static routes need to be configured within the wired network to allow traffic to pass to and from the wireless users.</P>
+
+<p>Configure the following for a user VLAN:</P>
+<ol id="step1">
+          <li>An ID number between 2 and 4096</LI>
+          <li>A name for this VLAN</LI>
+          <li>An IP address and netmask in dotted-quad format (a.b.c.d) or select <EM CLASS="Bold">Learn through DHCP</EM>
+           (if this VLAN interface will be connected to an uplink switch or server that dynamically assigns IP addresses via DHCP)</LI>
+          <li>Ports that belong to the VLAN (you can configure characteristics of individual ports in the next step)</LI>
+          <li>DHCP settings, which can be:
+          	<ul id="level2">
+                    	<li>None (this is automatically selected when you choose Learn through DHCP)</li>
+                              <li>Relay to external: For this VLAN, the Switch forwards client DHCP requests to an external DHCP server. You are prompted for the IP address of the server</li>
+                              <li>Act as server: For this VLAN, the Switch will provide DHCP service to clients. You are prompted for the network address and netmask for this subnetwork, a DNS domain name, default router IP address, primary/secondary DNS server, and primary/secondary WINS server.</li>
+                    </ul>
+          </li>
+       
+</ol>
+
+<p class="note">NOTE: Only one VLAN on the Switch can obtain its IP address through DHCP.</P>
+
+]]></helpText>
+        </vlan_IpAddress>
+        <vlan_IpAddress role="local">
+            <helpText><![CDATA[
+<!-- VLANs & IP INTERFACES -->
+<h2>VLANs and IP Interfaces</h2>
+<p>Configure VLANs and IP interface for the Switch</p>
+<h3>VLAN 1</h3>
+<p>The Switch requires an IP address to communicate with APs. The Switch takes its IP address from VLAN 1. Select the VLAN 1 entry to modify the IP address and netmask.</P>
+
+<h3>New VLANs</h3>
+<p>Each authenticated client is placed into a VLAN, which determines the client's DHCP server, IP address, and layer-2 connection. You can group wireless clients into separate VLANs; for example, you can place authorized employee clients into one VLAN and guest clients into another VLAN.</P>
+<p>&nbsp;</P>
+<p>Typically, the VLANs into which wireless users will be placed already exist on the wired network, for example a &quot;Sales&quot; VLAN or a &quot;Finance&quot; VLAN. In this scenario, create VLANs on the Switch with the same ID and IP addresses as the existing VLANs. You do not need to assign ports on the Switch to these VLANs. To connect the Switch to an uplink switch or router, create a VLAN with the same ID as the VLAN on the switch or router. In the Ports configuration page, you need to add the physical port that will connect to the switch or router to this VLAN. Configure the port as a trunk port to carry traffic for all VLANs on the Switch.</P>
+
+<p class="note">NOTE: In the above scenario, wired and wireless clients must have a default gateway on a switch or router in the wired network.</P>
+
+<p>In a less typical scenario, the VLANs into which the wireless users will be placed can exist on the Switch itself and nowhere else in the wired network. In addition to creating the VLANs on the Switch (and enabling DHCP), static routes need to be configured within the wired network to allow traffic to pass to and from the wireless users.</P>
+
+<p>Configure the following for a user VLAN:</P>
+<ol id="step1">
+          <li>An ID number between 2 and 4096</LI>
+          <li>A name for this VLAN</LI>
+          <li>An IP address and netmask in dotted-quad format (a.b.c.d) or select <EM CLASS="Bold">Learn through DHCP</EM>
+           (if this VLAN interface will be connected to an uplink switch or server that dynamically assigns IP addresses via DHCP)</LI>
+          <li>Ports that belong to the VLAN (you can configure characteristics of individual ports in the next step)</LI>
+          <li>DHCP settings, which can be:
+          	<ul id="level2">
+                    	<li>None (this is automatically selected when you choose Learn through DHCP)</li>
+                              <li>Relay to external: For this VLAN, the Switch forwards client DHCP requests to an external DHCP server. You are prompted for the IP address of the server</li>
+                              <li>Act as server: For this VLAN, the Switch will provide DHCP service to clients. You are prompted for the network address and netmask for this subnetwork, a DNS domain name, default router IP address, primary/secondary DNS server, and primary/secondary WINS server.</li>
+                    </ul>
+          </li>
+       
+</ol>
+
+<p class="note">NOTE: Only one VLAN on the Switch can obtain its IP address through DHCP.</P>
+
+]]></helpText>
+        </vlan_IpAddress>
+        <connectivity usb_capable="true">
+            <helpText><![CDATA[
+<h2>Connectivity</h2>
+<p>Configure the default gateway settings for Switch to connect to a switch or router. You can provide a static value or a dynamic value.</p>
+<p>Select the <span class="GUIButton">Static</span> option if the default gateway is known or select the <span class="GUIButton">Dynamic</span> option if the default gateway is served from any of DHCP/PPPoE/Cellular interface.</P>
+<h3>Communication with Master Switch</h3>
+<p>When the Switch is in Master / Local mode, it communicates with local Switches. All Switches in the network must share the same key in order to communicate.</p>
+<ul>
+     <li><span class="GUIButton">IP address of master Switch</span>: Enter an IP address of the master Switch.</li>
+     <li><span class="GUIButton">Shared key</span>: Enter a string that all Switches in this network share. Enter between 6 and 64 characters.</li>
+</ul>
+<h3>Source of IP address</h3>
+<p>From the drop down menu, select the IP address source. This can be the IP address of the current Switch or the IP address of a VLAN ID</p>
+                ]]></helpText>
+        </connectivity>
+        <connectivity usb_capable="false">
+            <helpText><![CDATA[
+<DIV>
+<h2>Connectivity</h2>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1006889"></A>Default Gateway</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006904"></A>To connect the Switch to a switch or router, set the default gateway to the switch or router's interface IP address. Select the Static option if the default gateway is known or select the Dynamic option if the default gateway will be learned from any of DHCP/PPPoE/Cellular interface.</P>
+</DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1006889"></A>Communication with Master Switch</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999919"></A>When the Switch is in Master/Local mode, it communicates with local Switches. All Switches in the network must share the same key in order to communicate.</P><br />
+<P CLASS="Indented">
+<A NAME="0_pgfId-1010627"></A><b>IP address of master Switch</b><br />Enter an IP address of the master Switch.</P><br />
+<P CLASS="Indented">
+<A NAME="0_pgfId-1010627"></A><b>Shared key</b><br />Enter a string that all Switches in this network share. Enter between 6 and 64 characters.</P><br />
+<P CLASS="Indented">
+<A NAME="0_pgfId-1010627"></A><b>Retype shared key</b><br />Enter the shared key string again.</P>
+<P CLASS="Body">
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1006889"></A>Source of IP address</H3>
+<P CLASS="Body">From the drop down menu, select the IP address source. This can be the IP address of the current Switch or the IP address of a VLAN ID</P>
+                ]]></helpText>
+        </connectivity>
+		<ports>			
+			<helpText><![CDATA[
+<!-- PORTS -->
+<h2>Ports</h2>
+<p>This page lists all physical ports on the Switch. Ports on the Switch are shown in the format <strong>&lt;slot&gt;/&lt;port&gt;</strong>:</P>
+<ul id="level1">
+     <li>&lt;slot&gt; is always 1 except when referring to interfaces on the 6000 Switch. On the 6000 Switch, the lower left slot is 0, the lower right slot is 1, the upper left slot is 2, and the upper right slot is 3. A supervisor card must always be present in slot 0. You should always populate the lower numbered slots first.</LI>
+          <li>&lt;port&gt; refers to the network interfaces embedded in the front panel of the Switch, or a line card installed in the 6000 Switch; port numbers start at 0 from the left-most position.</LI>
+</UL>
+<p>For each port, you can set the following characteristics:</P>
+<UL id="level1">
+     <li><span class="GUIButton">Enabled</span>: By default, all ports are enabled.</LI>
+     <li><span class="GUIButton">Trusted</span>: By default, ports are trusted. Trusted ports are typically connected to internal networks while untrusted ports connect to third-party APs, public areas, or other networks to which access controls should be applied. If you connect APs directly to the Switch, set the port to be trusted. </LI>
+          <li><span class="GUIButton">Speed/Duplex</span>: By default, ports are set to autosense speed and duplex. </LI>
+          <li><span class="GUIButton">Native VLAN</span>: Sets the native VLAN for a trunk port (traffic for the native VLAN is not 802.1q tagged).</LI>
+          <li><span class="GUIButton">Trunk mode</span>: By default, ports are set to access mode. A trunk port carries traffic for multiple VLANs using 802.1q VLAN tagging, while an access port carries traffic only for the VLAN to which it belongs. </LI>
+          <li><span class="GUIButton">VLANs for Trunk Mode</span>: If trunk mode is selected, this option sets the VLANs for which this port will carry traffic. A trunk port carries traffic for multiple VLANs using 802.1q VLAN tagging.</LI>
+</UL>
+]]></helpText>			
+		</ports>
+		<l2tp_pools>
+			<helpText><![CDATA[
+<h2>IP Address Pools</h2>
+<p>Specify IP address pools that will serve IP addresses to authenticated VPN clients and RAPs. To create an IP address pool:</p>
+<ul id="step1">
+	<li>Click the <span class="GUIButton">New</span> button.</li>
+     <li>Give a name to the IP address pool.</li>
+          <li>Create an IP address range by entering the start value and end value IP address.</li>
+          <li>Click the <span class="GUIButton">Add</span> button.</li>
+</ul>
+]]></helpText>
+	</l2tp_pools>
+		<config_controller_finish>
+			<helpText><![CDATA[<DIV>
+<!-- Switch CONFIGURED -->
+<h2>Switch Configured</h2>
+<p>Click <span class="GUIButton">Finish</span> to write the configuration file to the Switch's flash memory. The switch will be rebooted and you are prompted to confirm the reboot.</P>
+
+<p class="note">Note:: Once the Switch is rebooted, you cannot return to this Setup Wizard unless you reset the Switch to its factory defaults, then connect using a Web browser to its default IP address (172.16.0.254).</P>
+
+<p>You can now do one of the following:</P>
+<ul>
+     <li>Click <span class="GUIButton">Cancel</span> to return to the Welcome page for the Setup Wizard. Any configurations you have entered into the wizard until this point are cleared and not saved. Selecting this option allows you to re-enter the Setup Wizard configuration.</li>
+     <li>Click <span class="GUIButton">Continue </span>to proceed to the next task.</li>
+     <li>Click <span class="GUIButton">Back</EM></span> to return to the previous configuration step.</li>
+</ul>
+]]></helpText>			
+		</config_controller_finish>		
+	</config_controller>
+<install_license>
+		<install>		
+		<helpText><![CDATA[
+<!-- INSTALL LICENSE -->
+<h1>Licenses</h1>
+<p>AOS-W consists of base software with optional software modules that you can activate by installing license keys. A license key is a unique 32-character alphanumeric string created for an individual Switch or supervisor card and is only valid for the designated device.</p>
+
+<p>Currently-installed licenses that appear on this page can be licenses that you installed using a previous AOS-W version or licenses that were pre-installed in the Switch at the factory. This page also allows you to install license keys that you received from the Software License Management web site at <a href=" https://licensing.alcateloaw.com/login.php"> https://licensing.alcateloaw.com/login.php</a>. (See the following instructions on how to obtain a license key from the Software License Management web site.)</p>
+<p>Before you log into the Software License Management web site, you must have the following:</p>
+<ul id="level1">
+     <li>Software license certificate for the AOS-W software module, obtained from your sales account manager or authorized reseller.</li>
+     <li>System serial number of the device on which you are installing the license. This is specified on the rear of the Switch chassis or on the supervisor card.</li>
+</ul>
+<p>To obtain a license key from the Software License Management web site:</p>
+<ol id="step1">
+     <li>Log into the Software License Management web site. If you already have a user account, log in with your username and password. If you are a first-time user of the licensing site, use the ID number on the software license certificate to log in to request a user account.</li>
+     <li>Once logged in, you are presented with several options. Select <span class="GUIButton">Activate a Certificate</span>.</li>
+     <li>Enter the certificate ID number and the serial number of the device on which you are installing the license.</li>
+     <li>Review the license agreement and select <span class="GUIButton">Yes</span> to accept the agreement.</li>
+     <li>Click <span class="GUIButton">Activate it</span>. A copy of the transaction and the software license key will be sent to you at the email address you entered for your user account.</li>
+</ol>
+<h2>Install</h2>
+<p>This section describes how to add a license key to your Switch.</p>
+<ol>
+     <li>Click the <span class="GUIButton">New</span> button and enter the license key that you received in your email. </li>
+     <li>Click <span class="GUIButton">OK</span> to add the key to the list.</li>
+     <li>Click <span class="GUIButton">Next</span> to see the final list of licenses in your Switch.</li>
+</ol>
+]]></helpText>
+	</install>
+
+		<install_license_finish>
+			<helpText><![CDATA[
+<!-- LICENSES INSTALLED -->
+<h2>Licenses Installed</h2>
+<p>This section displays the list of licenses that are installed in your Switch. You can now do one of the following:</p>
+<ul>
+     <li>Exit the Mobility Switch Wizard by clicking the <span class="GUIButton">finish now</span> hyperlink.</li>
+     <li>Proceed to the next task in the wizard click the <span class="GUIButton">Finish</span> button.</li>
+     <li>Click <span class="GUIButton">Cancel</span> to return to the Welcome page for the Setup Wizard. Any configurations you have entered into the wizard until this point are cleared and not saved. Selecting this option allows you to re-enter the Setup Wizard configuration.</li>
+     <li>Click <span class="GUIButton">Back</span> to return to the previous configuration step.	</li>
+</ul>
+]]></helpText>			
+		</install_license_finish>
+		
+	</install_license>
+	<config_apgroup>
+		<grp_config>
+            <helpText><![CDATA[
+<h1>Groups</h1>
+<p>This task allows you to create or modify groups in your Switch.</p>
+<h2>Configure a Group</h2>
+<p>Every access point (AP) in your network must be assigned to a group. To assign an AP to a group, you can:</p>
+<ul id="step1">
+    <li>Create a new group: Click the <span class="GUIButton">New</span> button to create a new group. Click <span class="GUIButton">OK</span> after you enter the name for the new group and the add the AP to this group.</li>
+    <li class= "startuponly" >Clone an existing group: Select an existing group and click the <span class="GUIButton">Clone</span> button. Enter a new name of the cloned group and click the <span class="GUIButton">OK</span> button. Assign the AP to the cloned group.</li>
+    <li>Use an existing group: Select an existing group from the drop-down list box. </li>
+</ul>
+<p class= "startuponly" >You can also delete an existing group. To delete a group, select a group from the drop-down list box and click the <span class="GUIButton">Delete</span> button.</p>
+<p>Click <span class="GUIButton">Next</span> to continue.</p>
+            ]]></helpText>
+        </grp_config>
+		<grp_controller >
+            <helpText><![CDATA[
+<h2>Switch</h2>
+<p>Enter the IP address of the Switch used by APs to connect to the master Switch. This option is enabled only if you selected the Switch role as Master. (1).</p>
+            ]]></helpText>
+		</grp_controller>
+		<grp_dhcp>
+            <helpText><![CDATA[
+<H2>RAP DHCP Settings</h2>
+<p>Specify the DHCP server to server IPs for the APs. To use an internal DHCP server, select Use internal DHCP server and enter the following information:</p>
+<ol id="step1">
+    <li><span class="GUIButton">DHCP Pool Start</span>: Start value of the available IP address range.</li>
+    <li><span class="GUIButton">DHCP Pool End</span>: End value of the available IP address range.</li>
+    <li><span class="GUIButton">DHCP Pool Netmask</span>: Netmask for IP address served from the DHCP server.</li>
+    <li><span class="GUIButton">Default Router</span>: IP address of the default router.</li>
+    <li><span class="GUIButton">DNS Server</span>: IP address of the DNS server for the APs.</li>
+    <li><span class="GUIButton">VLAN ID</span>: VLAN ID to which the APs are associates.</li>
+    <li><span class="GUIButton">DHCP Lease Time</span>: Specify a time limit for the served IP address or select No Limit if you do not want the IP address to expire.</li>
+</ol>
+            ]]></helpText>
+		</grp_dhcp>
+		<grp_dns >
+            <helpText><![CDATA[
+<H2>AP DNS Query</h2>
+<p>You can add a separate DNS server to route all traffic from APs. This option is useful if you plan to use split-tunnel forwarding for your wireless or wired connections. To do add or delete:</p>
+<p>To Add:</p>
+<ol id="step1">
+     <li>Click the <span class="GUIButton">Add</span> button.</li>
+     <li>Enter an IP address or a FQDN of the DNS Server. You can add a total of 16 entries of DNS server.</li>
+</ol>
+<p>To Delete</p>: Select a DNS server entry and click the <span class="GUIButton">Delete</span> button. Click <span class="GUIButton">OK</span> in the confirmation prompt.</p>
+<p>Click <span class="GUIButton">Next</span> to continue.</p>
+            ]]></helpText>
+        </grp_dns>
+	    <group_finish>
+            <helpText><![CDATA[
+<H2>Finish</h2>
+<p>After you complete configuring Groups, complete one of the following tasks:</p>
+<ul id="level1">
+     <li>Configure Wired LAN ports by clicking <span class="GUIButton">Continue</span></li>
+     <li>Configure the Wireless LAN</li>
+     <li>Configure APs.</li>
+</ul>
+				]]></helpText>
+        </group_finish>
+    </config_apgroup>
+    <config_wiredlan>
+        <wired_ports>
+        <helpText><![CDATA[
+<!-- <h1>Wired LAN</h1> -->        
+<h1>Wired LAN</h1>
+<p class="startuponly">In this step you can configure one or all ethernet ports.</p>
+<p class="reusableonly">In this step, select the ethernet port or ports you want to configure.</p>
+<h2>Configure Ports</h2>
+<p class="startuponly" >You can select and add different APs to the selected group and apply a configuration to their ports.</p>
+<p class="startuponly" > Click the <span class="GUIButton">Add</span> button to see the list of APs and the number of ports in each of the AP. The total number of ports and its current configuration details are displayed in a table. If you add an AP with one port to the selected group then the configuration details of one port is displayed. If you add multiple APs (with one or more ports) then the configuration details of all the ports are displayed.</p>
+<p><span class="startuponly" >After the APs are added to the group the list of ports are displayed.</span>
+	Select the ports you want to configure. <span class="reusableonly">The total number of ports and their current configuration details are displayed in the table.</span> Click <span class="GUIButton">Next</span> to continue.</p>
+
+            ]]></helpText>
+            </wired_ports>
+            <wired_fwdmode>
+        <helpText><![CDATA[
+<h2>Port Forwarding</h2>
+<p>Select the forwarding mode for the ports. You can select one of the following modes:</p>
+<ul id="level1">
+	<li><span class="GUIButton">Split Tunnel</span>: Note: This option only applies to remote APs and does not apply to Campus AP settings. In this mode the AP splits the corporate (IPSec) traffic (<em>for example: E-mail, LAN, WAN, storage servers. </em>) from the non-corporate (internet) traffic. The corporate traffic is sent to the Switch through IPSec and the internet traffic is routed through the users local router/modem.</li>
+    <li><span class="GUIButton">Tunnel</span>: In this mode the traffic is forwarded to the Switch through IPSec tunnel.</li>
+    <li><span class="GUIButton">Bridge</span>: In this mode all network traffic is routed through the users local router/modem.</li>
+</ul>
+            ]]></helpText>
+            </wired_fwdmode>
+            <wired_basic>
+        <helpText><![CDATA[
+<h2>Basic Settings</h2>
+<p>You can specify the following configuration details for the access and uplink ports. Select the the port you want to configure.</p>
+<ul id="level1">
+    <li><span class="GUIButton">Enabled</span>: Select Enabled to enable the port. Unchecking will disable this port.</li>
+    <li><span class="GUIButton">VLAN</span>: Specify the VLAN for this port.</li>
+    <li><span class="GUIButton">Speed/Duplex</span>: Set the data transfer speed on this port. Duplex value specifies the transfer and receive behaviour. In full duplex, the port can send and receive data. In half duplex mode, at any given time the port will either send data or receive data.</li>
+    <li><span class="GUIButton">Trunk</span>: Select to enable aggregation of VLAN traffic.</li>
+    <li><span class="GUIButton">Trunk VLANs</span>: Enter the VLAN IDs that will be aggregated. You can enter individual VLAN ID or multiple VLAN IDs separated by commas.</li>
+	<li><span class="GUIButton">Troubleshooting support</span>: Select Troubleshooting support to troubleshoot the selected port. </li>
+</ul>
+            ]]></helpText>
+            </wired_basic>
+            <wired_access>
+        <helpText><![CDATA[
+<h2>Access Control</h2>
+<table width="98%" border="1" cellspacing="0" cellpadding="2">
+    <tr>
+        <th align="left" valign="top">Control Type</th>
+        <th align="left" valign="top">Used for</th>
+        <th align="left" valign="top">Requirements</th>
+    </tr>
+    <tr>
+        <td width="28%" align="left" valign="top">Assign all users to a statically specified role</td>
+        <td width="37%" align="left" valign="top">Split tunnel mode, Bridge mode, or Tunnel mode</td>
+        <td width="35%" align="left" valign="top"> PEF license required</td>
+    </tr>
+    <tr>
+        <td align="left" valign="top">Assign access based on user authentication</td>
+        <td align="left" valign="top">Split tunnel mode or Tunnel mode.</td>
+        <td align="left" valign="top"> PEF license required</td>
+    </tr>
+    
+    <tr>
+         <td align="left" valign="top">Trusted -- open access</td>
+        <td align="left" valign="top">Tunnel mode</td>
+        <td align="left" valign="top">PEF license not required</td>
+    </tr>
+</table>
+ ]]></helpText>
+            </wired_access>
+            <wired_auth>
+        <helpText><![CDATA[
+<h2>Specify Authentication Method</h2>
+<ul id="level1">
+    <li><span class="GUIButton">Authentication Method</span>: Select an authentication method to assign to the selected ports.</li>
+    <li><span class="GUIButton">Server Type</span>: Select the type of server used to enforce authentication controls. You can choose between a Radius server or any internal authentication server. If you select Radius authentication server, you must add the name of Radius servers in your network.</li>
+</ul>
+<p class="Heading3">To add a Radius server</h2>
+<ol id="step1">
+    <li>Click the <span class="GUIButton">Add</span> button.</li>
+    <li>Select New Auth Server and click <span class="GUIButton">OK</span> button.</li>
+    <li>In the editable row, enter the following details:</span>
+        <ul id="level2">
+            <li>Name of the Radius server</li>
+            <li>IP address of the Radius server</li>
+            <li>Authentication and Acct Port number. In some cases this is populated by default. Change the value if it is different for your server.</li>
+            <li>Shared Key: Enter the shared key value for authentication.</li>
+            <li>Click the <span class="GUIButton">Add</span> button again to complete the process.</li>
+        </ul>
+    </li>
+</ol>
+<p>You can remove, update, or change the order of priority of the authentication servers. To do this:</p>
+<ol id="step1">
+    <li>To remove, select a server name and click the <span class="GUIButton">Remove</span> button.</li>
+    <li>To re-order, click the up and down arrows.</li>
+    <li>To modify, select a server name and modify the values. Click the <span class="GUIButton">Update</span> button.</li>
+</ol>
+            ]]></helpText>
+            </wired_auth>
+			<wired_captiveportal>
+		<helpText><![CDATA[
+<h2>Specify Captive Portal Options</h2>
+<p>Enable Captive Portal is automatically selected if captive-portal is the selected authentication method in <span class="subhead">Step 5 Authentication</span>.</p>
+<p>This step allows you to configure the default captive-portal page provided with the Switch or upload a custom HTML file. </p>
+<h3>Customizing the template:</h3>
+<ol id="step1">
+    <li>Click the Template tab.</li>
+    <li>Select Page Design to modify the following:</li>
+	<ul id="level2">
+	    <li><span class="GUIButton">Background</span>: Customize page background by modifying color, image, or the logo.</li>
+        </ul>
+
+<p class="note">The background color must be specified in HEX values for RGB. Example,  ffffff is white color and 000000 is black color. For more information on specifying color values in HEX format, see the <a href="http://en.wikipedia.org/wiki/Web_colors">Web Colors Wikipedia</a> page.</p>
+
+          <li>Select Welcome Text to add a welcome message in the Captive Portal page. You can enter plain text or text within HTML codes. Example, <code>&lt;b&gt;Hello World&lt;/b&gt;</code>.</li>
+</ol>
+<h3>Specifying Custom HTML </h3>
+<p>You can specify a custom captive portal page for your users. </p>
+<ol id="step1">
+    <li>Click the Custom HTML tab.</li>
+    <li>Select the <span class="GUIButton">Browse</span> button to locate and upload a Login page and a Welcome page.</li>
+</ol>
+<p>Click  <span class="GUIButton">Preview current settings</span> to preview your custom settings. Make sure that your browser is enabled for pop-ups.</p>
+
+            ]]></helpText>
+        </wired_captiveportal>
+		    <wired_rolepolicy>
+            <helpText><![CDATA[
+<h2>Roles and Policies</h2>
+<p>If you installed the Policy Enforcement Firewall license, you can edit firewall policies for predefined user roles. In the next step, you apply the user role to an Internal or Guest user.</p>
+
+<p>There are two types of user roles you need to configure:</p>
+<ul id="level1">
+          <li>User role for unauthenticated clients.
+          <p>When captive portal is the authentication method, users who are connected to the network but have not yet passed through the captive portal authentication process, are placed into a pre-authenticated or &quot;initial&quot; role. Note that any user who attempts to connect to the wired LAN will have have the network privileges associated with this user role. We recommend  that you limit the firewall policies and rules applied to this role.</p> 
+     </li>
+          <li>User role for authenticated clients.
+          <p>After authentication, users are placed into a post-authentication role. The firewall policies assigned to the post-authentication role determine what authenticated users are able to do on the network.</p> </li>
+</ul>
+
+<p class="subhead">Configuration options</p>
+<ul id="level1">
+	<li>Roles/Policies/Rules
+          	<p>This tab allows you to configure user roles and their associated policies and rules. In the Roles column, add or delete user roles. Select a role to display its associated firewall policies. You can add, delete, or modify firewall policies for the role. Select a policy to display its associated rules for the policy. You can add, delete, or modify rules for the policy.</p>
+          </li>
+          <li>Role Details
+          	<p>This tab is a summary of the user roles configured on the Switch.</p>
+		<p><em>authenticated:</em> This is a default role that can be used for authenticated users. It permits all IPv4 and IPv6 traffic for users who are part of this role.</p>
+		<p><em>guest:</em> This is a default role for guest users. It permits only HTTP, HTTPS, DHCP, ICMP, and DNS for the guest user. To increase security, you can add a "drop" rule for internal network destinations.</p>
+                    <p><em>guest-logon:</em> This role is used as the pre-authentication role for guest SSIDs. It allows control traffic, such as DNS, DHCP, and ICMP, and enables captive portal.</p>
+		<p><em>logon:</em> This is a system role that is normally applied to a user prior to authentication. This applies to wired users and non-802.1x wireless users. The role allows certain control protocols, such as DNS, DHCP, and ICMP, and enables captive portal and VPN termination/passthrough. The logon role should be edited to provide only the required services to a pre-authenticated user. For example, VPN passthrough should be disabled if it is not needed.</p>
+          </li>
+          <li>Policy Details
+                    <p>This tab is a summary of the firewall policies configured on the Switch.</p>
+                    <p>If you are configuring an Internal wired LAN, you can create new user roles or policies, and edit available roles and firewall policies.</p>
+                    <p><em>allowall:</em> This firewall rule permits all traffic.</p>
+                    <p><em>ap-acl:</em> This policy is for internal use. It permits APs to boot up and communicate with the mobility Switch. Do not modify.</p>
+                    <p><em>captiveportal:</em> This policy enables Captive Portal authentication. <OL><LI>Any HTTPS traffic destined for the mobility switch will be NATed to port 8081, where the captive portal server will answer.</li><LI>All HTTP traffic to any destination will be NATed to the mobility Switch on port 8080, where an HTTP redirect will be issued.</li><LI>All HTTPS traffic to any destination will be NATed to the mobility Switch on port 8081, where an HTTP redirect will be issued.</li><LI>All HTTP proxy traffic will be NATed to the mobility Switch on port 8088.</li></OL><em>Note:</em> In order for captive portal to work properly, DNS must also be permitted in the "logon-control" firewall rule.</p>
+                    <p><em>control:</em> Control traffic – apply to untrusted wired ports in order to allow APs to boot up.<em>Note:</em> In most cases, wired ports should be made "trusted" when attached to an internal network.</p>
+                    <p><em>cplogout:</em> Used to enable the captive portal "logout" window. If the user attempts to connect to the mobility Switch on the standard HTTPS port(443) the client will be NATed to port 8081, where the captive portal server will answer. If this rule is not present, a client may be able to access the mobility Switch’s administrative interface.</p>
+               <p><em>dhcp-acl:</em> Permits all DHCP traffic. If DHCP is not allowed, clients will not be able to request or renew IP addresses.</p>
+                    <p><em>dns-acl:</em> Permits all DNS traffic.</p>
+                    <p><em>guest:</em> This policy is not used.</p>
+                    <p><em>h323-acl:</em> Use for H.323 VoIP devices to automatically permit and prioritize H.323 traffic.</p>
+                    <p><em>http-acl:</em> Permits all HTTP traffic.</p>
+                    <p><em>https-acl:</em> Permits all HTTPS traffic.</p>
+                    <p><em>icmp-acl:</em> Permits all ICMP traffic.</p>
+                    <p><em>logon-control:</em> The default pre-authentication role that should be used by all clients. Prohibits the client from acting as a DHCP server. Permits all ICMP, DNS, and DHCP. Also permits IPSEC NAT-T (UDP 4500). Remove NAT-T if not needed.</p>
+               <p><em>noe-acl:</em> Use for Alcatel NOE VoIP devices to automatically permit and prioritize NOE traffic.</p>
+                    <p><em>sip-acl:</em> Use for SIP VoIP devices to automatically permit and prioritize all SIP control and data traffic.</p>
+                    <p><em>skinny-acl:</em> Use for Cisco Skinny VoIP devices to automatically permit and prioritize VoIP traffic.</p>
+                    <p><em>srcnat:</em> This policy can be used to source-NAT all traffic. Because no NAT pool is specified, traffic that matches this policy will be source NATed to the IP address of the mobility Switch.</p>
+                    <p><em>stateful-dot1x:</em> This policy is not used.</p>
+                    <p><em>stateful-kerberos:</em> This policy is not used.</p>
+                    <p><em>svp-acl:</em> Use for Spectralink VoIP devices to automatically permit and prioritize Spectralink Voice Protocol (SVP).</p>
+                    <p><em>tftp-acl:</em> Permits all TFTP traffic.</p>
+                    <p><em>validuser:</em> This firewall rule controls which users will be added to the user-table of the Switch through untrusted interfaces. Only IP addresses permitted by this ACL will be admitted to the system for further processing. If a client device attempts to use an IP address that is denied by this rule, the client device will be ignored by the Switch and given no network access. You can use this rule to restrict foreign IP addresses from being added to the user-table. This policy should not be applied to any user role; it is an internal system policy.</p>
+                    <p><em>vocera-acl:</em> Use for Vocera VoIP devices to automatically permit and prioritize Vocera traffic.</p>
+                    <p><em>vpnlogon:</em> This policy permits VPN sessions to be established to any destination. IPSEC (IKE, ESP, and L2TP) and PPTP (PPTP and GRE) are supported.</p>
+                    <p><em>v6-allowall:</em> Permits all IPv6 traffic.</p>
+                    <p><em>v6-control:</em> Provides equivalent functionality to the "control" policy, but for IPv6 clients.</p>
+                    <p><em>v6-dhcp-acl:</em> Permits all IPv6 DHCP traffic.</p>
+                    <p><em>v6-dns-acl:</em> Permits all IPv6 DNS traffic.</p>
+                    <p><em>v6-http-acl:</em> Permits all IPv6 HTTP traffic.</p>
+                    <p><em>v6-https-acl:</em> Permits all IPv6 HTTPS traffic.</p>
+                    <p><em>v6-icmp-acl:</em> Permits all ICMPv6 traffic.</p>
+                    <p><em>v6-logon-control:</em> Provides equivalent functionality to the 'logon-control" policy, but for IPv6 clients.</p>
+                    <p><em>v6-tftp-acl:</em> Permits all IPv6 TFTP traffic.</p>
+          </li>
+          <li>Role VLANs
+          	<p>Allows you to specify VLANs for each role.</p>
+                    <ol id="step2">
+                    	<li>Select a role in the left column.</li>
+                              <li>Select the VLAN column to either enter a VLAN ID or select a VLAN ID from the drop down list</li>
+                              <li>Click Update.</li>
+                    </ol>
+          </li>                   
+          
+</ul>
+            ]]></helpText>
+        </wired_rolepolicy>
+	    <wired_roleassignment>
+                <helpText><![CDATA[
+<!-- ROLE ASSIGNMENT -->
+<h2>Role Assignment</h2>
+<p>If you installed a PEF license, select a user role for a wired LAN user.</p>
+<ul id="level1">
+          <li><span class="GUIButton">Pre-authentication role</span>: Designate the user role that is active for users prior to authentication.</li>
+          <li><span class="GUIButton">Authenticated role</span>: Assigns the user role that is active for users after authentication.</li>
+          <li><span class="GUIButton">Server-derived role</span>: If you are using a RADIUS server or the Switch's internal database to authenticate users, select from the following:</li>
+</ul>
+	
+			
+<ul id="level3">
+     <li>Use literal value returned from auth server</li>
+     <li>Use rules defined in table: Role-derivation Rules allows you assign roles based on custom filters or rules. These rules can be re-ordered, modified or deleted.</li>
+</ul>
+
+            ]]></helpText>
+        </wired_roleassignment>
+        <config_wiredlan_finish>
+            <helpText><![CDATA[
+<h2>Finish</h2>
+<p>The wired LAN port configuration is displayed. Do one of the following:</p>
+<ul id="level1">
+     <li>Repeat the wired LAN port configuration</li>
+     <li>Proceed to the Wireless LAN configuration</li>
+     <li>Exit the Switch wizard</li>
+</ul>
+            ]]></helpText>
+        </config_wiredlan_finish>
+    </config_wiredlan>
+	<config_wlan>
+		<ap_group>			
+			<helpText><![CDATA[
+<h1>Wireless LAN</h1>
+<p>Use the options in this section of the wizard to configure a wireless LAN.</p>
+
+<h2>AP Group & WLAN</h2>
+<p>You can set up and manage AP groups and WLANs.</p>
+<h3>AP Groups</h3>
+<p>This is the list of AP groups in your Switch. Click on an AP group to view the list of WLANs associated with that group. You can also create or manage a WLAN in that AP group. To create a new WLAN in a group:</p>
+	<ol id="step1">
+          	<li>Click and select an AP group.</li>
+			
+                    <li>Select <span class="GUIButton">New</span> and enter a name for the new WLAN.</li>
+          </ol>
+ <p>You can perform the following edit operations on a WLAN:</p>
+<ul id="level1">
+ 	<li>Edit: Allows you to modify all configuration details of that WLAN. To do this:
+          	<ol id="step1">
+		 	<li>Select the corresponding AP group that you already selected on the Specify Group to Configure window.</li>
+		          <li>Select a conforming WLAN. A nonconforming WLAN cannot be edited because it has already been modified outside of the wizard.</li>
+                              <li>Click the <span class="GUIButton">Next</span> button to modify configuration.</li>                    
+               </ol>
+          </li>
+          <li>Delete: Removes the WLAN from that AP group. If the WLAN is associated to more than one AP group, the wizard removes the associations to the selected AP group. If the WLAN has only one association to the current AP group, the wizard removes the association and the WLAN. To do this:
+          	<ol id="step1">
+                    	<li>Click and select and AP group.</li>
+                              <li>Select a WLAN.</li>
+                              <li>Click <span class="GUIButton">Delete</span>.</li>
+                         <li>Click <span class="GUIButton">OK</span> in the confirmation box.</li>
+               </ol>
+          </li>
+          <li>Copy or Share: Allows you to copy a WLAN that is associated to the selected AP group. You can also share or copy a WLAN from a different AP group. To do this:
+          	<ol id="step1">
+                    	<li>Click and select an AP group.</li>
+                              <li>Select a WLAN.</li>
+                              <li>Click the <span class="GUIButton">Copy</span> or <span class="GUIButton">Share</span> buttons.</li>
+							  <li>Click <span class="GUIButton">OK</span> in the confirmation box.</li>
+               </ol>
+</li>
+</ul>
+
+]]></helpText>
+		</ap_group>
+		<ssid_vlan>	
+			<helpText><![CDATA[
+<h2>Radio & VLAN</h2> 
+<p>Specify the radio type and the VLANs for this WLAN.</p>
+<h3>Radio Type</h3>
+<p>Access points (APs) broadcast the SSID on one or more radio frequency bands. (Radio frequency bands and data transmission methods for wireless networks are specified by IEEE 802.11 standards.) Wireless clients listen for AP broadcasts to find SSIDs. In most cases, you should use the default selection which broadcasts the SSID on all radio bands supported by the APs.</p>
+
+<h3>VLAN</h3>
+<p>Select the VLAN to which authenticated clients on this SSID will be placed.</p>
+<p>Authenticated clients are placed into one of the VLANs that you created previously.  If you configured the Switch to act as the DHCP server for theVLAN (see step 3, &quot;VLANs and IP Interfaces&quot; in &quot;Configure Switch&quot;), clients will obtain their IP addresses from the switch.</p>
+<p>You can either enter a VLAN ID or select a VLAN ID from the drop down list and click the <span class="GUIButton">&lt;--</span> button.</p>
+
+<p>This selection sets a single VLAN for all users who are allowed on the WLAN. If you have installed the <em>Policy Enforcement Firewall</em> software license, you can override this VLAN setting later on a per-role basis. That is, a user on this WLAN can assume a different user role and VLAN from another user on the WLAN. You can configure the VLAN assignment within the properties for each role; see the &quot;Roles &amp; Policies&quot; step.</p>
+		]]></helpText>
+					</ssid_vlan>
+		<forward_mode>
+			<helpText><![CDATA[
+<h2>Forward Mode</h2>
+          <p>Select the forwarding mode for the WLANs. You can select one of the following modes:</p>
+          <ul id="level1">
+		       <li><span class="GUIButton">Tunnel</span>: In this mode the traffic is forwarded to the Switch through IPSec tunnel.</li>
+			   <li><span class="GUIButton">Decrypt-Tunnel</span>: In this mode, the AP decrypts and decapsulates all 802.11 frames from a client and sends the 802.3 frames through the GRE tunnel to the Switch, which then applies firewall policies to the user traffic. When the Switch sends traffic to a client, the Switch sends 802.3 traffic through the GRE tunnel to the AP, which then converts it to encrypted 802.11 and forwards to the client. This forwarding mode allows a network to utilize the encryption/decryption capacity the AP while reducing the demand for processing resources on the Switch.</li>
+              <li><span class="GUIButton">Bridge</span>: In this mode all network traffic is routed through the users local router/modem.</li>
+          </ul>
+
+	]]></helpText>				
+		</forward_mode>
+		<internal_guest>			
+			<helpText><![CDATA[
+<h2>Internal / Guest</h2>
+<p>Specify if the WLAN is used to allow users to connect to internal network or provide guest access. Guest access allows users to connect to internet and restricts them from accessing internal resources.</p>
+<ul id="level1">
+	<li><span class="GUIButton">Internal</span>: Configures a WLAN for internal or employee use. This WLAN is typically configured with strong security, including authentication, user roles, and firewall policies.</li>
+          <li><span class="GUIButton">Guest</span>: Configure a WLAN for guest users. This WLAN is typically configured with no encryption and optional registration and/or authentication through a captive portal page.</li>
+</ul>
+]]></helpText>			
+		</internal_guest>
+
+		<authentication_encryption type="internal" fips_mode="Enabled">			
+			<helpText><![CDATA[
+<!-- AUTHENTICATION AND ENCRYPTION -->
+<h2>Authentication and Encryption</h2>
+<p>Set up authentication and encryption options for either internal or guest access. The options displayed are dependent on the selection made in the previous step. To change a authentication method, click on the hyphen (dash "-") to the left of the authentication method. The blue dot represents the selected authentication method.</p>	
+
+<h3>Internal Access</h3>
+<p>You can require a wireless client to <em>authenticate</em> itself before it can access the WLAN and its resources. Select one of the following authentication levels:</p>
+<ul id="level1">
+	<li>Strong encryption dynamic per-user keys generated by the authentication server
+          <p>The authentication can be either <a href="http://en.wikipedia.org/wiki/Wi-Fi_Protected_Access">WPA2 Enterprise or WPA Enterprise</a> (opens external web site: http://en.wikipedia.org/wiki/Wi-Fi_Protected_Access) methods. Each method supports AES or TKIP encryption type.</p>
+          </li>
+	<li>Strong encryption but without link-layer authentication. All users share same encryption key
+	<p>Allows you to specify a pass phrase common to all users. You can select any authentication type and encryption method.</p>          
+          </li>
+	<li>Weak encryption, with optional authentication
+          <p>Static WEP allows you to configure:</p>
+                    <ul id="level2">
+                         <li>Tx Key: You can specify up to four WEP keys for WEP authentication. Select a key  number and enter its value in WEP Key box.</li>
+                              <li>WEP Key Size: Supports 64-bit and 128-bit encryption.</li>
+                              <li>WEP Key: Enter the WEP key.</li>
+                    </ul>
+          </li>
+	<li>Open - no authentication or encryption
+	<p>This option does not configure encryption or authentication</p></li>                             
+
+</ul>
+]]></helpText>			
+		</authentication_encryption>
+
+		<authentication_encryption type="internal">			
+			<helpText><![CDATA[
+<!-- AUTHENTICATION AND ENCRYPTION -->
+<h2>Authentication and Encryption</h2>
+<p>Set up authentication and encryption options for either internal or guest access. The options displayed are dependent on the selection made in the previous step. To change the authentication method, click on the hyphen (dash "-") to the left of the authentication method. The blue dot represents the selected authentication method.</p>	
+
+<h3>Internal Access</h3>
+<p>You can require a wireless client to <em>authenticate</em> itself before it can access the WLAN and its resources. Select one of the following authentication levels:</p>
+<ul id="level1">
+	<li>Strong encryption dynamic per-user keys generated by authentication server
+          <p>The authentication can be either <a href="http://en.wikipedia.org/wiki/Wi-Fi_Protected_Access">WPA2 Enterprise or WPA Enterprise</a> (opens external web site: http://en.wikipedia.org/wiki/Wi-Fi_Protected_Access) methods. Each method supports AES or TKIP encryption type.</p>
+          </li>
+	<li>Strong encryption but without link-layer authentication. All users share same encryption key.
+	<p>You can select any authentication type and encryption method. Allows you to specify a pass phrase common to all users.</p>          
+          </li>
+	<li>Weak encryption, with optional authentication
+          <p>Static WEP allows you to configure:</p>
+                    <ul id="level2">
+                         <li>Tx Key: You can specify up to four WEP keys for WEP authentication. Select a key  number and enter its value in WEP Key box.</li>
+                              <li>WEP Key Size: Supports 64-bit and 128-bit encryption.</li>
+                              <li>WEP Key: Enter the WEP key.</li>
+                    </ul>
+          </li>
+	<li>Open - no authentication or encryption
+	<p>This option does not configure encryption or authentication</p></li>                             
+
+</ul>
+]]></helpText>			
+		</authentication_encryption>
+	
+		<authentication_encryption type="guest" fips_mode="Enabled">			
+			<helpText><![CDATA[
+<!-- AUTHENTICATION AND ENCRYPTION -->
+<h2>Authentication and Encryption</h2>
+<p>Set up authentication and encryption options for either internal or guest access. The options displayed are dependent on the selection made in the previous step. To change a authentication method, click on the hyphen (dash "-") to the left of the authentication method. The blue dot represents the selected authentication method.</p>	
+<h3>Guest Access</h3>
+<p>Authentication options for guest access.</p>
+<ul id="level1">
+     <li>Captive portal with authentication via credentials(username and password) provided by user.
+     	<p>This option configures captive portal registration with user credentials checked against an authentication server.</p>
+     </li>
+     <li>Captive Portal with email registration. User's email is required but not verified.
+     	<p>This option configures captive portal registration but does not check  user credentials. The user supplies an email ID to register and access Internet.</p>
+     </li>
+     <li>Captive Portal with no authentication or registration
+     	<p>This option uses the captive portal access method. A splash screen is initially displayed when a user opens the browser. Once the splash screen is displayed, the user can navigate away from it.</p>
+     </li>
+     <li>Direct access to the Internet (no captive portal)
+     	<p>This option configures direct guest access to the Internet with no captive portal interface.</p>
+     </li>
+</ul>
+
+]]></helpText>			
+		</authentication_encryption>
+
+		<authentication_encryption type="guest">			
+			<helpText><![CDATA[<DIV>
+<!-- AUTHENTICATION AND ENCRYPTION -->
+<h2>Authentication and Encryption</h2>
+<p>Set up authentication and encryption options for either internal or guest access. The options displayed are dependent on the selection made in the previous step. To change a authentication method, click on the hyphen (dash "-") to the left of the authentication method. The blue dot represents the selected authentication method.</p>	
+<h3>Guest Access</h3>
+<p>Authentication options for guest access.</p>
+<ul id="level1">
+     <li>Captive portal with authentication via credentials(username and password) provided by user.
+     	<p>This option configures captive portal registration with user credentials checked against an authentication server.</p>
+     </li>
+     <li>Captive Portal with email registration. User's email is required but not verified.
+     	<p>This option configures captive portal registration with no check of user credentials. User supplies an email ID to register and access internet.</p>
+     </li>
+     <li>Captive Portal with no authentication or registration
+     	<p>This option uses captive portal access method. A splash screen is displayed as the initial screen when a user opens the browser. Once the splash screen is displayed, the user can navigate away from it.</p>
+     </li>
+     <li>Direct access to Internet (no Captive Portal)
+     	<p>This option configures direct guest access to the Internet with no captive portal interface.</p>
+     </li>
+</ul>
+
+]]></helpText>			
+		</authentication_encryption>
+
+		<captive_portal type="internal">			
+			<helpText><![CDATA[
+<!-- CAPTIVE PORTAL -->
+<h2>Captive Portal</h2>		
+<p>If you are configuring an Internal WLAN with either Strong encryption without link-layer authentication, weak encryption (static WEP), or no encryption, you can enable captive portal access and customize the captive portal screen. You can either create or modify the existing template or enter custom HTML code to customize the captive portal screen.</p>
+<h3>Template</h3>
+<ol id="step1">
+    <li>Click the Template tab.</li>
+    <li>Page Design: Modify the following page elements:</li>
+	<ul id="level2">
+	    <li>Background: If you do not want to use the default image, select a custom image by click the by clicking the <span class="GUIButton">Browse</span> button or specify a color value the background color.</li>
+              <li>Logo: Upload a custom logo. Click the Browse button to locate the logo file (JPG, GIF, PNG) format and upload it to the Switch.</li>
+            <li>Background Color:The background color must be specified in HEX values for RGB. Example,  ffffff is white color and 000000 is black color. For more information on specifying color values in HEX format, see the <a href="http://en.wikipedia.org/wiki/Web_colors">Web Colors Wikipedia</a> page.</li>
+        </ul>
+        <li>Welcome Text: Specify a welcome message in the Captive Portal page. You can either enter plain text or texts within HTML tag. Example, <code>&lt;b&gt;Hello World&lt;/b&gt;</code>.</li>
+        <li>Policy Text: Specify usage policy rules for Captive Portal users. You can either enter plain text or texts within HTML codes. Example, <code>&lt;b&gt;Hello World&lt;/b&gt;</code>.</li>
+</ol>
+
+<h3>Custom HTML </h3>
+<p>You can specify a custom captive portal page for your users. </p>
+<ol id="step1">
+    <li>Login page: Upload a custom login page. Click Browse button to locate the HTML file from your system and upload it to the Switch.</li>
+    <li>Welcome page: Upload a custom welcome page. Click Browse button to locate the HTML file from your system and upload it to the Switch.</li>
+</ol>
+<h3>Preview Settings</h3>
+<p>Click the Preview current settings link to see how your custom settings will finally appear for your users. Ensure that you have pop-up enabled on your browser to see the preview.</p>
+
+]]></helpText>
+		</captive_portal>
+
+		<captive_portal type="guest">			
+			<helpText><![CDATA[
+<!-- CAPTIVE PORTAL -->
+<h2>Captive Portal</h2>		
+<p>If you are configuring an Internal WLAN with either Strong encryption without link-layer authentication, weak encryption (static WEP), or no encryption, you can enable captive portal access and customize the captive portal screen. You can either create or modify the existing template or enter custom HTML code to customize the captive portal screen.</p>
+<h3>Template</h3>
+<ol id="step1">
+    <li>Click the Template tab.</li>
+    <li>Page Design: Modify the following page elements:</li>
+	<ul id="level2">
+	    <li>Background: If you do not want to use the default image, select a custom image by click the by clicking the <span class="GUIButton">Browse</span> button or specify a color value the background color.</li>
+              <li>Logo: Upload a custom logo. Click the Browse button to locate the logo file (JPG, GIF, PNG) format and upload it to the Switch.</li>
+            <li>Background Color:The background color must be specified in HEX values for RGB. Example,  ffffff is white color and 000000 is black color. For more information on specifying color values in HEX format, see the <a href="http://en.wikipedia.org/wiki/Web_colors">Web Colors Wikipedia</a> page.</li>
+        </ul>
+        <li>Welcome Text: Specify a welcome message in the Captive Portal page. You can either enter plain text or texts within HTML tag. Example, <code>&lt;b&gt;Hello World&lt;/b&gt;</code>.</li>
+        <li>Policy Text: Specify usage policy rules for Captive Portal users. You can either enter plain text or texts within HTML codes. Example, <code>&lt;b&gt;Hello World&lt;/b&gt;</code>.</li>
+</ol>
+
+<h3>Custom HTML </h3>
+<p>You can specify a custom captive portal page for your users. </p>
+<ol id="step1">
+    <li>Login page: Upload a custom login page. Click Browse button to locate the HTML file from your system and upload it to the Switch.</li>
+    <li>Welcome page: Upload a custom welcome page. Click Browse button to locate the HTML file from your system and upload it to the Switch.</li>
+</ol>
+<h3>Preview Settings</h3>
+<p>Click the Preview current settings link to see how your custom settings will finally appear for your users. Ensure that you have pop-up enabled on your browser to see the preview.</p>
+
+]]></helpText>
+		</captive_portal>
+
+		<authentication_server type="internal">			
+			<helpText><![CDATA[
+<h2>Authentication Server</h2>
+<p>If you selected some form of authentication for an Internal or Guest WLAN, you can configure one or more RADIUS servers or select the Switch's internal database to be used for authenticating users.</p>
+<h3>RADIUS Server</h3>
+<p>Click Add to add a new Radius server entry. After an entry is made you can configure the following:</p>
+<ul id="level1">
+          <li>Enter a name to identify this server.</li>
+          <li>IP address for this server.</li>
+          <li>Authentication port on this server (default value is 1812).</li>
+          <li>Accounting port on this server (default value is 1813).</li>
+          <li>Shared secret (maximum of 48 characters) between the Switch and the authentication server.</li>
+</ul>
+<h3>Internal Database</h3>
+<p>When you specify the internal database as the authentication server, the username and password entered at the client are checked against entries in the internal database.</p>
+
+<p class="note">NOTE: After you complete the Setup Wizard and the Switch has rebooted, you can add username/password entries into the internal database. For more information, see the section &quot;Configuring the Internal Database&quot; in the User Guide.</p>
+
+]]></helpText>			
+		</authentication_server>
+
+		<authentication_server type="guest">			
+			<helpText><![CDATA[
+<h2>Authentication Server</h2>
+<p>If you selected some form of authentication for an Internal or Guest WLAN, you can configure one or more RADIUS servers or select the Switch's internal database to be used for authenticating users.</p>
+<h3>RADIUS Server</h3>
+<p>Click the Add button to add a new Radius server entry. After an entry is made you can configure the following:</p>
+<ul id="level1">
+          <li>Enter a name to identify this server.</li>
+          <li>IP address for this server.</li>
+          <li>Authentication port on this server (default value is 1812).</li>
+          <li>Accounting port on this server (default value is 1813).</li>
+          <li>Shared secret (maximum of 48 characters) between the Switch and the authentication server.</li>
+</ul>
+<h3>Internal Database</h3>
+<p>When you specify the internal database as the authentication server, the username and password entered at the client are checked against entries in the internal database.</p>
+
+<p class="note">NOTE: After you complete the Setup Wizard and the Switch has rebooted, you can add username/password entries into the internal database. For more information, see the section &quot;Configuring the Internal Database&quot; in the User Guide.</p>
+]]></helpText>			
+		</authentication_server>
+
+
+		<role_policy type="internal">
+			<helpText><![CDATA[
+<h2>Roles and Policies</h2>
+<p>If you installed the Policy Enforcement Firewall license, you can edit firewall policies for predefined user roles. In the next step, you apply the user role to an Internal or Guest WLAN user.</p>
+<p>A user role is a grouping of users. All users whose traffic is processed by the Switch are placed into a user role. A user role determines the kinds of traffic that a client is allowed or not allowed to send on the network. A user role consists of one or more firewall policies, which are sets of rules that are applied to client traffic received by the Switch. All users in a given role will have the same set of firewall policies. Roles also have other parameters associated with them, such as VLAN assignment.</p>
+
+<p>You can apply the same rule or firewall policy to multiple user roles. For example, a rule can allow HTTP traffic from any client to any destination address; this rule can be part of a firewall policy to permit Web browser traffic. The Web  firewall policy can then be applied to a user role that allows Internet access. Additional firewall policies applied to the same user role can restrict or permit access to specific devices or services.</p>
+
+<p>There are two types of user roles you need to configure:</p>
+<ul id="level1">
+          <li>User role for unauthenticated clients.
+          <p>When captive portal is the authentication method, users who are connected to the network but have not yet passed through the captive portal authentication process, are placed into a pre-authenticated or &quot;initial&quot; role. One of the default firewall policies applied to the pre-authenticated role is called &quot;captiveportal&quot; -- this firewall policy causes HTTP and HTTPS traffic to be redirected to the captive portal. The pre-authenticated user role should allow the user only enough network privileges to be able to log into the network and present their authentication credentials. Remember that any user that attempts to connect to the WLAN will have have the network privileges associated with this user role so it is highly recommended that you limit the firewall policies and rules applied to this role.</p> </li>
+          <li>User role for authenticated clients.
+          <p>After authentication, users are placed into a post-authentication role. The firewall policies assigned to the post-authentication role determine what authenticated users are able to do on the network.</p> </li>
+</ul>
+
+<p class="subhead">Configuration options</p>
+<ul id="level1">
+	<li>Roles/Policies/Rules
+          	<p>This tab allows you to configure user roles and their associated policies and rules. In the Roles column, you can add or delete user roles. Selecting a role displays the associated firewall policies. You can add, delete, or modify firewall policies for the role. Selecting a policy displays the associated rules for the policy. You can add, delete, or modify rules for the policy.</p>
+          </li>
+          <li>Role Details
+          	<p>This tab is a summary of the user roles configured on the Switch.</p>
+		<p><em>authenticated:</em> This is a default role that can be used for authenticated users. It permits all IPv4 and IPv6 traffic for users who are part of this role.</p>
+		<p><em>guest:</em> This is a default role for guest users. It permits only HTTP, HTTPS, DHCP, ICMP, and DNS for the guest user. To increase security, a "drop" rule for internal network destinations could be added at the beginning.</p>
+                    <p><em>guest-logon:</em> This role is used as the pre-authentication role for guest SSIDs. It allows control traffic, such as DNS, DHCP, and ICMP, and enables captive portal.</p>
+		<p><em>logon:</em> This is a system role that is normally applied to a user prior to authentication. This applies to wired users and non-802.1x wireless users. The role allows certain control protocols, such as DNS, DHCP, and ICMP, and enables captive portal and VPN termination/passthrough. The logon role should be edited to provide only the required services to a pre-authenticated user. For example, VPN passthrough should be disabled if it is not needed.</p>
+          </li>
+          <li>Policy Details
+                    <p>This tab is a summary of the firewall policies configured on the Switch.</p>
+                    <p>If you are configuring an Internal WLAN, you can create new user roles or policies, and edit available roles and firewall policies.</p>
+                    <p><em>allowall:</em> An "allow all" firewall rule that permits all traffic.</p>
+                    <p><em>ap-acl:</em> This is a policy for internal use. It permits APs to boot up and communicate with the mobility Switch. Do not modify.</p>
+                    <p><em>captiveportal:</em> This policy enables Captive Portal authentication. <OL><LI>Any HTTPS traffic destined for the mobility Switch will be NATed to port 8081, where the captive portal server will answer.</li><LI>All HTTP traffic to any destination will be NATed to the mobility Switch on port 8080, where an HTTP redirect will be issued.</li><LI>All HTTPS traffic to any destination will be NATed to the mobility Switch on port 8081, where an HTTP redirect will be issued.</li><LI>All HTTP proxy traffic will be NATed to the mobility Switch on port 8088.</li></OL><em>Note:</em> In order for captive portal to work properly, DNS must also be permitted. This is normally done in the "logon-control" firewall rule.</p>
+                    <p><em>control:</em> Control traffic – apply to untrusted wired ports in order to allow APs to boot up.<em>Note:</em> In most cases, wired ports should be made "trusted" when attached to an internal network.</p>
+                    <p><em>cplogout:</em> Used to enable the captive portal "logout" window. If the user attempts to connect to the mobility Switch on the standard HTTPS port(443) the client will be NATed to port 8081, where the captive portal server will answer. If this rule is not present, a wireless client may be able to access the mobility Switch’s administrative interface.</p>
+                    <p><em>dhcp-acl:</em> Permits all DHCP traffic. If DHCP is not allowed, clients will not be able to request or renew IP addresses.</p>
+                    <p><em>dns-acl:</em> Permits all DNS traffic.</p>
+                    <p><em>guest:</em> This policy is not used.</p>
+                    <p><em>h323-acl:</em> Use for H.323 VoIP devices to automatically permit and prioritize H.323 traffic.</p>
+                    <p><em>http-acl:</em> Permits all HTTP traffic.</p>
+                    <p><em>https-acl:</em> Permits all HTTPS traffic.</p>
+                    <p><em>icmp-acl:</em> Permits all ICMP traffic.</p>
+                    <p><em>logon-control:</em> The default pre-authentication role that should be used by all wireless clients. Prohibits the client from acting as a DHCP server. Permits all ICMP, DNS, and DHCP. Also permits IPSEC NAT-T (UDP 4500). Remove NAT-T if not needed.</p>
+                    <p><em>noe-acl:</em> Use for Alcatel NOE VoIP devices to automatically permit and prioritize NOE traffic.</p>
+                    <p><em>sip-acl:</em> Use for SIP VoIP devices to automatically permit and prioritize all SIP control and data traffic.</p>
+                    <p><em>skinny-acl:</em> Use for Cisco Skinny VoIP devices to automatically permit and prioritize VoIP traffic.</p>
+                    <p><em>srcnat:</em> This policy can be used to source-NAT all traffic. Because no NAT pool is specified, traffic that matches this policy will be source NATed to the IP address of the mobility Switch.</p>
+                    <p><em>stateful-dot1x:</em> This policy is not used.</p>
+                    <p><em>stateful-kerberos:</em> This policy is not used.</p>
+                    <p><em>svp-acl:</em> Use for Spectralink VoIP devices to automatically permit and prioritize Spectralink Voice Protocol (SVP).</p>
+                    <p><em>tftp-acl:</em> Permits all TFTP traffic.</p>
+                    <p><em>validuser:</em> This firewall rule controls which users will be added to the user-table of the Switch through untrusted interfaces. Only IP addresses permitted by this ACL will be admitted to the system for further processing. If a client device attempts to use an IP address that is denied by this rule, the client device will be ignored by the Switch and given no network access. You can use this rule to restrict foreign IP addresses from being added to the user-table. This policy should not be applied to any user role; it is an internal system policy.</p>
+                    <p><em>vocera-acl:</em> Use for Vocera VoIP devices to automatically permit and prioritize Vocera traffic.</p>
+                    <p><em>vpnlogon:</em> This policy permits VPN sessions to be established to any destination. IPSEC (IKE, ESP, and L2TP) and PPTP (PPTP and GRE) are supported.</p>
+                    <p><em>v6-allowall:</em> Permits all IPv6 traffic.</p>
+                    <p><em>v6-control:</em> Provides equivalent functionality to the "control" policy, but for IPv6 clients.</p>
+                    <p><em>v6-dhcp-acl:</em> Permits all IPv6 DHCP traffic.</p>
+                    <p><em>v6-dns-acl:</em> Permits all IPv6 DNS traffic.</p>
+                    <p><em>v6-http-acl:</em> Permits all IPv6 HTTP traffic.</p>
+                    <p><em>v6-https-acl:</em> Permits all IPv6 HTTPS traffic.</p>
+                    <p><em>v6-icmp-acl:</em> Permits all ICMPv6 traffic.</p>
+                    <p><em>v6-logon-control:</em> Provides equivalent functionality to the 'logon-control" policy, but for IPv6 clients.</p>
+                    <p><em>v6-tftp-acl:</em> Permits all IPv6 TFTP traffic.</p>
+          </li>
+          <li>Role VLANs
+          	<p>Allows you to specify VLANs for each role.</p>
+                    <ol id="step2">
+                    	<li>Select a role in the left column.</li>
+                              <li>Select the VLAN column to either enter a VLAN ID or select a VLAN ID from the drop down list</li>
+                              <li>Click the Update button after making changes.</li>
+                    </ol>
+          </li>                   
+          
+</ul>
+
+
+]]></helpText></role_policy>
+
+
+		<role_policy type="guest">
+			<helpText><![CDATA[
+<h2>Roles and Policies</h2>
+<p>If you installed the Policy Enforcement Firewall license, you can edit firewall policies for predefined user roles. In the next step, you apply the user role to an Internal or Guest WLAN user.</p>
+<p>A user role is a grouping of users. All users whose traffic is processed by the Switch are placed into a user role. A user role determines the kinds of traffic that a client is allowed or not allowed to send on the network. A user role consists of one or more firewall policies, which are sets of rules that are applied to client traffic received by the Switch. All users in a given role will have the same set of firewall policies. Roles also have other parameters associated with them, such as VLAN assignment.</p>
+
+<p>You can apply the same rule or firewall policy to multiple user roles. For example, a rule can allow HTTP traffic from any client to any destination address; this rule can be part of a firewall policy to permit Web browser traffic. The Web  firewall policy can then be applied to a user role that allows Internet access. Additional firewall policies applied to the same user role can restrict or permit access to specific devices or services.</p>
+
+<p>There are two types of user roles you need to configure:</p>
+<ul id="level1">
+          <li>User role for unauthenticated clients.
+          <p>When captive portal is the authentication method, users who are connected to the network but have not yet passed through the captive portal authentication process, are placed into a pre-authenticated or &quot;initial&quot; role. One of the default firewall policies applied to the pre-authenticated role is called &quot;captiveportal&quot; -- this firewall policy causes HTTP and HTTPS traffic to be redirected to the captive portal. The pre-authenticated user role should allow the user only enough network privileges to be able to log into the network and present their authentication credentials. Remember that any user that attempts to connect to the WLAN will have have the network privileges associated with this user role so it is highly recommended that you limit the firewall policies and rules applied to this role.</p> </li>
+          <li>User role for authenticated clients.
+          <p>After authentication, users are placed into a post-authentication role. The firewall policies assigned to the post-authentication role determine what authenticated users are able to do on the network.</p> </li>
+</ul>
+
+<p class="subhead">Configuration options</p>
+<ul id="level1">
+	<li>Roles/Policies/Rules
+          	<p>This tab allows you to configure user roles and their associated policies and rules. In the Roles column, you can add or delete user roles. Selecting a role displays the associated firewall policies. You can add, delete, or modify firewall policies for the role. Selecting a policy displays the associated rules for the policy. You can add, delete, or modify rules for the policy.</p>
+          </li>
+          <li>Role Details
+          	<p>This tab is a summary of the user roles configured on the Switch.</p>
+		<p><em>authenticated:</em> This is a default role that can be used for authenticated users. It permits all IPv4 and IPv6 traffic for users who are part of this role.</p>
+		<p><em>guest:</em> This is a default role for guest users. It permits only HTTP, HTTPS, DHCP, ICMP, and DNS for the guest user. To increase security, a "drop" rule for internal network destinations could be added at the beginning.</p>
+                    <p><em>guest-logon:</em> This role is used as the pre-authentication role for guest SSIDs. It allows control traffic, such as DNS, DHCP, and ICMP, and enables captive portal.</p>
+		<p><em>logon:</em> This is a system role that is normally applied to a user prior to authentication. This applies to wired users and non-802.1x wireless users. The role allows certain control protocols, such as DNS, DHCP, and ICMP, and enables captive portal and VPN termination/passthrough. The logon role should be edited to provide only the required services to a pre-authenticated user. For example, VPN passthrough should be disabled if it is not needed.</p>
+          </li>
+          <li>Policy Details
+                    <p>This tab is a summary of the firewall policies configured on the Switch.</p>
+                    <p>If you are configuring an Internal WLAN, you can create new user roles or policies, and edit available roles and firewall policies.</p>
+                    <p><em>allowall:</em> An "allow all" firewall rule that permits all traffic.</p>
+                    <p><em>ap-acl:</em> This is a policy for internal use. It permits APs to boot up and communicate with the mobility Switch. Do not modify.</p>
+                    <p><em>captiveportal:</em> This policy enables Captive Portal authentication. <OL><LI>Any HTTPS traffic destined for the mobility Switch will be NATed to port 8081, where the captive portal server will answer.</li><LI>All HTTP traffic to any destination will be NATed to the mobility Switch on port 8080, where an HTTP redirect will be issued.</li><LI>All HTTPS traffic to any destination will be NATed to the mobility Switch on port 8081, where an HTTP redirect will be issued.</li><LI>All HTTP proxy traffic will be NATed to the mobility Switch on port 8088.</li></OL><em>Note:</em> In order for captive portal to work properly, DNS must also be permitted. This is normally done in the "logon-control" firewall rule.</p>
+                    <p><em>control:</em> Control traffic – apply to untrusted wired ports in order to allow APs to boot up.<em>Note:</em> In most cases, wired ports should be made "trusted" when attached to an internal network.</p>
+                    <p><em>cplogout:</em> Used to enable the captive portal "logout" window. If the user attempts to connect to the mobility Switch on the standard HTTPS port(443) the client will be NATed to port 8081, where the captive portal server will answer. If this rule is not present, a wireless client may be able to access the mobility Switch’s administrative interface.</p>
+                    <p><em>dhcp-acl:</em> Permits all DHCP traffic. If DHCP is not allowed, clients will not be able to request or renew IP addresses.</p>
+                    <p><em>dns-acl:</em> Permits all DNS traffic.</p>
+                    <p><em>guest:</em> This policy is not used.</p>
+                    <p><em>h323-acl:</em> Use for H.323 VoIP devices to automatically permit and prioritize H.323 traffic.</p>
+                    <p><em>http-acl:</em> Permits all HTTP traffic.</p>
+                    <p><em>https-acl:</em> Permits all HTTPS traffic.</p>
+                    <p><em>icmp-acl:</em> Permits all ICMP traffic.</p>
+                    <p><em>logon-control:</em> The default pre-authentication role that should be used by all wireless clients. Prohibits the client from acting as a DHCP server. Permits all ICMP, DNS, and DHCP. Also permits IPSEC NAT-T (UDP 4500). Remove NAT-T if not needed.</p>
+                    <p><em>noe-acl:</em> Use for Alcatel NOE VoIP devices to automatically permit and prioritize NOE traffic.</p>
+                    <p><em>sip-acl:</em> Use for SIP VoIP devices to automatically permit and prioritize all SIP control and data traffic.</p>
+                    <p><em>skinny-acl:</em> Use for Cisco Skinny VoIP devices to automatically permit and prioritize VoIP traffic.</p>
+                    <p><em>srcnat:</em> This policy can be used to source-NAT all traffic. Because no NAT pool is specified, traffic that matches this policy will be source NATed to the IP address of the mobility Switch.</p>
+                    <p><em>stateful-dot1x:</em> This policy is not used.</p>
+                    <p><em>stateful-kerberos:</em> This policy is not used.</p>
+                    <p><em>svp-acl:</em> Use for Spectralink VoIP devices to automatically permit and prioritize Spectralink Voice Protocol (SVP).</p>
+                    <p><em>tftp-acl:</em> Permits all TFTP traffic.</p>
+                    <p><em>validuser:</em> This firewall rule controls which users will be added to the user-table of the Switch through untrusted interfaces. Only IP addresses permitted by this ACL will be admitted to the system for further processing. If a client device attempts to use an IP address that is denied by this rule, the client device will be ignored by the Switch and given no network access. You can use this rule to restrict foreign IP addresses from being added to the user-table. This policy should not be applied to any user role; it is an internal system policy.</p>
+                    <p><em>vocera-acl:</em> Use for Vocera VoIP devices to automatically permit and prioritize Vocera traffic.</p>
+                    <p><em>vpnlogon:</em> This policy permits VPN sessions to be established to any destination. IPSEC (IKE, ESP, and L2TP) and PPTP (PPTP and GRE) are supported.</p>
+                    <p><em>v6-allowall:</em> Permits all IPv6 traffic.</p>
+                    <p><em>v6-control:</em> Provides equivalent functionality to the "control" policy, but for IPv6 clients.</p>
+                    <p><em>v6-dhcp-acl:</em> Permits all IPv6 DHCP traffic.</p>
+                    <p><em>v6-dns-acl:</em> Permits all IPv6 DNS traffic.</p>
+                    <p><em>v6-http-acl:</em> Permits all IPv6 HTTP traffic.</p>
+                    <p><em>v6-https-acl:</em> Permits all IPv6 HTTPS traffic.</p>
+                    <p><em>v6-icmp-acl:</em> Permits all ICMPv6 traffic.</p>
+                    <p><em>v6-logon-control:</em> Provides equivalent functionality to the 'logon-control" policy, but for IPv6 clients.</p>
+                    <p><em>v6-tftp-acl:</em> Permits all IPv6 TFTP traffic.</p>
+          </li>
+          <li>Role VLANs
+          	<p>Allows you to specify VLANs for each role.</p>
+                    <ol id="step2">
+                    	<li>Select a role in the left column.</li>
+                              <li>Select the VLAN column to either enter a VLAN ID or select a VLAN ID from the drop down list</li>
+                              <li>Click the Update button after making changes.</li>
+                    </ol>
+          </li>                   
+          
+</ul>
+
+
+]]></helpText></role_policy>
+
+
+		<role_assignment type="internal">			
+			<helpText><![CDATA[
+<h2>Role Assignment</h2>
+<h3>Internal Access</h3>
+          <p>If you installed the Policy Enforcement Firewall license, you can select a user role for an Internal WLAN user.</p>
+          <ul id="level1">
+          <li><span class="GUIButton">Pre-authentication role</span>: If you selected captive portal authentication, you can designate the user role that is active for users prior to captive portal authentication.</li>
+          <li><span class="GUIButton">Authenticated role</span>: Assigns the user role that is active for users after authentication.</li>
+          <li><span class="GUIButton">Server-derived role</span>: If you are using a RADIUS server or the Switch's internal database to authenticate users, you can select from the following:
+               <ul id="level2">
+                    <li>Use literal value returned from auth server</li>
+                    <li>Use rules defined in table: Role-derivation Rules allows you assign roles based on custom filters or rules. These rules can be re-ordered, modified or deleted.</li>
+               </ul>
+          </li>
+</ul>
+	
+]]></helpText>
+		</role_assignment>
+
+		<role_assignment type="guest">			
+			<helpText><![CDATA[
+<h2>Role Assignment</h2>
+<h3>Guest Access</h3>
+<p>If you are configuring a Guest WLAN, the &quot;guest-logon&quot; and &quot;guest&quot; user roles are applied to pre-authenticated and authenticated users, respectively.</p>
+
+]]></helpText>			
+		</role_assignment>
+		<config_WLAN_finish>
+						<helpText><![CDATA[
+<h2>WLAN Configured</h2>
+<p>This window displays the final summary of the Wireless LAN configuration. You can now do one of the following:</p>
+<ul id="level1">
+	<li>Configure a new WLAN.</li>
+          <li>Click <span class="GUIButton">Continue</span> to proceed to AP configuration.</li>
+     <li>Click <span class="GUIButton">Finish Now</span> to exit the Wizard.</li>
+</ul>
+]]></helpText>
+</config_WLAN_finish>
+</config_wlan>	
+<config_raps>
+            <rap_prov>
+            <helpText><![CDATA[
+<h2>Provisioning Method</h2>
+<p>You can either create a list of RAPs that will be provisioned by home users or perform bulk provisioning on all the RAPs.</p>
+<ul id="step1">
+    <li class="Texts">Select <span class="GUIButton">YES</span> if you want to enter a list of approved RAPs. Click <span class="GUIButton">Next</span> to add a list.</li>
+    <li class="Texts">Select <span class="GUIButton">NO</span> if you want to bulk provision RAPs at a later time. Click <span class="GUIButton">Next</span> to exit the RAP provisioning step.</li>
+</ul>
+            ]]></helpText>
+            </rap_prov>
+            <rap_list>
+            <helpText><![CDATA[
+<h2>List of Approved RAPs</h2>
+<p>There are two methods to create a list of approved RAPs. You can either add the RAPs one by one by entering its MAC address, Name, and description or you can import a CSV file with all the details. The entries in the CSV file be of the following format:</p>
+<code>mac-address,user-name,description</code>
+<p class="subhead">To import a CSV file:</p>
+<ol id="step1">
+    <li>Click the <span class="GUIButton">Import</span> button and select the CSV file from your system.</li>
+    <li>Click <span class="GUIButton">OK</span> to import the CSV file. After you import the CSV file the list of MAC addresses are displayed in &quot;RAPs assigned to Groups other than &lt;group-name&gt; (&lt;value&gt;):&quot; box.</li>
+    <li>Select a MAC address and click the <span class="GUIButton">&gt;</span> button to add the RAP to the selected group. You can click the <span class="GUIButton">Show Usernames &amp; Descriptions</span> link to see more details about the RAP.
+         <ul id="level2">
+              <li>To add the complete list of RAPs click the <span class="GUIButton">&gt;&gt;</span> button.</li>
+              <li>You can also remove RAPs from the group by clicking <span class="GUIButton">&lt;</span> (to remove RAPs one by one) or <span class="GUIButton">&lt;&lt;</span> to remove all from the group.</li>
+         </ul>
+    </li>
+    <li>Click <span class="GUIButton">Next</span> to continue.</li>
+</ol>
+            ]]></helpText>
+
+            </rap_list>
+        <rap_auth>
+            <helpText><![CDATA[
+<h2>Authentication</h2>
+<p>Select <span class="GUIButton">Require user authentication at initial setup time</span> to enable authentication for RAPs and start adding authentication servers. Now, select an authentication server that will be used to authenticate the selected RAPs. To do this:</p>
+<ol id="step1">
+     <li>Click the <span class="GUIButton">Add</span> button.</li>
+     <li>You can either select an existing authentication server or configure a new one.
+          <ol id="step2">
+               <li>To select an existing server,  click <span class="GUIButton">Select from known servers</span> option. This option will list the authentication servers available in your network.</li>
+               <li>To configure a new server, click <span class="GUIButton">Specify new server</span> and enter the following details for the new server:
+                    <ul id="level2">
+                         <li><span class="GUIButton">Name</span>: Name of the Radius server</li>
+                         <li><span class="GUIButton">IP Address</span>: IP address of the Radius server.</li>
+                         <li><span class="GUIButton">Auth port</span>: Enter the Radius authentication port.</li>
+                         <li><span class="GUIButton">Acct port</span>: Enter the Radius accounting port.</li>
+                         <li><span class="GUIButton">Shared key</span>: Enter a common key shared between the Switch and authentication server.</li>
+                    </ul>
+               </li>
+          </ol>
+     </li>
+</ol>
+            ]]></helpText>
+
+        </rap_auth>
+        <rap_instr title="Instructions for Users" panelFunc="rap_instr">
+            <helpText><![CDATA[
+<h2>Instructions for Users</h2>
+<p>This page allows you to create specific instructions for home users to perform provision or setting up authentication for RAPs. To do this:</p>
+<ol id="step1">
+    <li>Select <span class="GUIButton">Generate provisioning instructions for users</span> checkbox.</li>
+    <li>Enter the IP address of the hostname or master Switch.</li>
+    <li>Enter instructions in plain text in the Instructions Text box.</li>
+    <li>Click <span class="GUIButton">Generate &amp; Save</span> file. This creates a PDF with all the details.</li>
+    <li>Click <span class="GUIButton">Next</span> to finish.</li>
+</ol>
+            ]]></helpText>
+
+		</rap_instr>
+        <config_raps_finish>
+            <helpText><![CDATA[
+<h2>Finish</h2>
+<p>You can view the summary of approved RAPs. To complete the wizard click the Finish button. To configure wired and wireless LAN for a new group, click the again link.</p>
+				]]></helpText>
+
+        </config_raps_finish>
+	</config_raps>
+
+
+</Wizard_data>

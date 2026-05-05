@@ -1,0 +1,18 @@
+#!/bin/sh
+
+reset=/tmp/tmp-reset-cfg
+
+set -x
+if [ -f /flash/config/.config ]; then
+	defconfig=`cat /flash/config/.config`
+else
+	defconfig=/mswitch/commands/factory-default.cfg
+fi
+
+if [ -f /flash/config/default.cfg ]; then
+	echo "Resetting Global Configuration ID in ${defconfig}"
+	grep -v ^"controller config" ${defconfig} > ${reset}
+	cp -f ${reset} ${defconfig}
+fi
+
+rm -f ${reset}

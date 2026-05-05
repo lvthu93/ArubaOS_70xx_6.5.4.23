@@ -1,0 +1,71 @@
+
+<!-- NOTE: Update sapd_webui.c sapd_webui_evdo_vendor[] when you change this file -->
+
+<evdo_modems>
+    <modem>
+        <model>USBConnect 881</model>
+        <carrier>ATT</carrier>
+        <device_type>sierra-gsm</device_type>
+        <identifier></identifier>
+        <tty_path></tty_path>
+        <init_string></init_string>
+        <dial_string></dial_string>
+        <ppp_username></ppp_username>
+        <ppp_passwd></ppp_passwd>
+    </modem>
+    <modem>
+        <model>USB 598 / U597 / Compass 597</model>
+        <carrier>Sprint/Verizon</carrier>
+        <device_type>sierra-evdo</device_type>
+        <identifier></identifier>
+        <tty_path></tty_path>
+        <init_string></init_string>
+        <dial_string></dial_string>
+        <ppp_username></ppp_username>
+        <ppp_passwd></ppp_passwd>
+    </modem>
+    <modem>
+        <model>Ovation U727 / U720 / U300</model>
+        <carrier>Sprint/Verizon</carrier>
+        <device_type>option</device_type>
+        <identifier></identifier>
+        <tty_path></tty_path>
+        <init_string></init_string>
+        <dial_string></dial_string>
+        <ppp_username></ppp_username>
+        <ppp_passwd></ppp_passwd>
+    </modem>
+    <modem>
+        <model>UM175 / UM150</model>
+        <carrier>Verizon</carrier>
+        <device_type>acm</device_type>
+        <identifier></identifier>
+        <tty_path></tty_path>
+        <init_string></init_string>
+        <dial_string></dial_string>
+        <ppp_username></ppp_username>
+        <ppp_passwd></ppp_passwd>
+    </modem>
+    <modem>
+        <model>Mercury Sierra Compass 885</model>
+        <carrier>ATT</carrier>
+        <device_type>sierra-gsm</device_type>
+        <identifier></identifier>
+        <tty_path>ttyUSB4</tty_path>
+        <init_string></init_string>
+        <dial_string></dial_string>
+        <ppp_username></ppp_username>
+        <ppp_passwd></ppp_passwd>
+    </modem>
+    <modem>
+        <model>Quicksilver Globetrotter ICON 322</model>
+        <carrier>ATT</carrier>
+        <device_type>hso</device_type>
+        <identifier></identifier>
+        <tty_path></tty_path>
+        <init_string>AT+CGDCONT=1,'IP','wap.cingular'</init_string>
+        <dial_string>ATDT*99***1#</dial_string>
+        <ppp_username>internet</ppp_username>
+        <ppp_passwd>internet</ppp_passwd>
+    </modem>
+</evdo_modems>

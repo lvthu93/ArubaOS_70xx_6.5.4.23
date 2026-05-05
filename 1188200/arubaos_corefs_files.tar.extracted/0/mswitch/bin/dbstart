@@ -1,0 +1,145 @@
+#!/bin/sh
+BACKUPLOG=/flash/dbupgrade.log
+LOGFILE=/mswitch/logs/dbupgrade.log
+KEEPLOGS=10
+
+
+#keep only recent logs 
+cycle_log()
+{
+   cd `dirname $BACKUPLOG`
+   PREF=`basename $BACKUPLOG`
+   DFILES=`ls -t ${PREF}*`
+   N=1
+   for i in $DFILES
+   do
+           if [ $N -gt $KEEPLOGS ]; then
+                   rm $i
+           fi
+           N=`expr $N + 1`
+   done
+   cd -
+}
+
+list_files()
+{
+    echo "Listing files begin..." 
+    FILESD=`find /flash/mysql -name "*.IS?"` 
+    FILTOT=`echo $FILESD | wc -w`
+    echo $FILESD
+    echo "Listing files end... filecount=${FILTOT}" 
+}
+
+db_backup ()
+{
+    echo "WARNING! WARNING! mysql daemon crashed! WARNING! WARNING!
+talk to steve j. for further assistance!" > /dev/console
+
+    SIZE=$(du -s /var/mysql | sed -e "s/\([0-9]\+\)[[:space:]]\+.*/\1/g")
+    SIZE=`expr ${SIZE} "*" 2`;
+    FREE_SPACE=$(df -k /flash | grep /flash | sed -e "s/.*\([0-9]\+\)[[:space:]]\+\([0-9]\+\)[[:space:]]\+\([0-9]\+\)[[:space:]]\+.*/\3/g");
+    
+
+    if [ ${FREE_SPACE} -gt ${SIZE} ]; then
+	echo -n "copying /var/mysql to /flash/mysqld.crashed..." > /dev/console
+	if [ ! -d /flash/mysqld.crashed ]; then
+	    mkdir /flash/mysqld.crashed
+	fi
+	cp -rf /var/mysql/* /flash/mysqld.crashed;
+	echo "done." > /dev/console
+    else
+	echo "not enough free space in /flash to copy database files..." > /dev/console
+    fi
+}
+
+touch ${LOGFILE}
+
+FILESIZE=$(wc -c "$LOGFILE" | awk '{print $1}' )
+
+# In situation when dbstart restart continously due to db crash, logs from each
+# dbstart keep appnended in dbupgrade.log. Same file backuped in flash and 
+# flash run out of sapce. Delete dbupgrade.log file and if size reached to 100K
+# and start logging in new file.  
+if [ "$FILESIZE" -ge 100000 ]; then
+    rm -rf ${LOGFILE}
+    touch ${LOGFILE}
+fi
+
+cycle_log
+echo "Starting dbstart on `date`" >> ${LOGFILE} 2>&1
+
+sleep 2
+
+if [ -f /tmp/dbupdated ]; then
+	# original fixup was done in rcS; fix since we are restarting
+    echo "dbstart was restarted " >> ${LOGFILE} 2>&1
+	/mswitch/bin/dbupgrade.sh -fix >> ${LOGFILE} 2>&1
+fi
+
+/mswitch/mysql/bin/safe_mysqld --pid-file=/var/mysql/mysql.pid >> /mswitch/logs/safe_mysqld.log 2>&1 &
+
+# upgrade mysql database to the newest version, if not done since reboot
+if [ ! -f /tmp/dbupdated ]; then
+    echo "Executing dbupgrade.sh on `date`" >> ${LOGFILE} 2>&1
+	/mswitch/bin/dbupgrade.sh >> ${LOGFILE} 2>&1
+    echo "Done executing dbupgrade.sh on `date`" >> ${LOGFILE} 2>&1
+
+	> /tmp/dbupdated
+	# Create cert_path table in userdb database !
+	CERT_PATH_SCHEMA_SQL=/mswitch/conf/cert_path_schema.sql
+	MYSQL_SERVER=localhost
+	MYSQL="/mswitch/mysql/bin/mysql -u root -h ${MYSQL_SERVER} -B -N"
+	${MYSQL} < ${CERT_PATH_SCHEMA_SQL};
+	# Clean up http_session cookie entries !
+	/mswitch/mysql/bin/mysql -e "DELETE FROM wms.http_session"
+fi
+
+list_files
+echo "Ending dbstart on `date`" >> ${LOGFILE} 2>&1
+cp ${LOGFILE} ${BACKUPLOG}_`date +'%Y-%m-%d_%H_%M'`
+
+sleep 1
+
+pid=`cat /var/mysql/mysql.pid`
+mkdir -p /flash/log/
+while true; do
+	sleep 10
+#
+# mlord; DO not do ps here, expensive.
+#	ps -p $pid > /dev/null 2>&1
+#	if [ $? = 1 ]; then
+# Somewhat ugly, but cuts idle cpu usage on switch by 30%.  
+	if [ ! -f /proc/$pid/cmdline ]; then
+
+                # delete old core files if any
+                rm -f /tmp/core.*.dbstart.*;
+
+                # trying to rename core file if existing
+		# need to deal with core files with different pids
+
+# bypass mysqld core collection since it contains no useful debug symbol
+# TODO re-enable when we upgrade to new version of mysqld with -g option
+#	        FILES=`ls -1 /var/mysql/core.${pid}.mysqld.* 2> /dev/null`;
+#		if [ -z "${FILES}" ]; then
+#		    FILES=`ls -1 /var/mysql/core.*.mysqld.* 2> /dev/null`;
+#		fi
+#
+#		for i in ${FILES}; do
+#		    j=`echo $i | cut -d . -f 4`;
+#		    cp -f $i /tmp/core.$$.dbstart.$j;
+#                    gzip /tmp/core.$$.dbstart.$j;
+#		done
+# bypass end
+
+		# remove core files
+		rm -f /var/mysql/core.*.mysqld.*;
+
+		# debugging hook, copying all the database files to flash
+		#db_backup;
+		#exit 1
+
+                # let nanny ignore this
+                exit 170;
+        fi
+	touch /tmp/nanny/dbstart.txt
+done

@@ -1,0 +1,11 @@
+.close {
+float: right;
+margin-top: 5px;
+cursor: pointer;
+}
+.collapse {
+float: right;
+margin-top: 5px;
+cursor: pointer;
+padding-top: 0;
+}

@@ -1,0 +1,232 @@
+#header ul {
+top: 22px;
+}
+#content-wrapper, #sidebar {
+}
+#c-body {
+top: 36px;
+bottom: 48px;
+left: 17px;
+right: 17px;
+}
+#c-footer {
+bottom: 30px;
+background: url(/images/apwizard_dotted-line.gif) repeat-x 0 5px;
+}
+#error {
+bottom: 4px;
+}
+#passwd-change {
+width: 115px;
+height: 95px;
+}
+#search-ap select {
+height: 19px;
+}
+.cluster, .radio {
+margin-top: 4px;
+}
+.content-tabs {
+margin-top: 30px;
+}
+.ap-settings-outd-scroll {
+max-height: 178px;
+min-height: 178px;
+}
+.ap-settings-antenna select,
+.ap-settings-network select,
+.ap-settings-outdoor select,
+.ready-ap select {
+position: absolute;
+margin-left: -5px !important;
+margin-top: 2px;
+}
+#ExistingConfIKE, #EditExistingConfIKE {
+height: 59px;
+}
+.blank-row {
+height: 0px;
+}
+#ExistingConfIKE {
+padding-left: 150px;
+}
+#table-editIKEkey {
+width: 300px;
+height: 56px;
+margin-left: 148px;
+}
+table.credentials .c1 {
+width: 130px !important;
+}
+table.credentials .c2 {
+width: 400px !important;
+}
+.radio-credentials {
+margin-bottom: -2px !important;
+margin-left: -5px;
+}
+.radio-selector .radio,
+.radio-selector .name {
+height: 16px !important;
+}
+.radio-selector .radio {
+padding: 0 !important;
+}
+.radio-selector {
+margin-left: -4px;
+}
+.radio-selector .name {
+padding-top: 0;
+padding-left: 4px;
+}
+.radio-selector-wpa {
+margin-top: -2px;
+margin-left: -4px;
+}
+.wpa-key {
+margin-left: 0px;
+}
+#mesh_settings {
+margin-top: 20px !important;
+}
+.little-input {
+margin-left: -2px !important;
+padding-left: 1px !important;
+}
+table.credentials .ch1 {
+height: 0px;
+}
+table.manual-per-ap td input {
+padding: 0px;
+}
+.table-subhead * {
+height: 15px !important;
+}
+table.t1-all-ap td {
+padding: 0px;
+}
+#ap-defaults-scroll{
+max-height: 110px;
+min-height: 113px;
+}
+table.search-result table .sc2 {
+padding-left: 0px;
+}
+#ap-groups-scroll {
+max-height: 128px;
+}
+#search-ap {
+height: 205px;
+}
+#search-result-scroll {
+max-height: 175px;
+min-height: 179px;
+}
+#add-new-group input{
+font-size: 11px;
+}
+#add-new-group {
+height: 44px;
+}
+hr {
+margin: -4px;
+}
+hr.bottom {
+margin-bottom: 4px;
+}
+#ap-settings-select-ip {
+height: 72px;
+}
+#ap-settings-select-ip .radio {
+margin-bottom: 4px;
+position: relative;
+}
+#ap-settings-select-ip .radio label{
+position: absolute;
+padding-left: 3px;
+top: 3px;
+left:18px;
+color: #000;
+}
+.select-mesh-portals {
+margin-left: -5px !important;
+}
+table.manual-per-ap .little-input{
+padding-top: 3px !important;
+}
+#discovery_for_all.input {
+height: 14px;
+}
+table.search-result .c2 {
+width: 148px;
+}
+table.search-result .c3 {
+width: 122px;
+}
+table.new-aps .c2{
+width: 127px;
+}
+table.new-aps .c3{
+width: 30px;
+}
+table.new-aps .c4{
+width: 80px;
+}
+table.new-aps .sc2{
+width: 125px;
+}
+table.ready-ap .c1 {
+width: 130px;
+}
+table.ready-ap .c2 {
+width: 30px;
+}
+table.ready-ap .sc2 {
+width: 34px;
+}
+table.ap-settings-antenna .sc4 {
+width: 100px;
+}
+table.ap-settings-outdoor .sc3 {
+width: 86px;
+}
+table.ap-settings-outdoor .sc4 {
+width: 85px;
+}
+table.ap-settings-outdoor .sc5 {
+width: 88px;
+}
+table.ap-settings-outdoor .sc6 {
+width: 51px;
+}
+table.ap-settings-outdoor .sc7 {
+width: 52px;
+}
+table.ap-settings-outdoor .sc8 {
+width: 55px;
+}
+table.editIKEkey .c1a {
+width: 20px;
+}
+table.editIKEkey .c2a {
+width: 66px;
+}
+table.editIKEkey .c3a {
+width: 98px;
+}
+table.editIKEkey .c4a {
+width: 100px;
+}
+table.editIKEkey .sc3 {
+width: 103px;
+}
+#finish_rap .table-header {
+margin-left: 0;
+}
+.t_table input {
+margin-left: -2px;
+height: 14px;
+}
+table.certificate-based .sc1 {
+width: 146px;
+}

@@ -1,0 +1,15 @@
+#! /bin/sh
+# rcShutdown 
+
+if test -f /proc/vmcore; then
+#in crash kernel, no need to do much more than syncing the filesystem
+# and unmounting the flash
+    sync
+    umount /flash
+    if [ -d "/flash1" ]; then    
+        umount /flash1
+    fi    
+else
+    /mswitch/bin/diag_uptime -u
+    /etc/init.d/rebootme
+fi

@@ -1,0 +1,15 @@
+if (typeof(categories)=="undefined") categories=new Array();
+var params=new Array();
+var category=new Array();
+var selections=new Array(1, 18000);
+params["IGMP query interval(secs)"]=new ProfileParm("query_interval","igmp_port_prof","inttext","125","query-interval","IGMP query interval(secs)","","0","Periodic interval at which IGMP queries are sent (1-18000)secs. Default :125 secs. ","125",null,null,null,null,selections);
+if (category[""]==null) category[""] = new Array();
+category[""]["IGMP query interval(secs)"]=params["IGMP query interval(secs)"];
+var selections = new Array("Disabled","Enabled");
+params["Enable IGMP protocol"]=new ProfileParm("igmp_disable","igmp_port_prof","cbox","false","disable","Enable IGMP protocol","","0","Enable or Disable IGMP. Default: Enabled. ","false",null,null,null,null,selections);
+if (category[""]==null) category[""] = new Array();
+category[""]["Enable IGMP protocol"]=params["Enable IGMP protocol"];
+var igmp_interface_profile = new ProfileBuilder("igmp_port_prof","interface-profile igmp-profile","Interface IGMP profile",null,category);
+builders["igmp_interface_profile"]=igmp_interface_profile;
+if (categories[""]==null) categories[""] = new Array();
+categories[""]["igmp_interface_profile"]=igmp_interface_profile;

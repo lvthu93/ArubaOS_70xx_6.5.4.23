@@ -1,0 +1,301 @@
+﻿<Wizard_data>
+    <Wips_Config>
+        <config_rules multiple="yes" nested="yes">
+            <command mode="1">
+                <tagname>action</tagname>
+                <tagname>rule_name</tagname>
+                <cmd ctag="action" cval="delete">ids ap-rule-matching no rule-name "&lt;rule_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>action</tagname>
+                <tagname>rule_name</tagname>
+                <cmd ctag="action" cval="add">ids ap-classification-rule "&lt;rule_name&gt;"</cmd>
+                <cmd ctag="action" cval="delete">no ids ap-classification-rule "&lt;rule_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>rule_name</tagname>
+                <tagname>min_max</tagname>
+                <cmd ctag="min_max" cval="min">ids ap-classification-rule "&lt;rule_name&gt;" check-min-discovered-aps</cmd>
+                <cmd ctag="min_max" cval="max">ids ap-classification-rule "&lt;rule_name&gt;" no check-min-discovered-aps</cmd>
+            </command>
+            <command mode="1">
+                <tagname>rule_name</tagname>
+                <tagname>min_max_num</tagname>
+                <cmd>ids ap-classification-rule "&lt;rule_name&gt;" discovered-ap-cnt "&lt;min_max_num&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>rule_name</tagname>
+                <tagname>min_signal</tagname>
+                <cmd>ids ap-classification-rule "&lt;rule_name&gt;" snr-min "&lt;min_signal&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>rule_name</tagname>
+                <tagname>max_signal</tagname>
+                <cmd>ids ap-classification-rule "&lt;rule_name&gt;" snr-max "&lt;max_signal&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>rule_name</tagname>
+                <tagname>classification</tagname>
+                <cmd>ids ap-classification-rule "&lt;rule_name&gt;" classify-to-type "&lt;classification&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>rule_name</tagname>
+                <tagname>confidence</tagname>
+                <cmd>ids ap-classification-rule "&lt;rule_name&gt;" conf-level-incr "&lt;confidence&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>rule_name</tagname>
+                <tagname>SSID_match</tagname>
+                <cmd ctag="SSID_match" cval="false">ids ap-classification-rule "&lt;rule_name&gt;" no match-ssids</cmd>
+                <cmd ctag="SSID_match" cval="true">ids ap-classification-rule "&lt;rule_name&gt;" match-ssids</cmd>
+            </command>
+            <command mode="1">
+                <tagname>rule_name</tagname>
+                <tagname>enable</tagname>
+                <cmd ctag="enable" cval="false">ids ap-rule-matching no rule-name "&lt;rule_name&gt;"</cmd>
+                <cmd ctag="enable" cval="true">ids ap-rule-matching rule-name "&lt;rule_name&gt;"</cmd>
+            </command>
+            <config_ssid multiple="yes" mnested="yes">
+                <command mode="1">
+                    <tagname>rule_name</tagname>
+                    <tagname>SSID</tagname>
+                    <cmd>ids ap-classification-rule "&lt;rule_name&gt;" ssid "&lt;SSID&gt;"</cmd>
+                </command>
+            </config_ssid>
+        </config_rules>
+
+        <config_delete_profile multiple="yes">
+            <unassigned_ap_groups multiple="yes" mnested="yes">
+                <command mode="1">
+                    <tagname>ap_group_name</tagname>
+                    <cmd>ap-group "&lt;ap_group_name&gt;" no ids-profile</cmd>
+                </command>
+            </unassigned_ap_groups>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>no ids profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>no ids general-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>no ids signature-matching-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>no ids dos-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>no ids impersonation-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>no ids unauthorized-device-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+        </config_delete_profile>
+        
+        <config_new_profile multiple="yes">
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>ids profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>ids general-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>ids signature-matching-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>ids dos-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>ids impersonation-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>ids unauthorized-device-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>ids profile "&lt;profile_name&gt;" general-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>ids profile "&lt;profile_name&gt;" signature-matching-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>ids profile "&lt;profile_name&gt;" dos-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>ids profile "&lt;profile_name&gt;" impersonation-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>ids profile "&lt;profile_name&gt;" unauthorized-device-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+        </config_new_profile>
+
+        <config_clone_profile multiple="yes">
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <tagname>clone_from_profile</tagname>
+                <cmd>ids profile "&lt;profile_name&gt;" clone "&lt;clone_from_profile&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <tagname>clone_from_profile</tagname>
+                <cmd>ids general-profile  "&lt;profile_name&gt;" clone "&lt;clone_from_profile&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <tagname>clone_from_profile</tagname>
+                <cmd>ids signature-matching-profile "&lt;profile_name&gt;" clone "&lt;clone_from_profile&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <tagname>clone_from_profile</tagname>
+                <cmd>ids dos-profile "&lt;profile_name&gt;" clone "&lt;clone_from_profile&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <tagname>clone_from_profile</tagname>
+                <cmd>ids impersonation-profile "&lt;profile_name&gt;" clone "&lt;clone_from_profile&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <tagname>clone_from_profile</tagname>
+                <cmd>ids unauthorized-device-profile "&lt;profile_name&gt;" clone "&lt;clone_from_profile&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>ids profile "&lt;profile_name&gt;" general-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>ids profile "&lt;profile_name&gt;" signature-matching-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>ids profile "&lt;profile_name&gt;" dos-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>ids profile "&lt;profile_name&gt;" impersonation-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <cmd>ids profile "&lt;profile_name&gt;" unauthorized-device-profile "&lt;profile_name&gt;"</cmd>
+            </command>
+        </config_clone_profile>
+
+        <config_general_params multiple="yes" nested="yes">
+            <unassigned_ap_groups multiple="yes" mnested="yes">
+                <command mode="1">
+                    <tagname>ap_group_name</tagname>
+                    <cmd>ap-group "&lt;ap_group_name&gt;" no ids-profile</cmd>
+                </command>
+            </unassigned_ap_groups>
+            <assigned_ap_groups multiple="yes" mnested="yes">
+                <command mode="1">
+                    <tagname>profile_name</tagname>
+                    <tagname>ap_group_name</tagname>
+                    <cmd>ap-group "&lt;ap_group_name&gt;" ids-profile "&lt;profile_name&gt;"</cmd>
+                </command>
+            </assigned_ap_groups>
+
+            <assign_ssid multiple="yes" mnested="yes">
+                <command mode="1">
+                    <tagname>profile_name</tagname>
+                    <tagname>SSID</tagname>
+                    <cmd>ids unauthorized-device-profile "&lt;profile_name&gt;" valid-and-protected-ssid "&lt;SSID&gt;"</cmd>
+                </command>
+            </assign_ssid>
+
+            <command mode="1" type="CustomWips">
+                <tagname>profile_name</tagname>
+                <tagname>a_channel</tagname>
+                <cmd>ids unauthorized-device-profile "&lt;profile_name&gt;" cfg-valid-11a-channel "&lt;a_channel&gt;"</cmd>
+            </command>
+            <command mode="1" type="CustomWips">
+                <tagname>profile_name</tagname>
+                <tagname>g_channel</tagname>
+                <cmd>ids unauthorized-device-profile "&lt;profile_name&gt;" cfg-valid-11g-channel "&lt;g_channel&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <tagname>n11_active</tagname>
+                <cmd ctag="n11_active" cval="false">ids unauthorized-device-profile "&lt;profile_name&gt;" no detect-bad-wep</cmd>
+                <cmd ctag="n11_active" cval="true">ids unauthorized-device-profile "&lt;profile_name&gt;" detect-bad-wep</cmd>
+            </command>
+            <Intrusion_Infra_details spcase="true">
+                <ID_Infra_SSID multiple="yes" mnested="yes">
+                    <command mode="1">
+                        <tagname>profile_name</tagname>
+                        <tagname>SSID</tagname>
+                        <cmd>ids unauthorized-device-profile "&lt;profile_name&gt;" valid-and-protected-ssid "&lt;SSID&gt;"</cmd>
+                    </command>
+                </ID_Infra_SSID>
+                
+                    <command mode="1" type="CustomWips">
+                        <tagname>profile_name</tagname>
+                        <tagname>ID_Infra_list</tagname>
+                        <cmd>ids FROM_XML_FILE1 "&lt;profile_name&gt;" "&lt;ID_Infra_list&gt;"</cmd>
+                    </command>
+                
+            </Intrusion_Infra_details>
+            <command mode="1" type="CustomWips">
+                <tagname>profile_name</tagname>
+                <tagname>Intrusion_Client_details</tagname>
+                <cmd>ids FROM_XML_FILE2 "&lt;profile_name&gt;" "&lt;Intrusion_Client_details&gt;"</cmd>
+            </command>
+            <Protection_Infra_details spcase="true">
+                <P_Infra_SSID multiple="yes" mnested="yes">
+                    <command mode="1">
+                        <tagname>profile_name</tagname>
+                        <tagname>SSID</tagname>
+                        <cmd>ids unauthorized-device-profile "&lt;profile_name&gt;" valid-and-protected-ssid "&lt;SSID&gt;"</cmd>
+                    </command>
+                </P_Infra_SSID>
+                
+                    <command mode="1" type="CustomWips">
+                        <tagname>profile_name</tagname>
+                        <tagname>P_Infra_list</tagname>
+                        <cmd>ids FROM_XML_FILE3 "&lt;profile_name&gt;" "&lt;P_Infra_list&gt;"</cmd>
+                    </command>
+                
+            </Protection_Infra_details>
+            <command mode="1" type="CustomWips">
+                <tagname>profile_name</tagname>
+                <tagname>Protection_Client_details</tagname>
+                <cmd>ids FROM_XML_FILE4 "&lt;profile_name&gt;" "&lt;Protection_Client_details&gt;"</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <tagname>wired_containment</tagname>
+                <cmd ctag="wired_containment" cval="false">ids general-profile "&lt;profile_name&gt;" no wired-containment</cmd>
+                <cmd ctag="wired_containment" cval="true">ids general-profile "&lt;profile_name&gt;" wired-containment</cmd>
+            </command>
+            <command mode="1">
+                <tagname>profile_name</tagname>
+                <tagname>wireless_containment</tagname>
+                <cmd>ids general-profile "&lt;profile_name&gt;" wireless-containment "&lt;wireless_containment&gt;"</cmd>
+            </command>
+        </config_general_params>
+    </Wips_Config>
+</Wizard_data>
+<!-- 
+    <command mode="x"></command>
+    Command Mode as an attribute:
+        1 -> Append and execute last mode
+        2 -> Interactive mode
+        3 -> Append to web_wizard_cmds
+-->

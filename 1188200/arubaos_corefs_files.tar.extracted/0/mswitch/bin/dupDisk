@@ -1,0 +1,24 @@
+#!/bin/sh
+
+backupImage 0 2
+
+if [ $? -eq 0 ]
+then
+	echo "successfully backed up partition 1"
+	backupImage 1 3
+else
+	echo "Backup failed!!"
+	exit 1
+fi
+
+
+if [ $? -eq 0 ]
+then
+	echo "successfully backed up partition 2"
+	backup2
+else
+	echo "Backup failed!!"
+	exit 1
+fi
+
+echo "successfully backed up partition 3"

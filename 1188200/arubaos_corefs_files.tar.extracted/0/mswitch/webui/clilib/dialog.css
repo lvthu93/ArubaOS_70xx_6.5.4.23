@@ -1,0 +1,119 @@
+#dialog {
+display: block;
+z-index: 1000;
+left: 0;
+top: 0;
+position: absolute;
+max-width: 500px;
+min-width: 300px;
+padding-left: 10px;
+padding-right: 10px;
+}
+#dialog .dialog_header {
+height: 25px;
+line-height: 20px;
+width: 100%;
+white-space: nowrap;
+}
+#dialog .dialog_content {
+line-height: 24px;
+}
+.button {
+display:block;
+float:left;
+height:18px;
+line-height:17px;
+margin-left: 10px;
+}
+.button span {
+padding: 3px 12px;
+}
+.dotted {
+background:transparent url(/images/grenache_dotted-line.gif) repeat-x scroll 0 22px;
+margin:4px 0 8px;
+}
+.buttons_footer {
+float: right;
+margin: 10px 0 10px 0;
+}
+.error_message {
+display:none;
+padding:4px 4px 4px 20px;
+position:absolute;
+float: left;
+margin-top: 9px;
+width:224px;
+}
+.warning_icon {
+clear:none;
+display:block;
+float:left;
+height:30px;
+margin-top:10px;
+width:30px;
+padding: 5px;
+}
+.error_popup_dialog {
+line-height: 16px;
+}
+#dialog ul {
+padding: 0;
+margin: 0 0 0 -5px;
+}
+#dialog ul li {
+display: inline;
+}
+#dialog ul li label {
+vertical-align:middle;
+}
+#dialog ul li input {
+vertical-align:middle;
+}
+#dialog {
+background-color: #E5EEF9;
+border-color: #777 #000 #000 #777;
+}
+#dialog .radio {
+background-color: #E5EEF9;
+}
+a.button-active {
+border-color:#FFFFFF #90B5D0 #90B5D0 #FFFFFF;
+color:#000000;
+}
+.blue {
+color: #003BA4;
+}
+.disabled_item {
+color: #888;
+}
+.error_message {
+background:#FDFAD9 url(/images/grenache_error-icon-small.gif) no-repeat scroll 3px 5px;
+border-color:#C9C7B6 #000000 #000000 #C9C7B6;
+color:#E74B38;
+}
+.warning_icon {
+background:url(/images/grenache_warning-icon_large.gif) no-repeat scroll 3px 5px;
+}
+#dialog .dialog_header {
+font-weight: bold;
+}
+.button {
+text-decoration:none;
+}
+#dialog {
+border: 1px solid;
+}
+#dialog .radio {
+border: 0 solid;
+}
+.button {
+cursor:pointer;
+border:1px solid;
+}
+.error_message {
+border:1px solid;
+}
+#dialog_error_content {
+text-align: justify;
+padding-top: 10px;
+}

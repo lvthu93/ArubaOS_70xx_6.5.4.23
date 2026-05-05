@@ -1,0 +1,64 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Switch General Configuration</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<link href="/clilib/switchconfig.css" rel="stylesheet" media="screen" type="text/css" />
+<script src="/clilib/ext-lib.js"></script>
+<script src="/jscripts/switch_main_tree.js"></script>
+<script src="/jscripts/config_switch_header.js"></script>
+<script src="/jscripts/evdo_mgr.js"></script>
+<script src="/jscripts/cpsec.js"></script>
+</head>
+<body>
+<div id="pageheader">
+</div>
+<div id="globalnavcontainer">
+</div>
+<div id="headerbuttons">
+<a id="btn_commitchanges" href="javascript:void(ArciHelper.commitChanges())"></a>
+</div>
+<div id="globallinks">
+</div>
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0">
+<tbody>
+<tr class="main">
+<td class="main-tree">
+<div id="sidenavcontainer"></div>
+<div id="emailSupport"><script>document.write(ArciHelper.genCopyrightFooter());</script></div>
+</td>
+<td class="main-content">
+<div id="filterbar"></div>
+<div id="displayArea"></div>
+<div id="displayArea1" style="position:absolute;display:none"></div>
+</td>
+<td class="main-content1" align='center'>
+<div id="displayArea2" style="display:none">
+<table border='5' cellspacing='20'><tr><td>Retrieving Data.......</td></tr></table></div>
+</td>
+</tr>
+</table>
+</div>
+<COMMENT>
+<div id='debugSection'></div>
+</COMMENT>
+</body>
+</html>
+<script>
+JsxwUserAgent.checkBrowser();
+ArciHelper.getBasicInfo();
+var isOk = WmsPermissions.canRead("Configuration");
+if(!isOk) {
+alert("You do not have permission to access this page.");
+window.location.href = "/screens/wmsi/monitor.summary.html";
+} else {
+ArciHelper.setTitle("Switch General Configuration");
+ArciHelper.setGlobalNavListII("Configuration");
+SwitchMainTree.setNavTree('Configuration');
+cpsec.initHtml();
+}
+</script>

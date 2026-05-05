@@ -1,0 +1,397 @@
+#header ul {
+top: 22px;
+}
+#content-wrapper, #sidebar {
+}
+#c-body {
+top: 36px;
+bottom: 48px;
+left: 17px;
+right: 17px;
+}
+.span-for-radio {
+top: 0;
+}
+#c-footer {
+bottom: 30px;
+background: url(../images/apwizard_dotted-line.gif) repeat-x 0 5px;
+}
+#error {
+bottom: 4px;
+}
+#mesh-profiles-common {
+height: 256px;
+}
+#passwd-change {
+width: 115px;
+height: 95px;
+}
+#search-ap select {
+height: 19px;
+}
+.cluster, .radio {
+margin-top: 4px;
+}
+.content-tabs {
+margin-top: 30px;
+}
+.ap-settings-outd-scroll {
+max-height: 178px;
+min-height: 178px;
+}
+.ap-settings-antenna select,
+.ap-settings-network select,
+.ap-settings-outdoor select,
+.ready-ap select {
+position: absolute;
+margin-left: -5px !important;
+margin-top: 2px;
+}
+#ExistingConfIKE, #EditExistingConfIKE {
+height: 59px;
+}
+.blank-row {
+height: 0px;
+}
+#ExistingConfIKE {
+padding-left: 150px;
+}
+#table-editIKEkey {
+width: 300px;
+height: 56px;
+margin-left: 148px;
+}
+table.credentials .c1 {
+width: 130px !important;
+}
+table.credentials .c2 {
+width: 400px !important;
+}
+.radio-credentials {
+margin-bottom: -2px !important;
+margin-left: -5px;
+}
+.radio-selector .radio,
+.radio-selector .name {
+height: 16px !important;
+}
+.radio-selector .radio {
+padding: 0 !important;
+}
+.radio-selector {
+margin-left: -4px;
+}
+.radio-selector .name {
+padding-top: 0;
+padding-left: 4px;
+}
+.radio-selector-wpa {
+margin-top: -2px;
+margin-left: -4px;
+}
+.wpa-key {
+margin-left: 0px;
+}
+.mesh-profiles-c {
+margin-top: 20px !important;
+}
+.little-input {
+margin-left: -2px !important;
+padding-left: 1px !important;
+}
+table.credentials .ch1 {
+height: 0px;
+}
+table.manual-per-ap td input {
+padding: 0px;
+}
+.table-subhead * {
+height: 15px !important;
+}
+table.t1-all-ap td {
+padding: 0px;
+}
+#ap-defaults-scroll{
+max-height: 110px;
+min-height: 113px;
+}
+table.search-result table .sc2 {
+padding-left: 0px;
+}
+#ap-groups-scroll {
+max-height: 128px;
+}
+#search-ap {
+height: 205px;
+}
+#search-result-scroll {
+max-height: 175px;
+min-height: 179px;
+}
+#add-new-group input{
+font-size: 11px;
+}
+#add-new-group {
+height: 44px;
+}
+hr {
+margin: -4px;
+}
+hr.bottom {
+margin-bottom: 4px;
+}
+#ap-settings-select-ip {
+height: 72px;
+}
+#ap-settings-select-ip .radio {
+margin-bottom: 4px;
+position: relative;
+}
+#ap-settings-select-ip .radio label{
+position: absolute;
+padding-left: 3px;
+top: 3px;
+left:18px;
+color: #000;
+}
+.select-mesh-portals {
+margin-left: -5px !important;
+}
+table.manual-per-ap .little-input{
+padding-top: 3px !important;
+}
+#discovery_for_all.input {
+height: 14px;
+}
+table.search-result .c2 {
+width: 148px;
+}
+table.search-result .c3 {
+width: 122px;
+}
+table.new-aps .c2{
+width: 127px;
+}
+table.new-aps .c3{
+width: 30px;
+}
+table.new-aps .c4{
+width: 80px;
+}
+table.new-aps .sc2{
+width: 125px;
+}
+table.ready-ap .c1 {
+width: 130px;
+}
+table.ready-ap .c2 {
+width: 30px;
+}
+table.ready-ap .sc2 {
+width: 34px;
+}
+table.ap-settings-antenna .sc4 {
+width: 100px;
+}
+table.ap-settings-outdoor .sc3 {
+width: 86px;
+}
+table.ap-settings-outdoor .sc4 {
+width: 85px;
+}
+table.ap-settings-outdoor .sc5 {
+width: 88px;
+}
+table.ap-settings-outdoor .sc6 {
+width: 51px;
+}
+table.ap-settings-outdoor .sc7 {
+width: 52px;
+}
+table.ap-settings-outdoor .sc8 {
+width: 55px;
+}
+table.editIKEkey .c1a {
+width: 20px;
+}
+table.editIKEkey .c2a {
+width: 66px;
+}
+table.editIKEkey .c3a {
+width: 98px;
+}
+table.editIKEkey .c4a {
+width: 100px;
+}
+table.editIKEkey .sc3 {
+width: 103px;
+}
+div.dialog_footer {
+width: 160px !important;
+}
+.step2_raps_list_full{
+width: 572px;
+}
+.step6_finish {
+width: 675px;
+}
+.t_table input{
+margin-left: 1px;
+}
+#auth_dialog {
+width: 240px;
+}
+#edit_dialog {
+width:250px;
+}
+input.input-checkbox {
+margin-left: -2px !important;
+margin-right: 0px;
+vertical-align: middle;
+}
+label.alignlabel input.radio {
+margin-left: 4px;
+margin-right: 1px;
+vertical-align: middle;
+}
+label.no-left-margin input.radio {
+margin-left: -2px;
+}
+.wdl_checkbox {
+margin: 0;
+margin-left: -2px;
+margin-right: 0px;
+vertical-align: middle;
+}
+#wdl_cur_port_conf, #wdl_cur_access_port_conf {
+width: 600px;
+}
+#wdl_access_ports{
+width: 595px;
+}
+#wdl_uplink_port {
+width: 445px;
+}
+.step3_serversList {
+width: 177px;
+}
+#wdl_step1_button_remove,
+#wdl_step1_button_add {
+width: 74px;
+}
+#step2_button_gt, #step2_button_lt {
+padding-left: 16px;
+}
+#step2_button_gt, #step2_button_lt,
+.step3_button_up, .step3_button_down {
+width: 43px;
+}
+.step3_button_up {
+width: 58px !important;
+}
+div.t_cell_popUp_input_image_holder {
+top: -12px;
+}
+.t_table input {
+height: 13px;
+line-height: 12px;
+margin: 1px 0 0;
+margin-left: -1px;
+padding: 1px 0 0 0px;
+text-indent: 2px;
+vertical-align: baseline;
+}
+.t_table td select {
+position: relative;
+height: 18px;
+margin-left: -1px;
+top: 1px;
+}
+td input[type="checkbox"] {
+top: 0px;
+left: -3px;
+}
+.settings_list_control_wrapper input[type="checkbox"] {
+position: static;
+}
+.wips_apgroup_add_list,
+.wips_rogue_ssid_list {
+height: 84px;
+}
+.wips_apgroup_add_list label,
+.wips_rogue_ssid_list label {
+position: static;
+}
+.winf_selector span {
+top: 0px;
+}
+.winf_selector {
+position: relative;
+left: -4px;
+}
+.winf-encryp-meth input{
+margin-left: -2px;
+}
+.wips_protection_for_clients {
+margin-left: -3px;
+}
+.winf_11n {
+margin-left: -3px;
+}
+#rapsListFull .t_table input {
+height: 15px;
+}
+#wdl_access_ports .t_table input {
+height: 15px;
+}
+tr.ldap td {
+padding: 0;
+}
+.vlan1_3_ports_popup .buttonPE {
+padding: 3px 6px 3px 5px;
+}
+.vlan1_3_ports_popup .popUpSelect {
+width: 47px;
+}
+.vlan1_3_dhcp_popup {
+margin-top: 0px;
+}
+table.popup_dhcp_1_3_table input{
+width: 130px !important;
+}
+#authServerTable .t_cell_popUp_input{
+margin-top: 1 !important;
+}
+#roleRulesTable .t_cell_popUp_input{
+width: 98% !important;
+}
+#gePortsGridContainer .t_cell_native_vlan select,
+#fePortsGridContainer .t_cell_native_vlan select{
+margin-left: -1px !important;
+margin-top: 1px;
+}
+.datatable .container {
+margin-right: -4px;
+}
+.interface_tabs_1_3 {
+margin-top: 1px !important;
+}
+.edit_mode .settings_list .settings_list_item .settings_list_control_wrapper input.settings_list_item_switch  {
+margin: 2px 0 0 6px;
+}
+input.winf_11n {
+margin-top: 0px;
+}
+input.wips_protection_for_clients{
+top: 0px;
+}
+.wips_rogue_ssid_is_container,
+.rogue_apsnumber_atleast_container {
+margin-bottom: 6px;
+}
+.rogue_apsnumber_atleast,
+.rogue_apsnumber_atmost,
+.wips_rogue_ssid_is,
+.wips_rogue_ssid_isnot {
+margin-left: -5px !important;
+}

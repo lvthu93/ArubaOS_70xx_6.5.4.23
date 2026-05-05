@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="gchelp.css" type="text/css" charset="UTF-8"?>
+<guest_help_data>
+<gp><![CDATA[<DIV class='helpInfo'>
+<div><p>The Guest Provisioning feature lets you manage guests who need access to your company’s Aruba wireless network.
+The Guest Provisioning page is configured by the network administrator. Once configured, it is used by the person is who responsible for signing in guests at your company.</p></div>
+<div><p>The Guest Fields tab contains the following columns:<p>
+<ul>
+<li><b>Internal Name</b>  The unique identifier that is mapped to the label in the UI.
+<li><b>Label in UI</b> A customizable string that appears in both the main listing pane and Details Sheet on the Guest Provisioning page.
+<li><b>Display in Details</b>  Fields with selected checkboxes appear in the Guest Provisioining Page.
+	<p>Note: If the guest_category, account_category, sponsor_category and optional_category fields are not checked, their respective sections do not appear on the Guest Provisioning page.</p> 
+<li><b>Display in Listing</b> Fields with selected checkboxes appear as columns in the guest listing on the Guest Provisioning page. 
+<ul>
+</div>
+<div>
+<p>To configure the Guest Provisioning page:</p>
+<ol>
+<li>Select the checkbox next to each field that you want to appear on the Guest Provisioning page. Optionally, customize the label that appears in the UI.
+<li>Click <b>Preview Current Settings</b> to view what the Guest Provisioning page looks like while you are designing it.
+<li>To save changes, click <b>Apply</b>.
+<p>Note:  It is a good practice to check "Display in Listing" for only the most essential fields, so that the user does not have to scroll the guest listing horizontally to see all the columns.<p>
+</div>
+<div>
+<h3>Fields</h3>
+<ul>
+<li>guest_category - A guest is the person who needs guest access to the company’s Aruba wireless network. This is the label on the Guest Provisioning page for the guest information.
+<li>guest_username - Username for the guest.
+<li>guest_password - Password for the guest. (Must contain at least 1-6 characters and at least one digit.)
+<li>guest_fullname - Full name of the guest. 
+<li>guest_company - Name of the guest's company. 
+<li>guest_email - Guest's Email address. 
+<li>guest_phone - Guest's phone number. 
+<li>comments - Optional comments about the guest's account status, meeting schedule and so on.
+<li>account_category - This is the label on the Guest Provisioning page for the account information.
+<li>creation-date - Date the account is created.
+<li>start_date - Date the guest account begins. 
+<li>end-date - Date the guest account is ends.
+<li>grantor - The username of the person of who created the guest account.
+<li>grantor_role - The authentication role of the grantor.
+<li>sponsor_category - The Sponsor is the guest's primary contact for the visit. This is the label in the Guest Provisioning page for the sponsor information.
+<li>sponsor_username - Username of the sponsor
+<li>sponsor_fullname - Full name of the sponsor
+<li>sponsor_dept - Sponsor's work department
+<li>sponsor_email - Sponsor's Email address.
+<li>optional_category - This is the label in the Guest Provisioning page for the information in the optional fields that follow.
+<li>optional_field_1
+<li>optional_field_2
+<li>optional_field_3
+<li>optional_field_4
+</ul>
+<p>Note: The optional_category field can be used for another person, for example a “Supervisor.” You can enter username, full name, department and Email information into the optional fields. Or, you can use this category for some other purpose.</p>
+</div></div>]]></gp>	
+<pd><![CDATA[<DIV class='helpInfo'>
+<div>
+<p>The Page Design tab lets you specify the company banner, heading, and text and background colors that appear on the Guest Provisioning page. </p>
+</div>
+<div>
+<p>To design the Guest Provisioning page:</p>
+<ol>
+<li>Enter the filename which contains the company banner in the Banner field. Or, click <b>Browse</b> to search for the filename.  
+<p>Note: the recommanded size is 50px (height) by 120px (width)</p> 
+<li>Enter the label for the guest listing on the Guest Provisioning page.
+<li>Enter the hex value for the color of the text in the Text color field. The text in the header of the guest listing appears in this color.
+<li>Enter the hex value for the color of the background in the Background color field. This determines the color of the header of the guest listing.
+<li>Click <b>Preview Current Settings</b> to preview the Guest Provisioning page while you are designing it.
+<li>To save changes, click <b>Apply</b>.
+<ol>
+</div>
+</div></div>]]></pd>
+<email><![CDATA[<DIV class='helpInfo'>
+<div>
+<p>The Email tab lets you specify an email to be sent to the guest or sponsor (or both). Email messages can be sent automatically at account creation time and also may be sent manually by the administrator from the Guest Provisioning page.</p>
+</div>
+<div> 
+<p>To create a message for a guest or sponsor:</p>
+<ol>
+<li>Customize the text  in the Subject, From and Body fields as desired for both the Guest message and Sponsor message.
+<li>Optionally, select the "Send automatically at account creation time" checkbox for one or both messages to automatically send the message to the recipient when the guest account is created. 
+ NOTE: Regardless of whether you select this option, the person responsible for managing the Guest Provisioning page may choose to send this Email message manually at any time.
+<li>To save changes, click <b>Apply</b>.
+</ol>
+</div></div>]]></email>
+</guest_help_data>

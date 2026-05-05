@@ -1,0 +1,25 @@
+# usb modem ports, some for modeswitching. Ignore ttyS0, ttyS1
+KERNEL=="ttyS*", GOTO="usb_modem_port_end"
+
+KERNEL=="tty[A-Z]*", KERNELS=="3-1", PROGRAM="/etc/udev/usb_namer 3 %s{devnum} %k", SYMLINK+="%c"
+KERNEL=="tty[A-Z]*", KERNELS!="3-1", SYMLINK+="usb/%s{devnum}/%k" 
+
+KERNEL=="sr[0-9]*", SYMLINK+="usb/%s{devnum}/%k"
+KERNEL=="hd*",  SYMLINK+="usb/%s{devnum}/%k"
+KERNEL=="sg[0-9]*", SYMLINK+="usb/%s{devnum}/%k"
+LABEL="usb_modem_port_end"
+
+KERNEL=="mtd*", OPTIONS="ignore_device"
+
+#rule for eUSB module
+KERNEL=="sd[a-z]*",ATTRS{busnum}=="1",SYMLINK+="usb/flash%n",OPTIONS="link_priority=100"
+KERNEL=="sd[a-z]*",ATTRS{busnum}=="1",ATTR{partition}=="3",ACTION=="add",SUBSYSTEM=="block", RUN+="/bin/mkdir -p /flash/"
+
+#rules for external USB devices
+ACTION=="add", KERNEL=="sd[a-z]*",ATTRS{busnum}=="3", SUBSYSTEM=="block", RUN+="/mswitch/bin/mount_extusb.sh add %k slot1"
+#ACTION=="remove",KERNEL=="sd[a-z]*", ATTRS{busnum}=="3",SUBSYSTEM=="block", RUN+="/mswitch/bin/mount_extusb.sh remove %k slot1"
+ACTION=="remove",KERNEL=="sd[a-z]*",DEVPATH=="/devices/pci0000:00/0000:00:04.2/usb3*",SUBSYSTEM=="block", RUN+="/mswitch/bin/mount_extusb.sh remove %k slot1"
+
+ACTION=="add", KERNEL=="sd[a-z]*",ATTRS{busnum}=="5", SUBSYSTEM=="block", RUN+="/mswitch/bin/mount_extusb.sh add %k slot0"
+#ACTION=="remove",KERNEL=="sd[a-z]*", ATTRS{busnum}=="5",SUBSYSTEM=="block", RUN+="/mswitch/bin/mount_extusb.sh remove %k slot0"
+ACTION=="remove",KERNEL=="sd[a-z]*",DEVPATH=="/devices/pci0000:00/0000:00:04.3/usb5*",SUBSYSTEM=="block", RUN+="/mswitch/bin/mount_extusb.sh remove %k slot0"

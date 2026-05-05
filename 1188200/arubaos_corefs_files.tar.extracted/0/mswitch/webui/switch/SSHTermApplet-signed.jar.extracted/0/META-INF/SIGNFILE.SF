@@ -1,0 +1,2241 @@
+Signature-Version: 1.0
+Created-By: 1.5.0_11 (Sun Microsystems Inc.)
+SHA1-Digest-Manifest-Main-Attributes: j6FYdHNwvIzMP83Z6mTnxQZekCo=
+SHA1-Digest-Manifest: M2T9cQQk6J09AqiMtwxZNDilOkc=
+
+Name: com/sshtools/j2ssh/session/SessionChannelClient$1.class
+SHA1-Digest: TRwCfSntUnML9gP2n+ohaUre/uw=
+
+Name: com/sshtools/common/hosts/AbstractHostKeyVerification.class
+SHA1-Digest: G5zJUhivIYmQ1CLNVKzEhae2rT4=
+
+Name: com/sshtools/common/ui/NewWindowAction.class
+SHA1-Digest: DVIWO3eAsJOJxnEKTiYXa5Tvpkk=
+
+Name: com/sshtools/sshterm/NewAction.class
+SHA1-Digest: WjtbJUCPfolzEigvpCKWI67eQ7U=
+
+Name: com/sshtools/shift/PropertiesAction.class
+SHA1-Digest: gzMWDgYyr1GvsJM0rrRpDqDT0OA=
+
+Name: com/sshtools/j2ssh/agent/AgentNotAvailableException.class
+SHA1-Digest: nGM9tL1FQvDOSVlxRZ9aMwOghww=
+
+Name: com/sshtools/common/ui/StandardAction.class
+SHA1-Digest: ILkO/RqWYBrAU280Liib2RVy77M=
+
+Name: com/sshtools/sshterm/largenetwork.png
+SHA1-Digest: jRrk5uLsTEBTTjtHJv584ArN1Sc=
+
+Name: com/sshtools/common/util/X11Util.class
+SHA1-Digest: bKMGjzLOO59mvpULrRCwf9MKaBU=
+
+Name: org/apache/commons/logging/LogFactory$3.class
+SHA1-Digest: MrJQHEJ9eRCYmVSCgHK5nPpzt4U=
+
+Name: com/sshtools/j2ssh/forwarding/ForwardingBindingChannel.class
+SHA1-Digest: u53doTmSQIjCfzcdSituGXCZZ3A=
+
+Name: com/sshtools/j2ssh/subsystem/SubsystemClient.class
+SHA1-Digest: 8VC8ZIM22MXQ1d0T6BX5G9P0Xi8=
+
+Name: com/sshtools/sshterm/SshTerminalPanel$PrintActionImpl.class
+SHA1-Digest: 2I5GymSNnfD4t1x0yf91YfjVcfI=
+
+Name: com/sshtools/common/ui/RecordAction.class
+SHA1-Digest: WrKRcsxhZQF9NTkhEfirFCRJAac=
+
+Name: com/sshtools/j2ssh/agent/SshAgentSocketListener.class
+SHA1-Digest: weswXaeKU3dCXBCreVcmMe6On2M=
+
+Name: com/sshtools/common/authentication/PublicKeyAuthenticationPrompt
+ .class
+SHA1-Digest: dr64hiLnnpbumliTShvD0FmSISs=
+
+Name: com/sshtools/shift/ShiftSessionPanel$OutputStreamMonitor.class
+SHA1-Digest: sqfCCPE9QxCPFaxXmtP2Cwugo0k=
+
+Name: com/sshtools/common/ui/SessionProviderInternalFrame.class
+SHA1-Digest: sR84vBDvE/FMrWaG07pinYT+sN0=
+
+Name: com/sshtools/common/ui/largenewwindow.png
+SHA1-Digest: y5sz26TUOPVfWEyxU8lZ+lNLm2s=
+
+Name: com/sshtools/common/ui/options.png
+SHA1-Digest: vl/0ayY+/CS8BwxsSgPARanO8n0=
+
+Name: com/sshtools/j2ssh/connection/SshMsgChannelEOF.class
+SHA1-Digest: HgoInG2pnCGyCAwJ66ddI7yYbLg=
+
+Name: com/sshtools/shift/HomeAction.class
+SHA1-Digest: E6nhMRW2lDcsRFsXUGWfzXBqPcY=
+
+Name: com/sshtools/common/ui/MenuAction.class
+SHA1-Digest: ZeXxxFXp+KQrzDlzwVHJcXw41vQ=
+
+Name: com/sshtools/common/hosts/DialogKnownHostsKeyVerification$2.clas
+ s
+SHA1-Digest: 5GpijpL4FLoLkSGflYQm5Q/KUAM=
+
+Name: com/sshtools/common/ui/SshToolsApplicationPanel$ConnectionFileFi
+ lter.class
+SHA1-Digest: iaOO60EnRrpW7G8nikEw7/pbOLc=
+
+Name: com/sshtools/shift/ShiftSessionPanel$20.class
+SHA1-Digest: HpGCEnJCBxJ79KlUpIkgb5HdN9A=
+
+Name: com/sshtools/j2ssh/transport/MessageAlreadyRegisteredException.c
+ lass
+SHA1-Digest: UHprW/4RYWajvHrvujoyCN69pMk=
+
+Name: com/sshtools/common/ui/PrintPreviewAction.class
+SHA1-Digest: 24sMUogQ2GGXBznvTIkN0hgF0kQ=
+
+Name: com/sshtools/shift/ShiftSessionPanel$11.class
+SHA1-Digest: W5IV4Ip9Tqr2wbxWvVLtxVB+/tc=
+
+Name: com/sshtools/j2ssh/transport/TransportProtocolCommon.class
+SHA1-Digest: sFn9/aUhP1Qo56qTSGZS5QnlmNw=
+
+Name: com/sshtools/j2ssh/transport/kex/SshMsgKexDhReply.class
+SHA1-Digest: eBAaomZZyuuzzqe0QFD2bE1ZuH4=
+
+Name: com/sshtools/sshterm/StartStopStateRenderer.class
+SHA1-Digest: vPyLwKqmEQF1LPFcbk8D3tn7Yf0=
+
+Name: com/sshtools/common/mru/MRUListModel.class
+SHA1-Digest: OcZpgkMMpw9zGVKPNksY5+pWAUk=
+
+Name: com/sshtools/common/ui/commands.png
+SHA1-Digest: eU8Vo8MdFZZwfOJyMdS0Kxf/jwY=
+
+Name: com/sshtools/sshterm/print.png
+SHA1-Digest: 5HyGVijK3WGvdsRSqrivw0ZFjIk=
+
+Name: com/sshtools/shift/FileTransferDialog$6.class
+SHA1-Digest: TVuQsOmvQkn/vaDkmr5CNvY/lHo=
+
+Name: com/sshtools/common/ui/SshToolsApplicationInternalFrame.class
+SHA1-Digest: KhIEt3uHlh3rPimGKP9NNmXQ0Zw=
+
+Name: org/apache/commons/logging/impl/SimpleLog.class
+SHA1-Digest: +RDNbU1jRUDCq/xPqZxf+EEm5gU=
+
+Name: com/sshtools/common/ui/largeserveridentity.png
+SHA1-Digest: EaNE6TzIbXo+30Ylxcx5LQLM0pQ=
+
+Name: com/sshtools/j2ssh/util/OpenClosedState.class
+SHA1-Digest: zmcApBpI5jkkUovU8qKmembdn3Y=
+
+Name: com/sshtools/sshterm/dialog-warning2.png
+SHA1-Digest: JgiVPs8jwmW9qaMb97pB5FYXFL8=
+
+Name: com/sshtools/sshterm/SshTermSessionPanel$2.class
+SHA1-Digest: xty8zdUMHbApvgJqzijZJ8YroKg=
+
+Name: com/sshtools/j2ssh/connection/SshMsgRequestFailure.class
+SHA1-Digest: MllVBpwxd0zPTzfz+vlHnoG1h8M=
+
+Name: com/sshtools/j2ssh/forwarding/ForwardingIOChannel.class
+SHA1-Digest: hFfnDlVsYrvB0CWV1j2B1eG2ieQ=
+
+Name: com/sshtools/j2ssh/agent/SshAgentConnection.class
+SHA1-Digest: eSHUoX+ZWbAEHXr2Wa/dDu7fcuw=
+
+Name: com/sshtools/j2ssh/io/DynamicBuffer.class
+SHA1-Digest: 79fhU8RH+PQV7yQnEEd/xm5StY0=
+
+Name: com/sshtools/j2ssh/TransferCancelledException.class
+SHA1-Digest: lr3mZdA7OC1TB0RYJwA82R5IReo=
+
+Name: com/sshtools/common/ui/IconWrapperPanel.class
+SHA1-Digest: +RxDltcSQvphDRyXtF57xB8Ti5c=
+
+Name: com/sshtools/common/ui/password.png
+SHA1-Digest: E7f8IAnufLXlhGkYXIporOuSb7U=
+
+Name: org/apache/commons/logging/Log.class
+SHA1-Digest: 8uPePuwKYqfxJ4lyQf7Uvdv5HWI=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpRemove.class
+SHA1-Digest: sYyhzWwpeSCVOYhFmlrAIIsibA0=
+
+Name: com/sshtools/common/keygen/KeygenPanel.class
+SHA1-Digest: So1kLgaK8DU0v4tohkkr9dslXQc=
+
+Name: com/sshtools/common/ui/SshToolsApplicationClientPanel$1.class
+SHA1-Digest: fMXPDeOU5Y384uG7lvr0f2Ens7Y=
+
+Name: com/sshtools/sshterm/emulation/TerminalPanel.class
+SHA1-Digest: cMR+nxg1OpUqr4lmKDninSG0yPw=
+
+Name: com/sshtools/sshterm/dialog-question3.png
+SHA1-Digest: uQOEiN2y+0oVEE9jp0zTdJB/xA4=
+
+Name: com/sshtools/shift/UpAction.class
+SHA1-Digest: J6EJzOrGV9ZdGry1UdooKbADN1I=
+
+Name: com/sshtools/j2ssh/transport/publickey/SshPublicKey.class
+SHA1-Digest: 8r3KPn7rzLxN7zaGF7slAMalSBs=
+
+Name: com/sshtools/j2ssh/transport/publickey/SshPrivateKeyFormat.class
+SHA1-Digest: Xd9UK5FWYDWs8vRruyl8x6yhST4=
+
+Name: com/sshtools/j2ssh/transport/publickey/dsa/SshDssPrivateKey.clas
+ s
+SHA1-Digest: 9oHYA6wkejqEbgfSCzhvlQCsfFA=
+
+Name: com/sshtools/common/ui/MultilineLabel.class
+SHA1-Digest: 1Gb0QiaD1TnKsj9TShMlmrdf+Hw=
+
+Name: com/sshtools/sshterm/SshTermTerminalTab.class
+SHA1-Digest: 7Rx7butmOzNYsmzcbZbCIy4Qeek=
+
+Name: com/sshtools/common/ui/SessionManager.class
+SHA1-Digest: zqc8++lZHSUI81EwI0MUOR5MEJQ=
+
+Name: com/sshtools/common/ui/SshToolsApplicationClientPanel$ToolBarAct
+ ionComparator.class
+SHA1-Digest: 5k8wBYUyCDHf+ueFuybAnRO9hcI=
+
+Name: com/sshtools/common/util/BrowserLauncher.class
+SHA1-Digest: 7sLxOVugtVZRxrFepgg/ND8CsYw=
+
+Name: com/sshtools/common/authentication/largebanner.png
+SHA1-Digest: TQh7Z4kELfEdHr+vnuj5ksDh3so=
+
+Name: com/sshtools/common/automate/RemoteIdentificationRule.class
+SHA1-Digest: ekm333NHu9ZygYB8VV9EJAlZq1g=
+
+Name: com/sshtools/common/mru/MRUList.class
+SHA1-Digest: u0wfzHyyuujUPjgOwBcLPFapiAg=
+
+Name: com/sshtools/j2ssh/connection/ChannelEventListener.class
+SHA1-Digest: 6EreSW39/MnpwDvEfLOENSXDAgs=
+
+Name: com/sshtools/common/automate/SystemVerification.class
+SHA1-Digest: QZbsEAs242yPJwJAAvjVAdwDRbs=
+
+Name: com/sshtools/common/ui/PrintPreview$PagePreview.class
+SHA1-Digest: ix43fsG4Yx3AV+DVo6X46s97D3M=
+
+Name: com/sshtools/common/ui/largeglobal.png
+SHA1-Digest: CPW1DNOwdYpSpnjYBtwwUOxbnYM=
+
+Name: com/sshtools/common/ui/SshToolsConnectionHostTab.class
+SHA1-Digest: BlvKq5AFit71ft5WTWtK7GMVM5o=
+
+Name: com/sshtools/j2ssh/session/SignalListener.class
+SHA1-Digest: 8mdrLfgzgENcVNr8L35RmF22XO8=
+
+Name: com/sshtools/j2ssh/transport/SshMessageListener.class
+SHA1-Digest: 0l6utyg0TIF7p7487eyHI3v1mnI=
+
+Name: com/sshtools/sshterm/SshTermFrame$FullScreenActionImpl.class
+SHA1-Digest: Ole82jfN1rTTUwBE4BASuqZh2Oc=
+
+Name: com/sshtools/common/ui/add.png
+SHA1-Digest: Dptk27M3VTGhhcUPg2KbG14LutI=
+
+Name: com/sshtools/j2ssh/authentication/SshAuthenticationClient.class
+SHA1-Digest: IY7VMY2++IPKZ+74336EZIT8veA=
+
+Name: com/sshtools/sshterm/SshTermCommandTab.class
+SHA1-Digest: jDmq6qg6712rRX1AjnSiczFIXqQ=
+
+Name: com/sshtools/j2ssh/agent/SshAgentForwardingListener.class
+SHA1-Digest: it8dJMxdmZQtwmgZQyrzcyG7Sr8=
+
+Name: com/sshtools/common/ui/proxy.png
+SHA1-Digest: NZhZd5yuxSY7plv3TQvwXdYekIY=
+
+Name: com/sshtools/shift/ShiftSessionPanel$15.class
+SHA1-Digest: G0O7yqPKoApAp818FLbEicRh0OM=
+
+Name: com/sshtools/shift/NewFolderAction.class
+SHA1-Digest: kpEQ2ysfneo4jC97BFFr+w1LrXk=
+
+Name: com/sshtools/shift/ShiftSessionPanel$13.class
+SHA1-Digest: 5Nzp6GjxSr+S2cOZDAsyV2AEtyw=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpSetStat.class
+SHA1-Digest: kUTT1pcOGMfrNKfmxSWhefYv6I8=
+
+Name: com/sshtools/sshterm/paste.png
+SHA1-Digest: fHhiesCRzsEaiMLE1tX2tvY6Vwc=
+
+Name: com/sshtools/shift/ShiftSessionPanel$6.class
+SHA1-Digest: GL2TaZau5LdJKdjQ7sjbYd8CJFQ=
+
+Name: com/sshtools/common/ui/SshToolsApplication$1.class
+SHA1-Digest: iwa6CbGXA0cWNzuImZAN31zvVgs=
+
+Name: com/sshtools/common/hosts/DialogKnownHostsKeyVerification.class
+SHA1-Digest: 9Q40Sq8rFG2l+r3M7LX9VX1EYvw=
+
+Name: com/sshtools/shift/PropertiesDialog$2.class
+SHA1-Digest: wJ1q0bcXussxN6rNi7SBAq/QoXg=
+
+Name: com/sshtools/j2ssh/forwarding/ForwardingChannelImpl.class
+SHA1-Digest: 8zn8CMPuvQytvCznTGKqviTJ22s=
+
+Name: com/sshtools/sshterm/SshTerminalPanel$PrintPreviewActionImpl.cla
+ ss
+SHA1-Digest: SEko/+9NsRL5D+fteQXIeyH0Spg=
+
+Name: com/sshtools/j2ssh/transport/InvalidHostFileException.class
+SHA1-Digest: kbm57mEoZkl/xjtuz/aC6mjO0M8=
+
+Name: com/sshtools/common/ui/SshToolsApplicationClientPanel$ActionMenu
+ .class
+SHA1-Digest: 23UNRsC73ZY3ufg5aSDZuGWzoaE=
+
+Name: com/sshtools/common/ui/XTextField$DeleteAction.class
+SHA1-Digest: T6zoyKwEzWrjdImDv9DDPy5eSR4=
+
+Name: com/sshtools/j2ssh/authentication/SshMsgUserAuthInfoRequest.clas
+ s
+SHA1-Digest: Kn3WHRxHjAVLHqIIqjukIj+Jh1g=
+
+Name: com/sshtools/sshterm/SshTerminalPanel$MRUActionImpl.class
+SHA1-Digest: YIbmwCk15r+Qv6U3RMdwTnLvMoE=
+
+Name: com/sshtools/common/ui/SshToolsApplicationException.class
+SHA1-Digest: XX3uf1jd5IaFhqWB+4giSemZwHQ=
+
+Name: com/sshtools/common/authentication/largecard.png
+SHA1-Digest: ZvX+Bwy+9oxijUKEhQ17mdCF3XM=
+
+Name: com/sshtools/common/ui/greenledon.png
+SHA1-Digest: 4D2RAeliuPN+P6NJftdQfGxApdY=
+
+Name: com/sshtools/common/keygen/Main$2.class
+SHA1-Digest: 2fljghU6FBp5M4svR4JHllQ0+no=
+
+Name: com/sshtools/j2ssh/transport/AlgorithmOperationException.class
+SHA1-Digest: GLFQBOkQkbA1LuA+RBePF2qUChE=
+
+Name: com/sshtools/j2ssh/util/Base64$OutputStream.class
+SHA1-Digest: oCmd1X3GthZJoyF2u7ToOnrbkw4=
+
+Name: com/sshtools/j2ssh/transport/AlgorithmNotSupportedException.clas
+ s
+SHA1-Digest: tEkqoYw6sjiZd47sNaCWF9BB9EU=
+
+Name: com/sshtools/shift/FileTransferDialog$2.class
+SHA1-Digest: ifzkUAVWXRlvxxmaho4gzKGCLR0=
+
+Name: com/sshtools/j2ssh/io/ByteArrayWriter.class
+SHA1-Digest: IEHIjc9ndcH/a27E+6jFO++YS/0=
+
+Name: com/sshtools/common/ui/SshToolsConnectionPanel$2.class
+SHA1-Digest: JjDxJJ2P2ulQun7QHueWcBGZtaM=
+
+Name: com/sshtools/common/configuration/SshToolsConnectionProfile$XMLH
+ andler.class
+SHA1-Digest: soOQzK/RhKIWXV4MeGk3+YUzQUA=
+
+Name: com/sshtools/j2ssh/transport/cipher/SshCipherFactory.class
+SHA1-Digest: NsqeBVI/EuBhrVuiWggdQGZmaB8=
+
+Name: com/sshtools/common/ui/SaveAction.class
+SHA1-Digest: kDDoDoJ3plMWZ5K5hnGtHn1Kr5U=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpAttrs.class
+SHA1-Digest: Pgpg06lBg05v8COXiNiAiL4BsGQ=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpOpen.class
+SHA1-Digest: TEvj3UmQIishJqxoeWySYiPSffo=
+
+Name: com/sshtools/j2ssh/agent/SshAgentSocketListener$1.class
+SHA1-Digest: ozkLUTZF3/Lz1deQ0BLovkYPw/o=
+
+Name: com/sshtools/shift/DirectoryListingTableModel$FileComparator.cla
+ ss
+SHA1-Digest: 2ekyjlClbkm0Kl6ps8KS8DO+L+w=
+
+Name: com/sshtools/common/ui/OpenAction.class
+SHA1-Digest: M6Ts0pcSuwVLpiDiqAOycsu6xqI=
+
+Name: com/sshtools/j2ssh/transport/cipher/SshCipher.class
+SHA1-Digest: Vsk3qz1pThXlasp1/qmeud0CqV8=
+
+Name: com/sshtools/common/authentication/KBIRequestHandlerDialog.class
+SHA1-Digest: BmfvIC5QeQMMiUIW80bJDtLvpaQ=
+
+Name: com/sshtools/j2ssh/transport/publickey/SshKeyFormatConversion.cl
+ ass
+SHA1-Digest: aR7VVzKz78WImM+LiCpWMCl1KqE=
+
+Name: com/sshtools/j2ssh/transport/SshMsgDisconnect.class
+SHA1-Digest: tWc72WjqEqPLya3wpC+BHIuOitw=
+
+Name: com/sshtools/j2ssh/authentication/HostbasedAuthenticationClient.
+ class
+SHA1-Digest: lY54sPWbVOrp7lN73aU5ac442Gk=
+
+Name: com/sshtools/j2ssh/agent/SshAgentFailure.class
+SHA1-Digest: VKz1nZNC8zp/0q3l9yGNqmhWS1s=
+
+Name: com/sshtools/common/configuration/InvalidProfileFileException.cl
+ ass
+SHA1-Digest: wOh9ukLCYHEKvcWj9YnazvfFNM4=
+
+Name: com/sshtools/j2ssh/transport/publickey/rsa/SshRsaPrivateKey.clas
+ s
+SHA1-Digest: +P6tMZUH1k6y8xWqulCLku8400Y=
+
+Name: com/sshtools/j2ssh/io/UnsignedInteger64.class
+SHA1-Digest: WVQk46zzKc6nWCm+iIz6XIo0qxU=
+
+Name: com/sshtools/shift/ShiftSessionPanel$10.class
+SHA1-Digest: 2MZQis9fPwjGKoYST2Qk2tx/yQU=
+
+Name: com/sshtools/sshterm/BooleanIconRenderer.class
+SHA1-Digest: EcMy6ULze4oVz4aefCdzrDpFBaU=
+
+Name: com/sshtools/common/authentication/AuthenticationDialog.class
+SHA1-Digest: kShJNrcYgmsS2B9MhFru7hqLQkY=
+
+Name: com/sshtools/shift/CopyFromAction.class
+SHA1-Digest: LCCp5qN4/z4YsIOH5XYJDY4ogTM=
+
+Name: com/sshtools/shift/file.png
+SHA1-Digest: /bB+/Vr1NYJnPCjwBCpgTUs30uw=
+
+Name: com/sshtools/sshterm/printpreview.png
+SHA1-Digest: dKzUiB+yZwONToGtLclbqhmPiqQ=
+
+Name: com/sshtools/sshterm/SshTermSessionPanel$PasteActionImpl.class
+SHA1-Digest: LdqSRIbUb5VhyqEVNBFYf6lqFDI=
+
+Name: com/sshtools/j2ssh/agent/SshAgentKeyList.class
+SHA1-Digest: 9NkRhyOK8pY5ALsRUgwHQQFKbPg=
+
+Name: com/sshtools/common/ui/SshToolsApplicationClientPanel$SinkHostKe
+ yVerification.class
+SHA1-Digest: FuwSLc//BZKj2RvxGn4OCAxU2X4=
+
+Name: com/sshtools/j2ssh/authentication/KBIAuthenticationClient.class
+SHA1-Digest: YqYVg4HBQCli3PuM/cc602SF01Y=
+
+Name: com/sshtools/j2ssh/transport/publickey/SshPublicKeyFormat.class
+SHA1-Digest: AjyNWYP8H4DOEsljrMemptOhwcI=
+
+Name: com/sshtools/common/util/PropertyUtil.class
+SHA1-Digest: 0L8n/OIzV06dHfXcdOUuIX3yPJA=
+
+Name: com/sshtools/shift/BackAction.class
+SHA1-Digest: tZ0WQvSYlNGbgDqWEt1ByzQqjeg=
+
+Name: com/sshtools/j2ssh/agent/SshAgentRandom.class
+SHA1-Digest: c5aQ54V5wcUgBeWf2fhYESnqBTM=
+
+Name: com/sshtools/common/ui/SshToolsApplicationFrame$1.class
+SHA1-Digest: xeDjgY91WNmhzCX/jyyiMVyeuDY=
+
+Name: com/sshtools/j2ssh/authentication/AuthenticationProtocolExceptio
+ n.class
+SHA1-Digest: qUsdFzIaY9o/7h9QSAMlWzUdm8s=
+
+Name: com/sshtools/j2ssh/sftp/SftpSubsystemClient.class
+SHA1-Digest: FL7y0Ox0taaL6/rJInmCHQtLp0E=
+
+Name: com/sshtools/common/mru/MRUList$MRUSAXHandler.class
+SHA1-Digest: TQFU88t3dIfjBmntWEcKyRI52to=
+
+Name: com/sshtools/j2ssh/transport/TransportProtocolEventAdapter.class
+SHA1-Digest: V/Ztqp/SPJNqDqqdSekbV5Z2K6g=
+
+Name: com/sshtools/sshterm/SshTerminalPanel$ClearActionImpl.class
+SHA1-Digest: weGS3Tmhn+iJVA3r3SzkAxIh7XM=
+
+Name: com/sshtools/common/ui/save.png
+SHA1-Digest: G6xxa+yBqpSSYvBuVm0xCi8R6Vg=
+
+Name: com/sshtools/sshterm/largeterminal.png
+SHA1-Digest: gNBkSee5JHcjGw299ZwiJHtiQaE=
+
+Name: com/sshtools/common/ui/DataNotificationListener$SendingActionLis
+ tener.class
+SHA1-Digest: dl5cJM1EP+nTynVgsFxWKIxx7N4=
+
+Name: com/sshtools/common/ui/OptionsTab.class
+SHA1-Digest: j8K5xMAI8KbkismI9kp/GXzLG4Q=
+
+Name: com/sshtools/shift/ShiftSessionPanel.class
+SHA1-Digest: BCx9Vck1e6AMzYan1x1S8jgWLlw=
+
+Name: com/sshtools/common/ui/XTextField$PasteAction.class
+SHA1-Digest: Y9Ic6AB51jzkjxnmbWYTjrYqkU0=
+
+Name: com/sshtools/common/ui/newwindow.png
+SHA1-Digest: SG9zR6ke6/KVomLdf4JjosX9ixM=
+
+Name: com/sshtools/j2ssh/connection/ChannelOutputStream.class
+SHA1-Digest: WHxp875NFWLiaruf+aLknJcqQ5Y=
+
+Name: com/sshtools/common/ui/EditAction.class
+SHA1-Digest: n4NL8cSrFLuqeK2cHCkrs8voJ8U=
+
+Name: com/sshtools/common/ui/PreferencesStore.class
+SHA1-Digest: 6tc4Q+eRa8+Yfu2r8CDV5IP57IU=
+
+Name: com/sshtools/j2ssh/transport/publickey/SshKeyPairFactory.class
+SHA1-Digest: C0FY8nNdzHmFQOBk5gXgEzJFbDQ=
+
+Name: com/sshtools/sshterm/largenewwindow.png
+SHA1-Digest: xXgp8eKfaA/hiriLypRtPkTB2bo=
+
+Name: com/sshtools/j2ssh/SshClient$ActiveChannelEventListener.class
+SHA1-Digest: B5Rba0zsR4DSb5HSu7r7K7nXFvc=
+
+Name: com/sshtools/common/automate/RemoteIdentificationException.class
+SHA1-Digest: 3mATeuRDqK+56Ev8OA+D4L1SzUk=
+
+Name: com/sshtools/j2ssh/connection/GlobalRequestResponse.class
+SHA1-Digest: 9fTZHsEaZ9Xypb5mvjpRFg0oVGU=
+
+Name: com/sshtools/j2ssh/authentication/AuthenticationProtocolState.cl
+ ass
+SHA1-Digest: EwFGCPfG8KYgicBcxmdxWfQ5wwM=
+
+Name: com/sshtools/sshterm/TerminalPropertiesAction.class
+SHA1-Digest: EdqDpQ85jOG44l71q+F/8IOfA2Q=
+
+Name: com/sshtools/sshterm/largessh.gif
+SHA1-Digest: 7HEdCtrsmJvvG/YGEkqblKfy6lY=
+
+Name: com/sshtools/j2ssh/transport/publickey/InvalidSshKeySignatureExc
+ eption.class
+SHA1-Digest: f9SbrMPR1EUGxud+mzGE+2Nd5NE=
+
+Name: com/sshtools/shift/ShiftSessionPanel$33.class
+SHA1-Digest: F2ev35ojI8eu34tLDl+TTyHwI3A=
+
+Name: com/sshtools/sshterm/SshTermApplet.class
+SHA1-Digest: e/Man4wMoZ9qQEbYy3G1wnyYcJo=
+
+Name: com/sshtools/j2ssh/util/ExtensionClassLoader$ResourceEnumeration
+ .class
+SHA1-Digest: J3/QeP1t1vpyw3xkdYsAhqwbEGU=
+
+Name: com/sshtools/j2ssh/transport/publickey/SshKeyGenerator.class
+SHA1-Digest: CzFwKHX8quc/ghNO3U29NxTMXzQ=
+
+Name: com/sshtools/common/ui/SshToolsApplicationClientPanel$MenuItemAc
+ tionComparator.class
+SHA1-Digest: Ku/cEUhjD5ihllbIrbhiNcXs/oE=
+
+Name: com/sshtools/j2ssh/connection/ChannelState.class
+SHA1-Digest: U/BLkthYVADrAxqVZhbC3Xj254Y=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpSymlink.class
+SHA1-Digest: Mmt1X2cH9WBMX/UUMip/RdCdDq0=
+
+Name: com/sshtools/j2ssh/util/DynamicClassLoader$ClassCacheEntry.class
+SHA1-Digest: cHWnHWxSPYgADYE0YdSmG5jOnQo=
+
+Name: com/sshtools/j2ssh/authentication/SshMsgUserAuthFailure.class
+SHA1-Digest: cISwEchSvLy+ZKW1aA7GwZ+21DU=
+
+Name: com/sshtools/j2ssh/agent/KeyConstraints.class
+SHA1-Digest: /zznuka4ZDO18VpTB8Fi/EntvWI=
+
+Name: com/sshtools/j2ssh/transport/publickey/SshPrivateKey.class
+SHA1-Digest: 8arjwDUOf6zaKPMrEfq60Zhn2RA=
+
+Name: com/sshtools/j2ssh/transport/publickey/SshPublicKeyFormatFactory
+ .class
+SHA1-Digest: 65XxiMwaim5ZW1Brqs4yL1t49oo=
+
+Name: com/sshtools/j2ssh/connection/ChannelInputStream.class
+SHA1-Digest: q5P4izwYhK/030XCRPEnJaBI844=
+
+Name: com/sshtools/j2ssh/transport/SshMsgUnimplemented.class
+SHA1-Digest: WIiE5Jo4UQDknmMHMazduXqt51Q=
+
+Name: com/sshtools/common/automate/RemoteIdentification.class
+SHA1-Digest: CKVmxI+1cvb88rsP0q/g0sQvuSU=
+
+Name: com/sshtools/sshterm/ClearAction.class
+SHA1-Digest: qUomStqL9p1qZrYkJjsTskZPLOY=
+
+Name: com/sshtools/j2ssh/transport/MessageNotAvailableException.class
+SHA1-Digest: bZyfh48lUf8uNDkHq/n2t0VLs+o=
+
+Name: org/apache/commons/logging/LogFactory$1.class
+SHA1-Digest: jway5IspNFHSb2sLJuff8uobqG8=
+
+Name: com/sshtools/shift/CopyToAction.class
+SHA1-Digest: EzVAQBIAKbP2NfrJuRwFledVtEU=
+
+Name: org/apache/commons/logging/impl/Log4jFactory.class
+SHA1-Digest: j4sAmbdZTzZcZseOUNzISUL9ino=
+
+Name: com/sshtools/j2ssh/transport/hmac/SshHmac.class
+SHA1-Digest: PLLv6sGUGKb9lwqjPUuEk+sA6+o=
+
+Name: com/sshtools/j2ssh/transport/TransportProtocolState.class
+SHA1-Digest: vn5xpKhjdcH54aNI6GNKNd6SDbg=
+
+Name: com/sshtools/sshterm/SshTerminalPanel.class
+SHA1-Digest: pD4gS4/tPGONxF7Ioe/IhMEt0+g=
+
+Name: com/sshtools/common/ui/SshToolsConnectionPanel$1$UserAction.clas
+ s
+SHA1-Digest: PdrBLG8M89dDXQSBAKPLnCdlMQU=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpRmdir.class
+SHA1-Digest: h1hUV1xAItBV1K57gzu08OpPI5k=
+
+Name: com/sshtools/common/automate/AutomationConfiguration.class
+SHA1-Digest: 87TD+0vwe2axWrEQopawbDGaCbY=
+
+Name: com/sshtools/common/ui/SaveAsAction.class
+SHA1-Digest: 0kU7ZtnPOh2Z06bWqjvdYBzxbiY=
+
+Name: com/sshtools/j2ssh/transport/publickey/dsa/SshDssKeyPair.class
+SHA1-Digest: UPuO1s6hjUWZP5ahVHFhu8QhGuY=
+
+Name: com/sshtools/j2ssh/connection/SshMsgChannelRequest.class
+SHA1-Digest: OBu1tpE7tdTDxuBljrIpIsMpYms=
+
+Name: com/sshtools/common/mru/MRUList$1.class
+SHA1-Digest: LNIcOrv9UCDPPgQZyExhFKfe31I=
+
+Name: com/sshtools/j2ssh/SshRuntimeException.class
+SHA1-Digest: zpYgS7JgK92idt2vBTh4x1gWCj8=
+
+Name: com/sshtools/common/automate/RemoteIdentificationFactory.class
+SHA1-Digest: Ub81dCtxA+FtkFqsAfg8BP2SRSc=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpStat.class
+SHA1-Digest: Jw1DWhaeN0hlqrVR638paaSOoLs=
+
+Name: com/sshtools/j2ssh/agent/KeyStore.class
+SHA1-Digest: hMDhL5zg4lmjTt+anbA7VxTFni0=
+
+Name: com/sshtools/shift/FileSizeTableCellRenderer.class
+SHA1-Digest: pS4pmz4nBU+52yiW2yHzo99zcAQ=
+
+Name: com/sshtools/j2ssh/authentication/KBIRequestHandler.class
+SHA1-Digest: /Cbq9x6P0k2Esguo0KWM45jEKdA=
+
+Name: com/sshtools/sshterm/start.png
+SHA1-Digest: T2UaJvHZY1ui6zOzjpvFGZy0B0M=
+
+Name: com/sshtools/j2ssh/session/SessionOutputEcho.class
+SHA1-Digest: SRYmR2p+2rprdnFhpfIRTmmQobw=
+
+Name: org/apache/commons/logging/impl/Log4JCategoryLog.class
+SHA1-Digest: MZ0FY0ElF9x+H6sOpU0eZuiVlxM=
+
+Name: com/sshtools/j2ssh/transport/AlgorithmInitializationException.cl
+ ass
+SHA1-Digest: 1X2h75A8OD6PpIsRcQBT4/QO54I=
+
+Name: com/sshtools/j2ssh/session/SessionOutputReader$SessionOutputList
+ ener.class
+SHA1-Digest: zHXN6zBH3Y5ZVKRafKbsuOaSI7Y=
+
+Name: com/sshtools/j2ssh/io/DynamicBuffer$DynamicBufferInputStream.cla
+ ss
+SHA1-Digest: 5KIinuw6XKJqof5C1rn/G2xg+fs=
+
+Name: com/sshtools/shift/ShiftSessionPanel$1.class
+SHA1-Digest: YfBX2b/Iltggyv2XjxxXD9CBxj0=
+
+Name: com/sshtools/common/ui/ConnectionPropertiesAction.class
+SHA1-Digest: I/LhzdJaLPLxLyxdxwYr++vrWJg=
+
+Name: com/sshtools/j2ssh/net/TransportProviderFactory.class
+SHA1-Digest: GY9q5HFaesaHqpRfWOkY2ZKrC6M=
+
+Name: com/sshtools/common/automate/SshtoolsAuthorizedKeysFormat.class
+SHA1-Digest: ItDZuFQpCt7y1FFEcEo74ACB6N8=
+
+Name: com/sshtools/common/ui/OptionsAction.class
+SHA1-Digest: yygTK++8dtf/DDQe3esSw4sKuXI=
+
+Name: com/sshtools/j2ssh/connection/SshMsgChannelExtendedData.class
+SHA1-Digest: kkk865KJ3ABBAEQ+3OdUKfs7560=
+
+Name: com/sshtools/j2ssh/transport/publickey/SshtoolsPrivateKeyFormat.
+ class
+SHA1-Digest: I61jr28dzTnOLwL5uWWDExx7Gbc=
+
+Name: com/sshtools/j2ssh/transport/AsyncService.class
+SHA1-Digest: UF2FXHSMwwnMWiBzoFlfqYdy+ko=
+
+Name: com/sshtools/j2ssh/SshEventAdapter.class
+SHA1-Digest: lKWSMKnWhEyV6VYMknduOwTDyjo=
+
+Name: com/sshtools/common/ui/copy.png
+SHA1-Digest: eDzC2b3oggtVwOAQg80F6pr33R8=
+
+Name: com/sshtools/sshterm/SshTermSessionPanel$ConnectionPropertiesAct
+ ionImpl.class
+SHA1-Digest: xOhowC2h0uvJSbkxc2G0lVzqWSU=
+
+Name: com/sshtools/shift/delete.png
+SHA1-Digest: T2AoHYAwn9rSkpsfL5mzbm33y/E=
+
+Name: com/sshtools/j2ssh/io/IOStreamConnector.class
+SHA1-Digest: 2ffGYtgfxUTPzJeu6jxfZKxbXtU=
+
+Name: com/sshtools/common/ui/SessionProviderAction.class
+SHA1-Digest: 9VNweHYpmXhOYkCmIn90j5FxYZ4=
+
+Name: com/sshtools/j2ssh/agent/SshAgentListKeys.class
+SHA1-Digest: Fb/aHEKl8y6/ucvimPoWkdWDICg=
+
+Name: com/sshtools/j2ssh/io/IOStreamConnectorState.class
+SHA1-Digest: rC3YfSt/oz21lmicMC+ZPbzMWHA=
+
+Name: com/sshtools/j2ssh/forwarding/ForwardingSocketChannel.class
+SHA1-Digest: rfV1nVdCBr/APXF7y5JQpgm7Zgs=
+
+Name: com/sshtools/j2ssh/SftpClient.class
+SHA1-Digest: JPvXox/uqP1Ck0eXWbvzJHuG3Tk=
+
+Name: com/sshtools/common/ui/SessionProviderFrame.class
+SHA1-Digest: gRQSHhIo/CkZajz0gAgG8GRJShU=
+
+Name: com/sshtools/j2ssh/connection/Channel.class
+SHA1-Digest: umkE8QxZN4qThlJgJaFmRjnndzI=
+
+Name: com/sshtools/sshterm/PrintAction.class
+SHA1-Digest: ZJMPWXhqpS/NV/3xQEDgwK4TPyM=
+
+Name: com/sshtools/common/ui/SshToolsApplicationPanel$ContextActionCom
+ parator.class
+SHA1-Digest: FbFUrf8QdRG3fpkpH+nD2889Zeo=
+
+Name: com/sshtools/j2ssh/net/ConnectedSocketTransportProvider.class
+SHA1-Digest: 0Dtq+rqe5mwE4UxgOCj3rmPgnNY=
+
+Name: com/sshtools/common/ui/PrintPreview$PreviewContainer.class
+SHA1-Digest: vJtZfauqfP7rdw7Xb16edLwumUc=
+
+Name: com/sshtools/common/ui/SshToolsApplicationFrame.class
+SHA1-Digest: gi2R8rhqVUJZql8gqFmic7AMkbE=
+
+Name: com/sshtools/j2ssh/util/DynamicClassLoader$1.class
+SHA1-Digest: hD7l9mP0lxpbYzFgMl2hwDSPJxw=
+
+Name: com/sshtools/common/ui/SshToolsConnectionPanel.class
+SHA1-Digest: kNrpF7AMVILq62DE1GkA0pEJE/8=
+
+Name: com/sshtools/j2ssh/subsystem/SubsystemOutputStream.class
+SHA1-Digest: LYjM64WoNMfJYl9bR5e523+LNRI=
+
+Name: com/sshtools/common/ui/CloseAction.class
+SHA1-Digest: DHElU5hFd5kcjLbyEzihPjF3k5k=
+
+Name: com/sshtools/j2ssh/transport/SshMessageStore.class
+SHA1-Digest: YWcpN5zTrSyMSkwKAqW6Kp/0XbI=
+
+Name: com/sshtools/common/ui/cut.png
+SHA1-Digest: H/WUDnlksxLxiCwR32gf2Dw1l3U=
+
+Name: com/sshtools/common/mru/MRUAction.class
+SHA1-Digest: RLFvtCMu33JvJoXzm9XTWzjnEsw=
+
+Name: com/sshtools/j2ssh/net/SocketTransportProvider.class
+SHA1-Digest: 2235IE8WIhVMhESN0KycIncBQ/E=
+
+Name: com/sshtools/sshterm/emulation/TerminalEmulation$TerminalOutputS
+ tream.class
+SHA1-Digest: ERdU3si0ZSAQncTNn+8RBS0YooM=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpInit.class
+SHA1-Digest: wRbwbXr2Xd5tKgU0vmU7rMclLW4=
+
+Name: com/sshtools/j2ssh/transport/publickey/SshKeyPair.class
+SHA1-Digest: xPBpAmI8RVW3lRz739CEwIf1HFE=
+
+Name: com/sshtools/common/ui/EmptyIcon.class
+SHA1-Digest: XL0/WMkG2Jh2FxrIUYdw9+t1qXk=
+
+Name: com/sshtools/j2ssh/subsystem/SubsystemChannel.class
+SHA1-Digest: KDLBp/P8p3grWTNFBk9w5xV2Tnk=
+
+Name: com/sshtools/common/ui/OptionCallback.class
+SHA1-Digest: 8YVrKdR8hVjstANf5wCytB1heIw=
+
+Name: com/sshtools/common/ui/SshToolsConnectionProxyTab.class
+SHA1-Digest: zmAM6et3bZM1j7nNfvwYTqDHBE8=
+
+Name: com/sshtools/j2ssh/FileTransferProgress.class
+SHA1-Digest: vmRKCYJsItQh8vltMz9+SSWAI9I=
+
+Name: com/sshtools/j2ssh/forwarding/ForwardingConfiguration$Forwarding
+ ConfigurationMonitor.class
+SHA1-Digest: dqZziv94zalC9kKRui9M/rpH1OQ=
+
+Name: com/sshtools/sshterm/SshTerminalPanel$ConnectionPropertiesAction
+ Impl.class
+SHA1-Digest: VJwD2/xyz80FFW75/cfKupdXQ5Y=
+
+Name: com/sshtools/shift/home.png
+SHA1-Digest: IQcgLrM9RTyiKrV8tFCDVjHrTC0=
+
+Name: com/sshtools/j2ssh/transport/publickey/SshPrivateKeyFile.class
+SHA1-Digest: Xl7DIBdUS0Gn5+B9A6Is4bxPMUM=
+
+Name: com/sshtools/common/authentication/PasswordChange$PasswordChange
+ Dialog.class
+SHA1-Digest: Sr7D+6VAd3ryv/qNfxeTy4H0JRM=
+
+Name: com/sshtools/common/hosts/DialogKnownHostsKeyVerification$3.clas
+ s
+SHA1-Digest: i4z7i9pMSBTw+FmqV+ugpWj79F8=
+
+Name: com/sshtools/common/keygen/largekeygen.png
+SHA1-Digest: 4LeMX0AyUuVWaikWiQqYLqXwgBg=
+
+Name: com/sshtools/sshterm/SshTermSessionPanel$CopyActionImpl.class
+SHA1-Digest: nSiXYG1yKPvuyidnRFhvQpaHdXM=
+
+Name: com/sshtools/common/ui/Tab.class
+SHA1-Digest: hd/FNcouSytp3edM7R/hHUQ1KIk=
+
+Name: org/apache/commons/logging/LogFactory$2.class
+SHA1-Digest: NeA+fpIcnclEswD1b5I9iv/E0No=
+
+Name: com/sshtools/common/authentication/KBIRequestHandlerDialog$1.cla
+ ss
+SHA1-Digest: bZuDZ7zAP2ej3YGPjSXQRfIyfTs=
+
+Name: com/sshtools/common/ui/ToolButton.class
+SHA1-Digest: l6V4e3Bba0dBAtUFueKGTbGLlbQ=
+
+Name: com/sshtools/j2ssh/agent/SshAgentOperationComplete.class
+SHA1-Digest: YFyFofx9Lz/+2O8MKUzmsFLNKLo=
+
+Name: com/sshtools/common/mru/MRUMenu.class
+SHA1-Digest: ZTYYuEMn0je1h+IUn1Drx9Oz6R8=
+
+Name: com/sshtools/common/ui/StopAction.class
+SHA1-Digest: k6q5ccuvGqvfeq5wE8lVkfu5flE=
+
+Name: com/sshtools/common/ui/ColorComboBox$ColorRenderer.class
+SHA1-Digest: pN6/KBA7zb68UmoVV5SnFuJkneA=
+
+Name: com/sshtools/common/ui/DataNotificationListener.class
+SHA1-Digest: XN/5cWf9jPcCAVB3f3UI6gsD4Xw=
+
+Name: com/sshtools/common/ui/Tabber$1.class
+SHA1-Digest: TeFk8LQwKD8UBtQ4P3QosS7KatE=
+
+Name: com/sshtools/j2ssh/transport/ServiceState.class
+SHA1-Digest: K9dlqzgvoYQrbwpi38cpcJzmk0I=
+
+Name: com/sshtools/j2ssh/sftp/FileAttributes.class
+SHA1-Digest: 2w01/sL04WDwZxKGgH1rnXZUBSA=
+
+Name: com/sshtools/common/ui/padlock.png
+SHA1-Digest: /+jOK/Pn/EW2wDdd+oqD0c8+nZ0=
+
+Name: com/sshtools/sshterm/largeprefs.png
+SHA1-Digest: wmZ2h7hcfADHl4HpPlF8/F/alZc=
+
+Name: com/sshtools/shift/FileTransferDialog$3.class
+SHA1-Digest: bAZL3KNyIl6K9VAr6jhukvRVgf0=
+
+Name: com/sshtools/j2ssh/transport/SshMessage.class
+SHA1-Digest: mE0nl9YQysW7YAbUThQeafq+TRg=
+
+Name: com/sshtools/sshterm/largessh.png
+SHA1-Digest: 2gACq6ZnY7nQwGv2vln1dO/nr9o=
+
+Name: com/sshtools/j2ssh/util/ExtensionClassLoader$ClassCacheEntry.cla
+ ss
+SHA1-Digest: DG14NA+trzt+ahTdwLswobUELeQ=
+
+Name: com/sshtools/common/authentication/PasswordAuthenticationDialog.
+ class
+SHA1-Digest: mfzIkzzi/wIbc6YMhLPINY7/HEE=
+
+Name: com/sshtools/j2ssh/connection/BindingChannel.class
+SHA1-Digest: XsNkyyabaxsvlFK8l3MMUnVVHSo=
+
+Name: com/sshtools/common/authentication/BannerDialog.class
+SHA1-Digest: ZLBAYAQ9WiynNrtUtR4pSl1q8tw=
+
+Name: com/sshtools/j2ssh/forwarding/ForwardingClient$ClientForwardingL
+ istener.class
+SHA1-Digest: Yr1iCpkIYHv7vmviwrjmjgWpoo0=
+
+Name: com/sshtools/common/configuration/Authorization$AuthorizedKeysSA
+ XHandler.class
+SHA1-Digest: 1d4hji/KoZ12mRtJK/2wd0SAGWc=
+
+Name: com/sshtools/common/util/GeneralUtil.class
+SHA1-Digest: f4aUKrY7krIOFmXNTFlWDwNvNl8=
+
+Name: com/sshtools/j2ssh/agent/SshAgentSocketListener$2.class
+SHA1-Digest: qop00hO1K9VjmsLpcD3QfCCpBec=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpRead.class
+SHA1-Digest: R+xjN56TRfU5MmnFY0FKU60vU90=
+
+Name: com/sshtools/common/ui/HostsTab.class
+SHA1-Digest: NCqoa7/vf7hUDhvavPFuO5e+H9A=
+
+Name: com/sshtools/j2ssh/ScpClient$ScpChannel.class
+SHA1-Digest: K91xmh0Oy50OBxCE3gn8yw8Hf4M=
+
+Name: com/sshtools/common/ui/NumericTextField.class
+SHA1-Digest: A9KRBumHxQxUI23uF97QnOoPb1U=
+
+Name: com/sshtools/j2ssh/sftp/MessageRequestId.class
+SHA1-Digest: WGrhmfVIJ+akAt5XHGBnNTgLqSE=
+
+Name: com/sshtools/common/ui/GlobalOptionsTab$LAFRenderer.class
+SHA1-Digest: gKtoyWkRh+NAS8tIQlt/krrc7Qs=
+
+Name: com/sshtools/shift/ForwardAction.class
+SHA1-Digest: 73RR9Y18MDzGQVJkPHavpOKxKgI=
+
+Name: com/sshtools/j2ssh/io/DynamicBuffer$DynamicBufferOutputStream.cl
+ ass
+SHA1-Digest: BHnvYM6qjsoy198JO7mAh19MFCI=
+
+Name: com/sshtools/sshterm/XForwardingTab.class
+SHA1-Digest: 1WOvFpQaONXmvvTMZM8RhmnhG2w=
+
+Name: com/sshtools/j2ssh/transport/compression/SshCompression.class
+SHA1-Digest: ilxo9owA43zHfSgC5gfOLozXxVg=
+
+Name: com/sshtools/j2ssh/authentication/SshMsgUserAuthBanner.class
+SHA1-Digest: Wq423pvddXgqmnI5xpyGmeoF4kc=
+
+Name: com/sshtools/common/ui/greenledoff.png
+SHA1-Digest: sV5Pdz5mMTS8/xQMqXh6C0W+KPE=
+
+Name: com/sshtools/j2ssh/configuration/ConfigurationLoader$DefaultConf
+ igurationContext.class
+SHA1-Digest: NIkayAxtGN4Maqx6Biozp5GsAEI=
+
+Name: com/sshtools/j2ssh/DirectoryOperation.class
+SHA1-Digest: zweM17wZc3zNJhvhK1GqAMJ3Aqc=
+
+Name: com/sshtools/sshterm/SshTermSessionPanel$RefreshActionImpl.class
+SHA1-Digest: ZELvAEhE3gcwDqsSjFqb0xD1gc0=
+
+Name: com/sshtools/sshterm/PlayAction.class
+SHA1-Digest: 3p9xvAGNuBXxlrM3YF/HJNHSIdU=
+
+Name: com/sshtools/j2ssh/io/IOUtil$1.class
+SHA1-Digest: qZA9mQ0Rmsc598zoMqERyro+3m4=
+
+Name: com/sshtools/j2ssh/forwarding/ForwardingClient.class
+SHA1-Digest: tl6jm25chSjTcBBmcEu0xaeSq38=
+
+Name: com/sshtools/sshterm/fullscreen.png
+SHA1-Digest: G9i27oO8btsOP0959B/6vBrcz8c=
+
+Name: com/sshtools/common/authentication/PasswordAuthenticationDialog$
+ 3.class
+SHA1-Digest: XxZiKxhudfzH81iBYK1TzLe+qLU=
+
+Name: com/sshtools/shift/root.png
+SHA1-Digest: F9zozpAbFnBQ2lZJir1/Kd1AP60=
+
+Name: com/sshtools/common/ui/OptionsDialog.class
+SHA1-Digest: n4IgdX3V+PI8So/MoQuax7w4KyY=
+
+Name: com/sshtools/common/authentication/largekbi.png
+SHA1-Digest: 36uyACnkj1NwWJutSQxAm66WmqY=
+
+Name: com/sshtools/shift/properties.png
+SHA1-Digest: ejryn4ZUbRW/1RBw62lsZuT3Y8M=
+
+Name: com/sshtools/j2ssh/authentication/SshMsgUserAuthInfoResponse.cla
+ ss
+SHA1-Digest: p5lvajd42cAKVrDnUmplYtfH75c=
+
+Name: com/sshtools/sshterm/SshTermFrame.class
+SHA1-Digest: 69vDVny5QmdJ4N+EBTYq/z/ptnw=
+
+Name: com/sshtools/j2ssh/transport/kex/SshMsgKexDhInit.class
+SHA1-Digest: 4723AXx3mc1nWPWxcUXf8o5eaEg=
+
+Name: com/sshtools/j2ssh/session/SessionChannelClient.class
+SHA1-Digest: +Fbh04GZZMffOpl+g3ljet0rVt8=
+
+Name: com/sshtools/sshterm/FullScreenAction.class
+SHA1-Digest: GrYJLsWruvDPl//tuCPPMIIB2cA=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpWrite.class
+SHA1-Digest: Ok2+mkipFgVoWcaM4D9SZTWbjhU=
+
+Name: com/sshtools/j2ssh/transport/SshMsgNewKeys.class
+SHA1-Digest: HaAYmdUlVYWkRVW6iL+6XqDRHsg=
+
+Name: com/sshtools/common/ui/largeoptions.png
+SHA1-Digest: aw+fB527df/lr8TlutUq1wvICtM=
+
+Name: com/sshtools/common/ui/SshToolsApplicationApplet$LoadingPanel.cl
+ ass
+SHA1-Digest: 0IjMZgMSOxHjVkqczXl85hr8L5Y=
+
+Name: com/sshtools/j2ssh/transport/publickey/rsa/SshRsaPublicKey.class
+SHA1-Digest: fEPBeaJFGqk/igZ1+LVO5SdOsG0=
+
+Name: com/sshtools/common/configuration/SshToolsConnectionProfile$1.cl
+ ass
+SHA1-Digest: yebemUWbqeRN4bRzR0l6z+YXlq8=
+
+Name: com/sshtools/j2ssh/transport/kex/SshKeyExchange.class
+SHA1-Digest: lDCzDXJneroPMZIXNZ4WVYy+D3Y=
+
+Name: com/sshtools/common/ui/NumericTextField$ADocument.class
+SHA1-Digest: 9BuTLBAeATyjSczL0uHqykT03vg=
+
+Name: com/sshtools/j2ssh/io/ByteArrayReader.class
+SHA1-Digest: XcnUPB7prPi8FbIbdW3Z+PgUc5E=
+
+Name: com/sshtools/sshterm/x.png
+SHA1-Digest: IrpmeEb6q++6OShvxPszqo0sviA=
+
+Name: com/sshtools/common/mru/MRUList$ElementWrapper.class
+SHA1-Digest: 52jh7ynyPeCZ4LxLqGoVn1FEIHE=
+
+Name: com/sshtools/common/ui/GlobalOptionsTab.class
+SHA1-Digest: K/+hWPQn/AJpVEwypCLQV336XrI=
+
+Name: com/sshtools/common/ui/properties.png
+SHA1-Digest: 7Tdb5zeYBxMg7zKVICGEk1hI4/I=
+
+Name: com/sshtools/common/ui/SshToolsApplicationContainer.class
+SHA1-Digest: aNcbdlLg8w3Spi/suOVbcogRk00=
+
+Name: com/sshtools/common/ui/XTextField.class
+SHA1-Digest: HH+duHS1CtBrzIuHEUI0rrOYomE=
+
+Name: com/sshtools/shift/ShiftSessionPanel$TokenizedPathElement.class
+SHA1-Digest: WOPlAM5rE7GKWa/OQ255WiJC/OE=
+
+Name: com/sshtools/common/authentication/largepassword.png
+SHA1-Digest: dZWyN1yoQhNbRo3f0dfwXaP8W/A=
+
+Name: com/sshtools/shift/forward.png
+SHA1-Digest: 4UPpRmspBRQWqPH5Urwd+OVj7G8=
+
+Name: com/sshtools/common/hosts/DialogHostKeyVerification$3.class
+SHA1-Digest: U8G4iBP+hrLIo9AWG0pPjeMJecI=
+
+Name: com/sshtools/sshterm/emulation/SoftFont.class
+SHA1-Digest: wvxxx8qr2uuvstZdtM28sXeTq5A=
+
+Name: com/sshtools/common/ui/dialog-question3.png
+SHA1-Digest: ls6wDa5pKJ5RJTztFdPydj5663s=
+
+Name: com/sshtools/j2ssh/agent/SshAgentDeleteAllKeys.class
+SHA1-Digest: oS6IZNemCSiJQ0Tlck89/dUfKNM=
+
+Name: com/sshtools/j2ssh/transport/AbstractKnownHostsKeyVerification.c
+ lass
+SHA1-Digest: 3TInaLV45lBMrySWMexdm2vajFQ=
+
+Name: com/sshtools/shift/SftpTableCellRenderer.class
+SHA1-Digest: FSeHr3322nCieD78xEHFaTuv9sU=
+
+Name: com/sshtools/sshterm/SshTermSessionPanel$1.class
+SHA1-Digest: Qk3PiK15+or34edRVoEfwmXUjMk=
+
+Name: com/sshtools/j2ssh/io/IOStreamConnectorListener.class
+SHA1-Digest: LyxE0gtttwJqNnbyYtMsx2G/mfA=
+
+Name: com/sshtools/sshterm/KeygenAction.class
+SHA1-Digest: 8weE/mHB5tBOsMXnG8K+Wkk7nUo=
+
+Name: com/sshtools/common/ui/refresh.png
+SHA1-Digest: tf5qOIROd078lCh57EPR8WX8bmE=
+
+Name: com/sshtools/shift/ShiftSessionPanel$28.class
+SHA1-Digest: CLMHidW3SGoSIDUhBKUJ85MNJkI=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpFSetStat.class
+SHA1-Digest: gO92/9xewIJlTa4EmlvpD8XFOJU=
+
+Name: com/sshtools/shift/largefile.png
+SHA1-Digest: xrTR1fJde30xkR3eqTQEuIDSA7I=
+
+Name: org/apache/commons/logging/impl/NoOpLog.class
+SHA1-Digest: GHnntJokVPkFlKGnwH6++axAxok=
+
+Name: com/sshtools/j2ssh/connection/SshMsgChannelSuccess.class
+SHA1-Digest: +ykYrhw34XnHnIB/IiFEqdxYsEQ=
+
+Name: com/sshtools/common/ui/global.png
+SHA1-Digest: juC2j8OC0RIBj7T7+zIaIi7V9II=
+
+Name: com/sshtools/common/ui/newconnect.png
+SHA1-Digest: AYQEFV5WIXcTtSpcV+U0MIdYJSo=
+
+Name: com/sshtools/common/ui/DataNotificationListener$ReceivingActionL
+ istener.class
+SHA1-Digest: rClB21qfruAGrqqLNqNE5qhfJpI=
+
+Name: com/sshtools/j2ssh/agent/SshAgentUnlock.class
+SHA1-Digest: Wq2J6WH7XZ9VL99JZSclAnK+/vk=
+
+Name: com/sshtools/common/ui/SshToolsApplicationPanel$ToolBarActionCom
+ parator.class
+SHA1-Digest: bCjlPDW0+KSyu/L2AFjEGdfuPkc=
+
+Name: com/sshtools/sshterm/emulation/VDUInput.class
+SHA1-Digest: 5nlAmqYLkYkRp3YEoYb1+oKD41I=
+
+Name: com/sshtools/j2ssh/transport/SshMsgIgnore.class
+SHA1-Digest: teDhuIngFBwl+bySPF8IYiLIepo=
+
+Name: com/sshtools/common/ui/ImagePanel.class
+SHA1-Digest: QotF7KCisqRxbBwqvXz33sJy2jY=
+
+Name: com/sshtools/j2ssh/agent/AgentSocketChannel.class
+SHA1-Digest: 13BNVdNQ3u8ClBcg/hDT8BACPZg=
+
+Name: com/sshtools/j2ssh/agent/SshAgentSuccess.class
+SHA1-Digest: f0AXuwH2x9d5r+SCwD8KqrcBLE0=
+
+Name: com/sshtools/common/ui/SshToolsApplicationClientApplet.class
+SHA1-Digest: cOVerBVXaFC+e/tCprDs2EUFblw=
+
+Name: com/sshtools/sshterm/SshTermSessionPanel$3.class
+SHA1-Digest: 5gtkW/8L/9X/LdpGYnoBFt/ZOHY=
+
+Name: com/sshtools/shift/ShiftSessionPanel$22.class
+SHA1-Digest: W2dORpke46y09E/kaZ1uhoeEZbM=
+
+Name: com/sshtools/j2ssh/transport/TransportProtocolOutputStream.class
+SHA1-Digest: tFw8m2N93sRyghKrtaA4sFGHYe4=
+
+Name: com/sshtools/j2ssh/net/SocksProxySocket.class
+SHA1-Digest: 83kh4svsy12rpUB33/ur4fMJ+HE=
+
+Name: com/sshtools/common/ui/printpreview.png
+SHA1-Digest: 2ERuEwoSgv2Hi4yo/sYTef6PkdI=
+
+Name: com/sshtools/common/ui/delete.png
+SHA1-Digest: v9K9pQl2zkTLPuP0+LYUkkPexY4=
+
+Name: com/sshtools/sshterm/emulation/TerminalEmulation.class
+SHA1-Digest: SZyN4WkoCk9pNiRFj2zyd/f5tfw=
+
+Name: com/sshtools/common/authentication/AuthenticationDialog$1.class
+SHA1-Digest: M4krg0KTg7AAkfOJdV8b7PqdveY=
+
+Name: com/sshtools/j2ssh/authentication/SshMsgUserAuthPwdChangeReq.cla
+ ss
+SHA1-Digest: DeI+KC0EwWmMOaJrCQIl1LJmGeQ=
+
+Name: com/sshtools/common/ui/ok.png
+SHA1-Digest: q0/XVtUDChG/lm/iYwI5AC8tI+k=
+
+Name: com/sshtools/sshterm/emulation/TerminalPanel$1.class
+SHA1-Digest: 8Zgj1Mj5ESub1UwmadcfHOyAH70=
+
+Name: com/sshtools/common/ui/Tabber.class
+SHA1-Digest: Hh1jCSWE6q2NUe18V38mR8r7aBo=
+
+Name: com/sshtools/j2ssh/connection/ChannelDataWindow.class
+SHA1-Digest: 8sypIk9rfhm8eWnBTKY7LI1jDy0=
+
+Name: org/apache/commons/logging/LogConfigurationException.class
+SHA1-Digest: dLhD3z/1DAKyBloGbOepntmosTM=
+
+Name: com/sshtools/j2ssh/configuration/SshConnectionProperties.class
+SHA1-Digest: PmEq5SRFu6ugJ8AwYhDAN9a6UKs=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpClose.class
+SHA1-Digest: g7amCDceTufNunz4j0wc+2j9Kp4=
+
+Name: com/sshtools/common/ui/largeprotocol.png
+SHA1-Digest: bE6WuS8c5WpNU501DARvF+UMgVw=
+
+Name: com/sshtools/shift/ShiftSessionPanel$3.class
+SHA1-Digest: bepkk33pMhifFg0GptH5hmX4zvQ=
+
+Name: com/sshtools/j2ssh/agent/AgentAuthenticationClient.class
+SHA1-Digest: P7rWYpkaSQ9eiYZwrGenuoCMZpM=
+
+Name: com/sshtools/j2ssh/authentication/SshAuthenticationClientFactory
+ .class
+SHA1-Digest: 2kGfjuxfr3pmqPS3KDV3veT3gik=
+
+Name: com/sshtools/common/ui/StatusBar.class
+SHA1-Digest: TQjYlNkLu+4PUHTnt/guGUCoOLs=
+
+Name: com/sshtools/sshterm/SshTermOptionsTab$LAFRenderer.class
+SHA1-Digest: kt962xyMYEBVRmM++vgHntSYJl0=
+
+Name: com/sshtools/sshterm/SshTermFullScreenWindowContainer$2.class
+SHA1-Digest: ZcLNWECaCCtj/X/fxjFkXYJVHVU=
+
+Name: com/sshtools/common/hosts/DialogHostKeyVerification.class
+SHA1-Digest: 7dOQIXaK7FNg9cMUBmF7nS4E2bo=
+
+Name: com/sshtools/sshterm/dialog-error4.png
+SHA1-Digest: zVhU85517nAejh4N6L9Q2NjHNSk=
+
+Name: com/sshtools/shift/ShiftSessionPanel$12.class
+SHA1-Digest: pP609I+GcURaf4CbmaxKqGKq9sI=
+
+Name: com/sshtools/shift/ShiftSessionPanel$25.class
+SHA1-Digest: MQ8PPqmij9mh46Sa2P+n2qrZW8s=
+
+Name: com/sshtools/common/ui/SshToolsApplicationSessionPanel$1.class
+SHA1-Digest: bchNeYY/T3gkExFjpSMFQzq1QTo=
+
+Name: com/sshtools/j2ssh/session/SessionOutputReader.class
+SHA1-Digest: 3V4KCgIIbzke1TqQFpXG+SDOFQ4=
+
+Name: com/sshtools/j2ssh/agent/ForwardingNotice.class
+SHA1-Digest: tjMz30G1egpGoUeBsq/djd1Nx4I=
+
+Name: com/sshtools/sshterm/SshTerminalPanel$1.class
+SHA1-Digest: 6/faDJZL32TEjpqlZrewR6I7YYM=
+
+Name: com/sshtools/j2ssh/connection/SshMsgChannelFailure.class
+SHA1-Digest: pNJGPh7rq6BzpdIeM+JrOemVkK4=
+
+Name: com/sshtools/shift/ShiftSessionPanel$21.class
+SHA1-Digest: E5bddnyVr55TaoRSJt3vUzV6z/U=
+
+Name: com/sshtools/common/ui/SshToolsApplicationSessionPanel$ToolBarAc
+ tionComparator.class
+SHA1-Digest: GhRhzM76pLN8xe2GbYFgREVYP2M=
+
+Name: com/sshtools/common/ui/ColorIcon.class
+SHA1-Digest: 91Lsgk2+fNXcs5O8VQ3rn9rboJ0=
+
+Name: com/sshtools/j2ssh/util/SimpleASNReader.class
+SHA1-Digest: qUcx2ipRxHRXQSr7GlMyRBoCYJk=
+
+Name: com/sshtools/common/ui/Option.class
+SHA1-Digest: xdW+ZmMFnsLg0FcTpfTtghkCxfI=
+
+Name: com/sshtools/j2ssh/transport/publickey/Base64EncodedFileFormat.c
+ lass
+SHA1-Digest: 36cBq5nN9SFqMhaYl10Ia3yZTjg=
+
+Name: com/sshtools/common/ui/cancel.png
+SHA1-Digest: F3n2kBs8SRqNwoaUWIlqHFVPGNY=
+
+Name: com/sshtools/common/configuration/SshToolsConnectionProfile.clas
+ s
+SHA1-Digest: AsRSc6PBFRN9AnakDCkznrLhROg=
+
+Name: com/sshtools/common/ui/close.png
+SHA1-Digest: nd8gLtxtGgXp4njhpEFzHa6y6ao=
+
+Name: com/sshtools/sshterm/emulation/VDUDisplay.class
+SHA1-Digest: 5xGngrC0OnIspDmZmBF87qzVgqM=
+
+Name: com/sshtools/j2ssh/transport/publickey/OpenSSHPublicKeyFormat.cl
+ ass
+SHA1-Digest: EK3+3gf64wnTiEJRzON/H9WGi78=
+
+Name: com/sshtools/j2ssh/net/TransportProvider.class
+SHA1-Digest: eRyl1XhSnBM3n7ga5DqQarK3qV4=
+
+Name: com/sshtools/j2ssh/forwarding/ForwardingListener.class
+SHA1-Digest: gPjh2LbK0zqWHqtgQ6tYembBukE=
+
+Name: com/sshtools/common/authentication/PasswordChange$1.class
+SHA1-Digest: IqSGAPuti5b6zE34OCLZPvXAMBE=
+
+Name: com/sshtools/shift/addfiles.png
+SHA1-Digest: Xa1fcp0fg1BZKaq2ISd9ohkC5IU=
+
+Name: com/sshtools/common/ui/TextBox.class
+SHA1-Digest: k3+2BO4VbdNHt3n6A6CQEFG38zM=
+
+Name: com/sshtools/j2ssh/util/StartStopState.class
+SHA1-Digest: 6LvwYk8EO6xucp4mMDXZZ5tEA5A=
+
+Name: com/sshtools/sshterm/PasteAction.class
+SHA1-Digest: LtSh9Jdq94pZz9NGihvFMMz89vw=
+
+Name: com/sshtools/j2ssh/sftp/SftpMessageStore.class
+SHA1-Digest: 6BRlC24uvX2MaIquN7cJarSJ2+4=
+
+Name: com/sshtools/sshterm/SshTermSessionPanel$ClearActionImpl.class
+SHA1-Digest: tERYCyCAFPfrNHzwIR8Fc0uxzq4=
+
+Name: com/sshtools/common/ui/ColorComboBox.class
+SHA1-Digest: Hi487MzD4zGIhJvpXuh5eBOg39U=
+
+Name: com/sshtools/j2ssh/transport/TransportProtocol.class
+SHA1-Digest: c15TJgsttOi2ckaqt48RNiRiETE=
+
+Name: org/apache/commons/logging/package.html
+SHA1-Digest: WAMeohEDcUF4vFwQl1Kv69bVqiY=
+
+Name: com/sshtools/sshterm/sshframeicon.gif
+SHA1-Digest: j3IVDJGU5D2l1ZG1wHs0Y6ATV1c=
+
+Name: com/sshtools/j2ssh/connection/SshMsgChannelOpenConfirmation.clas
+ s
+SHA1-Digest: SSITRGUqfmxp+ggqL9oQdP6XXXk=
+
+Name: com/sshtools/common/authentication/largepassphrase.png
+SHA1-Digest: Rx9SdmgFbCiVYbjEfiMF/tuMmEE=
+
+Name: com/sshtools/j2ssh/util/ExtensionClassLoader.class
+SHA1-Digest: qIJ9nA+bv6VOHETkvvHEa2Cy2w4=
+
+Name: com/sshtools/sshterm/exit.png
+SHA1-Digest: QLZKmk2ZyTN4h3GET+VeXb0+QLI=
+
+Name: com/sshtools/j2ssh/forwarding/XDisplay.class
+SHA1-Digest: OrbjKHEXJh9RfA/uXQ6C+eJIQuA=
+
+Name: com/sshtools/common/ui/ExitAction.class
+SHA1-Digest: CJVuJhtKvk+ymcl7A70OqgAvaA0=
+
+Name: com/sshtools/j2ssh/agent/SshAgentPrivateKeyOp.class
+SHA1-Digest: 6wQycfO40rJ7qNBDPVVAXoq6oog=
+
+Name: com/sshtools/shift/RefreshAction.class
+SHA1-Digest: 9yhxRz1KDjpNyqaA5VgEG2An7hE=
+
+Name: com/sshtools/j2ssh/forwarding/ForwardingConfigurationListener.cl
+ ass
+SHA1-Digest: //zd3AajDo4jRLa2eX1v/IMGY7U=
+
+Name: com/sshtools/shift/ShiftSessionPanel$26.class
+SHA1-Digest: 4T2Ab0wQ3688W4p7P3/2mqJS6Jk=
+
+Name: com/sshtools/sshterm/emulation/VDUBuffer.class
+SHA1-Digest: a73jbkktxfd54d3uu/Qi7kZFglo=
+
+Name: com/sshtools/common/ui/XTextField$SelectAllAction.class
+SHA1-Digest: OLAbAEdp4soSCExLrnh9HnmHQxQ=
+
+Name: com/sshtools/common/ui/SshToolsApplicationApplet.class
+SHA1-Digest: p2ZPjHimFureESyJOHA+CU0uc9E=
+
+Name: com/sshtools/common/ui/HostsTab$HostWrapper.class
+SHA1-Digest: Tuwe3sTq75amqTqPjN1od5qSGSg=
+
+Name: com/sshtools/common/automate/RemoteIdentification$2.class
+SHA1-Digest: pmcV+R+UYB6gkyrCykN9eA8CJvc=
+
+Name: com/sshtools/shift/DateTableCellRenderer.class
+SHA1-Digest: i2Vv+ve2it39EdCTGxAFnGLUK2Q=
+
+Name: com/sshtools/j2ssh/transport/hmac/HmacSha96.class
+SHA1-Digest: oVZucAsK3XQvhvQFxA5zq4dDDwI=
+
+Name: com/sshtools/j2ssh/authentication/PasswordAuthenticationClient.c
+ lass
+SHA1-Digest: kDro0/J8OmVjfpt+/Y6vo/aiYUM=
+
+Name: com/sshtools/common/ui/HostsTab$HostsListModel.class
+SHA1-Digest: RZ3Rqsk372BiYZA9qTgFUxNr38E=
+
+Name: com/sshtools/sshterm/SshTermFullScreenWindowContainer.class
+SHA1-Digest: K83eo7SzWdOJDgDIns3kr24Iad4=
+
+Name: com/sshtools/shift/FileTransferDialog$5.class
+SHA1-Digest: p/3kkT4bKg3w3R5vJk2nyDqTOXA=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpVersion.class
+SHA1-Digest: oJBTvgaLU9vXgqR3f3/x2yyZRcI=
+
+Name: com/sshtools/common/ui/SshToolsConnectionProxyTab$1.class
+SHA1-Digest: 1YPa1BFnyvfnOu8Cv48PAzGBaOA=
+
+Name: com/sshtools/j2ssh/net/HttpProxySocketProvider.class
+SHA1-Digest: go9nBPJn2FXYSvXOMEk0v8M1lm4=
+
+Name: com/sshtools/j2ssh/ScpClient$ScpInputStream.class
+SHA1-Digest: SoXSddBGGvDrrlA4VJytjSrvKL4=
+
+Name: com/sshtools/common/authentication/KBIRequestHandlerDialog$2.cla
+ ss
+SHA1-Digest: sgUmKtdWKjFXokt3bLDFeZ0IK9o=
+
+Name: com/sshtools/j2ssh/authentication/TerminatedStateException.class
+SHA1-Digest: 4ja5db2ZUaqbaCDCKAZ4QJ6p75o=
+
+Name: com/sshtools/j2ssh/authentication/SshAuthenticationPrompt.class
+SHA1-Digest: 51Q8QEBq6HUf9Jrd2CK+56SWCYM=
+
+Name: com/sshtools/j2ssh/transport/TransportProtocolInputStream.class
+SHA1-Digest: kvoNB9r/lrDS2gTVUb7/qC8VCVI=
+
+Name: org/apache/commons/logging/impl/Jdk14Logger.class
+SHA1-Digest: uCeTn9P3ZTuO6B2jGML2L0tgkz8=
+
+Name: com/sshtools/sshterm/newwindow.png
+SHA1-Digest: PGc8KtyoLKvLNiR8JQZ8NDCXQVc=
+
+Name: com/sshtools/sshterm/SshTerminalPanel$CopyActionImpl.class
+SHA1-Digest: JUj8d0xlex0K4hQbHGc5j3Q3xP8=
+
+Name: com/sshtools/sshterm/copy.png
+SHA1-Digest: 8q9EkOyKoWsuLCyCA7p2HJtqIW4=
+
+Name: com/sshtools/common/authentication/PassphraseDialog$1.class
+SHA1-Digest: 6XqqY96o6nmUi4mWjmdcFw7JVI4=
+
+Name: com/sshtools/j2ssh/transport/SshMsgServiceRequest.class
+SHA1-Digest: +ZJA/DIoQ956+xsaV4rp+0e8K7c=
+
+Name: com/sshtools/sshterm/SshTerminalPanel$2.class
+SHA1-Digest: PXkunGS0Bc90mxZDFvrroXz0bAg=
+
+Name: com/sshtools/sshterm/SshTermSessionPanel$PrintActionImpl.class
+SHA1-Digest: 2h3Oqbb9hkpu9LMK2Udo7Eo81Bw=
+
+Name: org/apache/commons/logging/impl/LogFactoryImpl.class
+SHA1-Digest: YnDbc9WG1k2y3BYsdxEUTyjj9Rs=
+
+Name: com/sshtools/common/ui/RefreshAction.class
+SHA1-Digest: s07Izofx8UW33nNmQv7LHRjIaLg=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpData.class
+SHA1-Digest: 4/02nONyYatCVTe1CIY1efnBxAE=
+
+Name: com/sshtools/sshterm/FolderBar.class
+SHA1-Digest: wP8M+CbfVWg1URqHTMrzpZy03MQ=
+
+Name: com/sshtools/j2ssh/util/Base64.class
+SHA1-Digest: r44XG6n4yyqOlTv7DTRJcKANOF8=
+
+Name: com/sshtools/common/authentication/PasswordAuthenticationDialog$
+ 1.class
+SHA1-Digest: ks++D5AKh8YH8E183J02TFY/Vyo=
+
+Name: com/sshtools/common/keygen/Main$1.class
+SHA1-Digest: IwAC7nkrc5Ey6kg4RTAwBBHOuXE=
+
+Name: org/apache/commons/logging/impl/package.html
+SHA1-Digest: e1fXjn6aouZXj6Hg3H9nohB62fw=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpOpenDir.class
+SHA1-Digest: 5Gbl83weqcG4FqH9/iQIaxcRehc=
+
+Name: com/sshtools/common/ui/Tabber$TabPanel.class
+SHA1-Digest: G9ptiqoO1wmQC434phZXojJ22zU=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpMkdir.class
+SHA1-Digest: ddM1SuTeiqqsEI92Rl12KbBiVgU=
+
+Name: com/sshtools/sshterm/EmptyIcon.class
+SHA1-Digest: 8R63n20bT56TxUWHc+cZzfYXeps=
+
+Name: com/sshtools/j2ssh/transport/hmac/HmacSha.class
+SHA1-Digest: hB7KJpjnUrqjeG3C/toJpRNRr0I=
+
+Name: com/sshtools/j2ssh/configuration/ExtensionAlgorithm.class
+SHA1-Digest: M2oa7v73F0Z9IqZ+nUixOjNoWqU=
+
+Name: com/sshtools/common/authentication/PasswordAuthenticationDialog$
+ 2.class
+SHA1-Digest: BCEpZS9DAp2AT950WmG/7OXLhXc=
+
+Name: com/sshtools/shift/refresh.png
+SHA1-Digest: RjAHtbbl+eTNUgEEJA09FscT6NE=
+
+Name: com/sshtools/sshterm/CopyAction.class
+SHA1-Digest: l8lBMJNhGlaWdMhbPSfnpeiXrao=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpReadDir.class
+SHA1-Digest: rXaewdbv9rfPsXLgYIkOo5SQ8Gc=
+
+Name: com/sshtools/j2ssh/transport/publickey/rsa/SshRsaKeyPair.class
+SHA1-Digest: GeByvAeAOdVLUqRXsOAnZzlGn30=
+
+Name: com/sshtools/common/automate/RemoteIdentification$1.class
+SHA1-Digest: 0PjbiIPRRE/NEJXg20vTTeHfzag=
+
+Name: com/sshtools/j2ssh/authentication/PublicKeyAuthenticationClient.
+ class
+SHA1-Digest: C3BbxanuNR+7VNwtynPMP/2fTPw=
+
+Name: com/sshtools/shift/sftpsession.png
+SHA1-Digest: AjfVqNwjtqSbfNCv3k2rDC/uM5U=
+
+Name: com/sshtools/common/ui/SshToolsApplicationApplet$SshToolsApplica
+ tionAppletPanel.class
+SHA1-Digest: o7xPsgcrBkgIObNzMBA+hC7eahg=
+
+Name: com/sshtools/j2ssh/agent/SshAgentAlive.class
+SHA1-Digest: y28pW9KaHH3zEFULKhYBM+GOW4Q=
+
+Name: com/sshtools/common/automate/UnsupportedRuleException.class
+SHA1-Digest: 5Fz+t45AH8CoE2nygwHOp+W/zFs=
+
+Name: com/sshtools/common/ui/HostsTab$HostRenderer.class
+SHA1-Digest: PeoW7x7Fh5nE7m1AYaWQyVHaa8U=
+
+Name: com/sshtools/common/ui/redledoff.png
+SHA1-Digest: 3RhM6M7PZ0mHIimElJgzADGN8Es=
+
+Name: com/sshtools/j2ssh/connection/ChannelEventAdapter.class
+SHA1-Digest: CMEA3UL5lOV+mHg9quqBDZCQCVc=
+
+Name: com/sshtools/common/util/UID.class
+SHA1-Digest: 9CGzTZ/Y+u2HYscFCHEQPP/OABo=
+
+Name: com/sshtools/common/ui/fileopen.png
+SHA1-Digest: GccUTptjV+SmvTjWjqSF9pl8Flc=
+
+Name: org/apache/commons/logging/impl/LogKitLogger.class
+SHA1-Digest: /4nPIVBoAXCkC2iOc2nmZ5mq+1c=
+
+Name: com/sshtools/common/ui/SshToolsApplicationClientPanel$Connection
+ FileFilter.class
+SHA1-Digest: 47riUCTjpNPbkcK0tl/bT6zVKTs=
+
+Name: com/sshtools/common/keygen/Main.class
+SHA1-Digest: xmZRqBfFP94BvIRyXrYxONWGwaY=
+
+Name: com/sshtools/common/keygen/keygen.png
+SHA1-Digest: sODGasEPjzjFiu6wtzbXxo8ep5M=
+
+Name: com/sshtools/common/ui/ColorComboBox$ColorComboModel.class
+SHA1-Digest: PC2pCmODujVtsemxbRyl1qHSaIc=
+
+Name: com/sshtools/j2ssh/connection/GlobalRequestHandler.class
+SHA1-Digest: q4NwpsRI10QnB9/bRj7qt4hHAwM=
+
+Name: com/sshtools/j2ssh/sftp/SftpFile.class
+SHA1-Digest: bg+9cGkOOsHK4q4K2b8RhhXwJ/8=
+
+Name: com/sshtools/shift/ShiftSessionPanel$23.class
+SHA1-Digest: RJmGKo56WUiH0yzKTvuWtwApAvc=
+
+Name: com/sshtools/common/authentication/PasswordChange.class
+SHA1-Digest: 4/03xmYvg14oc0C2yM/8AA8vMMY=
+
+Name: com/sshtools/common/authentication/PassphraseDialog$2.class
+SHA1-Digest: xpie3Tr6GtcqC7mViIUwCJWotiQ=
+
+Name: com/sshtools/shift/FileTransferDialog$1.class
+SHA1-Digest: 4mYdKEkKb2yi96PwolESb0vPp/g=
+
+Name: com/sshtools/shift/ShiftSessionPanel$4.class
+SHA1-Digest: E//gdGiwUgA4k/0rbnWr9QYZWfQ=
+
+Name: com/sshtools/j2ssh/io/IOStreamConnector$IOStreamConnectorThread.
+ class
+SHA1-Digest: dPtzy51BGuCUgvXXWiS8RkwMc4Q=
+
+Name: com/sshtools/common/ui/SshToolsApplicationApplet$SshToolsApplica
+ tionAppletContainer.class
+SHA1-Digest: lu4HIsOOGyq2AjzEoabGS/4/wUM=
+
+Name: com/sshtools/j2ssh/agent/SshAgentPing.class
+SHA1-Digest: /J2NDMFcVpebf33gwrbsnLgzzfU=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpStatus.class
+SHA1-Digest: bIPzkeP1UekWKjeE/X2GoNd4Njo=
+
+Name: com/sshtools/common/authentication/PasswordChange$2.class
+SHA1-Digest: ATxlC35cWp6E6Ldxvoual29x+Qo=
+
+Name: com/sshtools/common/ui/UIUtil.class
+SHA1-Digest: 7vpOJiDscSnElXGWnzdTX0ds5JA=
+
+Name: com/sshtools/j2ssh/util/State.class
+SHA1-Digest: /K0TVRyQjICFTvGMay9FGzRSwJk=
+
+Name: com/sshtools/shift/RenameAction.class
+SHA1-Digest: WNFiT2+PFQhum04Gty/alLMhELw=
+
+Name: com/sshtools/common/ui/ToolBarSeparator.class
+SHA1-Digest: RCTUXmaiyR1TA10Bgk72U8qdaz4=
+
+Name: com/sshtools/common/ui/dialog-information.png
+SHA1-Digest: 3sLFPJMzXKRyeyPxFZhiHeH6+PM=
+
+Name: com/sshtools/common/ui/fileedit.png
+SHA1-Digest: k91J98DrUeWQ7YyHaJEuPvaDahg=
+
+Name: com/sshtools/shift/parent.png
+SHA1-Digest: g4M+YhqekJT1tStWxYrywQpecsc=
+
+Name: com/sshtools/j2ssh/net/HttpResponse.class
+SHA1-Digest: EPTpwh3t3hEh/OdVdHRRuqB49ck=
+
+Name: com/sshtools/j2ssh/transport/kex/SshKeyExchangeFactory.class
+SHA1-Digest: cxn3oXEN+3CkC0VNoTblQrHh6to=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpLStat.class
+SHA1-Digest: oSlp7Q+YF95lpPpXy9dlN0Rw+H8=
+
+Name: com/sshtools/shift/DeleteAction.class
+SHA1-Digest: hSe7YZlS5jBIfTpyjwuPz8rRE+U=
+
+Name: com/sshtools/j2ssh/connection/SshMsgRequestSuccess.class
+SHA1-Digest: 651imotne+pslsibkw5wJckOxcw=
+
+Name: com/sshtools/common/ui/SshToolsApplication.class
+SHA1-Digest: 9viqCfo8dTDhjxc+kla6VOuO3f4=
+
+Name: com/sshtools/j2ssh/connection/SocketChannel$SocketReader.class
+SHA1-Digest: HJIt7zC/Gq89CuV3Wpioo68eG5E=
+
+Name: org/apache/commons/logging/impl/SimpleLog$1.class
+SHA1-Digest: q54NsvcYDO73hafuebnHM7jUwkM=
+
+Name: com/sshtools/j2ssh/forwarding/ForwardingConfigurationException.c
+ lass
+SHA1-Digest: lsT/iSiaTPPol5rIR07yZwgwfew=
+
+Name: com/sshtools/common/ui/XTextField$1.class
+SHA1-Digest: 6wd3X90WACuITIBOK22JSteqFEY=
+
+Name: com/sshtools/shift/copy.png
+SHA1-Digest: 0/h20v9VzgwDcDWstB/6n/mP7qA=
+
+Name: com/sshtools/j2ssh/session/PseudoTerminal.class
+SHA1-Digest: z+zYqoG1JVSNQdH8lEtXq3EESdk=
+
+Name: com/sshtools/j2ssh/agent/KeyStoreListener.class
+SHA1-Digest: E1mJXkgPBm4yTRYyb2aCR9T0ok8=
+
+Name: com/sshtools/j2ssh/transport/TransportProtocolException.class
+SHA1-Digest: fPLhfRciPzd3woT7nUI4DM8GACE=
+
+Name: com/sshtools/sshterm/SshTermSessionPanel.class
+SHA1-Digest: InmxaeNnINxnYhzHgqMn/xr3ux0=
+
+Name: com/sshtools/shift/ShiftSessionPanel$16.class
+SHA1-Digest: O42MtrQw+TDYyWAlm8ggOHFS4Mc=
+
+Name: com/sshtools/j2ssh/transport/publickey/SshKeyGenerator$1.class
+SHA1-Digest: SEXdkGQCX6tH+zR+bz9v5WwqUQE=
+
+Name: com/sshtools/j2ssh/sftp/SftpFileOutputStream.class
+SHA1-Digest: NEE4m39IvB64mOkMSdHiq9+xbuY=
+
+Name: com/sshtools/j2ssh/agent/SshAgentForwardingNotice.class
+SHA1-Digest: IH+TSy5x27kE9bZz7MWnhmPS8+I=
+
+Name: com/sshtools/common/automate/SSH2AuthorizedKeysFormat.class
+SHA1-Digest: aycbHyjF+/iOEIF7HB/VBEeNCwI=
+
+Name: com/sshtools/j2ssh/connection/IOChannel.class
+SHA1-Digest: ke30xEnSENt2RCAZHt14i9EzsYo=
+
+Name: com/sshtools/shift/ShiftSessionPanel$7.class
+SHA1-Digest: /xbby1w2tC2RgW88cPKyAZNp9BI=
+
+Name: com/sshtools/common/configuration/XmlConfigurationContext.class
+SHA1-Digest: 1+cdsDis/w8XLVx1vee7wOj/JOE=
+
+Name: com/sshtools/common/ui/SshToolsApplicationApplet$1.class
+SHA1-Digest: +WNp7q0u218FR8s53afBXAjjJUQ=
+
+Name: com/sshtools/j2ssh/connection/SshMsgChannelWindowAdjust.class
+SHA1-Digest: lm89T6UJ1/WZYqVCb32B9sFSCoA=
+
+Name: com/sshtools/sshterm/SshTerminalPanel$4.class
+SHA1-Digest: 1U/oI3lWBmyzM7l6QsJSOTkD3hs=
+
+Name: com/sshtools/j2ssh/transport/publickey/dsa/SshDssPublicKey.class
+SHA1-Digest: TAA+WX4ryJ9/0dmkMSLMhx1IORE=
+
+Name: org/apache/commons/logging/impl/LogFactoryImpl$1.class
+SHA1-Digest: Y9Ud1cx8GoKSVDJrgZ5McBMt+NA=
+
+Name: com/sshtools/j2ssh/connection/InvalidChannelException.class
+SHA1-Digest: Q875jDqGEEU1S1VjVITj/HTS5TE=
+
+Name: com/sshtools/j2ssh/agent/SshAgentLock.class
+SHA1-Digest: uuZlau+xydlF+VaJXhO0KLcN9C0=
+
+Name: com/sshtools/j2ssh/transport/InvalidMessageException.class
+SHA1-Digest: KyUAWrChMMSmz6CM8H/s8p72b9Y=
+
+Name: com/sshtools/common/ui/SshToolsApplicationSessionPanel$MenuItemA
+ ctionComparator.class
+SHA1-Digest: FuiDYt0E9juBz1i4DfcVGc2YU10=
+
+Name: com/sshtools/j2ssh/transport/publickey/SECSHPublicKeyFormat.clas
+ s
+SHA1-Digest: mHybN9rfGmGkUZ2boXtUaN+1Of8=
+
+Name: com/sshtools/j2ssh/agent/SshAgentRequestVersion.class
+SHA1-Digest: Cla8pmNCWRTKSz/nEs7nrnVWLmg=
+
+Name: com/sshtools/j2ssh/forwarding/ForwardingChannel.class
+SHA1-Digest: p7a5+tVkb1vBDRNiI1jPGxg6hIo=
+
+Name: com/sshtools/j2ssh/transport/compression/SshCompressionFactory.c
+ lass
+SHA1-Digest: Ja5NNWxsZ01H29cwMBM1ZB/Bk5k=
+
+Name: com/sshtools/j2ssh/subsystem/SubsystemInputStream.class
+SHA1-Digest: 9e7eRobV2XrZtFrLZhcylNcHet4=
+
+Name: com/sshtools/shift/PropertiesDialog.class
+SHA1-Digest: o9/MSkqE5L7cAT+cXna10w5cxqk=
+
+Name: com/sshtools/sshterm/SshTerm.class
+SHA1-Digest: rcd5mDE2ebXFo8rC7QU/c5xdj6s=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpFStat.class
+SHA1-Digest: 1414PYfQ+nMZlebCtbWiU5cfsYM=
+
+Name: com/sshtools/j2ssh/SshThread.class
+SHA1-Digest: e8jAplKLp3t8lAgANHX81RdRWBE=
+
+Name: com/sshtools/j2ssh/util/SimpleASNWriter.class
+SHA1-Digest: pTg3d/APate9KdjmFcK7KTtdoc0=
+
+Name: com/sshtools/sshterm/SshTermSessionPanel$PrintPreviewActionImpl.
+ class
+SHA1-Digest: PbrawvacINE7ePFcUp+SnGJwLRA=
+
+Name: com/sshtools/j2ssh/transport/kex/DhGroup1Sha1.class
+SHA1-Digest: 2XknSEoa7mL45559XagTkpTJwaQ=
+
+Name: com/sshtools/j2ssh/authentication/SshMsgUserAuthPKOK.class
+SHA1-Digest: re5TaL2miywr8fR9pV+XMKSns+Q=
+
+Name: com/sshtools/common/keygen/KeygenPanel2.class
+SHA1-Digest: VAYZ3nRphVYI0KogI+DNCtdETHs=
+
+Name: com/sshtools/j2ssh/transport/TransportProtocolClient.class
+SHA1-Digest: 8jQfrRFNh/nMSCD/8fDsKKUfhuw=
+
+Name: com/sshtools/j2ssh/util/DynamicClassLoader.class
+SHA1-Digest: hqi0wWhSnQMBVW9jE/JcVokiXtw=
+
+Name: com/sshtools/shift/ShiftSessionPanel$PopupListener.class
+SHA1-Digest: s1L9MkT5jvoj0sQP4b1TuTCNhJA=
+
+Name: com/sshtools/sshterm/SshTermFullScreenWindowContainer$FullScreen
+ ActionImpl.class
+SHA1-Digest: UIHh5zic3gdCZgnWZqXyW+mA8Sk=
+
+Name: com/sshtools/common/ui/StatusBar$StatusLabel.class
+SHA1-Digest: O6jeE4J27u5sM96jdtaCddDKKeo=
+
+Name: com/sshtools/common/ui/redledon.png
+SHA1-Digest: SsF6OmtQTjB038fPdnXsoW2K/xg=
+
+Name: com/sshtools/j2ssh/transport/TransportProtocolEventHandler.class
+SHA1-Digest: 4BvYGMt+IriL7PctNHfOoKGKNsk=
+
+Name: com/sshtools/common/ui/print.png
+SHA1-Digest: 1YZLmRDg4MOeKorxQ9ftJ2ITjzI=
+
+Name: com/sshtools/j2ssh/agent/KeyTimeoutException.class
+SHA1-Digest: Kl5vaiZYrp+TYtPF0WA81Y18Wx8=
+
+Name: com/sshtools/common/ui/ResourceIcon.class
+SHA1-Digest: Ct0h/UiLnOcQ5BXsvTa8C/WCbqU=
+
+Name: com/sshtools/shift/ShiftSessionPanel$32.class
+SHA1-Digest: k9KcK825rrkLDgfywH9fqTCWvEs=
+
+Name: com/sshtools/common/ui/about.png
+SHA1-Digest: vYyZEiVbHfQsudr4N5CmOTtTxjw=
+
+Name: com/sshtools/common/ui/OptionsPanel.class
+SHA1-Digest: s4mN+M2aG9Gd6FM9YeCtiHsRA8Q=
+
+Name: com/sshtools/common/automate/AutomationConfiguration$AutomationC
+ onfigurationSAXHandler.class
+SHA1-Digest: OuPGp09drgCNn5tVRGUGbX65RB8=
+
+Name: com/sshtools/j2ssh/authentication/AuthenticationProtocolListener
+ .class
+SHA1-Digest: iyG4kZdFxZ1uYN1KN40+zjnlWJE=
+
+Name: com/sshtools/common/ui/stop.png
+SHA1-Digest: vNfIbuDpQTi/sB1AhnA5ScQgxU8=
+
+Name: com/sshtools/j2ssh/connection/ChannelFactory.class
+SHA1-Digest: v5xwJp8sjY/F3L7M6zp3wtky3FE=
+
+Name: com/sshtools/j2ssh/transport/ConsoleKnownHostsKeyVerification.cl
+ ass
+SHA1-Digest: HjUFBVAYsxkNYF7zezfeHKZDpGM=
+
+Name: com/sshtools/j2ssh/agent/SshAgentForwardingListener$1.class
+SHA1-Digest: RziaDyGQl5mHdpisEeJqNz9ENcU=
+
+Name: com/sshtools/j2ssh/agent/SshAgentVersionResponse.class
+SHA1-Digest: 3y0Rxg1iVghhzg1rF8vAAAIpfkE=
+
+Name: com/sshtools/common/automate/AuthorizedKeysFormat.class
+SHA1-Digest: J1IcgXMBeNNpX7Pz3i8lbdSCklo=
+
+Name: com/sshtools/j2ssh/SshClient.class
+SHA1-Digest: 121qMMvdOvkHjwcoAmSezPi2Xis=
+
+Name: com/sshtools/j2ssh/subsystem/SubsystemMessageStore.class
+SHA1-Digest: EV9cH1P5Av85GzTG4zUWPDY/gjE=
+
+Name: com/sshtools/j2ssh/util/Base64$InputStream.class
+SHA1-Digest: 0y4wvMjs8Plz2QavinXIhriU+aE=
+
+Name: com/sshtools/common/ui/OptionsPanel$2.class
+SHA1-Digest: 42G0RWQSvbniFSpXSY60HIpPcgo=
+
+Name: com/sshtools/common/ui/SshToolsApplicationFrame$2.class
+SHA1-Digest: 57/9JCFh2ocuaqgOMHbRoMdYEaY=
+
+Name: com/sshtools/common/authentication/PassphraseDialog.class
+SHA1-Digest: 285yA411wpDoglAIwZGV9+rv3Cw=
+
+Name: com/sshtools/j2ssh/transport/SshMsgKexInit.class
+SHA1-Digest: Mn52vNUYmUKeb1olrQTm5r2dBw0=
+
+Name: com/sshtools/j2ssh/transport/TransportProtocolAlgorithmSync.clas
+ s
+SHA1-Digest: c1KGE5/uDaIkHjopqeyW9pyuf7E=
+
+Name: com/sshtools/shift/FileTransferDialog$4.class
+SHA1-Digest: VeBrUheNULeh+G/G01p/b1F6LcA=
+
+Name: com/sshtools/j2ssh/authentication/AuthenticationProtocolClient.c
+ lass
+SHA1-Digest: edRXTZXQ1GAxy7PkcH+RH8awICY=
+
+Name: com/sshtools/j2ssh/transport/hmac/HmacMd596.class
+SHA1-Digest: jzChaGqFOORUc3C5ZEzzYOKSPU0=
+
+Name: com/sshtools/common/automate/AuthorizedKeys.class
+SHA1-Digest: QY6eL2RF2cQ7ONYBIe/zQDjYrrA=
+
+Name: com/sshtools/shift/ShiftSessionPanel$19.class
+SHA1-Digest: p1zRj99BxYWwCBE3XnGpHrTdbFo=
+
+Name: com/sshtools/common/ui/SshToolsApplicationPanel$ActionMenu.class
+SHA1-Digest: l6FGuvDUvVlxKozp1E1c2x0DKrY=
+
+Name: com/sshtools/j2ssh/net/HttpHeader.class
+SHA1-Digest: O492+9pbSa8XfvjAle/eb+Pi9So=
+
+Name: com/sshtools/j2ssh/ScpClient.class
+SHA1-Digest: SVZOZe7ndfRJKfaTxJ8w4nDq5+s=
+
+Name: com/sshtools/j2ssh/transport/MessageNotRegisteredException.class
+SHA1-Digest: D4jWUyU1gruWmu5UXz3BJg0qKEo=
+
+Name: com/sshtools/sshterm/PrintPreviewAction.class
+SHA1-Digest: jX7GRvaQ+o8Go6ix1O2vmbVz1tg=
+
+Name: com/sshtools/shift/newfolder.png
+SHA1-Digest: TCoBwFkmjOUnsDkh2XHxf6ZBk3g=
+
+Name: com/sshtools/common/ui/AboutAction.class
+SHA1-Digest: KSv8/IBx+mklsPWkqs13YkuuuEM=
+
+Name: com/sshtools/j2ssh/connection/SocketChannel.class
+SHA1-Digest: yj208IfiIv9RMLtOspjUi2tz3as=
+
+Name: com/sshtools/common/ui/dialog-warning2.png
+SHA1-Digest: N0MFidziWYe+zIqppaumlT3ni/w=
+
+Name: com/sshtools/shift/RootAction.class
+SHA1-Digest: r8BZV0FD9/VfmEN9U2AC1V2fN8Y=
+
+Name: com/sshtools/j2ssh/transport/AlgorithmNotAgreedException.class
+SHA1-Digest: k+951jSjsEU1X3T1V7EVYggxgas=
+
+Name: com/sshtools/shift/back.png
+SHA1-Digest: hBh5GrpcaxS4uFeru6r0pc2IgCk=
+
+Name: com/sshtools/common/hosts/DialogHostKeyVerification$1.class
+SHA1-Digest: puKTUj4wBvLlmtiFGLEE1RVDCFQ=
+
+Name: com/sshtools/j2ssh/transport/Service.class
+SHA1-Digest: Z99YbOdDsZuPN1UsiVrsmNyEYr4=
+
+Name: com/sshtools/common/ui/SshToolsApplicationClientPanel.class
+SHA1-Digest: oGdCIUg04FJglxF58+ogcH1IngM=
+
+Name: com/sshtools/sshterm/SshTerminalPanel$3.class
+SHA1-Digest: bXMmw6ACwYNJlWXWKS90s3YjuA8=
+
+Name: com/sshtools/shift/ShiftSessionPanel$2.class
+SHA1-Digest: NSRcs3FRGbb66qV5dmnubNctNIU=
+
+Name: com/sshtools/common/ui/dialog-error4.png
+SHA1-Digest: yIKsxSIs8eOHcGh4kz6oT/jv6E0=
+
+Name: com/sshtools/common/ui/SshToolsApplicationInternalFrame$1.class
+SHA1-Digest: nf+okj0epJF7krSNJ4Q6wnsttR8=
+
+Name: com/sshtools/j2ssh/transport/hmac/HmacMd5.class
+SHA1-Digest: Vh9n4spHTDEpZvX1Hdr3WD2Af5Q=
+
+Name: com/sshtools/common/hosts/ConsoleHostKeyVerification.class
+SHA1-Digest: 14LIAF8y5keSIqWxpxQX07E9H6o=
+
+Name: com/sshtools/j2ssh/io/IOUtil$2.class
+SHA1-Digest: lUABPNg/AwgC4fu85C0edomM0Ck=
+
+Name: com/sshtools/j2ssh/authentication/SshMsgUserAuthRequest.class
+SHA1-Digest: 2Nc579RmyoUstXc22aJW2KKCGXw=
+
+Name: com/sshtools/common/automate/AutomationConfiguration$1.class
+SHA1-Digest: wy2S72ZSN5OFjZc1Ooj3wSWMWxI=
+
+Name: com/sshtools/j2ssh/forwarding/ForwardingConfiguration.class
+SHA1-Digest: OPDtJJTc3jKOUrJ9bo//RWsXKi8=
+
+Name: com/sshtools/j2ssh/transport/HostKeyVerification.class
+SHA1-Digest: d8EOr79o/3K3g1BU1vqLdjszHJo=
+
+Name: org/apache/commons/logging/impl/Log4JLogger.class
+SHA1-Digest: XetRN6YU/8XiUJ1cZyvJAP9yOaM=
+
+Name: com/sshtools/j2ssh/SshException.class
+SHA1-Digest: Nq7PJ6NgqTTVFtkDJ9phg22yU4c=
+
+Name: com/sshtools/common/ui/SshToolsApplicationPanel.class
+SHA1-Digest: OxiRRLqwSgx4zxAwjzoHliBZVNM=
+
+Name: com/sshtools/common/authentication/PassphraseDialog$3.class
+SHA1-Digest: +1zAdZkizs3riVPpHnOszFj8ke0=
+
+Name: com/sshtools/common/ui/largekeys.png
+SHA1-Digest: sCi79QEQM58+M41w9bznf7wDKkE=
+
+Name: com/sshtools/shift/ShiftSessionPanel$InputStreamMonitor.class
+SHA1-Digest: oq4e6Z4Ff+KqqgavQWrQgLL4Bzg=
+
+Name: com/sshtools/common/ui/SshToolsApplicationSessionPanel.class
+SHA1-Digest: QX9gybPH6yVmBwxllZo9WQVnCz4=
+
+Name: com/sshtools/common/ui/paste.png
+SHA1-Digest: 3hz4NM7kPm49r63MpgPS4gsrSB8=
+
+Name: com/sshtools/j2ssh/connection/SshMsgChannelOpen.class
+SHA1-Digest: Ou1oHbbrzh+qO5SXuV9ySpE0bY4=
+
+Name: com/sshtools/common/ui/PrintAction.class
+SHA1-Digest: uFCrlRNMbA6iZuIf2m1D2gPiNW4=
+
+Name: com/sshtools/j2ssh/sftp/SftpFileInputStream.class
+SHA1-Digest: Wx9fq/FzAuHFSmuUqGoOW+Cr6jU=
+
+Name: com/sshtools/shift/PropertiesDialog$1.class
+SHA1-Digest: HMA29dSdKwsVYQGyDgEMKK2YGl8=
+
+Name: com/sshtools/j2ssh/io/IOUtil.class
+SHA1-Digest: +H1yV/neSP6jgqPgWBoklPPMgAk=
+
+Name: com/sshtools/common/automate/OpenSSHAuthorizedKeysFormat.class
+SHA1-Digest: W0R+Bya0VZxsRZKuTmBCqJQ4pdA=
+
+Name: com/sshtools/common/ui/ColorComboBox$1.class
+SHA1-Digest: jw7Vs5LM0Sz7U5Iw7GA1y3kGhJ4=
+
+Name: com/sshtools/common/ui/record.png
+SHA1-Digest: H2fhlk2zs7qm4kZhKPvLorS3Hvg=
+
+Name: com/sshtools/sshterm/terminalsession.png
+SHA1-Digest: VhAdgyzdRUO+OYU1H3ScoAPPOy8=
+
+Name: com/sshtools/common/ui/ToolToggleButton.class
+SHA1-Digest: Ifd5KuP+tGf0Bjwvj9aJj7Bx39g=
+
+Name: com/sshtools/common/ui/remove.png
+SHA1-Digest: TlH78NrFC1YydhcH+ZilOBYS8AE=
+
+Name: com/sshtools/j2ssh/util/ExtensionClassLoader$1.class
+SHA1-Digest: Hwyugn9vPdtEHUp7O3A7VjZFq4Y=
+
+Name: com/sshtools/sshterm/terminal.png
+SHA1-Digest: sXtzdEVv9UVtwvUdUMR+I67xOEI=
+
+Name: com/sshtools/j2ssh/subsystem/SubsystemMessage.class
+SHA1-Digest: 24uyeQs4+lYsLAmnSWdtspk8i6E=
+
+Name: com/sshtools/shift/FileTransferDialog.class
+SHA1-Digest: 04plM7m0ItDbJStc31wKopbFVuA=
+
+Name: com/sshtools/common/configuration/Authorization.class
+SHA1-Digest: Y8VZA9PIGDFzYRbvDq9iPzJ3q9Y=
+
+Name: com/sshtools/j2ssh/connection/SshMsgChannelData.class
+SHA1-Digest: gCmFNbf7/BZ0PDqRR2pL7RmmM4o=
+
+Name: com/sshtools/j2ssh/configuration/ConfigurationLoader.class
+SHA1-Digest: JfWa1BvqTKvuISnXNBOo2HXjfbc=
+
+Name: org/apache/commons/logging/LogFactory.class
+SHA1-Digest: P7Vn+7PZNWRUxEuvamszblY6kPI=
+
+Name: com/sshtools/shift/ShiftSessionPanel$18.class
+SHA1-Digest: L+H2gW3QSS0ObPpq934vUGEswVc=
+
+Name: com/sshtools/common/ui/SshToolsApplicationInternalFrame$2.class
+SHA1-Digest: Ta3V7Yr6/+rQAYnLMxrbGijgVjY=
+
+Name: com/sshtools/j2ssh/io/UnsignedInteger32.class
+SHA1-Digest: O52mIOvvV3dPlc0upbbVRZkCvVU=
+
+Name: com/sshtools/sshterm/newconnect.png
+SHA1-Digest: +AqxsFyaJKp+fGQ7UlIRVkPClOk=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpName.class
+SHA1-Digest: sVnSOP+MHKF4dNPIP4YjTcRO38Y=
+
+Name: com/sshtools/common/ui/OptionsPanel$1.class
+SHA1-Digest: QxssF3Lvwh3AUV7ufyrptAkCwMQ=
+
+Name: com/sshtools/sshterm/SshTerminalPanel$PasteActionImpl.class
+SHA1-Digest: KlP1DAKzdlHAQbLVsTnnL/huLpY=
+
+Name: com/sshtools/j2ssh/configuration/ConfigurationLoader$1.class
+SHA1-Digest: eT7eXnLZUJ9R1i8m5VJsuZpdKfc=
+
+Name: com/sshtools/j2ssh/util/Hash.class
+SHA1-Digest: hGbI2/s5lUIWSziC2dFxMsMtP08=
+
+Name: com/sshtools/common/ui/SessionProviderFactory.class
+SHA1-Digest: mokNjwpLqnVNLX+7BhyDkMl5NgA=
+
+Name: com/sshtools/shift/directory.png
+SHA1-Digest: vsnu8rf/yprB1Y6GJVbb/WFvvMk=
+
+Name: com/sshtools/common/hosts/DialogHostKeyVerification$2.class
+SHA1-Digest: uDJS3IRQuOcBagT1s5EUDCV17dk=
+
+Name: com/sshtools/common/ui/SshToolsConnectionProtocolTab.class
+SHA1-Digest: j7pGgQH2u87AiuW9ZjwpQHWbN5A=
+
+Name: com/sshtools/common/automate/AuthorizedKeysFileLoader.class
+SHA1-Digest: G3iu8SievRfEhc73CCZmfXHhqHc=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpHandle.class
+SHA1-Digest: gGlFNEUBXlefgaeYj9z1DDYScqQ=
+
+Name: com/sshtools/shift/ShiftSessionPanel$29.class
+SHA1-Digest: cSdA227Jrz3dVW23TMTEUWeurVQ=
+
+Name: com/sshtools/common/ui/SshToolsApplicationPanel$MenuItemActionCo
+ mparator.class
+SHA1-Digest: mEXOh8C5hZahlcWtZZTnbDrPj+g=
+
+Name: com/sshtools/common/ui/NewAction.class
+SHA1-Digest: CcKt+WNtYm7Ucoe6YzbQo/msD1A=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpRename.class
+SHA1-Digest: NVNfwetoDizZSP2aBKh9G0tN53g=
+
+Name: com/sshtools/shift/ShiftSessionPanel$8.class
+SHA1-Digest: y1F7A4Ssp6eX02GAC4akBFOuNIg=
+
+Name: org/apache/commons/logging/LogSource.class
+SHA1-Digest: jeQeXWT8fa1SV8gzpvNcRTRNgj8=
+
+Name: com/sshtools/sshterm/SshTermOptionsTab.class
+SHA1-Digest: I4TqW+pZmoSe3rnQARs6o+TLbCQ=
+
+Name: com/sshtools/shift/ShiftSessionPanel$5.class
+SHA1-Digest: TLq3ALFOveWVk1KQZ7gF4znRfLk=
+
+Name: com/sshtools/j2ssh/util/InvalidStateException.class
+SHA1-Digest: duFId31fqlwUAyraPdaQNrxQk3g=
+
+Name: com/sshtools/j2ssh/agent/SshAgentAddKey.class
+SHA1-Digest: Uz4XkaLznu29tPbILfBduhYgWYU=
+
+Name: com/sshtools/j2ssh/configuration/ConfigurationContext.class
+SHA1-Digest: AapPdMV5zMQXr1hWv0zvX3itdek=
+
+Name: com/sshtools/common/util/Search.class
+SHA1-Digest: mjveoPecv0qDmoiBTHuXJAZHIGQ=
+
+Name: com/sshtools/j2ssh/connection/SshMsgChannelOpenFailure.class
+SHA1-Digest: lS8xrwHnhPwpzm/6zVeAADdHpv0=
+
+Name: com/sshtools/shift/ShiftSessionPanel$31.class
+SHA1-Digest: 2E9/JlqBenV5+3mCTZO8m/Bqyfk=
+
+Name: com/sshtools/common/ui/SshToolsApplicationApplet$2.class
+SHA1-Digest: z9BqwpcvFe+1x+9Pswu7R7smg24=
+
+Name: com/sshtools/common/authentication/BannerDialog$1.class
+SHA1-Digest: D5amZLaSt5dzfykG/1zW0XOay14=
+
+Name: com/sshtools/common/ui/largelock.png
+SHA1-Digest: iiQbtiE5MqryHhCvzlCJn76tpjo=
+
+Name: com/sshtools/shift/ShiftSessionPanel$9.class
+SHA1-Digest: uvrs752VyH4ul2tmYCmAD6iFrZc=
+
+Name: com/sshtools/j2ssh/agent/SshAgentClient.class
+SHA1-Digest: 1GftLdkqirCIdW4MFygNP8LRkk8=
+
+Name: com/sshtools/j2ssh/transport/publickey/InvalidSshKeyException.cl
+ ass
+SHA1-Digest: OXUG1eCRRIj7cMvNGdN+m47JVRY=
+
+Name: com/sshtools/j2ssh/transport/SshMsgDebug.class
+SHA1-Digest: JiQd2k5qS/AICciteglVfm4x5oc=
+
+Name: com/sshtools/sshterm/emulation/TerminalListener.class
+SHA1-Digest: bh9afFTvTU8s3ogIfmlCWW0bRqo=
+
+Name: com/sshtools/common/ui/SshToolsConnectionPanel$1.class
+SHA1-Digest: o+ap4Y4+6k1cYOMG5b4o4rI3HmI=
+
+Name: com/sshtools/j2ssh/configuration/ConfigurationException.class
+SHA1-Digest: SJXNTEXt5xOU0OPc2/2q8LvBbew=
+
+Name: com/sshtools/common/ui/PrintPreview.class
+SHA1-Digest: 8aab32kmDIf0mqKxLSZ/7azWROg=
+
+Name: com/sshtools/common/ui/largecard.png
+SHA1-Digest: Z4zCvAtbL6QiqTRHoWrbG1iYdrk=
+
+Name: com/sshtools/j2ssh/transport/publickey/SshPublicKeyFile.class
+SHA1-Digest: zJQZ76cu8/piDTfqkUX42qpsQwk=
+
+Name: com/sshtools/j2ssh/transport/kex/KeyExchangeState.class
+SHA1-Digest: ZAmfMSm8dsqwHV3FwIdDm3P5gsc=
+
+Name: com/sshtools/sshterm/SshTerminalPanel$RefreshActionImpl.class
+SHA1-Digest: gjUED1R6hgVFj/LpnLQjv4GiRT4=
+
+Name: com/sshtools/j2ssh/net/HttpRequest.class
+SHA1-Digest: v5Nl0/7TFvPfepTiBYwNe1O2Byg=
+
+Name: com/sshtools/sshterm/SshTerminalPanel$EditActionImpl.class
+SHA1-Digest: bMxUb4Qq9MVbNmjr258oM87oXiw=
+
+Name: com/sshtools/j2ssh/connection/SshMsgChannelClose.class
+SHA1-Digest: txdmIlKQ1PH/2UdhyXdgeNRxKrM=
+
+Name: com/sshtools/common/ui/XTextField$CopyAction.class
+SHA1-Digest: tGufldm9lGabK1CxHC/nEaoVtDI=
+
+Name: com/sshtools/common/ui/SshToolsApplicationClientPanel$2.class
+SHA1-Digest: QZgBuP3f3nJpuk6KLgNrQ3KplPU=
+
+Name: com/sshtools/common/ui/SessionProvider.class
+SHA1-Digest: 1EROuifPuAeSujHvRCAJBnW/+Cg=
+
+Name: com/sshtools/j2ssh/transport/IgnoreHostKeyVerification.class
+SHA1-Digest: gGLzJ7pU1IUguKVr5MM1lhXv6AE=
+
+Name: com/sshtools/j2ssh/authentication/PasswordChangePrompt.class
+SHA1-Digest: BRHQf8HDzeNOn6J2LVHEc1feGr4=
+
+Name: com/sshtools/j2ssh/transport/publickey/SshPrivateKeyFormatFactor
+ y.class
+SHA1-Digest: 8p1owyknXDQJQ/1RScO1ThaKm+w=
+
+Name: com/sshtools/shift/DirectoryListingTableModel.class
+SHA1-Digest: yvac46b1SfnSGIj01dNEIuBdkuo=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpRealPath.class
+SHA1-Digest: mOdCCTbuXwUNxUDYead68Wr+Djk=
+
+Name: com/sshtools/shift/ShiftSessionPanel$17.class
+SHA1-Digest: 7X4kk0SQ8VlF/WePJybQxFJshYs=
+
+Name: com/sshtools/sshterm/dialog-information.png
+SHA1-Digest: rGnI0LqpFpVuRz4BWSVPfMqQ5LE=
+
+Name: com/sshtools/j2ssh/authentication/KBIPrompt.class
+SHA1-Digest: yK5PH7w0/BR7hw96tNcuGOZMZow=
+
+Name: com/sshtools/common/automate/AuthorizedKeysFileSaver.class
+SHA1-Digest: iiuASiDJjfp63Wnbozi7j43lE+c=
+
+Name: com/sshtools/j2ssh/transport/hmac/SshHmacFactory.class
+SHA1-Digest: uBZFqL/SADkw0T+pT7/3nGOY3Zg=
+
+Name: com/sshtools/sshterm/SshTermFullScreenWindowContainer$1.class
+SHA1-Digest: ePrffTekeyt8PYE7V9AQe4S46jk=
+
+Name: com/sshtools/common/hosts/DialogKnownHostsKeyVerification$1.clas
+ s
+SHA1-Digest: 0AsIRdbuaMJyTZosfYMPSncIyXM=
+
+Name: com/sshtools/j2ssh/connection/ConnectionProtocol.class
+SHA1-Digest: UVMBOA5MME31+nPh9gNn0TftVCU=
+
+Name: com/sshtools/j2ssh/transport/kex/KeyExchangeException.class
+SHA1-Digest: fdsObbmYpKD5p7e6SgIDb5n0+j4=
+
+Name: com/sshtools/j2ssh/transport/SshMsgServiceAccept.class
+SHA1-Digest: Kyp68Epc/WCB4hdpaF/jHWIw8vs=
+
+Name: com/sshtools/shift/rename.png
+SHA1-Digest: oQBJq51ZcqufZcFxchdVGYFs8As=
+
+Name: com/sshtools/j2ssh/connection/SshMsgGlobalRequest.class
+SHA1-Digest: T0mtc8uWkPblB7ADK8L+P4ohqsY=
+
+Name: com/sshtools/common/ui/XTextField$2.class
+SHA1-Digest: dtX+BpqlQpCcKsEfwEp8PHfPT7Y=
+
+Name: com/sshtools/j2ssh/authentication/SshMsgUserAuthSuccess.class
+SHA1-Digest: pdaxpxIJFTKdif51chEIrJBrzsk=
+
+Name: com/sshtools/common/authentication/AuthenticationDialog$2.class
+SHA1-Digest: ry/1wV+r0NIeLUH3SAQWaa1pvRk=
+
+Name: com/sshtools/shift/ShiftSessionPanel$24.class
+SHA1-Digest: IP1SdRXgPvX55pgnTlF+nKVsHT8=
+
+Name: com/sshtools/j2ssh/sftp/SshFxpReadlink.class
+SHA1-Digest: DQvUPfTDc8cKCtXAGg4M6YnOo94=
+
+Name: com/sshtools/common/util/JVMUtil.class
+SHA1-Digest: qF0/zZ/vofggaMqQ/zk4HUEMixg=
+
+Name: com/sshtools/common/ui/SshToolsConnectionTab.class
+SHA1-Digest: w8gCtcAqG8I0coxqSQ7Upydbdms=
+
+Name: com/sshtools/common/ui/XTextField$CutAction.class
+SHA1-Digest: 5zOV518lUKWyGi5xjiBch/+pz7E=
+
+Name: com/sshtools/common/ui/SshToolsApplicationClientPanel$3.class
+SHA1-Digest: NWhVYe2x8BKIDAVmeOawvMVwyVk=
+
+Name: com/sshtools/shift/ShiftSessionPanel$14.class
+SHA1-Digest: S6acBQAR2utdYqcvm0njy9AyfM0=
+
+Name: com/sshtools/shift/ShiftSessionPanel$27.class
+SHA1-Digest: tCeeDtPcL3FXfTMuXGZZTJZJcsE=
+
+Name: com/sshtools/common/ui/HostsTab$1.class
+SHA1-Digest: 70uRK1b97N3seuc0Wl/UixXSU7s=
+
+Name: com/sshtools/j2ssh/agent/SshAgentDeleteKey.class
+SHA1-Digest: ekDSE3lrGkjEy9u+gvPgwopJHcI=
+
+Name: com/sshtools/j2ssh/agent/SshAgentRandomData.class
+SHA1-Digest: VrI46dk1FawWonExov46/og32vE=
+
+Name: com/sshtools/common/util/UIDException.class
+SHA1-Digest: 0HPMxtrhEW7Cd5TmuF//jsp3mYw=
+
+Name: com/sshtools/sshterm/largeserveridentity.png
+SHA1-Digest: 7TPfgePzNvs+nyW2r9HikIOCkao=
+
+Name: com/sshtools/shift/FileTransferDialog_cancel_actionAdapter.class
+SHA1-Digest: abnFGMdSGM6dSQGTMGya4dJtvAU=
+
+Name: com/sshtools/shift/ShiftSessionPanel$30.class
+SHA1-Digest: 5Fy5/e+7Af/afxFuWZmb4qSxYaM=
+
+Name: com/sshtools/common/ui/SshToolsApplicationPanel$1.class
+SHA1-Digest: jarlQ7sRMBg5/iEARuFNYLPSZaE=
+
+Name: com/sshtools/j2ssh/transport/MessageStoreEOFException.class
+SHA1-Digest: g4NumJxvMi5f6498foLg3uUgnUw=
+

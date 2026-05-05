@@ -1,0 +1,531 @@
+<?xml version="1.0"?>
+<AP_Wizard_data>
+    <page_data>
+        <company>Aruba</company>
+        <page_title>Aruba AP Wizard</page_title>    
+    </page_data>
+    <tasks>
+
+        <task id='ap_deployment'>
+            <menu_title>Deployment Scenario</menu_title>
+            <page id='default'>
+                <texts>
+                    <header>Specify Deployment Scenario</header>
+                    <body>
+                        <![CDATA[Specify how the APs you selected in Step 1 are to be deployed: As individual APs in a campus setting, as individual APs in remote locations, as a mesh with the APs working together as a cluster, or as a mesh in a remote location. <a href="#" onclick="showHelpTab();">More...</a>
+                        ]]>
+                    </body>
+                </texts>
+
+                <elements>
+                    <id>ap_deployment</id>
+                </elements>
+            </page>
+        </task>
+
+
+        <task id='ap_to_configure'>
+            <menu_title>AP to Configure</menu_title>
+            <page id="default">
+                <texts>
+                    <header>Select APs to Configure</header>
+                    <body>
+	        <![CDATA[ Use this Wizard to provision new APs, modify parameters of operational APs, re-assign APs from one AP Group to another, etc. The first step is to select which APs you wish to configure. <a href="#" onclick="showHelpTab();">More...</a> 
+                         ]]>
+	                </body>
+	                <help>
+                        <help_header>
+                            <![CDATA[ Select APs to Configure - Establishing Connectivity with New APs
+                            ]]>
+                        </help_header>
+                         <help_body_header>
+                            <![CDATA[ Establish connectivity with all new APs using one of the methods described below.
+                            ]]>
+                        </help_body_header>
+                        <help_body>
+                            <![CDATA[
+                                        <strong>Establishing Connectivity with New APs</strong>
+                                        <p>
+                                            The controller must be able to communicate with each of the new APs to be configured.
+                                            The initial connection (the "auto-discovery" process) may be established either over the
+                                            IP cloud or by connection the APs directly to the controller and using the ADP protocol.
+                                        </p>
+                                        <p>
+                                            Method 1: Discovery via DHCP <br />
+                                            Configure your DHCP server with "company-specific-info"...<br />
+                                            ...
+                                        </p>
+                                        <p>
+                                            Method 2: Discovery via DNS <br />
+                                            Configure DNS to return the "aruba-master" hostname... <br />
+                                            ...
+                                        </p>
+                                        <p>
+                                            Method 3: Discovery via direct L2 connection
+                                            You can plug the APs directly into the controller, or connect them through one
+                                            or more Layer 2 switches. <br />
+                                            ...
+                                        </p>
+                            ]]>
+                        </help_body>
+                        <help_body_footer>
+                            <![CDATA[ When ready, <a id="p1-click-here1" href="#">click here</a> to return to the main "APs to Configure" page. 
+                            ]]>
+                        </help_body_footer>
+                    </help>
+                </texts>
+                <elements>
+                    <id>ap_to_configure</id>
+                </elements>
+            </page>
+
+            <page id='whitelist'>
+                <texts>
+                    <header>Select from RAP Whitelist</header>
+                    <body>
+                        <![CDATA[The global "whitelist" of all RAPs approved for user provisioning is shown below. First add to the whitelist as appropriate -- use the Import button to imports a .csv file, or the Add button to enter RAPs manually. Then  select all the RAPs you wish to configure in subsequent steps of this Wizard by moving them to the box at right. <a href="#" onclick="showHelpTab();">More...</a>
+                        ]]>
+                    </body>
+                </texts>
+
+                <elements>
+                    <id>ap_to_configure_whitelist</id>
+                </elements>
+            </page>
+
+        </task>
+
+
+        <task id='controller'>
+            <menu_title>Controller</menu_title>
+            <page id='default'>
+                <texts>
+                    <header>Specify Controller</header>
+                    <body>
+                        <![CDATA[
+                            Each AP belongs to an AP Group.You can assign all the APs being configured in this Wizard session to the same AP Group, or assign AP Groups on a per-AP basis. <a href="#" onclick="showHelpTab();">More...</a>
+                        ]]>
+                    </body>
+                </texts>
+
+                <elements>
+                    <id>controller</id>
+                </elements>
+            </page>
+
+            <page id='remote'>
+                <texts>
+                    <header>Specify Controller</header>
+                    <body>
+                        <![CDATA[Specify the controller for the remote APs to connect to. <a href="#" onclick="showHelpTab();">More...</a>
+                    	]]>
+                    </body>
+                </texts>
+
+                <elements>
+                    <id>controller</id>
+                </elements>
+            </page>
+        </task>
+
+        <task id='ap_settings'>
+            <menu_title>AP Settings</menu_title>
+            <page id='default'>
+                <texts>
+                    <header>Specify AP Settings</header>
+                    <body><![CDATA[
+                        Use the table below to specify AP settings. Click the tabs to see the parameters in each category. <a href="#" onclick="showHelpTab();">More...</a>]]>
+                    </body>
+                </texts>
+                <elements>
+                    <id>ap_settings</id>
+                </elements>
+            </page>
+        </task>
+            
+	<!--<task id='rap_auth'>
+            <menu_title>RAP Authentication</menu_title>
+            <page id='default'>
+                <texts>
+                    <header>Specify Authentication Behavior for User-Provisioned RAPs</header>
+                    <body>
+                        <![CDATA[Use this page to specify the authentication behavior when the user connects the RAP for the first time. <a href="#" onclick="showHelpTab();">More...</a>
+                        ]]>
+                    </body>
+                </texts>
+
+                <elements>
+                    <id>rap_auth</id>
+                </elements>
+            </page>
+	</task> -->
+
+        <!--<task id='rap_trouble'>-->
+            <!--<menu_title>RAP Troubleshooting</menu_title>-->
+            <!--<page id='default'>-->
+                <!--<texts>-->
+                    <!--<header>Specify RAP Troubleshooting Behavior</header>-->
+                    <!--<body>-->
+                        <!--<![CDATA[ With troubleshooting mode enabled, when a RAP cannont connected to any Aruba Mobility Controller, it will automatically switch to a troubleshooting mode, in which all ports will be locally routed, and any firewall policies will be temporarily disabled. The user can access a special Troubleshooting page on the RAP through any port. <a href="#" onclick="showHelpTab();">More...</a>-->
+                        <!--]]>-->
+                    <!--</body>-->
+                <!--</texts>-->
+
+                <!--<elements>-->
+                    <!--<id>rap_trouble</id>-->
+                <!--</elements>-->
+            <!--</page>-->
+        <!--</task>-->
+
+        <task id='user_instruction'>
+            <menu_title>RAP User Instructions</menu_title>
+            <page id='default'>
+                <texts>
+                    <header>Generation User Provisioning Instructions</header>
+                    <body>
+                        <![CDATA[ Use this page to generate a printable quick-start guide for your user. <a href="#" onclick="showHelpTab();">More...</a>
+                        ]]>
+                    </body>
+                </texts>
+
+                <elements>
+                    <id>user_instruction</id>
+                </elements>
+            </page>
+        </task>
+
+        <task id='remote_credentials'>
+            <menu_title>Remote Credentials</menu_title>
+            <page id='default'>
+                <texts>
+                    <header>Specify Credentials for Remote AP Access</header>
+                    <body>
+                        <![CDATA[Specify the access information for the remote APs. <a href="#" onclick="showHelpTab();">More...</a>
+                     ]]>
+                     </body>
+                </texts>
+                <elements>
+                    <id>remote_credentials</id>
+                </elements>
+            </page>
+        </task>
+
+
+        <!--<task id='mesh_portals'>-->
+            <!--<menu_title>Mesh Portal</menu_title>-->
+            <!--<page id='default'>-->
+                <!--<texts>-->
+                    <!--<header>Specify Mesh Portals</header>-->
+                    <!--<body>-->
+                        <!--<![CDATA[-->
+                        <!--Most APs in a mesh function as mesh points, communicating as peers with each other. At least one AP in the mesh must be configured to function as a mesh portal, i.e. a gateway from the mesh to the controller-connected network. For robustness of operation you should designate multiple mesh portals, so that the mesh will continue to function if one portal goes down. <a href="#" onclick="showHelpTab();">More...</a>-->
+                        <!--]]>-->
+                        <!--</body>-->
+                    <!--</texts>-->
+                <!--<elements>-->
+                    <!--<id>mesh_portals</id>-->
+                    <!--</elements>-->
+                <!--</page>-->
+            <!--<page id='remote_mesh'>-->
+                <!--<texts>-->
+                    <!--<header>Specify Mesh Portals</header>-->
+                    <!--<body>-->
+                        <!--<![CDATA[-->
+                        <!--Most APs in a mesh function as mesh points, communicating as peers with each other. You must designate one or more APs to function as mesh portals, i.e. a gateway from the mesh to the controller-connected network. <a href="#" onclick="showHelpTab();">More...</a>-->
+                        <!--]]>-->
+                        <!--</body>-->
+                    <!--</texts>-->
+                <!--<elements>-->
+                    <!--<id>mesh_portals</id>-->
+                    <!--</elements>-->
+                <!--</page>-->
+            <!--</task>-->
+
+        <!--<task id='mesh_profile'>-->
+            <!--<menu_title>Mesh Profile</menu_title>-->
+            <!--<page id='default'>-->
+                <!--<texts>-->
+                    <!--<header>Specify Mesh Profiles</header>-->
+                    <!--<body>-->
+                        <!--<![CDATA[ Each AP Group has a Radio Profile and a Cluster Profile. Note that profiles can be used by multiple AP Groups. <a href="#" onclick="showHelpTab();">More...</a>-->
+                        <!--]]>-->
+                        <!--</body>-->
+                    <!--</texts>-->
+                <!--<elements>-->
+                    <!--<id>mesh_profiles</id>-->
+                    <!--</elements>-->
+                <!--</page>-->
+            <!--</task>-->
+
+        <task id='mesh_settings'>
+            <menu_title>Mesh Settings</menu_title>
+            <page id='default'>
+                <texts>
+                    <header>Specify Mesh Settings</header>
+                    <body>
+                        <![CDATA[ Specify mesh settings. <a href="#" onclick="showHelpTab();">More...</a>
+                     ]]>
+                     </body>
+                </texts>
+                <elements>
+                    <id>mesh_settings</id>
+                </elements>
+            </page>
+        </task>
+
+
+        <task id='ap_group'>
+            <menu_title>AP Group</menu_title>
+            <page id='default'>
+                <texts>
+                    <header>Specify AP Group</header>
+                    <body>
+                        <![CDATA[
+                        Each AP belongs to an AP Group.You can assign all the APs being configured in this Wizard session tp the same AP Group, or assign AP Groups on a per-AP basis. <a href="#" onclick="showHelpTab();">More...</a>
+                        ]]>
+                    </body>
+                </texts>
+
+                <elements>
+                    <id>ap-group-campus</id>
+                </elements>
+            </page>
+
+            <page id='mesh'>
+                <texts>
+                    <header>Specify AP Group</header>
+                    <body>
+                        <![CDATA[
+                        Each AP belongs to an AP Group. The AP Group will be used for mesh profile assignments in Step 8 of this Wizard. <a href="#" onclick="showHelpTab();">More...</a>
+                        ]]>
+                    </body>
+                </texts>
+
+                <elements>
+                    <id>ap-group-campus</id>
+                </elements>
+            </page>
+        </task>
+
+        <task id='finish'>
+            <menu_title>Finish</menu_title>
+            <page id='default'>
+                <texts>
+                    <header>Configuration of APs Complete</header>
+                    <body>AP configuration is complete. Click the finish button to apply the settings shown below.</body>
+                </texts>
+                <elements>
+                    <id>finish</id>
+                </elements>
+            </page>
+            <page id='configure'>
+                <texts>
+                    <header>Ready to Push Configuration to APs</header>
+                    <body>
+                    	<![CDATA[Now that you have specified the configuration for each of the <span id="finish_num_title">%count% %AP%</span> listed in the table below, the final step is to push the configuration to, and reboot, each AP. <a href="#" onclick="showHelpTab();">More...</a>
+                    	]]>
+                   	</body>
+                </texts>
+                <elements>
+                    <id>finish-ready-to-configure</id>
+                </elements>
+            </page>
+            <page id='rap'>
+                <texts>
+                    <header>Preparation for User Provisioning of RAPs in Group <span class="rap_groupname_finish blue"></span> is Complete</header>
+                    <body>
+                        <![CDATA[The RAPs approved for user provisioning are listed below. <a href="#" onclick="showHelpTab();">More...</a>
+                        ]]>
+                    </body>
+                </texts>
+                <elements>
+                    <id>finish_rap</id>
+                </elements>
+            </page>
+        </task>
+
+    </tasks>
+
+    <menu_tree>
+        <branch id='lan'>
+            <item>
+                <task>ap_deployment</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>ap_to_configure</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>controller</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>ap_settings</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>ap_group</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>finish</task>
+                <page>configure</page>
+            </item>
+            <item>
+                <task>finish</task>
+                <page>default</page>
+            </item>
+        </branch>
+
+        <branch id='remote_user'>
+            <item>
+                <task>ap_deployment</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>ap_to_configure</task>
+                <page>whitelist</page>
+            </item>
+	    <!--<item>
+                <task>rap_auth</task>
+                <page>default</page>
+	</item>-->
+            <item>
+                <task>user_instruction</task>
+                <page>default</page>
+            </item>
+            <!--<item>-->
+                <!--<task>rap_trouble</task>-->
+                <!--<page>default</page>-->
+            <!--</item>-->
+            <item>
+                <task>ap_group</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>finish</task>
+                <page>rap</page>
+            </item>
+            <item>
+                <task>finish</task>
+                <page>default</page>
+            </item>
+        </branch>
+
+        <branch id='remote_admin'>
+            <item>
+                <task>ap_deployment</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>ap_to_configure</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>controller</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>ap_settings</task>
+                <page>default</page>
+            </item>
+            <!--<item>-->
+                <!--<task>rap_trouble</task>-->
+                <!--<page>default</page>-->
+            <!--</item>-->
+            <item>
+                <task>remote_credentials</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>ap_group</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>finish</task>
+                <page>configure</page>
+            </item>
+            <item>
+                <task>finish</task>
+                <page>default</page>
+            </item>
+        </branch>
+
+        <branch id='mesh'>
+            <item>
+                <task>ap_deployment</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>ap_to_configure</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>controller</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>ap_settings</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>mesh_settings</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>ap_group</task>
+                <page>default</page>
+            </item>            
+            <item>
+                <task>finish</task>
+                <page>configure</page>
+            </item>
+            <item>
+                <task>finish</task>
+                <page>default</page>
+            </item>
+        </branch>
+
+        <branch id='mesh_remote'>
+            <item>
+                <task>ap_deployment</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>ap_to_configure</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>controller</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>ap_settings</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>remote_credentials</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>mesh_settings</task>
+                <page>default</page>
+            </item>            
+            <item>
+                <task>ap_group</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>finish</task>
+                <page>configure</page>
+            </item>
+            <item>
+                <task>finish</task>
+                <page>default</page>
+            </item>
+        </branch>
+
+    </menu_tree>
+
+</AP_Wizard_data>

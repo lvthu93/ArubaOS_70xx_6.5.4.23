@@ -1,0 +1,136 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<title>Login</title>
+<style type="text/css">
+body {
+font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
+font-size: 11px;
+margin: 0;
+padding: 0;
+background-color: #999;
+text-align: center;
+}
+td, p, li, ul, ol, h1, h2, h3, h4, h5 {
+font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
+font-size: 11px;
+}
+h1, h2, h3, h4, h5 {
+margin: 0;
+padding: 0;
+}
+img {
+border: 0;
+}
+td {
+padding: 2px;
+}
+a {
+color: #3977BD;
+}
+#logincontainer {
+width: 350px;
+background-color: #fff;
+color: #000;
+margin: 30px auto;
+padding: 10px;
+-moz-border-radius: 15px;
+}
+#logincontainer img {
+margin: 15px auto;
+}
+#logincontainer h1 {
+font-size: large;
+}
+#logincontainer form {
+text-align: center;
+margin-bottom: 8px;
+}
+#logincontainer table {
+margin: 0 auto;
+text-align: left;
+}
+#system-info {
+text-align: center;
+padding: 10px;
+margin-bottom: 8px;
+}
+#system-info ul {
+margin: 0 auto;
+padding: 0;
+list-style-type: none;
+display: table;
+list-style-position: outside;
+text-align: left;
+}
+#system-info li {
+}
+* html #system-info ul {
+width: 250px;
+}
+#reason {
+border: 2px solid #c00;
+background-color: #fdd;
+padding: 5px;
+width: 250px;
+margin: 0 auto 8px auto;
+text-align: center;
+}
+</style>
+<script>
+function init_focus() {
+var f = document.getElementById("login-form");
+if (!f) return;
+var x;
+if ((x = f.elements["uid"])) {
+x.disabled = false;
+x.focus();
+}
+if ((x = f.elements["passwd"])) x.disabled = false;
+if ((x = f.elements["login"])) x.disabled = false;
+}
+</script>
+</head>
+<body onload="init_focus()">
+<div id="logincontainer">
+<img src="/images/arubalogo.gif" width="200" height="51"
+alt="Aruba Wireless Networks" title="Aruba Wireless Networks"/>
+<h1>Please Login</h1>
+<form id="login-form" method="post" action="/login-form.html">
+<input type="hidden" name="url" value="<% url %>"/>
+<table border="0">
+<tr>
+<td>User:</td>
+<td><input type="text" name="uid" disabled/></td>
+</tr>
+<tr>
+<td>Password:</td>
+<td><input type="password" name="passwd" disabled/></td>
+</tr>
+<tr>
+<td colspan="2" align="center">
+<input type="submit" name="login" value="Login" class="button"
+disabled/>
+</td>
+</tr>
+</table>
+</form>
+<div id="reason" style="display: <% reason-display %>">
+<% reason %>
+</div>
+<noscript>
+<div id="reason">
+JavaScript is disabled on your browser.<br>
+Please try again after enabling JavaScript support.
+</div>
+</noscript>
+<div id="system-info">
+<ul>
+<li>System Name : <% sys-name %></li>
+<li>System Location : <% sys-loc %></li>
+<li>System Contact : <% sys-con %></li>
+</ul>
+</div>
+</div>
+</body>
+</html>

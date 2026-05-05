@@ -1,0 +1,49 @@
+show vlan status
+show interface vlan 4094
+show ip interface brief
+show port status
+show controller-ip
+show interface gigabitethernet 0/0/0
+show interface gigabitethernet 0/0/1
+show interface gigabitethernet 0/0/2
+show interface gigabitethernet 0/0/3
+show interface gigabitethernet 0/0/4
+show interface gigabitethernet 0/0/5
+show interface gigabitethernet 0/0/6
+show interface gigabitethernet 0/0/7
+show interface gigabitethernet 0/0/8
+show interface gigabitethernet 0/0/9
+show interface gigabitethernet 0/0/10
+show interface gigabitethernet 0/0/11
+show interface gigabitethernet 0/0/12
+show interface gigabitethernet 0/0/13
+show interface gigabitethernet 0/0/14
+show interface gigabitethernet 0/0/15
+show interface gigabitethernet 0/0/16
+show interface gigabitethernet 0/0/17
+show interface gigabitethernet 0/0/18
+show interface gigabitethernet 0/0/19
+show interface gigabitethernet 0/0/20
+show interface gigabitethernet 0/0/21
+show interface gigabitethernet 0/0/22
+show interface gigabitethernet 0/0/23
+show ip route
+show roleinfo
+show switches
+show branch master-db
+show uplink
+show datapath route
+show datapath route-cache
+show crypto-local ipsec-map
+show crypto ipsec sa
+show crypto isakmp sa
+show crypto isakmp stats
+show datapath acl id 2700 
+show datapath acl id 2701
+show datapath acl id 2702
+show datapath acl id 2703
+show datapath crypto counters
+show datapath frame counters
+show datapath error counters
+show datapath session
+show datapath user

@@ -1,0 +1,487 @@
+#header ul {
+top: 22px;
+}
+#content-wrapper, #sidebar {
+height: expression(document.body.clientHeight - (67) + "px");
+}
+#help {
+height: expression(document.body.clientHeight - (93) + "px");
+width: 222px;
+}
+#c-body {
+top: 36px;
+width:  expression(document.body.clientWidth  - (260) + "px");
+height: expression(document.body.clientHeight - (152) + "px");
+}
+#c-footer {
+width:  expression(document.body.clientWidth  - (260) + "px");
+bottom: 14px;
+background: url(/images/apwizard_dotted-line.gif) repeat-x 0 3px;
+}
+#error {
+bottom: 9px;
+}
+#passwd-change {
+width: 138px;
+}
+a.change-pass-ok {
+margin-left: 11px !important;
+}
+.more {
+height: expression(document.body.clientHeight - (242) + "px");
+}
+.content-tabs {
+margin-top: 30px;
+}
+.button-reset-table {
+width: 47px;
+height: 14px;
+line-height: 12px;
+}
+#remote-credentials-common{
+height: 281px;
+}
+.cluster {
+margin-top: 6px;
+}
+a.button-mesh-prof-first {
+margin-left: 6px;
+}
+.radio-credentials {
+margin-bottom: -2px !important;
+margin-left: -5px;
+}
+.radio {
+margin-top: 5px;
+}
+.radio-selector .radio,
+.radio-selector .name {
+height: 16px !important;
+}
+.radio-selector {
+margin-left: -4px;
+}
+.radio-selector .radio {
+padding: 0 !important;
+}
+.radio-selector .name{
+padding-top: 1px;
+padding-left: 4px;
+}
+.radio-selector-wpa {
+margin-top: -2px;
+margin-left: -4px;
+}
+.wpa-key {
+margin-left: 0px;
+}
+#mesh_settings {
+margin-top: 20px !important;
+}
+input.passwd {
+width: 121px;
+}
+div.overflow {
+min-width: 800px;
+width: auto !important;
+width: 800px;
+}
+#ap-settings-select-ip {
+left: -37px;
+width: 100px;
+}
+#ap-settings-select-antenna {
+width: 120px;
+}
+#ap-settings-select-antenna .ant-type-input {
+height: 14px;
+}
+input {
+height: 18px;
+}
+.little-input {
+height: 18px;
+margin-left: -1px !important;
+}
+.passwd {
+width: 110px !important;
+height: 18px;
+}
+table.search-result td,
+table.t1-all-ap td,
+table.ap-defaults td,
+table.table-mac td,
+table.ap-settings-network td,
+table.ap-settings-antenna td,
+table.ap-settings-outdoor td,
+table.ready-ap td,
+table.configured-ap td,
+table.manual-per-ap td {
+height: 23px;
+}
+#ExistingConfIKE, #EditExistingConfIKE {
+height: 61px;
+}
+#table-editIKEkey {
+height: 50px;
+margin-left: 148px;
+width: 300px;
+}
+#ikepsk-div {
+max-height: 50px;
+height: auto !important;
+height: 50px;
+}
+table.credentials .ch1 {
+height: 3px;
+}
+table.t1-all-ap td {
+padding: 0px;
+}
+.table-subhead * {
+height: 15px !important;
+}
+table.search-result table .sc2 {
+padding-left: 0px;
+}
+#search-ap {
+width: 220px;
+height: 219px;
+}
+#ExistingConfIKE {
+padding-left: 150px;
+}
+table.credentials .c1 {
+width: 130px !important;
+}
+table.credentials .c2 {
+width: 400px !important;
+}
+#ap-groups-scroll {
+max-height: 130px;
+height: auto !important;
+height: 130px;
+}
+hr {
+margin: -4px;
+}
+hr.bottom {
+margin-bottom: 4px;
+}
+#table-mac {
+max-height: 180px;
+height: auto !important;
+height: 180px;
+}
+.new-aps-scroll {
+max-height: 100px;
+height: auto !important;
+height: 100px;
+}
+#unique-each-ap-scroll {
+max-height: 64px;
+height: auto !important;
+height: 64px;
+}
+#search-result-scroll {
+max-height: 180px;
+height: auto !important;
+height: 184px;
+}
+#ap-defaults-scroll {
+max-height: 112px;
+height: auto !important;
+height: 115px;
+}
+.ap-settings-scroll {
+max-height: 190px;
+height: auto !important;
+height: 190px;
+}
+.ap-settings-outd-scroll {
+max-height: 175px;
+height: auto !important;
+height: 175px;
+}
+.little-input {
+font-size: 10px !important;
+font-family: verdana !important;
+padding-top: 2px;
+}
+.ap-settings-antenna select,
+.ap-settings-network select,
+.ap-settings-outdoor select,
+.ready-ap select {
+position: absolute;
+margin-left: -5px !important;
+margin-top: -9px;
+}
+#ap-settings-common {
+width: 720px;
+}
+table.ap-settings-outdoor .c1 {
+width: 133px;
+}
+table.ap-settings-outdoor .sc1 {
+width: 127px;
+}
+table.ap-settings-outdoor .sc2 {
+width: 43px;
+}
+table.ap-settings-outdoor .sc3 {
+width: 85px;
+}
+table.ap-settings-outdoor .sc4 {
+width: 85px;
+}
+table.ap-settings-outdoor .sc5 {
+width: 87px;
+}
+table.ap-settings-outdoor .sc6 {
+width: 51px;
+}
+table.ap-settings-outdoor .sc7 {
+width: 50px;
+}
+table.ap-settings-outdoor .sc8 {
+width: 55px;
+}
+table.ap-settings-outdoor .sc9 {
+width: 50px;
+}
+table.ap-settings-antenna .c1 {
+width: 133px;
+}
+table.ap-settings-antenna .c4 {
+width: 97px;
+}
+table.ap-settings-antenna .c9 {
+width: 46px;
+}
+table.ap-settings-antenna .sc1 {
+width: 127px;
+}
+table.ap-settings-antenna .sc2 {
+width: 42px;
+}
+table.ap-settings-antenna .sc3 {
+width: 61px;
+}
+table.ap-settings-antenna .sc4 {
+width: 98px;
+}
+table.ap-settings-antenna .sc5 {
+width: 66px;
+}
+table.ap-settings-antenna .sc6 {
+width: 66px;
+}
+table.ap-settings-antenna .sc7 {
+width: 66px;
+}
+table.ap-settings-antenna .sc8 {
+width: 66px;
+}
+table.ap-settings-network .c1 {
+width: 134px;
+}
+table.ap-settings-network .c3 {
+width: 68px;
+}
+table.ap-settings-network .sc1 {
+width: 127px;
+}
+table.ap-settings-network .sc2 {
+width: 42px;
+}
+table.ap-settings-network .sc3 {
+width: 67px;
+}
+table.ap-settings-network .sc4 {
+width: 103px;
+}
+table.ap-settings-network .sc5 {
+width: 103px;
+}
+table.ap-settings-network .sc6 {
+width: 102px;
+}
+table.ap-settings-network .sc7 {
+width: 101px;
+}
+div.ready-ap-scroll {
+max-height: 190px;
+height: auto !important;
+height: 190px;
+}
+div.mesh-ap-scroll {
+max-height: 190px;
+height: auto !important;
+height: 190px;
+}
+#configured-ap-scroll {
+max-height: 156px;
+height: auto !important;
+height: 156px;
+}
+#manual-per-ap-scroll {
+max-height: 156px;
+height: auto !important;
+height: 156px;
+}
+#popup-copy {
+width: 128px;
+height: 60px;
+}
+table.default .c1 {
+width: 100px;
+}
+table.default .c2 {
+width: 140px;
+}
+table.default .c3 {
+width: 130px;
+}
+#popup-copy a.add-new-group-ok {
+margin-left: 17px;
+}
+#add-new-group a.add-new-group-ok,
+a.change-pass-ok {
+margin-left: 7px;
+width: 30px;
+}
+#add-new-group a.add-new-group-cancel,
+a.change-pass-cancel {
+margin-left: 9px;
+width: 51px;
+}
+a.new-group, a.clone-group, a.delete-group {
+line-height: 17px !important;
+}
+.simple-button-click {
+padding-left: 2px !important;
+}
+.simple-button-click,
+.button-mesh-prof-click {
+border: 1px solid !important;
+padding-left: 1px;
+}
+#add-new-group a.add-new-group-cancel,
+#add-new-group a.add-new-group-ok {
+line-height: 18px;
+}
+#add-new-group input{
+font-size: 11px;
+}
+#exit_popup {
+width: 264px;
+}
+#exit_popup .exit-head {
+width: 264px;
+}
+a.search-ap-button {
+width: 86px;
+height: 20px;
+background: url('/images/apwizard_magnifying-glass.gif') no-repeat 6px 2px;
+line-height: 19px;
+padding-left: 26px;
+}
+table.manual-per-ap .little-input{
+margin-left: -2px !important;
+}
+.select-mesh-portals {
+margin-left: -5px !important;
+}
+table.unique-each-ap .little-input{
+margin-left: -2px !important;
+}
+#table_network .input-edit,
+#table_antenna .input-edit,
+#table_outdoor .input-edit {
+padding-left: 2px !important;
+}
+#table_network .little-input,
+#table_antenna .little-input,
+#table_outdoor .little-input {
+margin-left: -2px !important;
+}
+.type-of-disc .c1 {
+padding-left: 4px;
+}
+.button-reset-table {
+line-height: 9px;
+padding-top: 1px;
+}
+input.input-text, #discovery_for_all.input {
+height: 17px;
+}
+table.new-aps .c2{
+width: 130px;
+}
+table.new-aps .c3{
+width: 40px;
+}
+table.new-aps .c4{
+width: 78px;
+}
+table.new-aps .c5{
+width: 120px;
+}
+table.new-aps .sc2{
+width: 130px;
+}
+table.new-aps .sc3{
+width: 40px;
+}
+table.search-result .c2 {
+width: 142px;
+}
+table.search-result .c3 {
+width: 124px;
+}
+table.ready-ap .c1 {
+width: 130px;
+}
+table.ready-ap .c2 {
+width: 30px;
+}
+table.ready-ap .sc2 {
+width: 34px;
+}
+table.editIKEkey .c1a {
+width: 20px;
+}
+table.editIKEkey .c2a {
+width: 66px;
+}
+table.editIKEkey .c3a {
+width: 98px;
+}
+table.editIKEkey .c4a {
+width: 100px;
+}
+table.editIKEkey .sc3 {
+width: 103px;
+}
+#whitelist_button_add {
+margin-right: 28px;
+}
+.whitelistHeader .scroll_cell {
+width: 16px;
+}
+#finish_rap .table-header {
+margin-left: 0;
+}
+.whitelist_raps_list_full{
+width: 567px;
+}
+.t_table input {
+margin-left: -2px;
+height: 19px;
+}
+#raps_finish_table {
+width: 673px;
+}
+table.certificate-based .sc1 {
+width: 146px;
+}

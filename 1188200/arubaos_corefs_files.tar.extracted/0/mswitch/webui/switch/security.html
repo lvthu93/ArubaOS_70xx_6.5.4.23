@@ -1,0 +1,54 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<link href="/clilib/switchconfig.css" rel="stylesheet" media="screen" type="text/css" />
+<title>Security Configuration</title>
+<style type="text/css">
+td.lh {
+background-color: #ddd;
+padding: 2px 7px 2px 2px;
+border-bottom: 1px solid #fff;
+}
+</style>
+<script src="/clilib/ext-lib.js"></script>
+<script src="/jscripts/oemdefs.js"></script>
+<script src="/jscripts/qstart/quickstart.js"></script>
+<script src="/jscripts/qstart/security_configuration.js"></script>
+</head>
+<body>
+<div id="overDiv" style="position:absolute; visibility:hidden; z-index:1000;">
+</div>
+<div id="headercontent">
+<div id="pageheader">
+</div>
+<div id="globalnavcontainer">
+</div>
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0">
+<tr class="main">
+<td class="main-tree">
+<div id="sidenavcontainer"></div>
+</td>
+<td class="main-content">
+<div id="displayArea">
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="footer">
+<script>
+document.write(ArciHelper.genCopyrightFooter());
+</script>
+</div>
+</body>
+<script>
+JsxwUserAgent.checkBrowser();
+ArciHelper.setTitle("Security Configuration");
+ArciHelper.setGlobalNavListII("Configuration");
+QuickStartCommon.setNavTree("Security", "", true);
+SecurityConfig.check();
+</script>
+</html>

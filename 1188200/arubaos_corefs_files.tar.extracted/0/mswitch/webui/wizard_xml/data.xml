@@ -1,0 +1,382 @@
+﻿<?xml version="1.0" ?>
+<Wizard_data>
+	<typedef>
+		<server>
+			<ip size="7-15" vfunc="validateIP"></ip>
+			<authport size="1-5" range="1-65535"></authport>
+			<accport size="1-5" range="1-65536"></accport>
+			<sharedkey></sharedkey>
+		</server>
+		<license>
+			<key type="text"></key>
+			<service_type></service_type>
+			<expires></expires>
+		</license>
+		<policyrule>
+			<source vfunc="validateRuleSrcDst"></source>
+			<dest vfunc="valudateRuleSrcDst"></dest>
+			<service></service>
+			<action></action>
+			<log></log>
+			<mirror></mirror>
+			<queue></queue>
+			<trange></trange>
+			<blacklist></blacklist>
+			<tos></tos>
+			<dot1p></dot1p>
+		</policyrule>
+		<policy>
+			<pol_name size="1-63" ></pol_name>
+			<policyrules type="table" rowtype="policyrule"></policyrules>
+		</policy>
+		<role>
+			<pol_name size="1-63"></pol_name>
+			<vlan></vlan>
+			<reauth_interval value="0-4096"></reauth_interval>
+			<bw_contract></bw_contract>
+			<policies type="table" rowtype="policy"></policies>
+		</role>
+		<rolerule>
+			<priority></priority>
+			<attribute></attribute>
+			<condition></condition>
+			<matchstring></matchstring>
+			<assign_role></assign_role>
+		</rolerule>
+		<feport>
+			<slotport></slotport>
+			<porttype>fastethernet</porttype>
+			<adminstate type="cbox">true</adminstate>
+			<poe type="cbox">true</poe>
+			<trusted type="cbox">true</trusted>
+			<portspeed type="feportspeed">auto</portspeed>	
+			<portduplex type="portduplex">auto</portduplex>
+			<native_vlan></native_vlan>
+			<portmode>Access</portmode>
+			<trunkvlan></trunkvlan>
+		</feport>
+		<geport>
+			<slotport></slotport>
+			<porttype>gigabitethernet</porttype>
+			<adminstate type="cbox">true</adminstate>
+			<trusted type="cbox">true</trusted>
+			<portspeed type="geportspeed">auto</portspeed>	
+			<portduplex type="portduplex">auto</portduplex>
+			<native_vlan></native_vlan>
+			<portmode>Access</portmode>
+			<trunkvlan></trunkvlan>
+		</geport>
+		<vlan>
+			<vlan_id type="text" size="1-4" range="1-4096" ></vlan_id>
+			<vlan_name size="1-32"></vlan_name>
+			<vlan_ipaddress size="7-15" vfunc="validateIP"></vlan_ipaddress>
+			<vlan_netmask size="7-15" vfunc="validatemask"></vlan_netmask>
+			<vlan_portMembers></vlan_portMembers>
+			<vlan_dhcp></vlan_dhcp>
+			<dhcp_name></dhcp_name>
+			<dhcp_network></dhcp_network>
+			<dhcp_netmask></dhcp_netmask>
+			<dhcp_domain></dhcp_domain>
+			<dhcp_dns1></dhcp_dns1>
+			<dhcp_dns2></dhcp_dns2>
+			<dhcp_wins1></dhcp_wins1>
+			<dhcp_wins2></dhcp_wins2>
+			<dhcp_def_router></dhcp_def_router>
+		</vlan>
+		<wlan>
+			<basic>
+				<ssid size="1-32" vregexp="/\s/g"></ssid>
+				<radiotype></radiotype>
+				<vlan></vlan>
+			</basic>
+			<internal_guest>
+				<type></type>
+			</internal_guest>
+			<authentication_encryption>
+				<security_level></security_level>
+				<internal>
+					<level3>
+						<authentication>wpa2</authentication>
+						<encryption>aes</encryption>
+					</level3>
+					<level2>
+						<authentication>wpa2</authentication>
+						<encryption>aes</encryption>
+						<passphrase option="encrypt" size="8-63"></passphrase>
+					</level2>
+					<level1>
+						<authentication>static-wep</authentication>
+						<txkey>1</txkey>
+						<wepkeysize>64</wepkeysize>
+						<wepkey option="encrypt" size="10"></wepkey>
+					</level1>
+					<level0>
+					</level0>
+				</internal>
+				<guest>
+				</guest>
+			</authentication_encryption>
+			<authentication_servers>
+				<server_type>radius</server_type>
+				<servers type="table" rowtype="server"></servers>
+			</authentication_servers>
+			<captive_portal>
+				<enable>No</enable>
+				<template>
+					<pagedesign>
+						<logo type="file"></logo>
+						<background>default</background>
+						<image type="file"></image>
+						<bgcolor size="6" vregexp="^[0-9a-fA-F]{6}$"></bgcolor>						
+					</pagedesign>
+					<welcometext></welcometext>
+					<policytext></policytext>
+				</template>
+				<customhtml>
+					<loginpage type="file"></loginpage>
+					<welcomepage type="file"></welcomepage>
+				</customhtml>
+			</captive_portal>
+			<role_assignment>
+				<guest>
+					<pre_authRole metatype="role"></pre_authRole>
+					<auth_role metatype="role"></auth_role>
+				</guest>
+				<internal>
+					<default_role metatype="role"></default_role>
+					<server_derivedrole metatype="role">false</server_derivedrole>
+					<derivationMethod>filter-id</derivationMethod>
+					<rolerules type="table" rowtype="rolerule">
+					</rolerules>
+				</internal>
+			</role_assignment>
+		</wlan>
+	</typedef>
+	<datasrc>
+		<country>
+			<d>US</d>
+			<d>CA</d>
+			<d>JP</d>
+			<d>DE</d>
+			<d>NL</d>
+			<d>IT</d>
+			<d>PT</d>
+			<d>LU</d>
+		</country>
+		<netservice>
+			<d>svc-kerberos</d>
+			<d>any</d>
+		</netservice>
+		<radiotype>
+			<d>a</d>
+			<d>g</d>
+			<d>all</d>
+		</radiotype>
+		<feportspeed>
+			<d>10</d>
+			<d>100</d>
+			<d>auto</d>
+		</feportspeed>	
+		<geportspeed>
+			<d>10</d>
+			<d>100</d>
+			<d>1000</d>
+			<d>auto</d>
+		</geportspeed>	
+		<portduplex>
+			<d>auto</d>
+			<d>full</d>
+			<d>half</d>
+		</portduplex>
+		<controllermode>
+			<d>master</d>
+			<d>local</d>
+			<d>standalone</d>
+		</controllermode>
+		<license>
+			<r>
+				<key>t9fMsJ3l-VOcKPX9g-oXwjPspo-L2WA31Zm-QojmyNqh-foQ</key>
+				<service_type>Wireless Intrusion Protection</service_type>
+				<expires>Never</expires>
+			</r>
+		</license>
+	</datasrc>
+	<workflow>
+		<config_controller>
+			<basic_info>
+				<name type="text" size="1-36" flag="update">George800</name>
+				<countrycode type="select" datasrc="country" >US</countrycode>
+				<date flag="update">2007 november 22</date>
+				<time flag="update">13 05 00</time>
+				<timezone>PST 8 0</timezone>
+				<admin_pass type="passwd" size="6-32">admin1</admin_pass>
+				<enable_pass type="passwd" size="1-15">enable</enable_pass>			
+			</basic_info>
+			<controller_mode>
+				<mode type="select" datasrc="controllermode" flag="update">Standalone</mode>
+				<sharedkey type="passwd" size="6-64"  flag="update">aaaaaa</sharedkey>
+				<masterip type="text" size="7-15" vfunc="validateIP" flag="update">10.3.47.189</masterip>
+			</controller_mode>	
+			<vlan_IpAddress>
+				<vlans type="table" rowtype="vlan">
+					<row>
+						<vlan_id>1</vlan_id>
+						<vlan_name>Default</vlan_name>
+						<vlan_ipaddress>172.16.0.254</vlan_ipaddress>
+						<vlan_netmask>255.255.255.0</vlan_netmask>
+						<vlan_portMembers>all</vlan_portMembers>
+						<vlan_dhcp>disable</vlan_dhcp>
+					</row>
+				</vlans>
+				<def_gw size="7-15" vfunc="validateIP"></def_gw>
+			</vlan_IpAddress>
+			<port_config>
+				<feports type="table" rowtype="feport">
+					<row>
+						<slotport>1/0</slotport>
+						<porttype>FE</porttype>
+						<adminstate>Enabled</adminstate>
+					</row>
+					<row>
+						<slotport>1/1</slotport>
+						<porttype>FE</porttype>
+						<adminstate>Enabled</adminstate>
+					</row>
+					<row>
+						<slotport>1/2</slotport>
+						<porttype>FE</porttype>
+						<adminstate>Enabled</adminstate>
+					</row>
+					<row>
+						<slotport>1/3</slotport>
+						<porttype>FE</porttype>
+						<adminstate>Enabled</adminstate>
+					</row>
+					<row>
+						<slotport>1/4</slotport>
+						<porttype>FE</porttype>
+						<adminstate>Enabled</adminstate>
+					</row>
+					<row>
+						<slotport>1/5</slotport>
+						<porttype>FE</porttype>
+						<adminstate>Enabled</adminstate>
+					</row>
+					<row>
+						<slotport>1/6</slotport>
+						<porttype>FE</porttype>
+						<adminstate>Enabled</adminstate>
+					</row>
+					<row>
+						<slotport>1/7</slotport>
+						<porttype>FE</porttype>
+						<adminstate>Enabled</adminstate>
+					</row>
+				</feports>		
+				<geports type="table" rowtype="geport">
+					<row>
+						<slotport>1/8</slotport>
+						<porttype>GE</porttype>
+						<adminstate>Enabled</adminstate>
+					</row>
+				</geports>
+				<stp_enabled>true</stp_enabled>
+			</port_config>
+		</config_controller>		
+		<install_licence>
+			<licenses type="table" rowtype="license" datasrc="licenseshow" >
+			</licenses>
+		</install_licence>
+		<config_wlan>
+			<wlans type="table" rowtype="wlan">
+				<wlan>
+					<basic>
+						<ssid size="1-32" vregexp="/\s/g"></ssid>
+						<radiotype></radiotype>
+						<vlan></vlan>
+					</basic>
+					<internal_guest>
+						<type>internal</type>
+					</internal_guest>
+					<authentication_encryption>
+						<security_level>level3</security_level>
+						<internal>
+							<level3>
+								<authentication>wpa2</authentication>
+								<encryption>aes</encryption>
+							</level3>
+							<level2>
+								<authentication>wpa2</authentication>
+								<encryption>aes</encryption>
+								<passphrase option="encrypt" size="8-63"></passphrase>
+							</level2>
+							<level1>
+								<authentication>static-wep</authentication>
+								<txkey>1</txkey>
+								<wepkeysize>64</wepkeysize>
+								<wepkey option="encrypt" size="10"></wepkey>
+							</level1>
+							<level0>
+							</level0>
+						</internal>
+						<guest>
+						</guest>
+					</authentication_encryption>
+					<authentication_servers>
+						<server_type>radius</server_type>
+						<servers type="table" rowtype="server"></servers>
+					</authentication_servers>
+					<captive_portal>
+						<enable>Yes</enable>
+						<template>
+							<pagedesign>
+								<logo type="file"></logo>
+								<background>default</background>
+								<image type="file"></image>
+								<bgcolor size="6" vregexp="^[0-9a-fA-F]{6}$"></bgcolor>						
+							</pagedesign>
+							<welcometext></welcometext>
+							<policytext></policytext>
+						</template>
+						<customhtml>
+							<loginpage type="file"></loginpage>
+							<welcomepage type="file"></welcomepage>
+						</customhtml>
+					</captive_portal>
+					<role_assignment>
+						<guest>
+							<pre_authRole></pre_authRole>
+							<auth_role></auth_role>
+						</guest>
+						<internal>
+							<default_role></default_role>
+							<server_derivedrole>false</server_derivedrole>
+							<derivationMethod>filter-id</derivationMethod>
+							<rolerules type="table" rowtype="rolerule">
+							</rolerules>
+						</internal>
+					</role_assignment>
+				</wlan>
+			</wlans>
+			<roles_policies>
+				<roles type="table" rowtype="role">
+					<role>
+						<name>ap-role</name>
+					</role>
+					<role>
+						<name>guest</name>
+					</role>
+					<role>
+						<name>logon</name>
+					</role>
+					<role>
+						<name>stateful-dot1x</name>
+					</role>
+					<role>
+						<name>trusted-ap</name>
+					</role>
+				</roles>
+			</roles_policies>
+		</config_wlan>
+	</workflow>
+</Wizard_data>

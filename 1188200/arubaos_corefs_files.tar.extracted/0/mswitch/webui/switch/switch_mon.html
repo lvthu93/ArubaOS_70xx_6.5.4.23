@@ -1,0 +1,160 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Switch Monitor</title>
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<link href="/clilib/widget.css" rel="Stylesheet" type="text/css"/>
+<link href="/clilib/monitor.css" rel="stylesheet" media="screen" type="text/css" />
+<script src="/clilib/ext-lib.js"></script>
+<script src="/clilib/jsxw-widgets.js"></script>
+<script src="/clilib/jsxw-search-helper.js"></script>
+<script src="/screens/wmsi/monitor.common.js"></script>
+<script src="/screens/wmsi/custom-reports.js"></script>
+<script src="/jscripts/monitor/rApView.js"></script>
+<script>
+var q = new JsxwQuery();
+var ij = ArciHelper.includeJs;
+switch (q.getValue("mode")) {
+case "specdash":
+case "specmon":
+ij("/screens/wmsi/chlist.js");
+ij("/jscripts/rcountrycode.js");
+ij("/jscripts/oemdefs.js");
+ij("/jscripts/monitor/AC_OETags.js");
+ij("/jscripts/monitor/swfobject.js");
+ij("/jscripts/monitor/specdash.js");
+break;
+case "nwswitches":
+ij("/jscripts/monitor/network.js");
+break;
+case "nwstrapaps":
+case "nwaps":
+ij("/jscripts/monitor/network.js");
+break;
+case "nwcl":
+ij("/jscripts/widget/ProgressDialog.js");
+ij("/jscripts/monitor/network.js");
+break;
+case "gps":
+case "strgps":
+ij("/jscripts/monitor/network.js");
+ij("/jscripts/monitor/gp.js");
+break;
+case "wmsr":
+case "allAp":
+case "wmsrloc":
+ij("/jscripts/monitor/network.js");
+break;
+case "wlan":
+ij("/jscripts/monitor/station.js");
+ij("/jscripts/monitor/proto-list.js");
+ij("/jscripts/profile.js");
+ij("/jscripts/sapcfg.js");
+break;
+case "lgps":
+ij("/jscripts/oemdefs.js");
+ij("/jscripts/monitor/station.js");
+ij("/jscripts/monitor/gp.js");
+break;
+case "muxes":
+ij("/jscripts/monitor/portView.js");
+break;
+case "lams":
+ij("/jscripts/monitor/localswitch.js");
+break;
+case "ipmobility":
+ij("/jscripts/switch_mobility.js");
+break;
+case "ipmulticast":
+ij("/jscripts/multicast.js");
+break;
+case "iprouting":
+ij("/jscripts/monitor/iprouting.js");
+break;
+case "clients":
+ij("/jscripts/monitor/station.js");
+ij("/jscripts/monitor/proto-list.js");
+break;
+case "blacklist":
+ij("/jscripts/monitor/blacklist.js");
+break;
+case "firewalls":
+ij("/jscripts/monitor/portView.js");
+break;
+case "esi":
+ij("/jscripts/monitor/ssimon.js");
+break;
+case "ports":
+ij("/jscripts/monitor/portView.js");
+ij("/jscripts/monitor/portmap.js");
+break;
+case "portch":
+ij("/jscripts/portchannel.js");
+ij("/jscripts/portselection.js")
+ij("/jscripts/monitor/portmap.js");
+break;
+case "spanningtree":
+ij("/jscripts/monitor/pvst_spanning.js");
+ij("/jscripts/monitor/portmap.js");
+break;
+case "usb":
+case "usbv":
+case "usbs":
+case "uplink":
+ij("/jscripts/evdo_mgr.js");
+ij("/jscripts/gpp_utility.js");
+break;
+case "inventory":
+ij("/jscripts/monitor/portView.js");
+break;
+case "switchevents":
+ij("/jscripts/monitor/portView.js");
+break;
+case "stadebug":
+ij("/jscripts/monitor/blacklist.js");
+ij("/jscripts/monitor/processlogs.js");
+break;
+case "processlogs": case "plog-custom":
+ij("/jscripts/monitor/processlogs.js");
+ij("/jscripts/command_diags.js");
+break;
+}
+</script>
+</head>
+<body>
+<div id="headercontent">
+<div id="pageheader"> </div>
+<div id="globalnavcontainer"> </div>
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0">
+<tbody>
+<tr class="main">
+<td class="main-tree">
+<div id='sidenavcontainer'></div>
+<div style="bottom: 0;margin-bottom: 10px;margin-left: 15px;padding-top: 10px;"><script>document.write(ArciHelper.genCopyrightFooter());</script></div>
+</td>
+<td class="main-content">
+<div id="displayArea">
+</div>
+</td>
+</tr>
+</table>
+</div>
+</body>
+</html>
+<script>
+JsxwUserAgent.checkBrowser();
+ArciHelper.getBasicInfo();
+ArciHelper.setTitle("Monitoring");
+ArciHelper.setGlobalNavListII("Monitoring");
+ApView.checkMode();
+switch (q.getValue("mode")) {
+case "wlan":
+case "clients":
+ij("/jscripts/monitor/blacklist.js");
+break;
+}
+</script>

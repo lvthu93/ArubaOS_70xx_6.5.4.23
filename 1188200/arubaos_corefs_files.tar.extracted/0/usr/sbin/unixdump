@@ -1,0 +1,10 @@
+#!/bin/sh
+
+usage="Usage:   unixdump <pid>"
+
+if [ $# -lt 1 ]; then
+  echo $usage
+  exit 
+fi
+
+strace -v -s 1280 -e trace=network -p $1

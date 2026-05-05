@@ -1,0 +1,97 @@
+#!/bin/ash
+# Copyright (c) 2013, Aruba Networks.
+# All rights reserved.
+# <script>.sh <module> [cmd]
+# - Map a module name to the port number 
+
+
+usage="Usage: $0 <module> [cmd]
+Connect to the module in the specified slot or to master/backup.
+
+    -h, --help      displays the help and exit"
+
+output_file=/tmp/dbgcli_output_shortlive
+ipaddr="127.0.0.1"
+arg_cnt=1
+max_arg=2
+
+modules="DIAGD"
+portnos="6001"
+maxmodules=$(echo ${modules} | awk -F" " '{print NF}')
+
+# Function to print all the supported modules
+supported_modules ()
+{
+    printf "Supported Modules are "
+    loop_index=0
+    while [ $loop_index -lt $maxmodules ];
+    do
+        loop_index=$(expr $loop_index + 1);
+        tmp="$(echo ${modules} | awk -F" " '{print $'$loop_index'}')"
+        printf '%s ' $tmp
+    done
+    printf '\n\n'
+}
+
+# Find the crossponding port no
+find_port_no ()
+{
+    loop_index=0
+    while [ $loop_index -lt $maxmodules ];
+    do
+        loop_index=$(expr $loop_index + 1);
+        tmp="$(echo ${modules} | awk -F" " '{print $'$loop_index'}')"
+    if [ $tmp = $module_arg ]
+    then
+        portno="$(echo ${portnos} | awk -F" " '{print $'$loop_index'}')"
+        break
+    fi
+    done
+}
+
+# Check whether we have received the minimum number of arguments
+if [ $# -lt $arg_cnt ]; 
+then
+    supported_modules
+    exec echo "$usage"
+elif [ $# -gt $max_arg ]
+then
+    supported_modules
+    exec echo "$usage"
+else
+    for arg
+    do
+      case "$arg" in
+      -h | --h*)    supported_modules; exec echo "$usage";;
+      *)            continue;;
+      esac
+    done
+fi
+
+# Input arguments
+module_arg=$(echo $1 | awk '{print toupper($0)}')
+cmd="$2\r\n"
+
+#find the port no
+portno=0
+find_port_no
+
+if [ $portno -eq '0' ]
+then
+    supported_modules 
+    exec echo "$usage"
+    exit
+fi
+
+if [ $# -eq $max_arg ]
+then
+    (
+    echo -e $cmd
+    sleep 1
+    exit
+    ) | telnet $ipaddr $portno > $output_file
+    sed '1,3d' $output_file | sed -e :a -e '$d;N;2,2ba' -e 'P;D'
+    rm $output_file
+else 
+    telnet $ipaddr $portno
+fi

@@ -1,0 +1,155 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<link href="/clilib/globalevents.css" rel="stylesheet" type="text/css"/>
+<title>AP FQLN Mapper</title>
+<script src="/clilib/ext-lib.js"></script>
+<script src="/clilib/jsxw-widgets.js"></script>
+<script src="/clilib/jsxw-search-helper.js"></script>
+<script src="./custom-reports.js"></script>
+<script src="./oemdefs.js"></script>
+<script src="./mapap.js"></script>
+</head>
+<body>
+<div id="headercontent">
+<div id="pageheader">
+</div>
+<div id="globalnavcontainer"></div>
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0">
+<tr class="main">
+<td class="main-content">
+<div id="titlenbuttons">
+<h2 class="sectiontitle" id="title-name">FQLN Editor</h2>
+<div id="toppagebuttons"></div>
+</div>
+<div id="warning-message"
+style="padding: 2px; border: 2px solid #c00; background-color: #fdd; display: none;">
+</div>
+<div id="search-container">
+<table class='nsc' cellpadding='0' cellspacing='0'><tr><td class='nsc'>
+<form id="search-form" onsubmit="return FqlnMapper.search();">
+<div class="containerheader">
+<h3>Search</h3>
+<a class="searchagain" href="javascript:void(ArciHelper.toggleSearch())">Hide Search</a>
+</div>
+<table id="search-table" class="datatable" cellspacing="0">
+<colgroup>
+<col width="25%"><col width="25%">
+<col width="25%"><col width="25%">
+</colgroup>
+<tr>
+<td nowrap class="labelcell">
+AP Name
+</td>
+<td nowrap class="labelcell">
+<input type="text" name=".input.name", title="AP Name">
+</td>
+<td nowrap class="labelcell">
+FQLN
+</td>
+<td nowrap class="labelcell">
+<input type="text" name=".input.fqln", title="FQLN">
+</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">
+Wired MAC
+</td>
+<td nowrap class="labelcell">
+<input type="text" name=".input.wired-mac", title="Wired MAC">
+</td>
+<td nowrap class="labelcell">
+Serial Number
+</td>
+<td nowrap class="labelcell">
+<input type="text" name=".input.serial-no", title="Serial #">
+</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">
+IP Address
+</td>
+<td nowrap class="labelcell">
+<input type="text" name=".input.ip", title="IP Address">
+</td>
+<td nowrap class="labelcell">
+Status
+</td>
+<td nowrap class="labelcell">
+<select name=".input.status">
+<option value="" selected>Any</option>
+<option value="up">Up</option>
+<option value="down">Down</option>
+</select>
+</td>
+</tr>
+</table>
+<div class="formoptions">
+Number of results per page:
+<select name=".input.page-size">
+<option value='5'>5</option>
+<option selected value='10'>10</option>
+<option value='25'>25</option>
+<option value='50'>50</option>
+<option value='100'>100</option>
+</select>
+<input type="submit" class="button" name="Search" value="Search">
+<input type="button" class="button" name="Reset" value="Reset" onclick="FqlnMapper.resetForm(this)">
+</div>
+</form>
+</td></tr></table>
+</div>
+<div id="search-result">
+</div>
+<form id="fqln-form" onsubmit="return FqlnMapper.setFqln();">
+<div id="fqln-info" class="formoptions">
+Campus:
+<span>
+<select name="campus" onchange="FqlnMapper.onCampusChange()">
+<option value="default">default</option>
+</select>
+</span>
+&nbsp;
+Building:
+<span>
+<select name="building" onchange="FqlnMapper.onBuildingChange()">
+<option value="New Building">New Building</option>
+</select>
+</span>
+&nbsp;
+Floor:
+<span>
+<select name="floor" onchange="FqlnMapper.onFloorChange()">
+<option value="Floor 1">Floor 1</option>
+</select>
+</span>
+&nbsp;
+<input type="submit" class="button" name="Set FQLN"
+value="Set FQLN">
+</div>
+</form>
+</td>
+</tr>
+</table>
+</div>
+<div id="footer">
+<script>
+document.write(ArciHelper.genCopyrightFooter());
+</script>
+</div>
+</body>
+<script>
+JsxwUserAgent.checkBrowser();
+ArciHelper.setTitleII("Plan", "AP FQLN Mapper");
+ArciHelper.setGlobalNavListII(null, "");
+WebUtil.sortOptions(document.getElementsByName(".input.status")[0]);
+WebUtil.sortOptions(document.getElementsByName("campus")[0]);
+WebUtil.sortOptions(document.getElementsByName("building")[0]);
+WebUtil.sortOptions(document.getElementsByName("floor")[0]);
+FqlnMapper.init();
+</script>
+</html>

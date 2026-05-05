@@ -1,0 +1,68 @@
+    <div id="logincontainer">
+      <img src="/images/arubalogo.gif" width="200" height="51"
+    alt="Aruba Networks" title="Aruba Networks"/>
+      <h1><% login_greeting %> Login</h1>
+
+      <form id="login-form" method="post" autocomplete="off" action="<% action %>">
+    <input type="hidden" name="opcode" value="login"/>
+    <input type="hidden" name="url" value="<% url %>"/>
+    <input type="hidden" name="needxml"/>
+    <table border="0" class="table_banner">
+    <tr>
+     <td xid="bannercontainer" id = "sys-banner-container" style="display: <% sys-banner-display %>" >        
+        <div xid="system-banner" id ="sys-banner" class="msgtxt" style = "overflow-y: scroll;">   
+	<% sys-banner %>  
+        </div>       
+     </td>
+    </tr>
+    </table>
+	 
+      <table border="0">
+      <tr>
+        <td>User:</td>
+        <td><input type="text" name="uid" style="width:140px;" disabled></td>
+      </tr>
+      <tr>
+        <td>Password:</td>
+        <td><input type="password" name="passwd" style="width:140px;" disabled></td>
+      </tr>
+      <tr id="via_auth_profiles" style="display:none">
+        <td>Profile:</td>
+        <td>
+                <select name="vap" id="vap">
+                </select> 
+            </td>
+      </tr> 
+      <tr>
+        <td colspan="2" align="right">
+          <input type="submit" name="login" onclick="loginValidation();return false;" value="Log In" class="button"
+          style = "padding-top:0px;" disabled>
+        </td>
+      </tr>
+    </table>
+      </form>
+      <div id="reason" style="display: <% reason-display %>">
+    <% reason %>
+      </div>
+      <noscript>
+    <div id="reason">
+      JavaScript is disabled on your browser.<br>
+      Please try again after enabling JavaScript support.
+    </div>
+      </noscript>
+      <div id="system-info">
+    <ul style="text-align: center;">
+      <li id="system-name"></li>
+    </ul>
+      </div>
+    </div>
+    
+<script> // <!--
+	var systemName = "<% sys-name %>";
+	systemName = convertHTMLTag(systemName);
+	document.getElementById("system-name").innerHTML = "System Name : "+ systemName;
+ 	var bannerTxt = "<% sys-banner %>";
+ 	document.getElementById("sys-banner").innerHTML = bannerTxt;
+// -->
+</script>
+   

@@ -1,0 +1,250 @@
+body {
+overflow-x: hidden;
+}
+#mainContainer{
+cursor: default;
+}
+#rightContainer {
+float: right;
+width:50%;
+}
+#centerContainer{
+}
+#diskContainer {
+float: left;
+width: 50%;
+}
+#clientsContainer {
+clear: both;
+width: 100%;
+}
+.header {
+height: 17px;
+line-height: 17px;
+padding-left: 5px;
+}
+.close {
+float:right;
+margin-bottom:-3px;
+margin-right:5px;
+margin-top:-13px;
+}
+#clientsHeaderIcon {
+background-position: center center;
+background-repeat:no-repeat;
+padding:1px 13px;
+zoom: 1;
+background-image: url(/images/grenache_disk_icon.gif);
+}
+.main-content {
+background-color: white;
+}
+.header {
+background-color: #DDD;
+}
+.header {
+font-weight: bold;
+}
+.close {
+cursor:pointer;
+}
+#preview_disk {
+float: left;
+margin-left: 1px;
+width: 59%;
+border-left: 2px solid #eee;
+}
+.elt_dpc1 {
+}
+.elt_dpc2 {
+width: 67px;
+text-align: center;
+}
+.elt_dpc3 {
+width: 67px;
+}
+.elt_dpc4 {
+width: 67px;
+text-align: center;
+}
+.elt_dpc5 {
+width: 115px;
+}
+.elt_dpv_last {
+border:0 !important;
+width: 5%;
+}
+#preview_partition {
+float: left;
+margin-left: 1px;
+width: 59%;
+border-left: 2px solid #eee;
+}
+.elt_ppc1 {
+}
+.elt_ppc2 {
+width: 67px;
+text-align: center;
+}
+.elt_ppv_last {
+border:0 !important;
+width: 20%;
+}
+#disk_tree {
+float: left;
+width: 100%;
+}
+#disk_tree.elt_short {
+width: 40%;
+}
+.elt_c2 {
+width: 42px;
+text-align: center;
+}
+span.clientCell{
+color: #3977BD;
+cursor: pointer;
+text-decoration: underline;
+}
+.elt_marked span.clientCell{
+color: #FFF;
+}
+.elt_c_last {
+border:0 !important;
+width: 60%;
+}
+.elt_short .elt_c_last {
+width: 0;
+display: none !important;
+}
+.elt_cdc1 {
+width: 19px;
+}
+.elt_cdc2 {
+width: 100px;
+}
+.elt_cdc3 {
+width: 250px;
+}
+.elt_cdc4 {
+width: 190px;
+}
+.elt_cd_last {
+border:0 !important;
+}
+div.elt_main_container table {
+width: 100%;
+border-collapse: collapse;
+border: 0;
+}
+.elt_header table{
+background-color: white;
+}
+.elt_header table td{
+background-color: #eee;
+border-right: 2px solid white;
+}
+.elt_expander{
+background-position: center center;
+background-repeat:no-repeat;
+padding:0 1px 0 0;
+width: 11px;
+}
+.elt_expander_none {
+background-image: none !important;
+}
+.elt_expanded .elt_expander{
+background-image: url(/images/grenache_minus.gif);
+}
+.elt_collapsed .elt_expander{
+background-image: url(/images/grenache_plus.gif);
+}
+.elt_icon{
+background-position: center center;
+background-repeat:no-repeat;
+padding:0 1px 0 1px;
+width: 19px;
+}
+.elt_expanded .elt_folder{
+background-image: url(/images/grenache_open_folder_icon.gif);
+}
+.elt_collapsed .elt_folder{
+background-image: url(/images/grenache_folder_icon.gif);
+}
+.elt_expanded .elt_folder_shared{
+background-image: url(/images/grenache_open_folder_shared_icon.gif);
+}
+.elt_collapsed .elt_folder_shared{
+background-image: url(/images/grenache_folder_shared_icon.gif);
+}
+.elt_icon_computer{
+background-image: url(/images/grenache_comp_icon.gif);
+}
+.elt_icon_partition{
+background-image: url(/images/grenache_partition_icon.gif);
+}
+.elt_icon_disk{
+background-image: url(/images/grenache_disk_icon.gif);
+}
+.elt_indention{
+width: 16px;
+}
+.elt_marked {
+background-color: #777;
+color: #FFF !important;
+}
+.elt_icon_printer{
+background-image: url(/images/grenache_printer_icon.gif);
+}
+.elt_icon_document{
+background-image: url(/images/grenache_document_icon.gif);
+}
+#printersHeaderIcon {
+background-position: center center;
+background-repeat:no-repeat;
+padding:1px 13px;
+zoom: 1;
+background-image: url(/images/grenache_printer_icon.gif);
+}
+.elt_cp1{
+width: 13px;
+}
+.elt_cp2{
+width: 215px;
+}
+.elt_cp3{
+width: 150px;
+}
+.elt_cp4{
+width: 105px;
+}
+.elt_cp5{
+width: 190px;
+}
+.elt_cp_last {
+width: 10%;
+}
+.elt_pjc1{
+width: 18px;
+}
+.elt_pjc2{
+width: 200px;
+}
+.elt_pjc3{
+width: 100px;
+}
+.elt_pjc4{
+width: 100px;
+}
+.elt_pjc5{
+width: 80px;
+}
+.elt_pjc6{
+width: 80px;
+}
+.elt_pjc7{
+width: 120px;
+}
+.elt_pjc_last {
+width: 10%;
+}

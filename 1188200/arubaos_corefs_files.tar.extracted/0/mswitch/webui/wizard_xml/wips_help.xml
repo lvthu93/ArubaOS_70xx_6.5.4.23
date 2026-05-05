@@ -1,0 +1,209 @@
+<?xml version="1.0"?>
+<WIPS_data>
+    <wips_rogue>
+
+        <help> <helpText>
+            <![CDATA[<DIV><div>
+
+                <h1 class="WizardStepHead">Rogue Classification</h1>
+                <p class="helpBody">Create rules to detect and classify rogue devices in your network. Devices that meet all the conditions defined in a rule can be classified either as suspected rogues or as neighbors. You can use this step to view, create, or edit rogue classification rules. To create a new rule, click the <span class="GUIbutton">New</span> button and enter the following details:</p>
+
+                <ul class="level1Bullet">
+                    <li><span class="GUIFieldName">Rule Name</span>: Enter a name to identify the rule.</li>
+                    <li><span class="GUIFieldName"># of discovering APs</span>: Specify the number of APs in your network that should discover the device to be classified based on the rule. You can specify:
+                        <ul class="level2Bullet">
+                            <li><span><span class="GUIFieldName">At least</span>: the minimum number of APs that should discover the AP to be classified by the rule.</span> </li>
+                            <li><span><span class="GUIFieldName">At most</span>: the maximum number of APs that should discover the AP to be classified by the rule. </span></li>
+                        </ul>
+                    </li>
+                    <li><span class="GUIFieldName">SNR</span>: Specify the signal to noise ratio to classify the devices that match the value defined.  You must specify minimum and maximum values to specify the SNR condition. The  range is 0-100.</li>
+                    <li><span class="GUIFieldName">SSID</span>: Specify the SSID of the devices to be classified.</li>
+                    <p class="stephead">To add an SSID to the rule:</p>
+                    <ol class="level1Numbered">
+                        <li>Enter the SSID name/value and click the <span class="GUIbutton">Add</span> button.</li>
+                        <li>Select the Boolean condition (<span class="GUIbutton">Matches</span> or<span class="GUIbutton"> Does not match</span>) and click the <span class="GUIbutton">Ok</span> button.</li>
+                    </ol>
+                    <p class="stephead">To remove an SSID entry</p>
+                    <ul class="level2Bullet">
+                        <li><span>Select the SSID from the list and click the <span class="GUIbutton">Remove</span> button.</span></li>
+                    </ul>
+
+                    <li><span class="GUIFieldName">Classification</span>: Classify the detected device as either a neighbor or a suspected-rogue device.      </li>
+                    <li><span class="GUIFieldName">Confidence</span>: Specify the confidence level (in %) to classify the device as suspected-rogue based on this rule. This option is not available if the rule classifies the detected device as  <em>neighbor</em>.</li>
+                    <li><span class="GUIFieldName">Enabled</span>: Select the checkbox to enable the rule.</h1></li>
+                </ul>
+                <p class="helpBody">To delete a rule, select the rule from the list and click the <span class="GUIbutton">Delete</span> button.</p>
+
+            </div></DIV> ]]>
+        </helpText></help>
+
+    </wips_rogue>
+
+    <wips_policy>
+
+        <help> <helpText>
+            <![CDATA[<DIV><div>
+
+                <h1 class="WizardStepHead">WIP Policy</h1>
+                <p class="helpBody">Create and configure WIP policies for AP groups. In this step, you can create, view, duplicate, or delete policies.  Additionally, you can view, assign, or remove  AP groups from a policy. </p>
+                <p class="stephead">To create a new policy</p>
+                <ol class="level1Numbered">
+                    <li>Click the <span class="GUIbutton">New</span> button. </li>
+                    <li>Enter a name for the new policy.</li>
+                    <li>Click the <span class="GUIbutton">Ok</span> button. The new policy is added to the WIPS Policies list.</li>
+                </ol>
+                <p class="stephead">To duplicate a policy</p>
+                <ol class="level1Numbered">
+                    <li>Select the policy and click the <span class="GUIbutton">Clone</span> button.</li>
+                    <li>Enter a new name for the policy. By default, the word COPY is appended to the original policy name to avoid confusion.</li>
+                    <li>Click the <span class="GUIbutton">Ok</span> button.</li>
+                </ol>
+                <p class="stephead">To delete a policy,</p>
+                <ol class="level1Numbered">
+                    <li>Select the policy and click the <span class="GUIbutton">Delete</span> button.</li>
+                    <li>Click the <span class="GUIbutton">Ok</span> button to confirm deletion.</li>
+                </ol>
+                <p class="stephead">To add AP groups to a policy,</p>
+                <ol class="level1Numbered">
+                    <li>Select the policy from the WIPS Policies list and click the <span class="GUIbutton">Add</span> button.</li>
+                    <li>Select the AP groups from the  list.</li>
+                    <li>Click the <span class="GUIbutton">Ok</span> button.</li>
+                </ol>
+                <p class="stephead">To remove AP groups from a policy,</p>
+                <ol class="level1Numbered">
+                    <li>Select the policy from the WIPS Policies list.</li>
+                    <li>Select the  AP groups from the list.</li>
+                    <li>Click the <span class="GUIbutton">Remove</span> button.</li>
+                </ol>
+                <p class="helpBody"><span class="noteHead">Note</span>: You must select the policy to be configured  for intrusion prevention before clicking the <span class="GUIbutton">Next</span> button.</p>
+
+            </div></DIV> ]]>
+        </helpText></help>
+
+    </wips_policy>
+
+    <wips_infrastructure>
+
+        <help> <helpText>
+            <![CDATA[<DIV><div>
+
+                <h1 class="WizardStepHead">Infrastructure</h1>
+                <p class="helpBody">Specify the type of infrastructure supported in your WLAN. This automatically applies some  detection and protection mechanisms for your infrastructure, based on your selections.</p>
+                <h2 class="subHead">All Aruba APs</h2>
+                <p class="helpBody">Select  this option if you have an Aruba network. This option automatically enables the appropriate detection and protection mechanisms for  your Aruba WLAN in the next steps of this wizard.</p>
+                <h2 class="subHead">Multi-vendor</h2>
+                <p class="helpBody">Select this option if you have multi-vendor devices deployed on your network. This option enables   protection for the multi-vendor network used by non-Aruba devices deployed in your WLAN. You can specify the authentication and encryption methods, SSIDs, or channels that are used in  your WLAN to protect the infrastructure. Based on your selections, the appropriate detection and protection mechanisms are automatically enabled in the next steps of this wizard.</p>
+                <ul class="level1Bullet">
+                    <li><span class="GUIFieldName">Auth/Encryption Method</span>: Select the security types used in your WLAN from the following options:
+                            <ul class="level2Bullet">
+                                <li> <span><span class="GUIFieldName">WPA-2</span></span></li>
+                                <li> <span><span class="GUIFieldName">WPA</span></span></li>
+                                <li> <span><span class="GUIFieldName">WEP</span></span></li>
+                                <li> <span><span class="GUIFieldName">Open</span></span></li>
+                            </ul>
+                    </li>
+                    <li><span class="GUIFieldName">SSIDs</span>: Specify the  SSIDs of the devices to be included for intrusion protection. </li>
+                        <p class="stephead">To add an SSID</p>
+                            <ol class="level1Numbered">
+                                <li>Click the<span class="GUIbutton"> Add</span> button and enter the SSID name/value.</li>
+                                <li>Click the <span class="GUIbutton">Ok</span> button.</li>
+                            </ol>
+                        <p class="stephead">To remove an SSID:</p>
+                            <ul class="level2Bullet">
+                            <li><span>To remove any SSID from the list, select the SSID and click the <span class="GUIbutton">Remove</span> button.</span></li>
+                        </ul>
+
+                        <li> <span class="GUIFieldName">Channels</span>: Specify the appropriate channels that are used in your WLAN. You can select:</li>
+                    <ul class="level2Bullet">
+                            <li><span><span class="GUIFieldName">a</span>: Select this option if  you have 802.11a devices on your network. You must choose their transmission channels.</span></li>
+                            <li><span><span class="GUIFieldName">b/g</span>: Select this option if  you have 802.11b or 802.11g devices on your network. You must choose their transmission channels.</span></li>
+                    </ul>
+                    <li> <span class="GUIFieldName">802.11n active</span>: Select this option if you have 802.11n devices in your WLAN. </li>
+                </ul>
+
+            </div></DIV> ]]>
+        </helpText></help>
+
+    </wips_infrastructure>
+
+    <wips_intrusion>
+
+        <help> <helpText>
+            <![CDATA[<DIV><div>
+
+                <h1 class="WizardStepHead">Intrusion Detection</h1>
+                <p class="helpBody"> Apply the intrusion detection mechanisms  for your infrastructure and clients. You can either set the detection level to automatically enable the appropriate detection mechanisms or customize the settings for your infrastructure and clients.</p>
+                <h2 class="subHead">Intrusion Detection for Infrastructure</h2>
+                <p class="helpBody">Use the slider to select one of the following preset detection levels for the infrastructure:</p>
+                <ul class="level1Bullet">
+                    <li><span class="GUIFieldName">High</span>: Enables all the detection mechanisms applicable to your infrastructure. This includes all the options of low and medium level settings.</li>
+                    <li> <span class="GUIFieldName">Medium</span>: (Default)  Enables some important detection mechanisms for your infrastructure.  This includes all the options of the low level settings.</li>
+                    <li> <span class="GUIFieldName">Low</span>:Enables only the most critical detection mechanisms for your infrastructure.</li>
+                    <li> <span class="GUIFieldName">Off</span>: Disables all the detection mechanisms.</li>
+                </ul>
+                <p class="helpBody">To enable custom settings, click the <span class="GUIbutton">Allow custom settings</span> link. In this setting, you can manually enable or disable the desired detection mechanisms for your infrastructure. To revert to the standard settings from custom settings mode, click the <span class="GUIbutton">Revert to standard settings</span> link.</p>
+                <h2 class="subHead">Intrusion Detection for Clients</h2>
+                <p class="helpBody">Use the slider to select one of the following preset detection levels for the clients:</p>
+                <ul class="level1Bullet">
+                    <li><span class="GUIFieldName">High</span>: Enables all the detection mechanisms applicable to your clients. This includes all the options of low and medium level settings.</li>
+                    <li> <span class="GUIFieldName">Medium</span>: (Default) Enables some important detection mechanisms for your clients. This includes all the options of the low level settings.</li>
+                    <li> <span class="GUIFieldName">Low</span>: Enables only the most critical detection mechanisms for your clients.</li>
+                    <li> <span class="GUIFieldName">Off</span>: Disables all the detection mechanisms.</li>
+                </ul>
+                <p class="helpBody">To enable custom settings, click the <span class="GUIbutton">Allow custom settings</span> link. In this setting, you can manually enable or disable the desired detection mechanisms for your clients. To revert to the standard settings from custom settings mode, click the <span class="GUIbutton">Revert to standard settings</span> link.</p>
+
+            </div></DIV> ]]>
+        </helpText></help>
+
+    </wips_intrusion>
+
+    <wips_protection>
+
+        <help> <helpText>
+            <![CDATA[<DIV><div>
+
+                <h1 class="WizardStepHead">Protection</h1>
+                <p class="helpBody">Apply the intrusion protection mechanisms  for your infrastructure and clients. You can either set the protection level to automatically enable the appropriate protection mechanisms or customize the settings for your infrastructure and clients.</p>
+                <h2 class="subHead">Protection for Infrastructure</h2>
+                <p class="helpBody">In this setting, you can manually enable or disable the desired protection mechanisms for your infrastructure.</p>
+                <h2 class="subHead"> Protection for Clients</h2>
+                <p class="helpBody">In this setting, you can manually enable or disable the desired protection mechanisms for your clients.</p>
+                <h2 class="subHead">Containment Methods</h2>
+                <p class="helpBody"> You can enable  wired and wireless containments to prevent unauthorized stations from connecting to your network. For wireless containment, you can choose the type of containment method for your WLAN. Click the <span class="GUIbutton">Containment methods</span> link to view, or modify the following containment methods:</p>
+                <ul class="level1Bullet">
+                    <li><span class="GUIFieldName">Wired Containment</span>:  Enable or disable containment on the wired network. By default, this is enabled.</li>
+                        <li><span class="GUIFieldName">Wireless Containment</span>: Select one of the following containment methods for the wireless networks:
+                            <ul class="level2Bullet">
+                                <li><span><span class="GUIFieldName">none</span>: Disables wireless containment.</span></li>
+                                <li> <span><span class="GUIFieldName">deauth-only</span>: Disconnects the client from connecting to the rogue AP.</span></li>
+                                <li><span><span class="GUIFieldName">tarpit-all-sta</span>: Tarpits all the clients trying to connect to the rogue AP</span></li>
+                                <li> <span><span class="GUIFieldName">tarpit-non-valid-sta</span>: (Default) Tarpits only the non-valid clients that try to connect to the rogue AP.</span></li>
+                            </ul>
+                        </li>
+                </ul>
+                <p class="helpBody">Click the <span class="GUIbutton">Restore default settings</span></span> button to restore the containment methods to the default values. You can choose to hide the containment methods by clicking the <span class="GUIbutton">Hide containment methods</span> link.</p>
+
+                </div>
+                </DIV> ]]>
+        </helpText></help>
+
+    </wips_protection>
+
+    <finish>
+ 
+        <help> <helpText>
+            <![CDATA[<DIV><div>
+
+                <h1 class="WizardStepHead">Finish</h1>
+                <p class="helpBody">View the configuration summary of the policy, configure more policies, or complete the wizard.</p>
+                <ul class="level1Bullet">
+                    <li>To view the configuration summary in a separate window, click the <span class="GUIbutton">click here</span> link.</li>
+                    <li>To configure another policy from the WIP Policies page, click the <span class="GUIbutton">again</span> link.</li>
+                    <li>To apply the settings for the policies configured and complete the wizard, click the <span class="GUIbutton">Finish</span> button.</li>     
+                </ul>
+
+            </div></DIV> ]]>
+        </helpText></help>
+
+    </finish>
+</WIPS_data>

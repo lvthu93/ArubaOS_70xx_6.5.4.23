@@ -1,0 +1,1693 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title></title>
+<link rel="stylesheet" type="text/css" href="/clilib/page_header.css" />
+<link rel="stylesheet" type="text/css" href="/clilib/apwizard_main.css" />
+<link rel="stylesheet" type="text/css" href="/clilib/apwizard_help.css" />
+<script type="text/javascript">
+var IE = document.all && !(window.opera && document.getElementById);
+if (IE) {
+var re = /msie (\d)/;
+var ie_version = getInternetExplorerVersion();
+if (ie_version == 7) document.write("<link rel='stylesheet' href='/clilib/apwizard_main-ie7.css' type='text/css'>");
+else if (ie_version <= 6) document.write("<link rel='stylesheet' href='/clilib/apwizard_main-ie6.css' type='text/css'>");
+}
+function getInternetExplorerVersion()
+{
+var rv = -1;
+if (navigator.appName == 'Microsoft Internet Explorer')
+{
+var ua = navigator.userAgent;
+var re  = new RegExp("MSIE ([0-9]{1,}[\.0-9]{0,})");
+if (re.exec(ua) != null)
+rv = parseFloat( RegExp.$1 );
+}
+return rv;
+}
+</script>
+<script src="/jscripts/wizard/jquery-1.2.3.js" type="text/javascript"></script>
+<script src="/jscripts/wizard/ui.core.js" type="text/javascript" ></script>
+<script src="/jscripts/wizard/jquery.metadata.pack.js" type="text/javascript"></script>
+<script src="/jscripts/wizard/apwizard_main.js" type="text/javascript"></script>
+<script src="/clilib/ext-lib.js"></script>
+<script src="/jscripts/wizard/framework.js" type="text/javascript"></script>
+<script src="/jscripts/wizard/commandbuilder.js" type="text/javascript"></script>
+<script src="/jscripts/wizard/oopLib.js" type="text/javascript" ></script>
+<script src="/jscripts/wizard/jquery.catchClick.js" type="text/javascript" ></script>
+<script src="/jscripts/wizard/jquery.tablePlugin.js" type="text/javascript" ></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.maxlength.js"></script>
+<script src="/jscripts/wizard/jquery.button.js" type="text/javascript"></script>
+<script src="/jscripts/wizard/jquery.filestyle.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="cmd-div" style="height:0px;"></div>
+<div id="exit_popup" style="display: none;">
+<span class="exit-head"><strong>Exit now?</strong></span>
+<p>
+Cancelling the Wizard will discard all settings specified so far, exit and return
+to the Configuration screen.
+</p>
+<p>
+Select the desired action below.
+</p>
+<span class="answer">
+<a href="#" class="not-exit" onclick="$('#exit_popup').hide()"></a>
+<a href="/screens/switch/config_switch_general.html" class="exit"></a>
+</span>
+</div>
+<div id="error" style="display: none;" onclick="$(this).hide();"></div>
+<div id="popup-other-group" style="display: none;">
+<p>Other AP Groups with this profile:</p>
+<ul style="display: none;" id='cluster-profile-group-list'></ul>
+<ul style="display: none;" id='radio-profile-group-list'></ul>
+</div>
+<div id="pageheader">
+</div>
+<div id="globalnavcontainer"></div>
+<div id="page-title"><h4><em>Wizards ></em>Configure APs</h4></div>
+<div id="sidebar">
+<table id="menu-tabs-t" cellspacing="0" >
+<tr>
+<td class='tab addSeparator tab1'>
+<div class="marker"></div><span>Workflow</span>
+</td>
+<td class='tab unselect' id="help-tab">
+<img class="marker marker-img" src="/images/apwizard_help.gif" alt="" /><span>Help</span>
+</td>
+</tr>
+</table>
+<div id="menu">
+<div class="menu-item  template">
+<div class="menu-marker"><span class="num">1</span></div>
+<p><span class="menu-text">Menu text</span></p>
+<p class="p-menu-text-little"><span class="menu-text-little"></span></p>
+</div>
+</div>
+<div id="help">
+<div id="help-content"></div>
+</div>
+<div id="copyright-wrapper" style="display:none;">
+<div id="copyright-content"></div>
+</div>
+</div>
+<div id="content-wrapper">
+<div id="c-header">
+<span id="c-header-title"></span>
+</div>
+<div id="c-body">
+<span id="c-header-text"></span>
+<div id='c-panel'></div>
+<div id='loading-panel'>
+Loading ...
+</div>
+</div>
+<div id="c-header-help" style="display: none">
+<span id="c-header-title-help"></span>
+</div>
+<div id="c-body-help" style="display: none">
+<span id="c-body-help-header"></span>
+<div id="c-body-help-content" class="more">
+</div>
+<span id="c-body-help-footer"></span>
+</div>
+<div id="c-footer">
+<div id="bottom-nav">
+<a href="#" class="cancel"></a>
+<a href="#" class="next"></a>
+<a href="#" class="finish" style='display: none'></a>
+<a href="#" class="back" style='display: none'></a>
+</div>
+</div>
+</div>
+<div id='pclist' style="display: none">
+<div id="ap_to_configure" style="display: none;">
+<p>
+Select from:
+</p>
+<table class="radio-selector" cellspacing="0">
+<tr>
+<td class="radio"><input type="radio" name="ap-to-configure" id="ra1" /></td>
+<td class="name"><label for="ra1">APs that are new/unprovisioned</label></td>
+</tr>
+<tr>
+<td class="radio"><input type="radio" name="ap-to-configure" id="ra2" /></td>
+<td class="name"><label for="ra2">APs in a particular AP Group</label></td>
+</tr>
+<tr>
+<td class="radio"><input type="radio" name="ap-to-configure" id="ra3" /></td>
+<td class="name"><label for="ra3">APs meeting specified search criteria</label></td>
+</tr>
+<tr>
+<td class="radio"><input type="radio" name="ap-to-configure" id="ra4" /></td>
+<td class="name"><label for="ra4">All APs</label></td>
+</tr>
+</table>
+<div id="c1" class='ap_to_configure_contaner' style="display: block;">
+<div class="overflow">
+<div class="c-left">
+<table class="table-mac" id='table_mac' cellspacing="0">
+<thead>
+<tr>
+<td class="table-head" colspan="4">
+<span class='num_title'>%count% New %AP% Detected</span>
+<span class="right"><a class="refresh clickMadeChange" href="#">Refresh</a></span>
+</td>
+</tr>
+</thead>
+<tr class="table-subhead">
+<td class="c1 right-separate">Serial #</td>
+<td class="c2 right-separate">MAC address</td>
+<td class="c3 right-separate">Type</td>
+<td class="c4"></td>
+</tr>
+<tr>
+<td colspan="4">
+<div id="table-mac">
+<table cellspacing="0" id="table-mac-p1">
+<tr class="pattern">
+<td class="p1-hidden"></td>
+<td class="p1-hidden"></td>
+<td class="sc1"></td>
+<td class="sc2"></td>
+<td class="sc3 center"></td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="c-right c-right-configure c-right-configure-some-APs">
+<p>
+The <span id='num_title-unprovisioned-aps'>%count% new %AP% </span>listed at left have been detected. These APs
+belong to the AP Group "default", and have a MAC address as their name.
+</p>
+<p>
+If all the new APs show up on this list, click the <strong>Next</strong> button
+to continue.
+</p>
+<p>
+Otherwise <a href="#" class="p1-click-here">click here</a> for instructions for how
+to establish connectivity.
+</p>
+</div>
+<div class="c-right c-right-configure c-right-configure-null-APs" style="display: none">
+<p> No new APs have been detected.  </p>
+<p>If you think one or more new APs should show up on this list, <a href="#" class="p1-click-here">click here</a> for instructions on how to establish connectivity. </p>
+</div>
+</div>
+</div>
+<div id="c2"  class='ap_to_configure_contaner' style="display: none;">
+<div class="overflow">
+<div class="left">
+<table class="t1-ap-groups" cellspacing="0">
+<thead>
+<tr>
+<td>AP Groups</td>
+</tr>
+</thead>
+<tr>
+<td>
+<div id="ap-groups-scroll">
+<table id="ap-groups-p1" class="ap-groups clickMadeChange">
+<tr class="pattern selectedGroupClick">
+<td class="group-list"></td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="right">
+<table class="ap-defaults toggleAllCheckbox clickMadeChange" id='ap_group' cellspacing="0" >
+<thead>
+<tr>
+<td colspan="4"  class='table-head'>
+<span class='num_title'>%count% %AP%</span>&nbsp;in&nbsp;<span class='group_title'></span>
+</td>
+</tr>
+</thead>
+<tr class="table-subhead">
+<td class="c1"><input type="checkbox" class="main-checkbox"/></td>
+<td class="c2 right-separate">Name</td>
+<td class="c3 right-separate">Model</td>
+<td class="c4"></td>
+</tr>
+<tr>
+<td colspan="4">
+<div id="ap-defaults-scroll">
+<table id="ap-defaults-scroll-p1" class="toggleRowCheckbox" cellspacing="0">
+<tr class="pattern">
+<td class="sc1 office_cell"><input type="checkbox" class='' checked="true" /></td>
+<td class="sc2 {ellipsis: 20}"></td>
+<td class="sc3 center"></td>
+<td class="p1-hidden"></td>
+<td class="p1-hidden"></td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="c-right">
+<p>
+Select the checkbox for each AP you wish to configure.
+<span id="ap-defaults-scroll-p1-span" class='ap_group-span'>%count% %AP% %is% </span>currently selected.
+</p>
+</div>
+</div>
+</div>
+<div id="c3"  class='ap_to_configure_contaner' style="display: none;">
+<div class="overflow">
+<div id="search-ap">
+Search for these APs
+<hr />
+<table class="search-ap">
+<tr>
+<td class="c1">Name:</td>
+<td class="c2"><input name="name" type="text" value="*" /></td>
+</tr>
+<tr>
+<td>MAC address:</td>
+<td><input name="mac" type="text" value="*" /></td>
+</tr>
+<tr>
+<td>Deployment:</td>
+<td>
+<select name="deployment">
+<option>-- ANY --</option>
+<option>Campus</option>
+<option>Remote</option>
+<option>Local mesh</option>
+<option>Remote mesh</option>
+</select>
+</td>
+</tr>
+<tr>
+<td>Model:</td>
+<td>
+<select name="model" id="model"></select>
+</td>
+</tr>
+<tr>
+<td>AP Group:</td>
+<td>
+<select id="apgroup" name="apgroup">
+<option>-- ANY --</option>
+</select>
+</td>
+</tr>
+</table>
+<span class="content">
+<a href="#" class="search-ap-button clickMadeChange">Find Now</a>
+</span>
+</div>
+<div id="search-result">
+<table class="search-result toggleAllCheckbox clickMadeChange" id='table_search_result' cellspacing="0">
+<thead>
+<tr>
+<td colspan="7"  class='table-head'><span class='num_title'>%count% %AP%</span></td>
+</tr>
+</thead>
+<tbody>
+<tr class="table-subhead">
+<td class="c1"><input type="checkbox" class="main-checkbox" /></td>
+<td class="c2 right-separate">Name</td>
+<td class="c3 right-separate">MAC Address</td>
+<td class="c4 right-separate">Deployment</td>
+<td class="c5 right-separate">Model</td>
+<td class="c6 right-separate">AP Group</td>
+<td class="c7"></td>
+</tr>
+<tr>
+<td colspan="7">
+<div id="search-result-scroll">
+<table id="table_search_result-p1" class="search-result-p1 toggleRowCheckbox" cellspacing="0">
+<tr class="pattern">
+<td class="sc1 office_cell"><input type="checkbox" checked="true" /></td>
+<td class="sc2 {ellipsis: 20}"></td>
+<td class="sc3"></td>
+<td class="sc4"></td>
+<td class="sc5 center"></td>
+<td class="sc6 {ellipsis: 13}"></td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="search-result-comment">
+Select the checkbox for each AP to be configured. <span id='table_search_result-p1-span'>%count% %AP% %is% </span>currently selected.
+</p>
+</div>
+</div>
+</div>
+<div id="c4"  class='ap_to_configure_contaner' style="display: none;">
+<div class="overflow">
+<div class="left">
+<table class="new-aps toggleAllCheckbox" id='table_new_aps' cellspacing="0">
+<thead>
+<tr>
+<td colspan="6"  class='table-head'><span class='num_title'>All APs </span><span class="right"><a href="#" class="refresh clickMadeChange">Refresh</a></span></td>
+</tr>
+</thead>
+<tr class="table-subhead">
+<td class="c1"><input type="checkbox" class="main-checkbox"/></td>
+<td class="c2 right-separate">Name</td>
+<td class="c3 right-separate">Model</td>
+<td class="c4 right-separate">AP Group</td>
+<td class="c5 right-separate">Switch</td>
+<td class="c6"></td>
+</tr>
+<tr>
+<td colspan="6">
+<div class="new-aps-scroll">
+<table id="all-ap-p1" class="toggleRowCheckbox clickMadeChange" cellspacing="0">
+<tr class="pattern">
+<td class="sc1 office_cell"><input type="checkbox" checked="true" /></td>
+<td class="sc2 {ellipsis: 20}"></td>
+<td class="sc3 center"></td>
+<td class="sc4 {ellipsis: 13}"></td>
+<td class="sc5"></td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="c-right">
+<p>
+Select the checkbox for each AP you wish configure.
+<span id='all-ap-p1-span' class='table_new_aps-span'>%count% %AP% %is% </span>currently selected.
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="ap_to_configure_whitelist" style="display: none;">
+<br />
+<table class="layout-table">
+<tr>
+<td>
+RAPs available in Whitelist (<span id='countRapsList'>0</span>):
+</td>
+<td />
+<td>
+RAPs selected to configure now (<span class='countRapsListGroupDefault'>0</span>):
+</td>
+</tr>
+<tr>
+<td>
+<table class="layout-table table-header whitelistHeader" ID="Table1">
+<tr>
+<td class="t_cell_0">
+MAC Address
+</td>
+<td class="t_cell_3">
+Group
+</td>
+<td class="t_cell_4">
+Date Added
+</td>
+<td class="scroll_cell">
+</td>
+</tr>
+</table>
+<div id='rapsList' class='whitelist_raps_list'></div>
+</td>
+<td style="width: 15px; margin: 0 auto;">
+<div class="buttonPE" id="whitelist_button_gt">&gt;</div>
+<div class="buttonPE" id="whitelist_button_lt">&lt;</div>
+<div class="buttonPE" id="whitelist_button_gtgt">&gt;&gt;</div>
+<div class="buttonPE" id="whitelist_button_ltlt">&lt;&lt;</div>
+</td>
+<td>
+<table class="layout-table table-header whitelistHeader" ID="Table2">
+<tr>
+<td class="t_cell_0">
+MAC Address
+</td>
+<td class="t_cell_3">
+Group
+</td>
+<td class="t_cell_4">
+Date Added
+</td>
+<td class="scroll_cell">
+</td>
+</tr>
+</table>
+<div id='rapsListGroupDefault' class='whitelist_raps_list'></div>
+</td>
+</tr>
+<tr>
+<td>
+<div class='dialogWraper'>
+<div id="import" class="dialog" style="display: none;">
+<div class="dialog_body">
+.CSV file to import:
+<form name="registerForm" enctype="multipart/form-data" method="POST" action="/screens/cmnutil/importFile.html" target="wms-cgi-import">
+<input id="input_import" name="csvFile" type="file" class="text-input" size="200" /><br />
+<input type='hidden' name='callback' />
+</form>
+</div>
+<div class="dialog_footer">
+<div class='buttonPE buttonCancel'>Cancel</div>
+<div class='buttonPE buttonOK'>Ok</div>
+</div>
+</div>
+<div id="add_rap" class="dialog" style="display: none;">
+<div class="dialog_body">
+<table class="layout-table">
+<tr>
+<td>
+Mac address:
+</td>
+<td>
+<input type="text" class="text-input rap_mac" size="20" /><br />
+</td>
+</tr>
+<tr>
+<td>
+Name:
+</td>
+<td>
+<input type="text" class="text-input rap_name" size="20" /><br />
+</td>
+</tr>
+<tr>
+<td>
+Description:
+</td>
+<td>
+<input type="text" class="text-input rap_desc" size="20" /><br />
+</td>
+</tr>
+<tr>
+<td>
+AP Name:
+</td>
+<td>
+<input type="text" class="text-input rap_ap_name" size="20" /><br />
+</td>
+</tr>
+</table>
+</div>
+<div class="dialog_footer">
+<div class='buttonPE buttonCancel'>Cancel</div>
+<div class='buttonPE buttonOK'>Ok</div>
+</div>
+</div>
+</div>
+<div class="buttonPE" id="whitelist_button_import">Import...</div>
+<div class="buttonPE" id="whitelist_button_add">Add</div>
+<div class="buttonPE" id="whitelist_button_delete">Delete</div>
+<div class="buttonPE" id="whitelist_button_delete_all"><nobr>Delete All</nobr></div>
+</td>
+<td />
+<td>
+<span id="step1_show" class="blue underlined">Show/Edit Usernames & Descriptions</span>
+<span id="step1_hide" class="blue underlined" style="display:none;">Hide Usernames & Descriptions</span>
+</td>
+</tr>
+</table>
+<br />
+<table id="whitelist_bottom_table" class="layout-table" style="display: none;">
+<tr>
+<td>
+<table class="layout-table table-header" ID="Table3">
+<tr class="header-top">
+<td colspan=5>
+<span class="countRapsListGroupDefault">0</span> RAPS Selected to Configure Now
+</td>
+</tr>
+<tr>
+<td class="t_cell_0">
+MAC Address
+</td>
+<td class="t_cell_1">
+Username
+</td>
+<td class="t_cell_2">
+Description
+</td>
+<td class="t_cell_3">
+AP Name
+</td>
+<td class="scroll_cell">
+</td>
+</tr>
+</table>
+<div id='rapsListFull' class='whitelist_raps_list_full'></div>
+</td>
+<td style="width: 160px; padding-left: 10px">
+Click to edit any entry. SHIFT-click or CTRL-click to edit multiple entries.
+</td>
+</tr>
+</table>
+<iframe id="import_result" name="wms-cgi-import" style="display: none"></iframe>
+</div>
+<div id="ap_deployment" style="display: none;">
+<br />
+<table class="radio-selector" id="deployment-select" cellspacing="0">
+<tr>
+<td>Deployment scenario: </td>
+<td class="radio"><input type="radio" name="ap-deployment" id="rb1" checked /></td>
+<td class="name"><label for="rb1">LAN</label></td>
+<td class="radio"><input type="radio" name="ap-deployment" id="rb2" /></td>
+<td class="name"><label for="rb2" id="label-rb2">Remote</label></td>
+<td class="radio"><input type="radio" name="ap-deployment" id="rb3" /></td>
+<td class="name"><label for="rb3" id="label-rb3">LAN Mesh</label></td>
+<td class="radio"><input type="radio" name="ap-deployment" id="rb4" /></td>
+<td class="name"><label for="rb4" id="label-rb4">Remote Mesh</label></td>
+</tr>
+</table>
+<div id="deployment-images">
+<img class="rb rb1" src="/images/apwizard_lan-connected.gif" />
+<img class="rb rb2" src="/images/apwizard_remote-aps.gif" />
+<img class="rb rb3" src="/images/apwizard_secure-mesh.gif" />
+<img class="rb rb4" src="/images/apwizard_secure-remote-mesh.gif" />
+</div>
+<span class="rb rb2">For remote deployments you have the option of having the RAPs be provisioned by each user in the remote location, or of provisioning them by connecting them directly to the Mobility Switch as you go through this Wizard. <br /></span>
+<table id="deployment-remote-selection" class="radio-selector rb rb2" cellspacing="0" style="margin-top: 10px;">
+<tr>
+<td class="radio"><input type="radio" name="ap-deployment-remote" id="rb2-1" checked /></td>
+<td class="name"><label for="rb2-1" id="label-rb2-1">User-provisioned</label></td>
+<td class="radio"><input type="radio" name="ap-deployment-remote" id="rb2-2" /></td>
+<td class="name"><label for="rb2-2" id="label-rb2-2">Administrator-provisioned</label></td>
+</tr>
+</table>
+</div>
+<div class="dialogWraper">
+<div id="auth_dialog" class="dialog" style="display: none;">
+<div class="dialog_header">
+<input type="radio" class="radio" id="auth_known" name="auth_radio" /><label for="auth_known">Select from known servers</label><br />
+<input type="radio" class="radio" id="auth_new" name="auth_radio" checked /><label for="auth_new">Specify new server</label><br />
+</div>
+<div class="dialog_body">
+<div id="known" style="display:none;">
+Authentication servers:<br />
+<div id="rap_auth_known_servers_list"></div>
+</div>
+<div id="new_server">
+<table class="layout-table" border='0'cellpadding='0'cellspacing='0'>
+<tr>
+<td>
+Server type:
+</td>
+<td>
+<table cellpadding='0' cellspacing='0'border='0' width='100%'>
+<tr>
+<td align='right' width='1%' class='disabled'><input type="radio" class="radio" id="auth_typeRADIUS" name="auth_type" checked /></td><td id="rServer">RADIUS</td>
+<td align='right' width='1%'><input type="radio" class="radio" id="auth_typeLDAP" name="auth_type" /></td><td id="lServer">LDAP</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr class="radius_ap">
+<td>
+Name:
+</td>
+<td>
+<input type="text" class="text-input server_name" size="20" /><br />
+</td>
+</tr>
+<tr class="radius_ap">
+<td>
+IP address:
+</td>
+<td>
+<input type="text" class="text-input server_ip" size="20" /><br />
+</td>
+</tr>
+<tr class="radius_ap">
+<td>
+Auth port:
+</td>
+<td>
+<input type="text" class="text-input server_port" size="20" /><br />
+</td>
+</tr>
+<tr class="radius_ap">
+<td>
+Acct port:
+</td>
+<td>
+<input type="text" class="text-input server_acct" size="20" /><br />
+</td>
+</tr>
+<tr class="radius_ap">
+<td>
+Shared key:
+</td>
+<td>
+<input type="password" class="text-input server_passw" size="20" /><br />
+</td>
+</tr>
+<tr class="radius_ap">
+<td>
+Retype key:
+</td>
+<td>
+<input type="password" class="text-input server_passw_retype" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap_ap">
+<td>
+Name:
+</td>
+<td>
+<input type="text" class="text-input server_name" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap_ap">
+<td>
+Host:
+</td>
+<td>
+<input type="text" class="text-input server_ip" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap_ap">
+<td>
+Base distinguished name:
+</td>
+<td>
+<input type="text" class="text-input base_dn" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap_ap">
+<td>
+Admin distinguished name:
+</td>
+<td>
+<input type="text" class="text-input admin_dn" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap_ap">
+<td>
+Admin password:
+</td>
+<td>
+<input type="password" class="text-input admin_passwd" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap_ap">
+<td>
+Retype password:
+</td>
+<td>
+<input type="password" class="text-input admin_passwd_retype" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap_ap">
+<td>
+Auth port:
+</td>
+<td>
+<input type="text" class="text-input server_port" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap_ap">
+<td>
+Key attribute:
+</td>
+<td>
+<input type="text" class="text-input key_attr" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap_ap">
+<td>
+Filter:
+</td>
+<td>
+<input type="text" class="text-input filter" size="20" /><br />
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="dialog_footer">
+<div class='buttonPE buttonCancel'>Cancel</div>
+<div class='buttonPE buttonOK'>Ok</div>
+</div>
+</div>
+<div id="edit_dialog" class="dialog" style="display: none;">
+<div class="dialog_body">
+<table class="layout-table">
+<tr valign='top' height='25px'>
+<td>
+Server Name:
+</td>
+<td>
+<span class="server_name"></span>
+</td>
+</tr>
+<tr valign='top' height='20px'>
+<td>
+Server Type:
+</td>
+<td>
+<span class="server_type"></span>
+</td>
+</tr>
+<tr class="radius_ap">
+<td>
+IP address:
+</td>
+<td>
+<input type="text" class="text-input server_ip" size="20" /><br />
+</td>
+</tr>
+<tr class="radius_ap">
+<td>
+Auth port:
+</td>
+<td>
+<input type="text" class="text-input server_port" size="20" /><br />
+</td>
+</tr>
+<tr class="radius_ap">
+<td>
+Acct port:
+</td>
+<td>
+<input type="text" class="text-input server_acct" size="20" /><br />
+</td>
+</tr>
+<tr class="radius_ap">
+<td>
+Shared key:
+</td>
+<td>
+<input type="password" class="text-input server_passw" size="20" /><br />
+</td>
+</tr>
+<tr class="radius_ap">
+<td>
+Retype key:
+</td>
+<td>
+<input type="password" class="text-input server_passw_retype" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap_ap">
+<td>
+Host:
+</td>
+<td>
+<input type="text" class="text-input server_ip" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap_ap">
+<td>
+Base distinguished name:
+</td>
+<td>
+<input type="text" class="text-input base_dn" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap_ap">
+<td>
+Admin distinguished name:
+</td>
+<td>
+<input type="text" class="text-input admin_dn" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap_ap">
+<td>
+Admin password:
+</td>
+<td>
+<input type="password" class="text-input admin_passwd" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap_ap">
+<td>
+Retype password:
+</td>
+<td>
+<input type="password" class="text-input admin_passwd_retype" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap_ap">
+<td>
+Auth port:
+</td>
+<td>
+<input type="text" class="text-input server_port" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap_ap">
+<td>
+Key attribute:
+</td>
+<td>
+<input type="text" class="text-input key_attr" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap_ap">
+<td>
+Filter:
+</td>
+<td>
+<input type="text" class="text-input filter" size="20" /><br />
+</td>
+</tr>
+</table>
+</div>
+<div class="dialog_footer">
+<div class='buttonPE buttonCancel'>Cancel</div>
+<div class='buttonPE buttonOK'>Ok</div>
+</div>
+</div>
+</div>
+<div class="buttonPE" id="rap_auth_button_add">Add</div>
+<div class="buttonPE" id="rap_auth_button_edit">Edit</div>
+<div class="buttonPE" id="rap_auth_button_remove">Remove</div>
+</td>
+<td/>
+</tr>
+</table>
+</div>-->
+<div id='user_instruction' style="display: none" >
+<br />
+<form name="generateForm" enctype="multipart/form-data" method="POST" action="/screens/wms/geninstrpdf.html" target="wms-cgi-create">
+<input id="user_instr_checkbox" class="input-checkbox" name="user_instr" type="checkbox" checked><label for="user_instr_checkbox">Generate provisioning instructions for users </label><br /><br />
+<span class="switchable_user_instr">IP address or hostname of Master Switch: </span><br />
+<input type="text" name="ip" class="input switchable_user_instr" id="user_instr_ip" size="30" maxlength="32" /><br /><br />
+<span class="switchable_user_instr">Instruction text (256 chars max): </span><br />
+<textarea class="input switchable_user_instr" name="description" id="user_instr_text" cols="30" rows="6"></textarea><br /><br />
+<input type='hidden' name='callback' />
+</form>
+<div class="buttonPE switchable_user_instr" id="user_instr_button">Generate &amp; Save File...</div>
+<iframe id="pdfGenerate" name='wms-cgi-create' style='display: none'></iframe>
+</div>
+<div id="ap-group-campus" style="display: none;">
+<br />
+<table id="ap-group-selector" class="radio-selector" cellspacing="0">
+<tr>
+<td class="radio"><input type="radio" name="ap-group-campus" checked="checked" id="rc1" /></td>
+<td class="name"><label for="rc1">Specify AP Group for all APs being configured</label></td>
+</tr>
+<tr>
+<td class="radio"><input type="radio" name="ap-group-campus" id="rc2" /></td>
+<td class="name"><label for="rc2" onclick="hideAddNewGroup()">Specify AP Group on a per-AP basis</label></td>
+</tr>
+</table>
+<div id="sgc1" class='specify_group_contaner' style="display: block">
+<table class="default" cellspacing="0" cellpadding="0">
+<tr>
+<td class="v-middle new-ap-margin">
+<span>AP Group: </span>
+</td>
+<td class="v-bottom new-ap-margin">
+<select class="ap-group-long" id='group_for_all'></select>
+</td>
+<td class="v-bottom">
+<a href="#" id="showAddNewGroup" class="new-group clickMadeChange">New</a>
+</td>
+<td class="buttons_divider"></td>
+<td class="v-bottom">
+<a href="#" id="showCloneGroup" class="clone-group clickMadeChange">Clone</a>
+</td>
+<td class="buttons_divider"></td>
+<td class="v-bottom">
+<a href="#" id="showDeleteGroup" class="delete-group clickMadeChange">Delete</a>
+</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td class="clone_row" style="display: none" colspan="2"></td>
+<td>
+<div id="add-new-group" style="display: none">
+<input id="new-ap-group" name="newGroup" value="New-AP-Group" onfocus="this.select();" />
+<span>
+<a href="#" class="add-new-group-ok" onclick="hideAddNewGroup();">Ok</a>
+<a href="#" class="add-new-group-cancel" onclick="hideAddNewGroup();">Cancel</a>
+</span>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="mesh-warning" style="display: none;">
+<span class="mesh-warning-span"><b>Warning!</b></span>
+One or more mesh profiles have been configured for this AP group. Please navigate to Configuration>Wireless>AP Configuration to manage these profiles.<br /><br />
+Click <b>Next</b> to continue.
+</div>
+<div id="sgc2" class='specify_group_contaner' style="display: none">
+<div class="overflow">
+<table class="ready-ap" id='table_aps_by_group' cellspacing="0">
+<thead>
+<tr>
+<td colspan="4" class="table-head" >
+<span class='num_title'>%count% New %AP%</span>
+</td>
+</tr>
+</thead>
+<tr class="table-subhead">
+<td class="c1 right-separate">Name</td>
+<td class="c2 right-separate">Model</td>
+<td class="c3 right-separate">AP Group</td>
+<td class="c4"></td>
+</tr>
+<tr>
+<td colspan="4">
+<div class="ready-ap-scroll">
+<table id="aps-by-groups-p3" class="clickMadeChange"  cellspacing="0">
+<tr class="pattern">
+<td class="sc1 {ellipsis: 20}"></td>
+<td class="sc2 center"></td>
+<td class="sc3 {ellipsis: 15} edit-selectbox-1">Default</td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div id="controller" style="display: none;">
+<table id="automatic-discovery" class="radio-selector type-of-disc" cellspacing="0">
+<tr>
+<td class="name c1" colspan="2">Type of discovery:</td>
+</tr>
+<tr>
+<td class="radio"><input type="radio" name="type-discovery" id="rd1" /></td>
+<td class="name"><label for="rd1">Automatic</label></td>
+</tr>
+<tr>
+<td class="radio"><input type="radio" name="type-discovery" id="rd2" /></td>
+<td class="name"><label for="rd2">Manual</label></td>
+</tr>
+</table>
+<div id="manual-discovery" style="display: none;">
+<table class="radio-selector discovery type-of-disc" cellspacing="0">
+<tr>
+<td colspan="2" class="name c1 remote-mash">Specify switch:</td>
+</tr>
+<tr>
+<td class="radio"><input type="radio" name="manual-discovery" id="re2" checked="checked" /></td>
+<td class="name"><label for="re2" id="rep1">For all APs</label></td>
+</tr>
+<tr>
+<td class="radio"><input type="radio" name="manual-discovery" id="re3" /></td>
+<td class="name"><label for="re3" id="rep2">On a per-AP basis</label></td>
+</tr>
+</table>
+<div id="cre2" class="specify_controller_contaner" style="display: block">
+<p>IP address or DNS name for switch:</p>
+<input type="text" class="input controller" id='discovery_for_all' />
+</div>
+<div id="cre3" class="specify_controller_contaner" style="display: none;">
+<table class="manual-per-ap left" cellspacing="0" id='contaner_table_specify_controller'>
+<thead>
+<tr>
+<td colspan="4" class='table-head'>
+<span class='num_title'>%count% %AP%</span>
+</td>
+</tr>
+</thead>
+<tr class="table-subhead">
+<td class="c1 right-separate">Name</td>
+<td class="c2 right-separate">Type</td>
+<td class="c3 right-separate">Switch</td>
+<td class="c4"></td>
+</tr>
+<tr>
+<td colspan="4">
+<div id="manual-per-ap-scroll">
+<table id='table_specify_controller' class="clickMadeChange" cellspacing="0">
+<tr class='pattern'>
+<td class="sc1"></td>
+<td class="sc2 center"></td>
+<td class="sc3 input-edit or_empty"></td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+</table>
+<div class="c-right c-right-controller">
+Use the table at left to specifity the IP address or DNS name of the switch for each AP.
+</div>
+</div>
+</div>
+</div>
+<div id="ap_settings" style="display: none;">
+<div class="overflow">
+<br />
+<div class="content-tabs">
+<ul>
+<li><a id="5step_tab1" class="selected first" href="#">Network</a></li>
+<li><a id="5step_tab2" href="#" >Antenna</a></li>
+<li><a id="5step_tab3" href="#" >Outdoor</a></li>
+</ul>
+</div>
+<div id="ap-settings-common">
+<table class="ap-settings-outdoor" id='contaner_table_outdoor' cellspacing="0" style="display: none;">
+<thead>
+<tr>
+<td colspan="10"  class="table-head">
+<span class='num_title'>%count% %AP%</span>
+</td>
+</tr>
+</thead>
+<tr class="table-subhead not-highlight">
+<td class="c1 right-separate bottom-separate"></td>
+<td class="c2 right-separate bottom-separate"></td>
+<td class="c3 right-separate bottom-separate"></td>
+<td class="c4 right-separate bottom-separate"></td>
+<td class="c5 right-separate bottom-separate"></td>
+<td colspan="2" class="right-separate bottom-separate center">Orientation (a)</td>
+<td colspan="2" class="right-separate bottom-separate center">Orientation (g)</td>
+<td class="c10"></td>
+</tr>
+<tr class="table-subhead">
+<td class="c1 right-separate">Name</td>
+<td class="c2 right-separate">Model</td>
+<td class="c3 right-separate">Latitude</td>
+<td class="c4 right-separate">Longitude</td>
+<td class="c5 right-separate">Altitude (ft.)</td>
+<td class="c6 right-separate">Bearing</td>
+<td class="c7 right-separate">Tilt</td>
+<td class="c8 right-separate">Bearing</td>
+<td class="c9 right-separate">Tilt</td>
+<td class="c10"></td>
+</tr>
+<tr>
+<td colspan="10">
+<div class="ap-settings-outd-scroll">
+<table id='table_outdoor' class="clickMadeChange" cellspacing="0">
+<tr class='pattern'>
+<td class="sc1 input-edit validation_name  {ellipsis: 20}"></td>
+<td class="sc2 center"></td>
+<td class="sc3 input-edit validation_latitude"></td>
+<td class="sc4 input-edit validation_longitude"></td>
+<td class="sc5 input-edit validation_altitude"></td>
+<td class="sc6 input-edit validation_bearing"></td>
+<td class="sc7 input-edit validation_tilt"></td>
+<td class="sc8 input-edit validation_bearing"></td>
+<td class="sc9 input-edit validation_tilt"></td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+</table>
+<table class="ap-settings-antenna" id='contaner_table_antenna' cellspacing="0" style="display: none;">
+<thead>
+<tr>
+<td colspan="10"  class="table-head">
+<span class='num_title'>%count% %AP%</span>
+</td>
+</tr>
+</thead>
+<tr class="table-subhead">
+<td class="c1 right-separate">Name</td>
+<td class="c2 right-separate">Model</td>
+<td class="c3 right-separate">Antenna</td>
+<td class="c4 right-separate">External Type</td>
+<td class="c5 right-separate">Port (a)</td>
+<td class="c6 right-separate">Port (g)</td>
+<td class="c7 right-separate">Gain (a)</td>
+<td class="c8 right-separate">Gain (g)</td>
+<td class="c9 right-separate"></td>
+<td class="c10"></td>
+</tr>
+<tr>
+<td colspan="10">
+<div class="ap-settings-scroll">
+<table id="table_antenna" class="clickMadeChange" cellspacing="0">
+<tr class='pattern'>
+<td class="sc1 input-edit validation_name {ellipsis: 20}"></td>
+<td class="sc2 center"></td>
+<td class="sc3 edit-selectbox-type-antenna antenna-type-static"></td>
+<td class="sc4 edit-selectbox-external-type depend-type-antenna is-editable"></td>
+<td class="sc5 edit-selectbox-port depend-type-antenna is-editable"></td>
+<td class="sc6 edit-selectbox-port depend-type-antenna is-editable"></td>
+<td class="sc7 edit-gain validation_gain depend-type-antenna gain_a is-editable"></td>
+<td class="sc8 edit-gain validation_gain depend-type-antenna gain_g is-editable"></td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+</table>
+<table class="ap-settings-network " id ='contaner_table_network' cellspacing="0">
+<thead>
+<tr>
+<td colspan="8"  class="table-head">
+<span class='num_title'>%count% %AP%</span>
+</td>
+</tr>
+</thead>
+<tr class="table-subhead">
+<td class="c1 right-separate">Name</td>
+<td class="c2 right-separate">Model</td>
+<td class="c3 right-separate">IP</td>
+<td class="c4 right-separate">IP Address</td>
+<td class="c5 right-separate">Netmask</td>
+<td class="c6 right-separate">Gateway</td>
+<td class="c7 right-separate">DNS Server</td>
+<td class="c8"></td>
+</tr>
+<tr>
+<td colspan="8">
+<div class="ap-settings-scroll">
+<table id='table_network' class="clickMadeChange" cellspacing="0">
+<tr class='pattern'>
+<td class="sc1 input-edit validation_name  {ellipsis: 20}"></td>
+<td class="sc2 center"></td>
+<td class="sc3 edit-selectbox-ip"></td>
+<td class="sc4 editable-ip if-dhcp-empty validation_ip"></td>
+<td class="sc5 editable-ip if-dhcp-empty validation_ip"></td>
+<td class="sc6 editable-ip if-dhcp-empty validation_ip"></td>
+<td class="sc7 editable-ip if-dhcp-empty validation_ip"></td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div id="finish-ready-to-configure" style="display: none;">
+<br />
+<div class="overflow">
+<div class="left">
+<table class="ready-ap" cellspacing="0" id='contaner_table_finish_ready'>
+<thead>
+<tr>
+<td colspan="5"  class="table-head">
+<span class='num_title'>%count% %AP%</span>
+</td>
+</tr>
+</thead>
+<tr class="table-subhead">
+<td class="c1 right-separate">Name</td>
+<td class="c2 right-separate">Model</td>
+<td class="c3a right-separate">AP Group</td>
+<td class="c5 right-separate" >Operational Mode</td>
+<td class="c4"></td>
+</tr>
+<tr>
+<td colspan="5">
+<div class="ready-ap-scroll">
+<table cellspacing="0" id='table_finish_ready'>
+<tr class='pattern' >
+<td class="sc1 {ellipsis: 20}"></td>
+<td class="sc2 center"></td>
+<td class="sc3a {ellipsis: 25}"></td>
+<td class="sc4" ></td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="right">
+<span class="print-ap">
+<img src="/images/apwizard_printer.gif" alt="print" />
+<a href="#" id="print-settings">Click here</a><br />
+to print a table of all the<br />
+APs and their settings.<br />
+</span>
+</div>
+</div>
+<br class="clear-both" />
+<p>
+Click the <strong>Configure APs Now</strong> button to continue.
+</p>
+</div>
+<div id="finish_rap" style="display: none">
+<br />
+<table class="layout-table table-header" ID="Table4">
+<tr class="header-top">
+<td colspan=5>
+<span class="countRapsListGroupDefault">0</span> RAPS Approved for User Provisioning in Group <span class="rap_groupname_finish blue"></span>
+</td>
+</tr>
+<tr>
+<td class="t_cell_0">
+MAC Address
+</td>
+<td class="t_cell_1">
+Username
+</td>
+<td class="t_cell_2">
+Description
+</td>
+<td class="t_cell_3">
+AP Name
+</td>
+<td class="scroll_cell">
+</td>
+</tr>
+</table>
+<div id="raps_finish_table"></div>
+<br />
+<div><img src="/images/wizard-finish-arrow.gif" /> To complete this Wizard, click the <strong>Configure APs Now</strong> button below.</div>
+</div>
+<div id="mesh_settings" style="display: none;">
+<br />
+<div class="content-tabs mesh-profiles-c">
+<ul>
+<li><a class="mesh-portals selected first" href="#" onclick='meshProfSelectTab(1);'>Mesh Portals</a></li>
+<li><a class="mesh-profiles" href="#" onclick='meshProfSelectTab(2);'>Mesh Profiles</a></li>
+</ul>
+</div>
+<div id="mesh-profiles-common">
+<div id="mesh-portals">
+<p>
+Most APs in a mesh function as <i>mesh points</i>, communicating as peers with each other. At least one AP in the mesh must be configured to function as <i>mesh portal</i>, i.e. a gateway from the mesh to the switch-connected network. For robustness of operation you should designate multiple mesh portals, so that the mesh will continue to function if one portal goes down. <a href="#" onclick="showHelpTab();">More...</a>
+</p>
+<table class="mesh-ap" cellspacing="0" id='contaner_table_mesh_portal'>
+<thead>
+<tr>
+<td colspan="4" class="table-head">
+<span class='num_title'>%count% %AP%</span>
+</td>
+</tr>
+</thead>
+<tr class="table-subhead">
+<td class="c1 right-separate">Name</td>
+<td class="c2 right-separate center">Model</td>
+<td class="c3 right-separate">Operational Mode</td>
+<td class="c4"></td>
+</tr>
+<tr>
+<td colspan="4">
+<div class="mesh-ap-scroll">
+<table cellspacing="0" id='table_mesh_portal' class="clickMadeChange">
+<tr class="pattern">
+<td class="sc1 {ellipsis: 20}" ></td>
+<td class="sc2 center"></td>
+<td class="sc3 edit-mesh-role"></td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+</table>
+<div id="portal-warning" style="display: none;">
+<span class="mesh-warning-span"><b>No mesh portals specified</b></span>
+You have not selected any APs to be configured as Mesh Portals. A mesh network must contain at least one mesh portal. If you have previously configured a mesh portal, please disregard this warning.<br /><br />
+Click <b>Next</b> to continue.
+</div>
+<div id="contaner_vlan_remote_mesh_portal" style="display: none;">
+The mesh points will obtain their IP address from the Mesh Private VLAN. <a onclick="showHelpTab();" href="#">More...</a><br/>
+Mesh private VLAN: <input id="private-vlan" class="input-text"/>
+</div>
+</div>
+<div id="mesh-profiles" style="display: none;">
+<a href="#" id="bmp1-1" class="button-mesh-prof button-mesh-prof-first button-mesh-prof-click">Use existing profile</a>
+<a href="#" id="bmp2-1" class="button-mesh-prof">Create new profile</a>
+<table class="default mesh-profiles clear-both" cellspacing="10">
+<tr class="meshNew" style="display: none;">
+<td>Profile name:</td>
+<td><input id="new-cluster-profile" type="text" class="input-text profile input-text" /></td>
+</tr>
+<tr>
+<td id="cluster-profile-td"><span id="cluster-profile-span">Profile:</span></td>
+<td class="c2">
+<select name="cluster-profile" id="cluster-profile">
+</select>
+</td>
+<td rowspan="4" class="v-top c3"></td>
+</tr>
+<tr>
+<td>Cluster name:</td>
+<td>
+<input id="cluster-name" class="profile input-text" />
+</td>
+</tr>
+<tr>
+<td>Backhaul via:</td>
+<td>
+<select name="band-p7" id="band-p7"></select>
+</td>
+</tr>
+<tr>
+<td>Encryption</td>
+<td>
+<select name="encryption-p7" id="encryption-p7">
+</select>
+</td>
+</tr>
+<tr>
+<td class="v-top">WPA key:</td>
+<td colspan="2">
+<table class="radio-selector wpa-key-table radio-selector-wpa" cellspacing="0">
+<tr>
+<td class="radio"><input type="radio" name="type-discovery" id="wpa-key-auto" checked="checked" /></td>
+<td class="name"><label for="wpa-key-auto">Passphrase:</label></td>
+<td class="radio"><input type="radio" name="type-discovery" id="wpa-key-manual" /></td>
+<td class="name"><label for="wpa-key-manual">Hex key:</label></td>
+<td class="radio-stub"></td>
+</tr>
+<tr>
+<td class="name" colspan="5"><input class="wpa-key input-text" id="input-wpa-key-auto" /> <span id="wpa-key-span">8-64 characters</span></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<div class="note cluster meshExisting">NOTE: <span id="cluster-note1">This profile is assigned to </span><span class="blue" id="cluster-blue"><span id="cluster-note2">5 other AP Groups</span></span>.</div>
+</div>
+</div>
+</div>
+<div id="remote_credentials" style="display: none;">
+<br />
+<div class="content-tabs remote">
+<ul>
+<li><a class="remote-credentials-1 selected first" href="#">Credentials</a></li>
+<li><a class="remote-credentials-2" href="#">Wireless Backhaul Parameters</a></li>
+</ul>
+</div>
+<div id="remote-credentials-common">
+<div id="remote-credentials-1" style="display: block;">
+<table class="default certificate-based" cellspacing="0">
+<tr>
+<td class="sc1">
+Authentication method:
+</td>
+<td class="sc2">
+<input type="radio" name="certificate" id="certificateRadio" checked="checked" /> <label for="certificateRadio">Certificate</label>
+</td>
+<td class="sc3">
+<input type="radio" name="certificate" id="presharedRadio" /> <label for="presharedRadio">Preshared Key</label>
+</td>
+</tr>
+</table>
+<div class="credentials_full">
+<table class="default credentials" cellspacing="10">
+<tr>
+<td class="c1">IKE pre-shared key:</td>
+<td class="c2">
+<table cellspacing="0" class="radio-selector radio-credentials">
+<tr>
+<td class="radio"><input type="radio" name="ike" id="ike1" checked="checked" /></td>
+<td class="name"><label for="ike1">Use existing configuration</label></td>
+<td class="radio-spacing"></td>
+<td class="radio"><input type="radio" name="ike" id="ike2" /></td>
+<td class="name"><label for="ike2">Enter key</label></td>
+</tr>
+</table>
+</td>
+</tr>
+<tr class="EnterKeyForIKE" style="display: none;">
+<td>Enter key:</td>
+<td><input type="password" id="ikepsk-p8" class="input-text input-credentials" /> 6-64 characters</td>
+</tr>
+<tr class="EnterKeyForIKE" style="display: none;">
+<td>Retype:</td>
+<td><input type="password" id="ikepsk-p8-confirm" class="input-text input-credentials" /></td>
+</tr>
+<tr class="EnterKeyForIKE blank-row" style="display: none;">
+<td colspan="2" class="ch1"></td>
+</tr>
+<tr class="ExistingConfIKE">
+<td colspan="2" class="ch2">
+<div id="ExistingConfIKE">
+<table cellspacing="0" class="default">
+<tr>
+<td>Key:</td>
+<td class="key-p8"></td>
+</tr>
+<tr>
+<td>IP Address:</td>
+<td class="ip-p8"></td>
+</tr>
+<tr>
+<td>Netmask:</td>
+<td class="netmask-p8"></td>
+</tr>
+</table>
+</div>
+<div id="EditExistingConfIKE" style="display: none">
+<table class="default" cellpadding="0" cellspacing="0">
+<tr>
+<td class="v-top ikepsk-class">
+Existing Key to use:
+</td>
+</tr>
+<tr>
+<td>
+<table cellspacing="0" id="table-editIKEkey" class="editIKEkey border-top">
+<tr class="table-subhead">
+<td class="c1a"></td>
+<td class="c2a right-separate">Key</td>
+<td class="c3a right-separate">IP Address</td>
+<td class="c4a">Netmask</td>
+</tr>
+<tr>
+<td colspan="4">
+<div id="ikepsk-div">
+<table cellspacing="0" id='ike-p8' class="clickMadeChange">
+<tr class='pattern'>
+<td class="sc1 office_cell existing-ikeps-radio"><input type="radio" name="key" /></td>
+<td class="sc2"></td>
+<td class="sc3"></td>
+<td class="sc4"></td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+<tr>
+<td>Credential assignment:</td>
+<td>
+<table cellspacing="0" class="radio-selector radio-credentials">
+<tr>
+<td class="radio"><input type="radio" name="cred-assign" id="cred-assign1" checked="checked" /></td>
+<td class="name"><label for="cred-assign1">Shared</label></td>
+<td class="radio-spacing"></td>
+<td class="radio"><input type="radio" name="cred-assign" id="cred-assign2" /></td>
+<td class="name"><label for="cred-assign2">Unique to each AP</label></td>
+</tr>
+</table>
+</td>
+</tr>
+<tr class="credentialsShared">
+<td>Username:</td>
+<td><input type="text" id="username-p8" class="input-text input-credentials" /> 1-64 characters</td>
+</tr>
+<tr class="credentialsShared">
+<td>Password:</td>
+<td><input type="password" id="password-p8" class="input-text passwd input-credentials" /> 6-64 characters</td>
+</tr>
+<tr class="credentialsShared">
+<td>Retype:</td>
+<td><input type="password" id="password-p8-confirm" class="input-text passwd input-credentials" /> </td>
+</tr>
+<tr class="credentialsShared">
+<td></td>
+<td>
+<input type="checkbox" id="intDatabase-p8" checked="checked" />
+Add Username & Password to this Switch's internal database
+</td>
+</tr>
+</table>
+<div class="credentialsUnique" style="display: none;">
+<table class="unique-each-ap" cellspacing="0">
+<thead>
+<tr>
+<td colspan="5" class="table-head">
+<span class='num_title'>%count% New %AP%</span>
+</td>
+</tr>
+</thead>
+<tr class="table-subhead">
+<td class="c1 right-separate">Name</td>
+<td class="c2 right-separate">Model</td>
+<td class="c3 right-separate">Username</td>
+<td class="c4 right-separate">Password</td>
+<td class="c5"></td>
+</tr>
+<tr>
+<td colspan="5">
+<div id="unique-each-ap-scroll">
+<table cellspacing="0" id='unique-each-ap-scroll-p8' class="clickMadeChange">
+<tr class='pattern'>
+<td class="sc1 {ellipsis: 20}"></td>
+<td class="sc2 center"></td>
+<td class="sc3 input-edit validation_username or_empty {ellipsis: 8}"></td>
+<td class="sc4 input-passwd-change"></td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+</table>
+<div id="passwd-change" style="display: none">
+<table class="default" cellpadding="0" cellspacing="0">
+<tr><td>Enter password:</td></tr>
+<tr><td><input type="password" class="input-text pass-change" id="ips1" /></td></tr>
+<tr><td>Retype:</td></tr>
+<tr><td><input type="password" class="input-text pass-change" id="ips2" /></td></tr>
+</table>
+<a class="change-pass-ok" href="#">Ok</a>
+<a class="change-pass-cancel" href="#" onclick="$('#passwd-change').hide();">Cancel</a>
+</div>
+<p>
+<input type="checkbox" id="intDatabase1-p8" checked="checked" />
+Add Username & Password to this Switch's internal database
+</p>
+</div>
+</div>
+</div>
+<div id="remote-credentials-2" style="display: none;">
+<table class="default credentials" cellspacing="10">
+<tr>
+<td colspan="2">
+<span id='ap_num1_p8'>0</span> of the APs being configured support the <a href="#">Mobile Remote AP (MRAP)</a>
+feature to connect the AP to the network via a wireless backhaul. You will need
+to plug a 3G broadband wireless adapter into the USB port on each AP. <a href="#">More...</a>
+</td>
+</tr>
+<tr>
+<td class="c1">Initialization string:</td>
+<td class="c2"><input type="text" id="usb_initstring" class="input-text input-credentials" /> Up to 256 characters</td>
+</tr>
+<tr>
+<td>Dial string:</td>
+<td><input type="text" id="usb_dialstring" class="input-text input-credentials" /> Up to 256 characters</td>
+</tr>
+<tr>
+<td>Device type:</td>
+<td>
+<select id="usb_devicetype" class="credentials-select"></select>
+</td>
+</tr>
+<tr>
+<td>Device identifier:</td>
+<td><input type="text" id="usb_devidentifier" class="input-text input-credentials" /> 8 hex digits</td>
+</tr>
+<tr>
+<td>PPP username:</td>
+<td><input type="text" id="usb_username" class="input-text input-credentials" /> 6-64 characters</td>
+</tr>
+<tr>
+<td>PPP password:</td>
+<td><input type="password" id="usb_passwd" class="input-text passwd input-credentials" /> 6-64 characters</td>
+</tr>
+<tr>
+<td>Retype:</td>
+<td><input type="password" id="usb_passwd_confirm" class="input-text passwd input-credentials" /></td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div id="finish" style="display: none;">
+<div class="overflow">
+<br />
+<table id="responseTable_container" class="configured-ap" cellspacing="0">
+<thead>
+<tr>
+<td colspan="5">
+<span id="successAPCount"></span>&nbsp;of&nbsp;
+<span id="totalAPCount"></span>
+<span>&nbsp;APs Configured</span>
+<span></span>
+<span class="right" id="duration"></span>
+</td>
+</tr>
+</thead>
+<tr class="table-subhead">
+<td id="header_1" class="c1 right-separate">Name</td>
+<td id="header_2" class="c2 right-separate">Model</td>
+<td class="c3 right-separate">AP Group</td>
+<td class="c4 right-separate" colspan="2">Status</td>
+</tr>
+<tr>
+<td colspan="5">
+<div id="configured-ap-scroll">
+<table cellspacing="0" id="responseTable">
+<tr class='pattern' >
+<td class="sc1 {ellipsis: 20}" ></td>
+<td class="sc2"></td>
+<td class="sc3 {ellipsis: 12}"></td>
+<td class="sc4" ></td>
+<td class="sc5" ></td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+</table>
+<p>
+Click the <strong>Close</strong> button to return to the Configuration screen.
+</p>
+</div>
+</div>
+<table id='pattern_table_footer'>
+<tr class="tfoot center">
+<td colspan="10">
+<table id="table-nav" cellpadding="0" cellspacing="0">
+<tr>
+<td class="paging_c1"></td>
+<td class="paging_c2"><a href="#" class="tfirst" ></a></td>
+<td class="paging_c3"></td>
+<td class="paging_c4"><a href="#" class="tprev" ></a></td>
+<td class="paging_c5">
+<span class="table-nav center" style="display: block; width: 100%;">
+<span class="pageNum">0</span> of <span class="pageCount">0</span>
+</span>
+</td>
+<td class="paging_c6"><a href="#" class="tnext" ></a></td>
+<td class="paging_c7"></td>
+<td class="paging_c8"><a href="#" class="tlast" ></a></td>
+<td class="paging_c9"></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<div id='pattern_reset'>
+<div class="edited" >
+<span>(edited)</span>
+<a href='javascript://' class='button-reset-table'>Reset</a>
+</div>
+</div>
+<select id="select-box-group" class='selectBox-group editable'></select>
+<select id="selectbox-ip" class='selectBox-ip editable'>
+<option>DHCP</option>
+<option>Manual</option>
+</select>
+<select class='selectBox-type-antenna editable' id="antenna"></select>
+<select class='selectBox-external-type editable' id='external_antenna_type'></select>
+<select class='selectBox-port' id="antenna-port-a"></select>
+<select class='select-mesh-portals' id='mesh-portals-select'></select>
+</div>
+</body>
+</html>
+<script>
+JsxwUserAgent.checkBrowser();
+ArciHelper.getBasicInfo();
+ArciHelper.setGlobalNavListII("Configuration");
+var confB=document.getElementById("config");
+confB.style.display="none";
+</script>

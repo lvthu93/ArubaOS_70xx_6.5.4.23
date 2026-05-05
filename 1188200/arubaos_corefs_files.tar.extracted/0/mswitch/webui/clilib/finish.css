@@ -1,0 +1,84 @@
+#command {
+overflow:auto;
+font-family: Tahoma;
+font-size:11px;
+border: 1px solid black;
+top: 10px;
+right: 0px;
+left: -10px;
+height: 160px;
+width: 334px;
+padding: 2px 0 0 2px;
+position: relative;
+}
+#warning_message {
+padding-bottom:20px;
+padding-top:10px;
+vertical-align: middle;
+display: table-cell;
+padding-left: 28px;
+padding-right: 5px
+}
+#ssid_vlan_popup, #warning_popup, #commands_popup,
+#headerText{
+position: absolute;
+border: 2px;
+border-style: solid;
+}
+#commands_popup {
+width: 320px;
+height: 210px;
+padding: 0 22px 10px;
+top: 30%;
+left: 40%;
+z-index: 1;
+border-top: none;
+}
+#ssid_vlan_popup, #warning_popup{
+width: 320px;
+padding: 0 12px 10px;
+top: 50%;
+left: 35%;
+z-index: 1;
+border-top: none;
+}
+#headerText {
+display: block;
+top: -20px;
+left: -2px;
+width: 356px;
+padding-left: 8px;
+height: 20px;
+line-height: 20px;
+border-bottom: none;
+background-color: #04B9E6;
+color: #EFF8FF;
+border-color: #FFF #ADC7CE #04B9E6 #FFF;
+}
+#ssid_vlan_popup, #warning_popup, #commands_popup {
+background-color: #EFF8FF;
+border-color: #EFF8FF #ADC7CE #ADC7CE #FFF;
+}
+#ssid_vlan_popup, #warning_popup,#warning_popup  #headerText, #ssid_vlan_popup  #headerText {
+border: 1px solid black;
+}
+#warning_popup #headerText, #ssid_vlan_popup #headerText  {
+width: 339px;
+border-bottom:0px;
+left: -1px;
+padding-left: 5px;
+}
+#warn_img {
+top: 20px;
+position: absolute;
+}
+.closebutton {
+position: absolute;
+right:10px;
+bottom: 6px;
+border: 0px;
+}
+#ssid_vlan_popup{
+top: 145px;
+left: 370px;
+}

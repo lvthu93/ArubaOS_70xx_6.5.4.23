@@ -1,0 +1,44 @@
+.wips_finish_summaryview {
+height: auto;
+overflow: hidden;
+border: none;
+width: 97%;
+}
+.wips_summary_date {
+margin: 0 20px;
+}
+.wips_summary_title {
+font-weight: bold;
+}
+.wips_summary_logo {
+position: absolute !important;
+right: 24px;
+}
+.wips_finish_summaryview .wips_summary_body .wips_sb_nameval div {
+clear: right;
+float: left;
+width: 10cm;
+}
+.wips_finish_summaryview .wips_summary_body .wips_sb_nameval div.image {
+width: 13px;
+}
+.wips_finish_summaryview .wips_summary_body .wips_sb_nameval div.image:first-child {
+padding: 1px 2px 0 0;
+width: 7px;
+display: block;
+}
+.wips_finish_summaryview .wips_summary_body .wips_sb_nameval div img {
+float: right;
+margin-top: 4px;
+}
+* html .wips_finish_summaryview .wips_summary_body .wips_sb_nameval div img {
+margin-right: 4px;
+}
+* html .wips_finish_summaryview .wips_summary_body .wips_sb_nameval div:first-child {
+width: 168px !important;
+color: red;
+}
+* html .wips_finish_summaryview .protect_level.name_column,
+* html .wips_finish_summaryview .protect_level.value_column {
+padding-bottom: 0px;
+}

@@ -1,0 +1,32 @@
+#!/bin/sh
+
+i=1
+#for i in 1 2 3 4 5 6 7 8 9 10
+while [ $i -ne 0 ];
+do
+  /mswitch/bin/syslogd -x -r -n -m 0 -f /mswitch/conf/syslog.conf  >> /dev/null 2>&1         
+  code=$?
+  cur_date=`date +%m-%d-%Y@%H-%M-%S`
+  if [ -d "/flash1" ] ; then
+     dir=/flash1/crash/processDied/$cur_date/syslogd
+     mkdir -p $dir
+     ln -s /flash1/crash /flash/ 2>/dev/null
+  else
+     dir=/flash/crash/processDied/$cur_date/syslogd
+     mkdir -p $dir
+  fi
+  cp /var/log/* $dir >> /dev/null 2>&1
+  cp /var/log/oslog/* $dir >> /dev/null 2>&1 
+  echo "syslogd exited with code $code. Restart #$i" >> $dir/syslogd.log
+  core=`ls /core.*.syslogd.*` >> /dev/null 2>&1
+  if [ $? -eq 0 ] ; then
+    mv $core $dir 
+    gzip $dir/$core
+    echo "core file found" >> $dir/syslogd.log
+  else 
+      echo "no core file found" >> $dir/syslogd.log
+  fi
+  echo "" >> $dir/syslogd.log
+  softwareVersion >> $dir/syslogd.log
+  i=`expr $i + 1`
+done

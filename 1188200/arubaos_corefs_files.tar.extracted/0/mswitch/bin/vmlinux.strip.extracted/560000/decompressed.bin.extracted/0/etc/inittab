@@ -1,0 +1,7 @@
+
+console::sysinit:/etc/init.d/rcS
+#console::askfirst:/bin/sh
+#console::restart:/sbin/init
+
+# SHUTDOWN
+console::shutdown:/etc/init.d/rcShutdown

@@ -1,0 +1,126 @@
+.pfe-container {
+}
+.pfe-panel-ii {
+border: 2px solid #999;
+width: 100%;
+height: 100%;
+}
+.pfe-panel, #jsxw-font-size {
+font-size: small;
+width: 100%;
+height: 100%;
+overflow: auto;
+}
+.pfe-buttons-panel, #jsxw-font-size {
+text-align: center;
+font-family: Trebuchet MS, Arial, Helvetica, sans-serif;
+font-size: small;
+}
+.pfe-button-normal {
+border: 0px;
+padding: 1px 1px 1px 1px;
+cursor: pointer;
+}
+.pfe-button-hover {
+border-style: solid;
+border-width: 1px;
+border-color: #FFF2E5 #B25C00 #B25C00 #FFF2E5;
+background-color: #EE7D00;
+padding: 0px 0px 0px 0px;
+cursor: pointer;
+}
+.pfe-button-down {
+border-width: 1px;
+border-style: solid;
+border-color: #B25C00 #FFF2E5 #FFF2E5 #B25C00;
+background-color: #EE7D00;
+padding: 0px 0px 0px 0px;
+cursor: pointer;
+}
+.pfe-button-disabled {
+border: 0px;
+padding: 1px 1px 1px 1px;
+color: #B25C00;
+cursor: default;
+}
+.pfe-item-row {
+padding: 1px 1px 1px 1px;
+}
+.pfe-item-normal {
+border: 0px;
+padding: 1px 1px 1px 1px;
+cursor: pointer;
+}
+.pfe-item-hover {
+border-style: solid;
+border-width: 1px;
+border-color: #FFF2E5 #B25C00 #B25C00 #FFF2E5;
+background-color: #EE7D00;
+padding: 0px 0px 0px 0px;
+cursor: pointer;
+}
+.pfe-item-down {
+border-width: 1px;
+border-style: solid;
+border-color: #B25C00 #FFF2E5 #FFF2E5 #B25C00;
+background-color: #EE7D00;
+padding: 0px 0px 0px 0px;
+cursor: pointer;
+}
+.pfe-item-disabled {
+border: 0px;
+padding: 1px 1px 1px 1px;
+color: #B25C00;
+}
+.pfe-item-in-edit {
+border-width: 1px;
+border-style: solid;
+border-color: #B25C00 #FFF2E5 #FFF2E5 #B25C00;
+background-color: #EE7D00;
+padding: 0px 0px 0px 0px;
+cursor: pointer;
+}
+.pfe-input, #jsxw-font-size {
+border-width: 1px;
+background-color: #EE7D00;
+font-family: Courier New;
+font-size: small;
+vertical-align: middle;
+border-width: 0px;
+padding: 0px;
+}
+.pfe-edit, #jsxw-font-size {
+border: 0px solid #FFFFFF;
+font-family: Courier New;
+font-size: small;
+width: 100%;
+height: 100%;
+}
+.pfe-webdings {
+font-family: webdings;
+font-size: x-small;
+vertical-align: middle;
+}
+.pfe-panel .tvNode, .pfe-panel .tvNodeHover,
+.pfe-panel .tvNodeSel, .pfe-panel .tvNodeSelHover,
+.pfe-panel .tvLeaf, .pfe-panel .tvLeafHover,
+.pfe-panel .tvLeafSel, .pfe-panel .tvLeafSelHover,
+.pfe-panel .tvText, #jsxw-font-size {
+font-family: Courier New, Courier;
+font-size: small;
+}
+.pfe-popup, #jsxw-font-size {
+border-style: solid;
+border-width: 2px;
+border-color: #FFF2E5 #B25C00 #B25C00 #FFF2E5;
+background-color: #EE7D00;
+padding: 0px 10px 0px 10px;
+font-family: Trebuchet MS, Arial, Helvetica, sans-serif;
+font-size: small;
+}
+A.pfe-popup-link:link, A.pfe-popup-link:visited, A.pfe-popup-link:active,
+A.pfe-popup-link:hover {
+color: navy;
+background-color: transparent;
+text-decoration: none;
+}

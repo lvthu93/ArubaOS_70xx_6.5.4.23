@@ -1,0 +1,126 @@
+.single-row-table .sort-arrow {
+background:transparent url(/images/sort-arrow-down.gif) repeat-x scroll 0 9px;
+}
+*+html .b-table2-cell .b-fixed-distribution {
+width: 95% !important;
+}
+.b-filter-panel-button-checked {
+padding-top: 1px;
+padding-bottom: 1px;
+margin-top: 1px;
+line-height: 12px;
+}
+*+html .b-filter-panel-button {
+margin-top: 1px;
+}
+*+html .b-filter-panel-button-checked {
+padding-top: 1px;
+padding-bottom: 1px;
+margin-top: 1px;
+line-height: 13px;
+}
+.b-filter-table-icon {
+margin-top : -7px;
+}
+.b-filter-table-elements-less {
+margin-right : -3px;
+margin-left : -3px;
+}
+.b-filter-table-element {
+margin-left: -3px;
+}
+.b-filter-table-element-label {
+padding-bottom: 3px;
+}
+.b-filter-table-elements-wrapper {
+margin:0px;
+}
+.b-filter-table-label-checkbox {
+padding-bottom: 2px;
+}
+*+html .b-filter-table-icon {
+margin-top : -7px;
+}
+*+html .b-filter-table-title {
+padding : 3px -1px 0 4px;
+}
+*+html .b-filter-table-input-text {
+width: auto;
+}
+*+html .b-filter-table-list-element {
+height: auto;
+}
+.b-help-box-title {
+position: static;
+}
+*+html .b-help-box-content{
+padding: 10px 5px 10px 10px;
+overflow-x: hidden;
+max-height: 100%;
+max-width: 100%;
+}
+.b-modal-dialog-title {
+left: 1px;
+}
+.b-popup-breakDown .b-fixed-distribution-empty .b-fixed-distribution-table {
+margin-top : -6px;
+}
+*+html .b-port-view-ports {
+float:left;
+width:94% !important;
+margin-left: 30px;
+}
+*+html .b-port-view2-legends {
+float:bottom;
+clear:bottom;
+margin-left:48px;
+margin-top: 0px;
+}
+*+html .b-port-view-ports-uplink {
+padding-left:0 !important;
+padding-right:0 !important;
+width:78% !important;
+}
+.b-status-power-supply-align-center{
+position:relative;
+left:50%;
+float:left;
+top:50%;
+}
+.b-status-power-supply-align-center-text{
+top: -50%;
+position: relative;
+left: -50%;
+}
+.b-button, .b-buttonAb
+{
+line-height: 20px;
+padding-top: 1px;
+}
+.b-button-link-table
+{
+line-height: 20px;
+padding-top: 1px;
+}
+table.body {
+height: auto;
+h: expression(
+(this.h != parentNode.offsetHeight) ?
+(this.h = parentNode.offsetHeight, style.height = this.h + "px") :
+0 );
+}
+#mainLayoutTable {
+right: 0px;
+bottom: 0px;
+left: 0px;
+}
+*+html #mainLayoutTable {
+position: static;
+padding-left: 0;
+}
+*+html #displayArea {
+overflow: hidden;
+}
+html {
+overflow: hidden;
+}

@@ -1,0 +1,1382 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<link href="/clilib/monitor.css" rel="stylesheet" type="text/css"/>
+<title>Monitoring</title>
+<script src="/clilib/ext-lib.js"></script>
+<script src="/clilib/jsxw-widgets.js"></script>
+<script src="/clilib/jsxw-search-helper.js"></script>
+<script src="./monitor.common.js"></script>
+<script src="./monitor.am.js"></script>
+<script src="./custom-reports.js"></script>
+<script>
+var q = new JsxwQuery();
+switch (q.getValue("mode")) {
+case "am-pcaps":
+ArciHelper.includeCss("/screens/wmsi/wms.pfe.css");
+ArciHelper.includeJs("/clilib/jsxw-treeview.js");
+ArciHelper.includeJs("/screens/wmsi/wms.pfe.js");
+break;
+}
+</script>
+<style type="text/css">
+h3.wr {
+padding-right: 2em;
+}
+</style>
+</head>
+<body>
+<div id="headercontent">
+<div id="pageheader">
+</div>
+<div id="globalnavcontainer"></div>
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0">
+<tr class="main">
+<td class="main-tree">
+<div id="sidenavcontainer"></div>
+<div style="bottom: 0;margin-bottom: 10px;margin-left: 15px;padding-top: 10px;"><script>document.write(ArciHelper.genCopyrightFooter());</script></div>
+</td>
+<td class="main-content">
+<div id="titlenbuttons">
+<h2 class="sectiontitle" id="title-name">
+Monitoring &gt; All Air Monitors
+</h2>
+<div id="toppagebuttons"></div>
+</div>
+<div id="am-refresh-control" style="display: none">
+<table class="nsc" cellpadding="0" cellspacing="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3>Refresh</h3>
+</div>
+<form onSubmit="AMH.refreshDo(); return false;">
+<div style="padding: 2px;">
+Refresh every
+<select id="am-refresh-interval"
+onChange="AMH.refreshIntervalChange(this)">
+<option value="-1">No refreshing</option>
+<option value="5">5 seconds</option>
+<option value="10">10 seconds</option>
+<option value="30" selected>30 seconds</option>
+<option value="60">1 minute</option>
+<option value="300">5 minutes</option>
+</select>, or
+<input type="submit" class="button" value="Refresh Now"></input>
+<input type="button" class="button" value="Stop"
+onClick="AMH.refreshStop()"></input>
+<span id="am-refresh-data-type-container">
+Data Type
+<select id="am-data-type" name="am-data-type"
+onchange="AMH.onDataTypeChange(this)">
+<option value="total" selected>Total</option>
+<option value="rate">Rate</option>
+</select>
+</span>
+@ <span id="am-refresh-last-updated-time">&nbsp;</span>
+</div>
+</form>
+<div id="warning-message"
+style="padding: 2px; border: 2px solid #c00; background-color: #fdd; display: none;">
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="search-container" style="display: none">
+</div>
+<div id="display-area">
+</div>
+<div id="pfe-placeholder"style="display: none"></div>
+<iframe name="wm-pcap-download" style="display: none"
+src="/images/arubalogo.gif"></iframe>
+</td>
+</tr>
+</table>
+<div id="am-search-template-container" style="display: none">
+</div>
+<div id="am-ap-search-template-container" style="display: none">
+<form id="search-form-template" onsubmit="return AASSH.search()">
+<div class="containerheader">
+<h3>AP Search</h3>
+<a class="searchagain"
+href="javascript:void(ArciHelper.toggleSearch())">Hide Search</a>
+</div>
+<table id="search-table-template" class="data-table" cellspacing="0">
+<colgroup>
+<col width="25%"><col width="25%">
+<col width="25%"><col width="25%">
+</colgroup>
+<tr>
+<td nowrap class="labelcell">SSID</td>
+<td nowrap>
+<input type="text" name=".input.ssid" title="SSID">
+</td>
+<td nowrap class="labelcell">BSSID</td>
+<td nowrap>
+<input type="text" name=".input.bssid"
+title="[0-9A-F]:[0-9A-F]:[0-9A-F]:[0-9A-F]:[0-9A-F]:[0-9A-F]">
+</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Channel</td>
+<td nowrap>
+<select name=".input.channel">
+<option value="-1" selected>Any</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+<option value="11">11</option>
+<option value="12">12</option>
+<option value="13">13</option>
+<option value="14">14</option>
+<option value="34">34</option>
+<option value="36">36</option>
+<option value="38">38</option>
+<option value="40">40</option>
+<option value="42">42</option>
+<option value="44">44</option>
+<option value="46">46</option>
+<option value="48">48</option>
+<option value="52">52</option>
+<option value="56">56</option>
+<option value="60">60</option>
+<option value="64">64</option>
+<option value="149">149</option>
+<option value="153">153</option>
+<option value="157">157</option>
+<option value="161">161</option>
+</select>
+</td>
+<td nowrap class="labelcell">Radio</td>
+<td nowrap>
+<select name=".input.phy-type">
+<option value="" selected>Any</option>
+<option value="80211a">802.11a</option>
+<option value="80211b">802.11b</option>
+<option value="80211g">802.11g</option>
+</select>
+</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">AP Type</td>
+<td nowrap colspan="3">
+<select name=".input.rap-type">
+<option value="" selected>Any</option>
+<option value="valid">Valid</option>
+<option value="interfering">Interfering</option>
+<option value="known-interfering">Known Interfering</option>
+<option value="rogue">Rogue</option>
+<option value="disabled rogue">Disabled Rogue</option>
+</select>
+</td>
+</tr>
+</table>
+<div class="formoptions">
+Number of results per page:
+<select name=".input.page-size">
+<option value="5">5</option>
+<option value="10">10</option>
+<option value="25">25</option>
+<option value="50">50</option>
+</select>
+<input type="submit" class="button" name="Search" value="Search">
+<input type="reset" class="button" name="Reset" value="Reset">
+</div>
+</form>
+</div>
+<div id="am-sta-search-template-container" style="display: none">
+<form id="search-form-template" onsubmit="return AASSH.search()">
+<div class="containerheader">
+<h3>Client Search</h3>
+<a class="searchagain"
+href="javascript:void(ArciHelper.toggleSearch())">Hide Search</a>
+</div>
+<table id="search-table-template" class="data-table" cellspacing="0">
+<colgroup>
+<col width="25%"><col width="25%">
+<col width="25%"><col width="25%">
+</colgroup>
+<tr>
+<td nowrap class="labelcell">MAC Address</td>
+<td nowrap>
+<input type="text" name=".input.mac"
+title="[0-9A-F]:[0-9A-F]:[0-9A-F]:[0-9A-F]:[0-9A-F]:[0-9A-F]">
+</td>
+<td nowrap class="labelcell">SSID</td>
+<td nowrap>
+<input type="text" name=".input.ssid" title="SSID">
+</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">BSSID</td>
+<td nowrap>
+<input type="text" name=".input.bssid"
+title="[0-9A-F]:[0-9A-F]:[0-9A-F]:[0-9A-F]:[0-9A-F]:[0-9A-F]">
+</td>
+<td nowrap class="labelcell">Channel</td>
+<td nowrap>
+<select name=".input.channel">
+<option value="-1" selected>Any</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+<option value="11">11</option>
+<option value="12">12</option>
+<option value="13">13</option>
+<option value="14">14</option>
+<option value="34">34</option>
+<option value="36">36</option>
+<option value="38">38</option>
+<option value="40">40</option>
+<option value="42">42</option>
+<option value="44">44</option>
+<option value="46">46</option>
+<option value="48">48</option>
+<option value="52">52</option>
+<option value="56">56</option>
+<option value="60">60</option>
+<option value="64">64</option>
+<option value="149">149</option>
+<option value="153">153</option>
+<option value="157">157</option>
+<option value="161">161</option>
+</select>
+</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Radio</td>
+<td nowrap>
+<select name=".input.phy-type">
+<option value="" selected>Any</option>
+<option value="80211a">802.11a</option>
+<option value="80211b">802.11b</option>
+<option value="80211g">802.11g</option>
+</select>
+</td>
+<td nowrap class="labelcell">Client Type</td>
+<td nowrap>
+<select name=".input.rsta-type">
+<option value="" selected>Any</option>
+<option value="valid">Valid</option>
+<option value="interfering">Interfering</option>
+<option value="disabled rogue">Disabled Rogue</option>
+</select>
+</td>
+</tr>
+</table>
+<div class="formoptions">
+Number of results per page:
+<select name=".input.page-size">
+<option value="5">5</option>
+<option value="10">10</option>
+<option value="25">25</option>
+<option value="50">50</option>
+</select>
+<input type="submit" class="button" name="Search" value="Search">
+<input type="reset" class="button" name="Reset" value="Reset">
+</div>
+</form>
+</div>
+<div id="am-details-i-template-container" style="display: none">
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3>WLAN Interface</h3>
+</div>
+<table id="am-details-i-template" class="datatable"
+cellspacing="0">
+<colgroup>
+<col width="10%"><col width="20%"><col width="10%">
+<col width="10%"><col width="10%"><col width="10%">
+<col width="10%"><col width="20%">
+</colgroup>
+<tr>
+<th>Radio</th><th>BSSID</th><th>Scan</th><th>Monitor</th>
+<th>Type</th><th>Task</th><th>Channel</th><th>Interface Packets</th>
+</tr>
+<tr name="bg-details">
+<td nowrap><span name=".panel.g-phy-type">802.11b/g</span></td>
+<td nowrap><span name=".panel.g-bssid">N/A</span></td>
+<td nowrap><span name=".panel.g-scan">N/A</span></td>
+<td nowrap><span name=".panel.g-monitor">N/A</span></td>
+<td nowrap><span name=".panel.g-type">N/A</span></td>
+<td nowrap><span name=".panel.g-task">N/A</span></td>
+<td nowrap><span name=".panel.g-channel">N/A</span></td>
+<td nowrap><span name=".panel.g-packets">N/A</span></td>
+</tr>
+<tr name="a-details">
+<td nowrap><span name=".panel.a-phy-type">802.11a</span></td>
+<td nowrap><span name=".panel.a-bssid">N/A</span></td>
+<td nowrap><span name=".panel.a-scan">N/A</span></td>
+<td nowrap><span name=".panel.a-monitor">N/A</span></td>
+<td nowrap><span name=".panel.a-type">N/A</span></td>
+<td nowrap><span name=".panel.a-task">N/A</span></td>
+<td nowrap><span name=".panel.a-channel">N/A</span></td>
+<td nowrap><span name=".panel.a-packets">N/A</span></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<div id="am-details-ii-template-container" style="display: none">
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3>Wired Interface</h3>
+</div>
+<table id="am-details-ii-template" class="datatable" cellspacing="0">
+<colgroup>
+<col width="25%"><col width="25%">
+<col width="25%"><col width="25%">
+</colgroup>
+<tr>
+<th>MAC Address</th><th>IP Address</th>
+<th>Status</th><th>Packets</th>
+</tr>
+<tr>
+<td nowrap><span name=".panel.mac">N/A</span></td>
+<td nowrap><span name=".panel.ip">N/A</span></td>
+<td nowrap><span name=".panel.status">N/A</span></td>
+<td nowrap><span name=".panel.pkts">N/A</span></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<div id="am-channel-details-template-container" style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3>Channel Details</h3>
+</div>
+<table id="am-channel-details-template" class="datatable"
+cellspacing="0">
+<colgroup>
+<col width="30%"><col width="30%"><col width="30%">
+</colgroup>
+<tr>
+<th>Channel</th>
+<th>APs</th>
+<th>Clients</th>
+</tr>
+<tr>
+<td id="am-channel-select-container">
+<select name=".input.channel"
+onChange="AMH.onChannelChange(this)">
+<option value="1">1 b/g</option>
+<option value="2">2 b/g</option>
+<option value="3">3 b/g</option>
+<option value="4">4 b/g</option>
+<option value="5">5 b/g</option>
+<option value="6">6 b/g</option>
+<option value="7">7 b/g</option>
+<option value="8">8 b/g</option>
+<option value="9">9 b/g</option>
+<option value="10">10 b/g</option>
+<option value="11">11 b/g</option>
+<option value="12">12 b/g</option>
+<option value="13">13 b/g</option>
+<option value="14">14 b/g</option>
+<option value="34">34 a</option>
+<option value="36">36 a</option>
+<option value="38">38 a</option>
+<option value="40">40 a</option>
+<option value="42">42 a</option>
+<option value="44">44 a</option>
+<option value="46">46 a</option>
+<option value="48">48 a</option>
+<option value="52">52 a</option>
+<option value="56">56 a</option>
+<option value="60">60 a</option>
+<option value="64">64 a</option>
+<option value="64">100 a</option>
+<option value="64">104 a</option>
+<option value="64">108 a</option>
+<option value="64">112 a</option>
+<option value="64">116 a</option>
+<option value="64">120 a</option>
+<option value="64">124 a</option>
+<option value="64">128 a</option>
+<option value="64">132 a</option>
+<option value="64">136 a</option>
+<option value="64">140 a</option>
+<option value="149">149 a</option>
+<option value="153">153 a</option>
+<option value="157">157 a</option>
+<option value="161">161 a</option>
+</select>
+</td>
+<td nowrap><span name=".panel.naps">&nbsp;</span></td>
+<td nowrap><span name=".panel.nstas">&nbsp;</span></td>
+</tr>
+</table>
+<div class="formoptions">
+<input class="button" type="button"
+id=".input.pcb" name=".input.pcb" value="Packet Capture"
+onClick="AMH.cmdChannelPcap(this)">
+</div>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-channel-raw-data-fr-template-container"
+style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">Aggregate Statistics</h3>
+<a href="javascript:void(AMH.toggleStat('am-channel-raw-data-fr'))"><img src="/images/expand.gif"></a>
+</div>
+<table id="am-channel-raw-data-fr-template" class="datatable"
+cellspacing="0" style="display: none">
+<colgroup><col width="50%"><col width="50%"></colgroup>
+<tr>
+<td nowrap class="labelcell">Bandwidth Rate</td>
+<td nowrap><span name=".panel.frBwidth">&nbsp;</span> kbps</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Retry Packets</td>
+<td nowrap><span name=".panel.frRetry">&nbsp;</span> %</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Low Speed Packets</td>
+<td nowrap><span name=".panel.frLowSpeed">&nbsp;</span> %</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Multicast/Broadcast Packets</td>
+<td nowrap><span name=".panel.frNonUnicast">&nbsp;</span> %</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Fragmented Packets</td>
+<td nowrap><span name=".panel.frFrag">&nbsp;</span> %</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">PHY Errors</td>
+<td nowrap><span name=".panel.frPhyErr">&nbsp;</span> %</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">MAC Errors</td>
+<td nowrap><span name=".panel.frMacErr">&nbsp;</span> %</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-channel-raw-data-rs-template-container"
+style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">Raw Counters</h3>
+<a href="javascript:void(AMH.toggleStat('am-channel-raw-data-rs'))"><img src="/images/expand.gif"></a>
+</div>
+<table id="am-channel-raw-data-rs-template" class="datatable"
+cellspacing="0" style="display: none">
+<colgroup><col width="50%"><col width="50%"></colgroup>
+<tr>
+<td nowrap class="labelcell">Packets</td>
+<td nowrap><span name=".panel.rsPkt">&nbsp;</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Bytes</td>
+<td nowrap><span name=".panel.rsByte">&nbsp;</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Retry Packets</td>
+<td nowrap><span name=".panel.rsRetryPkt">&nbsp;</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Fragmented Packets</td>
+<td nowrap><span name=".panel.rsFragPkt">&nbsp;</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">PHY Errors</td>
+<td nowrap><span name=".panel.rsPhyErrPkt">&nbsp;</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">MAC Errors</td>
+<td nowrap><span name=".panel.rsMacErrPkt">&nbsp;</span></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-channel-raw-data-fts-template-container"
+style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">802.11 Packet Type Distribution</h3>
+<a href="javascript:void(AMH.toggleStat('am-channel-raw-data-fts'))"><img src="/images/expand.gif"></a>
+</div>
+<table id="am-channel-raw-data-fts-template" class="datatable"
+cellspacing="0" style="display: none">
+<colgroup>
+<col width="25%"><col width="25%">
+<col width="25%"><col width="25%">
+</colgroup>
+<tr>
+<td>&nbsp;</td>
+<th>Management</th>
+<th>Control</th>
+<th>Data</th>
+</tr>
+<tr>
+<td nowrap class="labelcell">Packets</td>
+<td nowrap><span name=".panel.ftsMgmtPkt">&nbsp;</span></td>
+<td nowrap><span name=".panel.ftsCtrlPkt">&nbsp;</span></td>
+<td nowrap><span name=".panel.ftsDataPkt">&nbsp;</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Bytes</td>
+<td nowrap><span name=".panel.ftsMgmtByte">&nbsp;</span></td>
+<td nowrap><span name=".panel.ftsCtrlByte">&nbsp;</span></td>
+<td nowrap><span name=".panel.ftsDataByte">&nbsp;</span></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-channel-raw-data-dats-template-container"
+style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">802.11 Data Packet Distribution</h3>
+<a href="javascript:void(AMH.toggleStat('am-channel-raw-data-dats'))"><img src="/images/expand.gif"></a>
+</div>
+<table id="am-channel-raw-data-dats-template" class="datatable"
+cellspacing="0" style="display: none">
+<colgroup>
+<col width="25%"><col width="25%">
+<col width="25%"><col width="25%">
+</colgroup>
+<tr>
+<td nowrap>&nbsp;</td>
+<th nowrap>Broadcast</th>
+<th nowrap>Multicast</th>
+<th nowrap>Unicast</th>
+</tr>
+<tr>
+<td nowrap class="labelcell">Packets</td>
+<td nowrap><span name=".panel.datsBcastPkt">&nbsp;</span></td>
+<td nowrap><span name=".panel.datsMcastPkt">&nbsp;</span></td>
+<td nowrap><span name=".panel.datsUcastPkt">&nbsp;</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Bytes</td>
+<td nowrap><span name=".panel.datsBcastByte">&nbsp;</span></td>
+<td nowrap><span name=".panel.datsMcastByte">&nbsp;</span></td>
+<td nowrap><span name=".panel.datsUcastByte">&nbsp;</span></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-channel-raw-data-fsps-template-container"
+style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">Packet Size Distribution</h3>
+<a href="javascript:void(AMH.toggleStat('am-channel-raw-data-fsps'))"><img src="/images/expand.gif"></a>
+</div>
+<table id="am-channel-raw-data-fsps-template" class="datatable"
+cellspacing="0" style="display: none">
+<colgroup>
+<col width="16%"><col width="16%">
+<col width="16%"><col width="16%">
+<col width="16%"><col width="16%">
+</colgroup>
+<tr>
+<th nowrap>0-63 bytes</th>
+<th nowrap>64-127</th>
+<th nowrap>128-255</th>
+<th nowrap>256-511</th>
+<th nowrap>512-1023</th>
+<th nowrap>1024+</th>
+</tr>
+<tr>
+<td nowrap><span name=".panel.fsps_0_63">&nbsp;</span></td>
+<td nowrap><span name=".panel.fsps_64_127">&nbsp;</span></td>
+<td nowrap><span name=".panel.fsps_128_255">&nbsp;</span></td>
+<td nowrap><span name=".panel.fsps_256_511">&nbsp;</span></td>
+<td nowrap><span name=".panel.fsps_512_1023">&nbsp;</span></td>
+<td nowrap><span name=".panel.fsps_1024_">&nbsp;</span></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-channel-raw-data-frs-template-container"
+style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">Packet Rate Distribution</h3>
+<a href="javascript:void(AMH.toggleStat('am-channel-raw-data-frs'))"><img src="/images/expand.gif"></a></h3>
+</div>
+<table id="am-channel-raw-data-frs-template" class="datatable"
+cellspacing="0" style="display: none">
+<colgroup>
+<col width="7%"><col width="7%"><col width="7%">
+<col width="7%"><col width="7%"><col width="7%">
+<col width="7%"><col width="7%"><col width="7%">
+<col width="7%"><col width="7%"><col width="7%">
+<col width="7%">
+</colgroup>
+<tr>
+<td nowrap>&nbsp;</td>
+<th nowrap>1M</th>
+<th nowrap>2M</th>
+<th nowrap>5.5M</th>
+<th nowrap>11M</th>
+<th nowrap>6M</th>
+<th nowrap>9M</th>
+<th nowrap>12M</th>
+<th nowrap>18M</th>
+<th nowrap>24M</th>
+<th nowrap>36M</th>
+<th nowrap>48M</th>
+<th nowrap>54M</th>
+</tr>
+<tr>
+<td nowrap class="labelcell" nowrap>Packets</td>
+<td nowrap><span name=".panel.frsPkt1m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsPkt2m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsPkt5m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsPkt11m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsPkt6m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsPkt9m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsPkt12m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsPkt18m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsPkt24m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsPkt36m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsPkt48m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsPkt54m">&nbsp;</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell" nowrap>Bytes</td>
+<td nowrap><span name=".panel.frsByte1m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsByte2m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsByte5m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsByte11m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsByte6m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsByte9m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsByte12m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsByte18m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsByte24m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsByte36m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsByte48m">&nbsp;</span></td>
+<td nowrap><span name=".panel.frsByte54m">&nbsp;</span></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-channel-raw-data-htrates-template-container"
+style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">HT Rates Stats</h3>
+<a href="javascript:void(AMH.toggleStat('am-channel-raw-data-htrates'))"><img src="/images/expand.gif"></a></h3>
+</div>
+<table id="am-channel-raw-data-htrates-template" class="datatable"
+cellspacing="0" style="display: none">
+<colgroup>
+<col width="7%"><col width="7%"><col width="7%">
+</colgroup>
+<tr>
+<td nowrap colspan='3' id='htrates_displayArea'>None found</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-ap-details-template-container" style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3>AP Details</h3>
+</div>
+<table id="am-ap-details-template" class="datatable"
+cellspacing="0">
+<colgroup>
+<col width="25%"><col width="25%">
+<col width="25%"><col width="25%">
+</colgroup>
+<tr>
+<td nowrap class="labelcell">SSID</td>
+<td nowrap><span name=".panel.essid">N/A</span></td>
+<td nowrap colspan="2">&nbsp;</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Manufacturer</td>
+<td nowrap><span name=".panel.oui">N/A</span></td>
+<td nowrap class="labelcell">BSSID</td>
+<td nowrap><span name=".panel.bssid">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Channel</td>
+<td nowrap><span name=".panel.channel">N/A</span></td>
+<td nowrap class="labelcell">Radio</td>
+<td nowrap><span name=".panel.phyType">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Clients</td>
+<td nowrap><span name=".panel.nstas">N/A</span></td>
+<td nowrap class="labelcell">Load Balancing</td>
+<td nowrap><span name=".panel.lb">N/A</span></td>
+</tr>
+</table>
+<div class="formoptions">
+<input class="button" type="button"
+id=".input.pcb" name=".input.pcb" value="Packet Capture"
+onClick="AMH.cmdPcap(this)">
+</div>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-sta-details-template-container" style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3>Client Details</h3>
+</div>
+<table id="am-sta-details-template" class="datatable"
+cellspacing="0">
+<colgroup>
+<col width="25%"><col width="25%">
+<col width="25%"><col width="25%">
+</colgroup>
+<tr>
+<td nowrap class="labelcell">SSID</td>
+<td nowrap colspan="2"><span name=".panel.essid">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Manufacturer</td>
+<td nowrap><span name=".panel.sta-oui">N/A</span></td>
+<td nowrap class="labelcell">MAC Address</td>
+<td nowrap><span name=".panel.mac">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">AP Manufacturer</td>
+<td nowrap><span name=".panel.ap-oui">N/A</span></td>
+<td nowrap class="labelcell">BSSID</td>
+<td nowrap><span name=".panel.bssid">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Channel</td>
+<td nowrap><span name=".panel.channel">N/A</span></td>
+<td nowrap class="labelcell">Radio</td>
+<td nowrap><span name=".panel.phyType">N/A</span></td>
+</tr>
+</table>
+<div class="formoptions">
+<input class="button" type="button"
+id=".input.pcb" name=".input.pcb" value="Packet Capture"
+onClick="AMH.cmdPcap(this)">
+</div>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-wc-details-template-container" style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader"><h3>Client Details</h3></div>
+<table id="am-wc-details-template" class="datatable" cellspacing="0">
+<colgroup>
+<col width="25%">
+<col width="25%">
+<col width="25%">
+<col width="25%">
+</colgroup>
+<tr>
+<td nowrap class="labelcell">Client Type</td>
+<td nowrap><span name=".panel.type">N/A</span></td>
+<td nowrap class="labelcell">MAC Address</td>
+<td nowrap><span name=".panel.mac">N/A</span></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-ap-sta-raw-data-fr-template-container"
+style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">Aggregate Statistics</h3>
+<a href="javascript:void(AMH.toggleStat('am-ap-sta-raw-data-fr'))"><img src="/images/expand.gif"></a>
+</div>
+<table id="am-ap-sta-raw-data-fr-template" class="datatable"
+cellspacing="0" style="display: none">
+<colgroup><col width="50%"><col width="50%"></colgroup>
+<tr>
+<td nowrap class="labelcell">Bandwidth</td>
+<td nowrap><span name=".panel.frBwidth">N/A</span> kbps</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Retry Packets</td>
+<td nowrap><span name=".panel.frRetry">N/A</span> %</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Low Speed Packets</td>
+<td nowrap><span name=".panel.frLowSpeed">N/A</span> %</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Multicast/Broadcast Packets</td>
+<td nowrap><span name=".panel.frNonUnicast">N/A</span> %</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Fragmented Packets</td>
+<td nowrap><span name=".panel.frFrag">N/A</span> %</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Receive Errors</td>
+<td nowrap><span name=".panel.frRecvError">N/A</span> %</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-wc-raw-data-fr-template-container" style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">Aggregate Statistics</h3>
+<a href="javascript:void(AMH.toggleStat('am-wc-raw-data-fr'))"><img src="/images/expand.gif"></a>
+</div>
+<table id="am-wc-raw-data-fr-template" class="datatable" cellspacing="0" style="display: none">
+<colgroup><col width="50%"><col width="50%"></colgroup>
+<tr>
+<td nowrap class="labelcell">Bandwidth</td>
+<td nowrap><span name=".panel.frBwidth">N/A</span> kbps</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-ap-sta-raw-data-rssi-template-container"
+style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">RSSI (SNR)</h3>
+<a href="javascript:void(AMH.toggleStat('am-ap-sta-raw-data-rssi'))"><img src="/images/expand.gif"></a>
+</div>
+<table id="am-ap-sta-raw-data-rssi-template" class="datatable"
+cellspacing="0" style="display: none">
+<colgroup><col width="50%"><col width="50%"></colgroup>
+<tr>
+<td nowrap class="labelcell">Current Signal</td>
+<td nowrap><span name=".panel.rssiCurSignal">N/A</span> dB</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Low Signal</td>
+<td nowrap><span name=".panel.rssiLowSignal">N/A</span> dB</td>
+</tr>
+<tr>
+<td nowrap class="labelcell">High Signal</td>
+<td nowrap><span name=".panel.rssiHighSignal">N/A</span> dB</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-ap-sta-raw-data-rs-template-container"
+style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">Raw Counters</h3>
+<a href="javascript:void(AMH.toggleStat('am-ap-sta-raw-data-rs'))"><img src="/images/expand.gif"></a>
+</div>
+<table id="am-ap-sta-raw-data-rs-template" class="datatable"
+cellspacing="0" style="display: none">
+<colgroup><col width="50%"><col width="50%"></colgroup>
+<tr>
+<td nowrap class="labelcell">Transmit Packets</td>
+<td nowrap><span name=".panel.rsTxPkt">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Transmit Bytes</td>
+<td nowrap><span name=".panel.rsTxByte">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Receive Packets</td>
+<td nowrap><span name=".panel.rsRxPkt">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Receive Bytes</td>
+<td nowrap><span name=".panel.rsRxByte">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Transmit Retry Packets</td>
+<td nowrap><span name=".panel.rsTxRetryPkt">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Receive Retry Packets</td>
+<td nowrap><span name=".panel.rsRxRetryPkt">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Transmit Fragmented Packets</td>
+<td nowrap><span name=".panel.rsTxFragPkt">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Receive Fragmented Packets</td>
+<td nowrap><span name=".panel.rsRxFragPkt">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Short Header Packets</td>
+<td nowrap><span name=".panel.rsShortHdrPkt">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Long Header Packets</td>
+<td nowrap><span name=".panel.rsLongHdrPkt">N/A</span></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-wc-raw-data-rs-template-container" style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">Raw Counters</h3>
+<a href="javascript:void(AMH.toggleStat('am-wc-raw-data-rs'))"><img src="/images/expand.gif"></a>
+</div>
+<table id="am-wc-raw-data-rs-template" class="datatable" cellspacing="0" style="display: none">
+<colgroup><col width="50%"><col width="50%"></colgroup>
+<tr>
+<td nowrap class="labelcell">Transmit Packets</td>
+<td nowrap><span name=".panel.rsTxPkt">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Transmit Bytes</td>
+<td nowrap><span name=".panel.rsTxByte">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Receive Packets</td>
+<td nowrap><span name=".panel.rsRxPkt">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Receive Bytes</td>
+<td nowrap><span name=".panel.rsRxByte">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Transmit Broadcast Packets</td>
+<td nowrap><span name=".panel.rsTxBcastPkt">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Transmit Broadcast Bytes</td>
+<td nowrap><span name=".panel.rsTxBcastByte">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Transmit Multicast Packets</td>
+<td nowrap><span name=".panel.rsTxMcastPkt">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Transmit Multicast Bytes</td>
+<td nowrap><span name=".panel.rsTxMcastByte">N/A</span></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-ap-sta-raw-data-fts-template-container"
+style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">802.11 Packet Type Distribution</h3>
+<a href="javascript:void(AMH.toggleStat('am-ap-sta-raw-data-fts'))"><img src="/images/expand.gif"></a>
+</div>
+<table id="am-ap-sta-raw-data-fts-template" class="datatable"
+cellspacing="0" style="display: none">
+<colgroup>
+<col width="25%"><col width="25%">
+<col width="25%"><col width="25%">
+</colgroup>
+<tr>
+<td nowrap>&nbsp;</td>
+<th nowrap>Management</th>
+<th nowrap>Control</th>
+<th nowrap>Data</th>
+</tr>
+<tr>
+<td nowrap class="labelcell">Transmit Packets</td>
+<td nowrap><span name=".panel.ftsTxMgmtPkt">N/A</span></td>
+<td nowrap><span name=".panel.ftsTxCtrlPkt">N/A</span></td>
+<td nowrap><span name=".panel.ftsTxDataPkt">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Transmit Bytes</td>
+<td nowrap><span name=".panel.ftsTxMgmtByte">N/A</span></td>
+<td nowrap><span name=".panel.ftsTxCtrlByte">N/A</span></td>
+<td nowrap><span name=".panel.ftsTxDataByte">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Receive Packets</td>
+<td nowrap><span name=".panel.ftsRxMgmtPkt">N/A</span></td>
+<td nowrap><span name=".panel.ftsRxCtrlPkt">N/A</span></td>
+<td nowrap><span name=".panel.ftsRxDataPkt">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Receive Bytes</td>
+<td nowrap><span name=".panel.ftsRxMgmtByte">N/A</span></td>
+<td nowrap><span name=".panel.ftsRxCtrlByte">N/A</span></td>
+<td nowrap><span name=".panel.ftsRxDataByte">N/A</span></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-ap-sta-raw-data-dats-template-container"
+style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">802.11 Data Packet Distribution</h3>
+<a href="javascript:void(AMH.toggleStat('am-ap-sta-raw-data-dats'))"><img src="/images/expand.gif"></a>
+</div>
+<table id="am-ap-sta-raw-data-dats-template" class="datatable"
+cellspacing="0" style="display: none">
+<colgroup>
+<col width="25%"><col width="25%">
+<col width="25%"><col width="25%">
+</colgroup>
+<tr>
+<td nowrap>&nbsp;</td>
+<th nowrap>Broadcast</th>
+<th nowrap>Multicast</th>
+<th nowrap>Unicast</th>
+</tr>
+<tr>
+<td nowrap class="labelcell">Packets</td>
+<td nowrap><span name=".panel.datsBcastPkt">N/A</span></td>
+<td nowrap><span name=".panel.datsMcastPkt">N/A</span></td>
+<td nowrap><span name=".panel.datsUcastPkt">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Bytes</td>
+<td nowrap><span name=".panel.datsBcastByte">N/A</span></td>
+<td nowrap><span name=".panel.datsMcastByte">N/A</span></td>
+<td nowrap><span name=".panel.datsUcastByte">N/A</span></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-ap-sta-raw-data-fsps-template-container"
+style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">Packet Size Distribution</h3>
+<a href="javascript:void(AMH.toggleStat('am-ap-sta-raw-data-fsps'))"><img src="/images/expand.gif"></a>
+</div>
+<table id="am-ap-sta-raw-data-fsps-template" class="datatable"
+cellspacing="0" style="display: none">
+<colgroup>
+<col width="14%"><col width="14%">
+<col width="14%"><col width="14%">
+<col width="14%"><col width="14%">
+<col width="14%">
+</colgroup>
+<tr>
+<td nowrap>&nbsp;</td>
+<th nowrap>0-63 bytes</th>
+<th nowrap>64-127</th>
+<th nowrap>128-255</th>
+<th nowrap>256-511</th>
+<th nowrap>512-1023</th>
+<th nowrap>1024+</th>
+</tr>
+<tr>
+<td nowrap class="labelcell">Transmit</td>
+<td nowrap><span name=".panel.fspsTx_0_63">N/A</span></td>
+<td nowrap><span name=".panel.fspsTx_64_127">N/A</span></td>
+<td nowrap><span name=".panel.fspsTx_128_255">N/A</span></td>
+<td nowrap><span name=".panel.fspsTx_256_511">N/A</span></td>
+<td nowrap><span name=".panel.fspsTx_512_1023">N/A</span></td>
+<td nowrap><span name=".panel.fspsTx_1024_">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Receive</td>
+<td nowrap><span name=".panel.fspsRx_0_63">N/A</span></td>
+<td nowrap><span name=".panel.fspsRx_64_127">N/A</span></td>
+<td nowrap><span name=".panel.fspsRx_128_255">N/A</span></td>
+<td nowrap><span name=".panel.fspsRx_256_511">N/A</span></td>
+<td nowrap><span name=".panel.fspsRx_512_1023">N/A</span></td>
+<td nowrap><span name=".panel.fspsRx_1024_">N/A</span></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-ap-sta-raw-data-frs-template-container"
+style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">Packet Rate Distribution</h3>
+<a href="javascript:void(AMH.toggleStat('am-ap-sta-raw-data-frs'))"><img src="/images/expand.gif"></a>
+</div>
+<table id="am-ap-sta-raw-data-frs-template" class="datatable"
+cellspacing="0" style="display: none">
+<colgroup>
+<col width="7%"><col width="7%"><col width="7%">
+<col width="7%"><col width="7%"><col width="7%">
+<col width="7%"><col width="7%"><col width="7%">
+<col width="7%"><col width="7%"><col width="7%">
+<col width="7%">
+</colgroup>
+<tr>
+<td nowrap>&nbsp;</td>
+<th nowrap>1M</th>
+<th nowrap>2M</th>
+<th nowrap>5.5M</th>
+<th nowrap>11M</th>
+<th nowrap>6M</th>
+<th nowrap>9M</th>
+<th nowrap>12M</th>
+<th nowrap>18M</th>
+<th nowrap>24M</th>
+<th nowrap>36M</th>
+<th nowrap>48M</th>
+<th nowrap>54M</th>
+</tr>
+<tr>
+<td nowrap class="labelcell">Transmit Packets</td>
+<td nowrap><span name=".panel.frsTxPkt1m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxPkt2m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxPkt5m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxPkt11m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxPkt6m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxPkt9m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxPkt12m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxPkt18m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxPkt24m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxPkt36m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxPkt48m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxPkt54m">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Transmit Bytes</td>
+<td nowrap><span name=".panel.frsTxByte1m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxByte2m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxByte5m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxByte11m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxByte6m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxByte9m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxByte12m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxByte18m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxByte24m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxByte36m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxByte48m">N/A</span></td>
+<td nowrap><span name=".panel.frsTxByte54m">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Receive Packets</td>
+<td nowrap><span name=".panel.frsRxPkt1m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxPkt2m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxPkt5m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxPkt11m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxPkt6m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxPkt9m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxPkt12m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxPkt18m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxPkt24m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxPkt36m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxPkt48m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxPkt54m">N/A</span></td>
+</tr>
+<tr>
+<td nowrap class="labelcell">Receive Bytes</td>
+<td nowrap><span name=".panel.frsRxByte1m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxByte2m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxByte5m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxByte11m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxByte6m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxByte9m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxByte12m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxByte18m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxByte24m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxByte36m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxByte48m">N/A</span></td>
+<td nowrap><span name=".panel.frsRxByte54m">N/A</span></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-ap-sta-raw-data-htrx-template-container"
+style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">HT Receive Rate Stats</h3>
+<a href="javascript:void(AMH.toggleStat('am-ap-sta-raw-data-htrx'))"><img src="/images/expand.gif"></a>
+</div>
+<table id="am-ap-sta-raw-data-htrx-template" class="datatable"
+cellspacing="0" style="display: none">
+<colgroup>
+<col width="14%"><col width="14%">
+<col width="14%">
+</colgroup>
+<tr>
+<td nowrap colspan='3' id='htrx_displayArea'>None found</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+<div id="am-ap-sta-raw-data-httx-template-container"
+style="display: none">
+<form>
+<table class="nsc" cellspacing="0" cellpadding="0">
+<tr>
+<td class="nsc">
+<div class="containerheader">
+<h3 class="wr">HT Transmit Rate Stats</h3>
+<a href="javascript:void(AMH.toggleStat('am-ap-sta-raw-data-httx'))"><img src="/images/expand.gif"></a>
+</div>
+<table id="am-ap-sta-raw-data-httx-template" class="datatable"
+cellspacing="0" style="display: none">
+<colgroup>
+<col width="14%"><col width="14%">
+<col width="14%">
+</colgroup>
+<tr>
+<td nowrap colspan='3' id='httx_displayArea'>None found</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</form>
+</div>
+</div>
+<div id="footer">
+<script>
+document.write(ArciHelper.genCopyrightFooter());
+</script>
+</div>
+</body>
+<script>
+JsxwUserAgent.checkBrowser();
+ArciHelper.getBasicInfo();
+WebUtil.sortOptions(document.getElementsByName(".input.rsta-type")[0]);
+WebUtil.sortOptions(document.getElementsByName(".input.rap-type")[0]);
+WebUtil.sortOptions(document.getElementsByName("am-data-type")[0]);
+MAH.init();
+</script>
+</html>

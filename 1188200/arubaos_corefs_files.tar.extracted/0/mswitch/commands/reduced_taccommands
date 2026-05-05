@@ -1,0 +1,353 @@
+show clock
+show syslocation
+show version
+show boot
+show interface mgmt
+show interface vlan 1
+show roleinfo
+show image version
+show country
+show country trail
+show switches
+show master-local stats
+show audit-trail
+show keys all
+show license verbose
+show license profile
+show license aggregate
+show license heartbeat stats
+show license server-table
+show license client-table
+show license-usage client
+show license-usage web-cc
+show license debug
+show inventory
+show slots
+show processes
+show process monitor statistics
+show cpuload
+show cpuload current
+show memory
+show memory ecc
+show memory debug
+show storage
+show boot history
+show iostat
+show datapath acl id 2700
+show datapath acl id 2701
+show datapath acl id 2702
+show datapath application counters
+show datapath bridge counters
+show datapath bwm table
+show datapath cp-bwm table
+show datapath crypto counters
+show datapath debug dma counters
+show datapath debug trace-buffer
+show datapath debug opcode
+show datapath frame
+show datapath frame counters
+show datapath hardware counters
+show datapath hardware statistics
+show datapath ip-reassembly counters
+show datapath lag table
+show datapath maintenance counters
+show datapath message-queue counters
+show datapath nat table
+show datapath port
+show datapath route counters
+show datapath route verbose
+show datapath route-cache counters
+show datapath session counters
+show datapath session ipv6 counters
+show datapath station counters
+show datapath tunnel counters
+show datapath tunnel verbose
+show datapath tunnel ipv6 verbose
+show datapath tunnel heartbeat
+show datapath tunnel-group
+show datapath user counters
+show datapath utilization
+show datapath vlan table
+show datapath vlan-mcast table
+show datapath route ipv6
+show datapath tunnel ipv6
+show datapath exthdr
+show datapath route-cache ipv6
+show netexthdr default
+show netstat stats
+show firewall
+show firewall-cp
+show firewall-cp internal
+show cp-bwcontracts
+show ipv6 global
+show ipv6 firewall
+show ip access-list brief
+show rights
+show acl hits
+show acl acl-table
+show port status
+show port link-event
+show port stats
+show poe
+show mac-address-table
+show arp
+show ip interface brief
+show interface loopback
+show interface mgmt
+show ip route
+show ip ospf
+show ip ospf interface
+show ip ospf neighbor
+show ip ospf database
+show vlan
+show vlan mapping
+show interface counters
+show wms general
+show wms system
+show wms counters
+show ap global acl-table
+show ap database long
+show ap database-summary
+show ap bss-table
+show ap debug counters
+show ap debug client-mgmt-counters
+show ap essid
+show ap active
+show ap spectrum monitors
+show ap mesh active
+show ap mesh topology long
+show ap image version
+show gap-debug
+show ap wmm-flow
+show aaa authentication all
+show aaa authentication-server all
+show aaa authentication-server radius statistics
+show aaa authentication-server tacacs statistics
+show aaa authentication-server ldap statistics
+show aaa bandwidth-contracts
+show aaa radius-attributes
+show aaa authentication-server internal statistics
+show aaa derivation-rules server-group
+show aaa derivation-rules user
+show aaa server-group summary
+show aaa authentication captive-portal customization
+show aaa state configuration
+show aaa state messages
+show aaa state ap-group
+show aaa authentication vpn
+show aaa authentication vpn default
+show aaa authentication vpn default-cap
+show aaa authentication vpn default-rap
+show dot1x ap-table
+show dot1x machine-auth-cache
+show dot1x counters
+show dot1x watermark history
+show vpdn l2tp configuration
+show vpdn l2tp local pool
+show vpdn pptp configuration
+show vpdn pptp local pool
+show vpdn tunnel l2tp
+show vpn-dialer
+show crypto dp
+show crypto dynamic-map
+show crypto ipsec sa
+show crypto ipsec transform-set
+show crypto isakmp groupname
+show crypto isakmp key
+show crypto isakmp policy
+show crypto isakmp sa
+show crypto isakmp stats
+show crypto map
+show crypto-local isakmp ca-certificate
+show crypto-local isakmp certificate-group
+show crypto-local isakmp server-certificate
+show crypto-local isakmp dpd
+show ip mobile global
+show ip mobile domain
+show ip mobile active-domains
+show ip mobile hat
+show datapath mobility home-agent-table
+show datapath mobility stats
+show datapath mobility mcast-table
+show ip mobile host
+show ip mobile visitor
+show ip mobile binding
+show ip mobile tunnel 
+show ip mobile traffic
+show ip dhcp database
+show ip dhcp statistics
+show ipv6 dhcp database
+show ipv6 ra status
+show ip radius source-interface
+show ip igmp config
+show ip igmp interface
+show ip igmp group
+show ip igmp proxy-group
+show ip igmp proxy-mobility-group
+show ip igmp counters
+show ip igmp proxy-stats
+show ip igmp proxy-mobility-stats
+show datapath ip-mcast group
+show datapath ip-mcast destination
+show ipv6 mld config
+show ipv6 mld interface
+show ipv6 mld group
+show ipv6 mld proxy-group
+show ipv6 mld proxy-mobility-group
+show ipv6 mld counters
+show ipv6 mld proxy-stats
+show ipv6 mld proxy-mobility-stats
+show ip mobile multicast-vlan-table
+show datapath ipv6-mcast group
+show datapath ipv6-mcast destination
+show datapath ipv6-mcast station
+show ipv6 interface        
+show ipv6 route
+show ipv6 neighbors
+show local-userdb-ap
+show tunneled-node config
+show tunneled-node state
+show spanning-tree
+show spantree
+show trunk
+show vrrp
+show vrrp stats all
+show vrrp ipv6
+show vrrp ipv6 stats all
+show lldp interface
+show lldp statistics
+show lldp neighbor
+show ntp authentication-keys
+show ntp servers
+show ntp status
+show ntp trusted-keys
+show loginsessions
+show ap license-usage
+show ap vlan-usage
+show ap arm state
+show ap band-steering-clients 
+show database synchronize
+show snmp inform stats
+show ucc call-info cdrs
+show ucc call-info cdrs detail
+show ucc client-info
+show ucc client-info detail
+show ucc trace-buffer sip
+show ucc trace-buffer sccp
+show ucc trace-buffer skype4b 
+show ap active voip-only
+show ucc statistics counter call global
+show ucc statistics counter call client
+show ucc statistics counter cac
+show ucc statistics dialplan-hits
+show ucc statistics wmm-flow
+show ipc statistics app-name ucm
+show ucc configuration cac-alg
+show ucc configuration dialplan-profile
+show ucc configuration logging
+show ucc configuration midcall-timeout
+show ucc configuration realtime-analysis
+show ucc configuration rtcp-inactivity
+show ucc configuration sip
+show ucc configuration traffic-control skype4b 
+show ucc configuration
+show tpm cert-info
+show tpm errorlog
+show control-plane-security
+show cluster-config
+show whitelist-db cpsec-status
+show whitelist-db cpsec
+show whitelist-db cpsec-local-switch-list
+show whitelist-db cpsec-master-switch-list
+show whitelist-db cpsec-seq
+show whitelist-db rap-status
+show whitelist-db rap long
+show whitelist-db rap-local-switch-list
+show whitelist-db rap-master-switch-list
+show cluster-switches
+show aaa fqdn-server-names
+show crypto-local pki CRL
+show crypto-local pki TrustedCA
+show crypto-local pki service-ocsp-responder
+show crypto-local pki ocsp-client-stats
+show crypto-local pki OCSPResponderCert
+show crypto-local pki OCSPSignerCert
+show crypto-local pki rcp
+show crypto-local pki PublicCert
+show crypto-local pki ServerCert
+show datapath debug eap counters
+show profile-errors
+show aaa authentication dot1x
+show dot1x certificates details
+show vlan-assignment
+show ipc statistics app-name stm 
+show ipc statistics app-name stm-lopri
+show ipc statistics app-name sapm
+show threshold-limits controlpath-memory
+show threshold-limits no-of-aps
+show threshold-limits no-of-locals
+show threshold-limits user-capacity
+show threshold-limits total-tunnel-capacity
+show configuration diff
+show ap arm client-match summary advanced
+show ap arm client-match history
+show ap arm client-match unsupported
+show ha group-profile
+show ha group-membership
+show ha ap table
+show ha heartbeat counters
+show ap image-preload status all
+show gsm debug channel all status
+show gsm application all status
+show papi kernel-socket-stats
+show dds debug stats
+show dds debug peers
+show iap trusted-branch-db
+show iap table long
+show airgroupservice verbose
+show airgroup status
+show airgroup aps
+show airgroup cppm entries
+show airgroup blocked-service-id
+show airgroup internal-state statistics
+show airgroup cppm-server aaa
+show airgroup vlan
+show airgroup cppm server-group
+show airgroup cppm-server radius statistics
+show airgroup cppm-server rfc3576 statistics
+show airgroup cppm-server query-interval
+show airgroup domain
+show airgroup active-domains
+show airgroup multi-controller-table verbose
+show airgroup global-credits
+show airgroup blocked-queries
+show clock
+show local-userdb-branch
+show switches branch
+show branch-config-group
+show branch running-config
+
+show airgroupservice verbose
+show airgroup status
+show airgroup aps
+show airgroup cache entries
+show airgroup cache entries static
+show airgroup servers verbose
+show airgroup users verbose
+show airgroup cppm entries
+show airgroup blocked-service-id
+show airgroup internal-state statistics verbose
+show airgroup cppm-server aaa
+show airgroup vlan
+show airgroup cppm server-group
+show airgroup cppm-server radius statistics
+show airgroup cppm-server rfc3576 statistics
+show airgroup cppm-server query-interval
+show airgroup domain
+show airgroup active-domains
+show airgroup multi-controller-table verbose
+show airgroup global-credits
+show airgroup blocked-queries
+show airgroup policy-entries
+show ipc statistics app-name mdns
+show airgroup tracebuf

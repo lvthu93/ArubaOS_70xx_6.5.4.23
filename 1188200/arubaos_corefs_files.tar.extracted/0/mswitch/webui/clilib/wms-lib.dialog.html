@@ -1,0 +1,93 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<link href="/clilib/global.2_0.css" rel="stylesheet" type="text/css"/>
+<title></title>
+<script>
+function WmsHelperII() {
+try {
+this.xmlRpc = new ActiveXObject("MsXML2.XMLHTTP.4.0");
+}
+catch (e) {
+this.xmlRpc = null;
+}
+this.tStart = 0;
+this.onreadystatechange = function() {
+if (WmsHelperII.xmlRpc.readyState == 4) {
+var r = window.returnValue = new Object();
+r.status = WmsHelperII.xmlRpc.status;
+r.dom = WmsHelperII.xmlRpc.responseXML;
+r.text = WmsHelperII.xmlRpc.responseText;
+window.close();
+}
+}
+this.cancel = function() {
+this.xmlRpc.abort();
+window.returnValue = null;
+window.close();
+}
+this.showElapsedTime = function() {
+var x = document.getElementById("time-block");
+if (!x) return;
+var t = Math.round(((new Date()).getTime() - this.tStart) / 1000);
+x.innerHTML = t + " seconds";
+window.setTimeout("WmsHelperII.showElapsedTime()", 500);
+}
+this.start = function() {
+var title = "HTTP Request";
+var i = 0;
+var opener = dialogArguments[i++];
+var desc = dialogArguments[i++];
+var url = dialogArguments[i++];
+var args = dialogArguments[i++];
+var bPost = dialogArguments[i++];
+if (!desc || desc.length <= 0) desc = "HTTP Request";
+document.title = title;
+var x = document.getElementById("desc-block");
+if (x) x.innerHTML = desc;
+if (window == null || url == null || url.length <= 0) {
+alert("Invalid arguments, cannot proceed!");
+window.returnValue = null;
+window.close();
+return;
+}
+try {
+this.xmlRpc.onreadystatechange = this.onreadystatechange;
+if (!bPost) {
+this.xmlRpc.open("GET", url + "?" + args, true);
+this.xmlRpc.send(null);
+}
+else {
+this.xmlRpc.open("POST", url, true);
+this.xmlRpc.send(args);
+}
+}
+catch (e) {
+this.xmlRpc.abort();
+alert("Error while HTTPing: " + e.message ? e.message : e);
+window.returnValue = null;
+window.close();
+}
+this.tStart = (new Date()).getTime();
+this.showElapsedTime();
+}
+}
+var WmsHelperII = new WmsHelperII();
+</script>
+</head>
+<body style="background-color: #eee;">
+<div id="bodycontainer" style="padding: 5px 5px 5px 5px;">
+<div id="desc-block"></div>
+Elapsed time: <span id="time-block">0</span>.
+<div class="formoptions">
+<input type="button" class="button" name="cancel" value="Cancel"
+onclick="WmsHelperII.cancel()">
+</div>
+</div>
+</div>
+</body>
+<script>
+WmsHelperII.start();
+</script>
+</html>

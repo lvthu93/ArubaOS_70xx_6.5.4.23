@@ -1,0 +1,11 @@
+    <div id="logincontainer">
+      <img src="/images/arubalogo.gif" width="200" height="51"
+    alt="Aruba Wireless Networks" title="Aruba Wireless Networks" border='0' />
+      <div id='sheader'><h1><% sys-header %></h1></div>
+      <br /> 
+      <table border='0'>
+        <tr><td id='smsg'><% sys-msg %></td><tr>        <tr><td>&nbsp;</td></tr>        <tr style='display:<% sys-display %>'><td><input type='button' class='button' value=' Close ' onClick='closeMe()' /></td></tr>
+        <!-- <tr><td><div id='countdown'></div></td></tr> -->
+      </table>
+      <div id='waitAnimate'></div>
+    </div>

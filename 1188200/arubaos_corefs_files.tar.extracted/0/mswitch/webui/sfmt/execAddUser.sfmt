@@ -1,0 +1,30 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Switch Configuration</title>
+</head>
+<script>
+function updateParent() {
+var vm = document.getElementsByName("status")[0];
+if (vm!=null && vm.value.length>0) {
+if (parent.AccessControl!=null) {
+var errlist = new Array();
+var res = vm.value.match(new RegExp("<ERROR>(.*)</ERROR>"));
+if (res!=null) {
+errlist[errlist.length]=res[1];
+}
+parent.AccessControl.showResult(errlist,"",false);
+}
+}
+}
+</script>
+<BODY onload="updateParent()">
+<form id="addUser" method="post">
+<input name="username" type=text value="" />
+<input name="passwd" type=text value="" />
+<input name="role" type=text value="" />
+<input name="status" type=text value="<%status%>" />
+</form>
+</BODY>
+</HTML>

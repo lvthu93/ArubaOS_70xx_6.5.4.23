@@ -1,0 +1,253 @@
+body {
+overflow-x: hidden;
+}
+#mainContainer {
+width: 840px;
+height: 580px;
+overflow: hidden;
+}
+#rightContainer {
+margin-left: 10px;
+margin-top: -1px;
+float:left;
+width:180px;
+display: block;
+height: 96%;
+overflow-y: auto;
+overflow-x: auto;
+}
+#leftContainer {
+margin-top: -1px;
+margin-left: 5px;
+float:left;
+width:640px;
+height: 96%;
+overflow: hidden;
+}
+.inside-content {
+padding: 10px;
+}
+.content-tabs {
+position:relative;
+width:400px;
+z-index:10;
+height: 21px;
+margin: 0;
+}
+.content-tabs ul {
+margin: 0;
+bottom:0;
+padding-left: 20px;
+}
+.content-tabs ul li {
+float:left;
+}
+.content-tabs a {
+display:block;
+line-height:18px;
+margin-top:1px;
+padding:0 10px;
+}
+.content-tabs a.selected {
+margin-top:0;
+padding-bottom:1px;
+}
+.app_header {
+height: 19px;
+line-height:20px;
+padding-left:5px;
+}
+#single_application {
+width:290px;
+}
+.single_app_body,
+.multiple_app_body {
+line-height: 17px;
+padding: 0 10px 0 10px;
+}
+.multiple_app_body {
+height: 515px;
+}
+#single_app_informer,
+#multiple_app_informer {
+margin: 10px;
+padding: 10px 10px 0 10px;
+}
+#single_app_informer {
+padding: 10px;
+}
+#single_app_informer .chart_not_ready {
+line-height: 20px;
+}
+.line-separator {
+width: 94%;
+margin:4px 0 8px;
+}
+#multiple_application .line-separator {
+width: 99%;
+}
+.app-block-header {
+padding:0 2px 6px;
+}
+#simple_wireless_table .c1, #simple_application_table .c1 {
+width: 85px;
+}
+#simple_application_table select{
+width: 140px;
+}
+#simple_application_table .input{
+vertical-align: 2px;
+}
+#simple_application_table span {
+vertical-align: 4px;
+}
+#multiple_app_informer {
+text-align: center;
+vertical-align: middle;
+height: 105px;
+}
+.multiple_wireless_span {
+margin-right: 18px;
+}
+.multiple_app_table {
+margin-top: 10px;
+}
+.multiple_app_table .c3,
+.multiple_app_table .c5 {
+padding-left: 1px;
+}
+.app_scroll {
+max-height:300px;
+_height:expression(this.parentNode.clientHeight > 320 ? '320px' : this.parentNode.clientHeight);
+overflow-x:hidden;
+overflow-y:auto;
+}
+.multiple_app_table select {
+width: 104px;
+}
+.multiple_app_table .c8 {
+padding-left: 0;
+}
+.left_padd_5 {
+padding-left: 5px;
+}
+.details,
+.remove {
+text-align: center;
+}
+.float_left {
+float: left;
+}
+#multiple_app_informer .results_bandwidth {
+width: 58%;
+}
+#multiple_app_informer .results_unused {
+width: 15%;
+}
+#multiple_app_informer .results_chart {
+width: 12%;
+}
+#multiple_app_informer .results_used {
+width: 15%;
+line-height: 14px;
+}
+#tooltip {
+position: absolute;
+z-index: 3000;
+padding: 5px;
+}
+#tooltip h3, #tooltip div {
+margin: 0;
+}
+#rightContainer, #leftContainer {
+border:1px solid #A3A5A6;
+}
+.content-tabs a {
+background-color: #E5E4E4;
+border-color: #A3A5A6;
+color:#000000;
+border-bottom:1px solid #A3A5A6;
+border-right:1px solid #A3A5A6;
+border-top:1px solid #A3A5A6;
+}
+.content-tabs a.first {
+border-left-color:#A3A5A6;
+}
+.content-tabs a.selected {
+border-bottom-color:#EEE;
+background-color: #EEE;
+}
+.content-tabs a.first {
+border-left:1px solid #A3A5A6;
+}
+.app_header {
+background: #DDD url('/images/bwcalc_header_gradient.gif') repeat-x;
+border: 1px solid;
+border-color: #FFF #A3A5A6 #A3A5A6 #FFF;
+}
+.single_app_body,
+.multiple_app_body {
+border: 1px solid;
+border-color: #EEE #A3A5A6 #A3A5A6 #FFF;
+}
+#single_app_informer,
+#multiple_app_informer {
+border: 1px solid;
+border-color: #A3A5A6 #EEE #FFF #A3A5A6;
+}
+.line-separator {
+background:transparent url('/images/bwcalc_line_separator.gif') repeat-x scroll 0 9px;
+}
+.single_app_body,
+.multiple_app_body,
+.app-block-header,
+#simple_application_table .checkbox,
+.multiple_app_table .checkbox {
+background-color:#F3F3F3;
+}
+#simple_application_table .checkbox,
+.multiple_app_table .checkbox {
+border: 0px solid #7F9DB9;
+}
+#simple_application_table .input,
+.multiple_app_table .input{
+border: 1px solid #7F9DB9;
+}
+.disabled {
+border-color: #A3A5A6 !important;
+color: #A3A5A6 !important;
+cursor: default !important;
+}
+.emulate_link,
+.blue {
+color: #00488A;
+}
+.red {
+color: #f00;
+}
+#tooltip {
+border: 1px solid #111;
+background-color: #FEFEE6;
+opacity: 0.85;
+}
+#mainContainer {
+cursor: default;
+}
+.content-tabs ul {
+list-style-image:none;
+list-style-position:outside;
+list-style-type:none;
+}
+.content-tabs a {
+text-decoration:none;
+}
+.bold {
+font-weight: bold;
+}
+.pattern {
+display: none;
+}
+.emulate_link {
+text-decoration: underline;
+cursor: pointer;
+}

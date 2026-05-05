@@ -1,0 +1,42 @@
+input.radiocheckbox {
+border: 0;
+background: none;
+}
+input {
+font-size: 11px;
+border: 1px solid #999;
+background-color: #fff;
+font-family: verdana, arial, helvetica, sans-serif;
+}
+input:focus {
+background-color: #fff2e5;
+border: 1px solid #666;
+}
+input.button {
+background-color: #ccc;
+color: #000;
+border: 1px outset #ccc;
+}
+input.button-hide {
+display: none;
+}
+input.button:hover {
+background-color: #adc3dc;
+color: #000;
+border: 1px outset #adc3dc;
+}
+input.radiocheckbox {
+border: 0;
+background: none;
+}
+select {
+font-family: verdana, arial, helvetica, sans-serif;
+font-size: 11px;
+}
+button {
+background-color: #ccc;
+color: #000;
+border: 1px outset #ccc;
+font-size: 11px;
+font-family: verdana, arial, helvetica, sans-serif;
+}

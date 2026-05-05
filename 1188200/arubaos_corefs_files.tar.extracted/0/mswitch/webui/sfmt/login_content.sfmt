@@ -1,0 +1,62 @@
+    <div id="logincontainer">
+      <img src="/images/arubalogo.gif" width="200" height="51"
+    alt="Aruba Networks" title="Aruba Networks"/>
+    <h1><% login_greeting %> Log In</h1>
+      <form id="login-form" method="post" autocomplete="off" action="<% action %>">
+    <input type="hidden" name="opcode" value="login"/>
+    <input type="hidden" name="url" value="<% url %>"/>
+    <input type="hidden" name="needxml"/>
+    <table border="0" class="table_banner">
+     <tr>               
+        <td id="sys-banner-container" style="display: <% sys-banner-display %>" >        
+        <div id="sys-banner" class="msgtxt">     
+        </div>       
+        </td>
+      </tr>
+      </table>
+      <table border="0">
+      <tr>
+        <td>User:</td>
+        <td><input type="text" name="uid" style="width:140px;" disabled class="error<% reason-display %>" onKeyPress="if(event && event.keyCode == 13){loginValidation();return false;}"></td>        
+      </tr>
+      <tr>
+        <td>Password:</td>
+        <td><input type="password" name="passwd" style="width:140px;" disabled onKeyPress="if(event && event.keyCode == 13){loginValidation();return false;}"></td>
+      </tr>
+      <tr>
+        <td colspan="2" align="right">
+          <!--input type="submit" name="login" onclick="loginValidation();return false;" value="Login" class="button"
+          disabled-->
+          <a style = "display:inline-block;text-decoration:none;" href = "javascript:void(0);" onclick="loginValidation();return false;"><div name="login" class="button">Log In</div></a>
+        </td>
+      </tr>
+    </table>
+      </form>
+      <div id="reason" style="display: <% reason-display %>">
+           <span class="x-icon">x</span>  <span id="failreason"><% reason %></span> 
+      </div>
+      <noscript>
+    <div id="reason">
+      JavaScript is disabled on your browser.<br>
+      Please try again after enabling JavaScript support.
+    </div>
+      </noscript>
+      <div id="system-info" >
+    <ul style="text-align: center;">
+      <li class="system-name" id="system-name"></li>
+      <li class="copyrighttxt">(c) Copyright <span id="currentYear">2022</span> Hewlett Packard Enterprise Development LP.</li>
+    </ul>
+      </div>    
+    </div>
+<script> // <!--
+var systemName = "<% sys-name %>";
+systemName = convertHTMLTag(systemName);
+document.getElementById("system-name").innerHTML = "System Name : "+ systemName;
+ var bannerTxt = "<% sys-banner %>";
+ //bannerTxt = bannerTxt.replace(new RegExp("&nbsp;","gi")," "); //commented for bug 111348
+ document.getElementById("sys-banner").innerHTML = bannerTxt;
+ var dataFailure=document.getElementById("failreason").innerHTML; 
+ if(dataFailure=="Login failed.")
+    document.getElementById("failreason").innerHTML="Log In failed.";
+// -->
+</script>

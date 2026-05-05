@@ -1,0 +1,192 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Switch Configuration</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<link href="/clilib/switchconfig.css" rel="stylesheet" media="screen" type="text/css" />
+<style type="text/css" media="screen">
+#certDetail {
+z-index:5000;
+background-color:#fff;
+position:absolute;
+border:1px solid black;
+}
+#mainTable tr {
+cursor:pointer;
+}
+</style>
+<script src="/clilib/ext-lib.js"></script>
+<script src="/jscripts/switch_main_tree.js">
+</script>
+<script src="/jscripts/config_switch_header.js">
+</script>
+<script src="/jscripts/cert_mgr.js">
+</script>
+<script type="text/javascript">
+function initpage() {
+var q = new JsxwQuery(),
+modeVal = q.getValue("mode");
+if (modeVal == "certgen") {
+document.getElementById('certgenHeader').style.display = 'block';
+document.getElementById('tabcontentscontainercertgen').style.display = 'block';
+} else {
+document.getElementById('trustHeader').style.display = 'block';
+document.getElementById('tabcontentscontainertrust').style.display = 'block';
+}
+}
+</script>
+</head>
+<body style="overflow-x: hidden;" onload="initpage()">
+<div id="pageheader">
+</div>
+<div id="globalnavcontainer">
+</div>
+<div id="headerbuttons">
+<a id="btn_commitchanges" href="javascript:void(ArciHelper.commitChanges())"></a>
+</div>
+<div id="globallinks">
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0">
+<tbody>
+<tr class="main">
+<td class="main-tree">
+<div id="sidenavcontainer">
+</div>
+</td>
+<td class="main-content">
+<div id="displayArea">
+<div id='certDetail' style="display:none"></div>
+<div id='trustHeader' style="display:none">
+<h2 class='sectiontitle' align='left'>
+<em>Management &gt;Certificates &gt;</em>
+Revocation CheckPoint
+</h2>
+</div>
+<div id='certgenHeader' style="display:none">
+<h2 class='sectiontitle' align='left'>
+<em>Management &gt;Certificates &gt;</em>
+General Settings
+</h2>
+</div>
+<div  style="width:90%">
+<div id="sectioncontent">
+<script language='javascript'>
+var q = new JsxwQuery(),
+modeVal = q.getValue("mode");
+document.write(ConfigSwitchHeader.getCertificateHeaderHTML(modeVal));
+</script>
+</div>
+<div id='tabcontentscontainertrust' style="display:none">
+<div class='containerheader' id='containerheader'></div>
+<div id="trustpointform" style="display:none;"></div>
+<div id="globalocsp"  >
+<table class='datatable' width="97%">
+<tbody>
+<tr>
+<td class='labelcell' width="45%">Enable
+OCSP Responder</td>
+<td>Enable&nbsp;&nbsp;<input type="radio"
+name="ocspresponder" id="ocspresponder_1"
+class="radiocheckbox" onClick="CertTrustpoint.showHideBlock(true, 'certrow')" />&nbsp;&nbsp;&nbsp;&nbsp;
+Disable&nbsp;&nbsp;<input type="radio"
+name="ocspresponder" id="ocspresponder_2"
+class="radiocheckbox" onClick="CertTrustpoint.showHideBlock(false, 'certrow')" /></td>
+</tr>
+<tr id="certrow">
+<td class='labelcell'>OCSP
+Certificates</td>
+<td>
+<div id="ocspcerts"></div>
+</td>
+</tr>
+<tr>
+<td class='labelcell' colspan="2" style="background-color:#fff">
+<div align="right" style="padding:0px;margin:0px" >
+<input type="button" value=" Apply "
+class="button"   onClick="CertTrustpoint.applyOCSPResponder('globalocsp');" />
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id='commands-container' class=
+'genericcontainer'>
+<div class='containerheader'>
+<h3>Commands</h3><a href="javascript:void(0)"
+onClick="CertTrustpoint.ToggleCommands(this, 'globalocsp')">View
+Commands</a>
+</div>
+<div id='commands'></div>
+</div><br />
+<div id='result'>
+<% custom-status %>
+</div><br />
+<div id="resultset" >
+<div class='containerheader' id='revckptheader'>
+<h3>Revocation CheckPoints</h3>
+</div>
+<div id='trustCertListSummary'> </div>
+</div>
+</div>
+</div>
+<div id='tabcontentscontainercertgen' style="display:none">
+<div class='containerheader' id='containerheader'></div>
+<div>
+<table class='datatable' width="97%">
+<tbody>
+<tr>
+<td class='labelcell' width="45%">Enabled/Disable low assurance devices</td>
+<td>
+Enable &nbsp;&nbsp;
+<input type="radio" name="lowassurance" id="lowassurance_1" class="radiocheckbox" /> &nbsp;&nbsp;&nbsp;&nbsp;Disable &nbsp;&nbsp;
+<input type="radio" name="lowassurance" id="lowassurance_2" class="radiocheckbox" />
+</td>
+</tr>
+<tr>
+<td><div id='result2'></div></td>
+<td class='labelcell' colspan="2" style="background-color:#fff">
+<div align="right" style="padding:0px;margin:0px">
+<input type="button" value=" Apply " class="button" onClick="CertTrustpoint.applyOCSPResponder('certgen');" />
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id='commands-container' class='genericcontainer'>
+<div class='containerheader'>
+<h3>Commands</h3>
+<a href="javascript:void(0)" onClick="CertTrustpoint.ToggleCommands(this,'certgen')">View Commands</a>
+</div>
+<div id='commandscertgen'></div>
+</div>
+<br/>
+</div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="footer">
+<script type="text/javascript">
+var q = new JsxwQuery(),
+modeVal = q.getValue("mode");
+CertTrustpoint.showTrustList(modeVal);
+document.write(ArciHelper.genCopyrightFooter());
+</script>
+</div>
+<script type="text/javascript">
+JsxwUserAgent.checkBrowser();
+ArciHelper.setGlobalNavListII("Configuration");
+SwitchMainTree.setNavTree('Configuration');
+ArciNavList.setActive('Certificates');
+</script>
+<div id='debugSection'></div>
+</body>
+</html>

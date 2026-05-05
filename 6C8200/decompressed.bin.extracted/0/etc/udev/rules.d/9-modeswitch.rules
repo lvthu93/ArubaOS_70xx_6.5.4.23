@@ -1,0 +1,15 @@
+# try to modeswitch known devices
+ACTION!="add", GOTO="modeswitch_rules_end"
+SUBSYSTEM!="usb", GOTO="modeswitch_rules_end"
+
+# only storage class devices are handled
+SYSFS{bDeviceClass}=="08", GOTO="modeswitch_rules_begin"
+SYSFS{bInterfaceClass}=="08", GOTO="modeswitch_rules_begin"
+GOTO="modeswitch_rules_end"
+
+LABEL="modeswitch_rules_begin"
+
+ACTION=="add", RUN+="/etc/udev/try_modesw %s{idVendor} %s{idProduct}"
+
+LABEL="modeswitch_rules_end"
+

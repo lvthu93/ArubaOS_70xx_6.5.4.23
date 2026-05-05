@@ -1,0 +1,69 @@
+#!/bin/sh
+#
+# gwhc <interval> <threshold>
+#       
+#       interval        interval between health checks
+#       threshold       failure count at which to reboot
+#
+# We monitor the gateway's health by sending a ping every interval. If the number
+# of missed pings exceed the threshhold, the controller will be rebooted. 
+#
+
+# defaults
+usage="Usage: $0 <interval> <threshold>"
+missed=0
+
+if [ $# -ne 2 ]; then 
+  echo $usage
+  exit 1
+fi
+
+# read interval/threshold arguments
+interval=$1
+threshold=$2
+
+if [ $interval -lt 0 ]; then 
+  interval=0
+fi
+
+# loop for health check
+while [ 1 ] 
+do 
+  # we fetch the gateway every time in case it changes
+  gateway=`netstat -rn | grep ^0\.0\.0\.0 | cut -b17-31`
+  time=`date "+%D %T"`    
+
+  # do nothing if no gateway is configured
+  if [ _$gateway = _ ]; then
+    echo gateway is empty
+    missed=0
+    echo $time No active gateway. > /tmp/gw_status
+    sleep $interval
+    continue
+  fi  
+
+  echo
+  echo Health checking GW $gateway every $interval seconds. Missed $missed threshold $threshold.
+  echo $time Health checking GW $gateway every $interval seconds. Missed $missed threshold $threshold. > /tmp/gw_status
+  ping -c 1 -s 500 $gateway >> /dev/null 2>&1
+
+  # check for health check misses
+  if [ $? -ne 0 ]; then
+    missed=`expr $missed + 1`
+  else 
+    missed=0
+  fi
+
+  # missed exceeds threshold, reboot machine
+  if [ $missed -ge $threshold ]; then 
+    echo Max $threshold misses exceeded!
+    echo $time GW $gateway health check failed. Rebooting... > /tmp/gw_status
+    rebootCause "Gateway health check failed" 
+    sync
+    reboot    
+    exit 2
+  fi
+
+  sleep $interval
+done
+  

@@ -1,0 +1,148 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<title>Welcome VIA user</title>
+<script>
+function execXml(url)
+{
+var returnVal = "";
+var errorObj  = {};
+var xmlhttp;
+if (window.XMLHttpRequest)
+{
+xmlhttp=new XMLHttpRequest();
+}
+else
+{
+xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
+}
+xmlhttp.onreadystatechange=function()
+{
+if (xmlhttp.readyState==4 && xmlhttp.status==200)
+{
+var xDoc=xmlhttp.responseXML;
+var via_tag = xDoc.getElementsByTagName("via");
+var node = via_tag[0].getElementsByTagName("version");
+var error = via_tag[0].getElementsByTagName("error");
+if (node.length) {
+returnVal = via_tag[0].getElementsByTagName("version")[0].firstChild.nodeValue;
+} else {
+errorObj.errorTxt = via_tag[0].getElementsByTagName("error")[0].firstChild.nodeValue;
+returnVal = errorObj;
+}
+}
+}
+xmlhttp.open("GET",url,false);
+xmlhttp.send();
+return returnVal;
+}
+function init()
+{
+var ver_win32 = "";
+var ver_win64 = "";
+var ver_mac = "";
+var xDoc_32 = execXml("/via/version?os=win32");
+var xDoc_64 = execXml("/via/version?os=win64");
+var xDoc_mac = execXml("/via/version?os=osx");
+var clientVersion = navigator.platform;
+var osVersion = null;
+if (navigator.userAgent.indexOf("Windows NT 5.1")!=-1) {
+osVersion = "Windows XP";
+} else if (navigator.userAgent.indexOf("Windows NT 6.0")!=-1) {
+osVersion = "Windows Vista";
+} else if (navigator.userAgent.indexOf("Windows NT 6.1")!=-1) {
+osVersion = "Windows 7";
+} else if (navigator.userAgent.indexOf("Windows NT 6.2")!=-1) {
+osVersion = "Windows 8";
+} else if (navigator.userAgent.indexOf("Windows NT 6.3")!=-1) {
+osVersion = "Windows 8.1";
+} else if (navigator.userAgent.indexOf("Macintosh")!=-1) {
+osVersion = "Mac OS";
+}
+var msg = "We have made our best guess at detecting your operating " + "system and have determined it to be: " + osVersion;
+var dw_msg = "If this is correct, download your VIA client here:";
+var showOtherTxt = "Installers for other Operating Systems";
+var admin_msg = null;
+var os = null;
+var known_oses = {
+"win32": "Win32",
+"win64": "Win64",
+"osx": "MacIntel"
+}
+var viaosVersion = {
+"win32":xDoc_32,
+"win64":xDoc_64,
+"osx":xDoc_mac
+}
+var wow64chk = 0;
+if (clientVersion == "Win32") {
+if (navigator.userAgent.indexOf("WOW64")!=-1){
+wow64chk = 1;
+}
+}
+if (clientVersion == "Win32" && wow64chk == 0) {
+msg += " 32-bit (32-bit browser)";
+os = "win32";
+} else if (clientVersion == "Win32" && wow64chk == 1) {
+msg += " 64-bit (32-bit browser)";
+os = "win64";
+} else if (clientVersion == "Win64") {
+msg += " 64-bit (64-bit browser)";
+os = "win64";
+} else if (clientVersion == "MacIntel") {
+os = "osx";
+} else {
+msg = "Currently we do not support: " + clientVersion;
+admin_msg = "Please check with your system administrator to see if a version of VIA is available for your operating system.";
+dw_msg = "Other available editions of VIA:";
+showOtherTxt = ""
+}
+if (wow64chk == 1)
+clientVersion = "Win64";
+document.getElementById('msg').innerHTML = msg;
+document.getElementById('dw_msg').innerHTML = dw_msg;
+document.getElementById('show_other_txt').innerHTML = showOtherTxt;
+if (admin_msg)
+document.getElementById('admin_msg').innerHTML = admin_msg;
+else
+document.getElementById('admin_msg').style.display = 'none';
+var download = '';
+var other    = '';
+if (os){
+if(typeof(viaosVersion[os])!= "object") {
+download = '<a href="<% download %>?os=' + os + '">VIA Installer ('+ clientVersion + ')</a>';
+} else {
+download = 'VIA Installer ('+ clientVersion + ') '+ viaosVersion[os].errorTxt +'' ;
+}
+} else {
+document.getElementById('other').style.display = 'block';
+}
+for(var o in known_oses) {
+if (o != os){
+if(typeof(viaosVersion[o])!="object")
+other += '<a href="<% download %>?os=' + o + '">VIA Installer (' + known_oses[o] + ')</a> <br/>';
+else
+other += 'VIA Installer (' + known_oses[o] + ') '+ viaosVersion[o].errorTxt +'<br/>';
+}
+}
+document.getElementById('download').innerHTML = download;
+document.getElementById('other').innerHTML = other;
+}
+</script>
+</head>
+<body onload="init()">
+Welcome VIA user <b><% user %></b>@<% ip %>/<% role %>
+<p id="msg" style="color:#B30004;font-size:18px;font-weight:bold;"></p>
+<p id="admin_msg" style="color:#0011AA;font-size:15px;font-weight:bold;"></p>
+<div style="margin-bottom:20px;">
+<span id="dw_msg" style="font-size:15px;font-weight:bold;margin-right:10px;"></span>
+<div id="download" style="margin:20px;"></div>
+<div style="margin:4px,10px;">
+<span id="show_other_txt"></span>
+<br/>
+<div id="other" style="margin:20px;"></div>
+</div>
+</div>
+<input type="button" name="Logout" value="Logout" onclick="javascript:location.href='<% logout %>'">
+</body>
+</html>

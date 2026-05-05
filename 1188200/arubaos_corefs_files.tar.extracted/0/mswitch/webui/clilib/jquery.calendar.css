@@ -1,0 +1,133 @@
+#calendar_div {
+display: none;
+border: 1px solid #777;
+z-index: 10;
+font-family: Arial, Helvetica, sans-serif;
+font-size: 11px;
+padding: 0;
+margin: 0;
+}
+#calendar_div a {
+cursor: pointer;
+cursor: hand;
+}
+button.calendar_trigger {
+width: 25px;
+}
+img.calendar_trigger {
+margin: 2px;
+vertical-align: middle;
+}
+#calendar_control, #calendar_links, #calendar_header, #calendar, #calendar_time {
+clear: both;
+float: left;
+width: 185px;
+color: #000;
+}
+#calendar_control {
+background: #99ccff;
+display: none;
+}
+#calendar_links {
+background: #fff;
+}
+#calendar_control a, #calendar_links a {
+font-size: 11px;
+letter-spacing: 1px;
+color: #000;
+padding: 2px 5px;
+}
+#calendar_control a:hover {
+background: #aaddff;
+color: #000;
+}
+#calendar_links a:hover, .calendar_titleRow a:hover {
+background: #eee;
+color: #000;
+}
+#calendar_clear, #calendar_prev {
+margin-left: 5px;
+margin-right: 3px;
+}
+#calendar_current {
+float: left;
+width: 35%;
+text-align: center;
+display: none;
+}
+#calendar_close, #calendar_next {
+margin-left: 8px;
+}
+#calendar_header, #calendar_time {
+background: #EFEFEF;
+text-align: center;
+}
+#calendar_header select, #calendar_time select {
+background: #EFEFEF;
+color: #000;
+border: 0px;
+font-size: 11px;
+}
+#calendar {
+background: #ccc;
+text-align: center;
+font-size: 11px;
+border-collapse: collapse;
+}
+#calendar a {
+width: 100%;
+display: block;
+}
+#calendar a:hover {
+color: #000;
+}
+#calendar .calendar_titleRow {
+background: #DDD;
+}
+#calendar .calendar_titleRow a {
+color: #000;
+}
+#calendar .calendar_titleRow a:hover {
+color: #000;
+}
+#calendar .calendar_daysRow {
+background: #E5EEF9;
+color: #666;
+}
+#calendar .calendar_daysCell {
+border: 1px solid #ddd;
+}
+#calendar .calendar_daysCell a {
+color: #000;
+width: 100%;
+}
+#calendar .calendar_daysCell a:hover {
+background: #0483c6;
+}
+#calendar .calendar_weekEndCell {
+background: #99ccff;
+}
+#calendar .calendar_daysCellOver {
+background: #fff;
+border: 1px solid #777;
+}
+#calendar .calendar_unselectable {
+color: #888;
+}
+#calendar_today {
+background: #fcc !important;
+}
+#calendar_currentDay {
+background: #999 !important;
+}
+#calendar_cover {
+display: none;
+display: block;
+position: absolute;
+z-index: -1;
+filter: mask();
+top: -1px;
+left: -1px;
+width: 300px;
+height: 300px;
+}

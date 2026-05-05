@@ -1,0 +1,547 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<link href="/clilib/globalevents.css" rel="stylesheet" type="text/css"/>
+<title>Events</title>
+<script src="/clilib/ext-lib.js"></script>
+<script src="/clilib/jsxw-widgets.js"></script>
+<script src="/clilib/jsxw-search-helper.js"></script>
+<script src="/clilib/overlibmws.js"></script>
+<script src="./custom-reports.js"></script>
+<script src="./events.js"></script>
+<script>
+function EventsMain() {
+this.query = new JsxwQuery();
+this.mode = null;
+this.modeTitle = null;
+this.id = null;
+this.types = new Array();
+this.mac = null;
+this.start = 0;
+this.pageSize = 10;
+this.groupBy = null;
+this.srt = new SrchRsltTblI();
+this.srt.sc = new Array(
+"modified-time", "desc", "id", "desc", "type_name", "asc",
+"mac", "asc", "count", "desc");
+this.srt.columns = new Array(
+"id", "Event ID", "type_name", "Type Name", "info", "Info",
+"clazz", "Device", "mac", "MAC Address", "count", "Count", "wve", "WVE ID",
+"modified-time", "Occurred Time");
+this.srt.groupBy = null;
+this.srt.groupBys = new Array(
+"", "-NONE-", "mac", "MAC Address", "type_name", "Type Name" );
+this.srt.listener = "EventsMain";
+this.srt.formatter = new WmEventFormatter();
+this.srt.bCheck = true;
+this.pageSizes = new Array(5, 10, 25, 50, 100, 1000, 2000);
+this.setNavTree = function(crnt) {
+var url = "./events.html";
+CustomReports.load();
+var ocrs = CustomReports.crs;
+var crs = new Array();
+for (var i = 0; ocrs && i < ocrs.length; i++) {
+if (ocrs[i]!=null && ocrs[i].type == "event")
+crs[crs.length] = ocrs[i];
+}
+with (ArciNavList) {
+C();
+NI("custom-reports", "Custom Reports", null, crnt);
+LI("event-create-report", "Create Event Report",
+url + "?mode=event-create-report", crnt);
+if (!crs || crs.length <= 0) {
+LI("none", "&lt;No Custom Reports&gt;",
+"javascript:void(0)", crnt);
+}
+else {
+for (var i = 0; i < crs.length; i++) {
+var id = "event-custom-" + crs[i].id;
+LI(HtmlHS.esc(id), HtmlHS.esc(crs[i].name),
+HtmlHS.esc(crs[i].url), crnt);
+}
+}
+E();
+set();
+}
+}
+this.getEventContainer = function() {
+return document.getElementById("event-list");
+}
+this.getSearchTable = function() {
+var t = document.getElementById("event-search-table");
+if (t) JsxwTableHelper.init(t);
+return t;
+}
+this.getTypeTable = function() {
+var t = document.getElementById("event-type-table");
+if (t) JsxwTableHelper.init(t);
+return t;
+}
+this.getSearchForm = function() {
+var f = document.getElementById("event-search-form");
+return f;
+}
+this.getListTable = function() {
+var t = document.getElementById("event-list-table");
+if (t) JsxwTableHelper.init(t, 1, ".check.");
+return t;
+}
+this.setEventTypes = function(types) {
+if (!types || types.length <= 0) return;
+var tt = this.getTypeTable();
+var tti = tt._o_iretrieveAll();
+for (var i = 0; i < types.length; i++) {
+var ii = tti["event-type-" + types[i]];
+if (ii && ii.input)
+ii.input.checked = true;
+}
+}
+this.getEventTypes = function() {
+var tt = this.getTypeTable();
+var types = new Array();
+var tti = tt._o_iretrieveAll();
+for (var i in tti) {
+var ii = tti[i].input;
+if (!ii || ii.tagName.toLowerCase() != "input" || !ii.checked)
+continue;
+types[types.length] = parseInt(ii.value);
+}
+return types;
+}
+this.clearEventTypes = function() {
+var t = this.getTypeTable();
+var tti = t._o_iretrieveAll();
+for (var i in tti) {
+var ii = tti[i].input;
+if (!ii || ii.tagName.toLowerCase() != "input" || !ii.checked)
+continue;
+ii.checked = false;
+}
+}
+this.search = function() {
+var t = this.getSearchTable();
+var f = this.getSearchForm();
+var start = parseInt(t._o_iget("start"));
+var pageSize = parseInt(f.elements[".input.page-size"].value);
+var id = parseInt(t._o_iget("id"));
+var mac = t._o_iget("mac");
+if (start < 0 || !isFinite(start)) start = 0;
+if (pageSize < 0 ||!isFinite(pageSize)) pageSize = 10;
+start = WmsHelper.getStartIndex(start, pageSize);
+var types = this.getEventTypes();
+var url = window.location.pathname + "?";
+url += "start=" + start;
+url += "&page-size=" + pageSize;
+if (isFinite(id) && id >= 0) url += "&id=" + id;
+if (mac && mac.length > 0) url += "&mac=" + escape(mac);
+if (types.length > 0) {
+for (var i = 0; i < types.length; i++)
+url += "&type=" + types[i];
+}
+if (this.srt.groupBy) {
+url += "&group-by=" + escape(this.srt.groupBy);
+}
+url += "&sort-criteria=" + escape(SrchH.scToString(this.srt.sc));
+window.location = url;
+return true;
+}
+this.reset = function() {
+var f = document.getElementById("event-search-form");
+if (f) f.reset();
+}
+this.gotoPage = function(start) {
+var t = this.getListTable();
+var pageSize = parseInt(t._o_iget("page-size"));
+if (start == null || start < 0 || !isFinite(start)) {
+start = this.start;
+if (!isFinite(start) || start < 0)
+start = 0;
+}
+if (pageSize < 0 ||!isFinite(pageSize)) pageSize = 10;
+start = WmsHelper.getStartIndex(start, pageSize);
+var url = window.location.pathname + "?";
+url += "start=" + start;
+url += "&page-size=" + pageSize;
+if (isFinite(this.id) && this.id >= 0) url += "&id=" + this.id;
+if (this.mac && this.mac.length > 0) url += "&mac=" + escape(this.mac);
+for (var i = 0; i < this.types.length; i++) {
+url += "&type=" + this.types[i];
+}
+if (this.srt.groupBy) url += "&group-by=" + this.srt.groupBy;
+url += "&sort-criteria=" + escape(SrchH.scToString(this.srt.sc));
+window.location = url;
+return true;
+}
+this.toggleSort = function(name) {
+SrchH.scToggleII(this.srt.sc, this.srt.groupBy, name);
+this.gotoPage();
+}
+this.toggleDetails = function(x) {
+SrchH.toggleDetails(x);
+}
+this.toggleGroup = function(x) {
+SrchH.toggleGroup(x);
+}
+this.onGroupByChange = function(x) {
+var n = x.options[x.selectedIndex].value;
+if (n.length <= 0) n = null;
+this.srt.groupBy = n;
+if (n) SrchH.scSetActive(this.srt.sc, n);
+this.gotoPage();
+}
+this.deleteEvents = function() {
+var t = this.getListTable();
+var xs = t._o_getSelected();
+if (xs == null || xs.length < 1) {
+alert("Please select events to delete!");
+return;
+}
+var ids = new Array();
+for (var i = 0; i < xs.length; i++) {
+ids[i] = t.rows[xs[i]].getAttribute("_o_eid");
+}
+WmEvents.deleteEvents(ids);
+window.location.reload(true);
+return;
+}
+this.doRealSearch = function() {
+var div = this.getEventContainer();
+var sr = WmEvents.searchEvents(
+"global", this.id, this.types, this.mac, this.start, this.pageSize,
+this.srt.sc, false);
+var out = WmEvents.genResultTable(
+this.srt, sr.es, null, "event-list-table", "EventsMain",
+sr.start, this.pageSizes, this.pageSize, sr.length, sr.total,
+this.mode == "event-custom" && CustomReports.has(this.modeTitle));
+out = ArciHelper.nscHead +
+"<div class='containerheader'><h3>Search Results</h3>" +
+"<a class='searchagain' href=\"javascript:void(ArciHelper.toggleSearch())\">" +
+"<span id='toggle-search-link' name='toggle-search-link'>" +
+"Search</span></a>" +
+"</div>" + out + ArciHelper.nscTail;
+div.innerHTML = out;
+this.getListTable();
+}
+this.cmdSaveReport = function() {
+var name = prompt("Please Enter Name", "");
+if (name == null || (name = HtmlHS.trim(name)) == null ||
+name.length <= 0)
+{
+return false;
+}
+var t = this.getSearchTable();
+var f = this.getSearchForm();
+var start = parseInt(t._o_iget("start"));
+var pageSize = parseInt(f.elements[".input.page-size"].value);
+var id = parseInt(t._o_iget("id"));
+var mac = t._o_iget("mac");
+if (start < 0 || !isFinite(start)) start = 0;
+if (pageSize < 0 ||!isFinite(pageSize)) pageSize = 10;
+start = WmsHelper.getStartIndex(start, pageSize);
+var types = this.getEventTypes();
+var url = (WmsHelper.isSwitch() ? "/screens" : "") +
+"/wmsi/events.html";
+url += "?mode=event-custom&mode-title=" + escape(name) +
+"&start=" + start + "&page-size=" + pageSize;
+if (isFinite(id) && id >= 0) url += "&id=" + id;
+if (mac && mac.length > 0) url += "&mac=" + escape(mac);
+if (types.length > 0) {
+for (var i = 0; i < types.length; i++)
+url += "&type=" + types[i];
+}
+if (this.srt.groupBy) {
+url += "&group-by=" + escape(this.srt.groupBy);
+}
+url += "&sort-criteria=" + escape(SrchH.scToString(this.srt.sc));
+CustomReports.add(name, "event", url);
+if (CustomReports.save())
+alert("Custom report \"" + name + "\" is saved!");
+if (this.mode == "event-custom")
+this.setNavTree("event-custom-" + escape(this.modeTitle));
+else
+this.setNavTree(this.mode);
+}
+this.cmdDeleteReport = function() {
+var name = this.modeTitle;
+CustomReports.del(name);
+CustomReports.save();
+alert("Custom report \"" + name + "\" is deleted!");
+if (this.mode == "event-custom")
+this.setNavTree("event-custom-" + escape(this.modeTitle));
+else
+this.setNavTree(this.mode);
+}
+this.cmdExport = function() {
+var t = this.getSearchTable();
+var f = this.getSearchForm();
+var start = parseInt(t._o_iget("start"));
+var pageSize = parseInt(f.elements[".input.page-size"].value);
+var id = parseInt(t._o_iget("id"));
+var mac = t._o_iget("mac");
+var type = parseInt(t._o_iget("event.type"));
+if (start < 0 || !isFinite(start)) start = 0;
+if (pageSize < 0 ||!isFinite(pageSize)) pageSize = 10;
+start = WmsHelper.getStartIndex(start, pageSize);
+if (!isFinite(id) || id < 0) id = "";
+else id = "" + id;
+var types = this.getEventTypes();
+var scxml = "<sort-criteria>\n";
+if (this.srt.sc && this.srt.sc.length > 0) {
+for (var i = 0; this.srt.sc && i < this.srt.sc.length; i += 2) {
+var n = HtmlHS.esc(this.srt.sc[i]);
+var v = HtmlHS.esc(this.srt.sc[i + 1]);
+scxml += "<" + n + ">" + v + "</" + n + ">\n";
+}
+}
+scxml += "</sort-criteria>\n";
+var x = "<?xml version='1.0'?>\n" +
+"<aruba>\n" +
+"<mode>global</mode>\n" +
+"<start>" + start + "</start>\n" +
+"<page-size>" + pageSize + "</page-size>\n" +
+"<search-criteria>\n" +
+"<id>" + id + "</id>\n" +
+"<mac>" + JsspCore.sgmlEsc(mac) + "</mac>\n";
+for (var i = 0; types && types.length > 0 && i < types.length; i++) {
+x += "<type>" + types[i] + "</type>\n";
+}
+x += "</search-criteria>\n" +
+scxml +
+"</aruba>";
+var f = document.getElementById("event-export-form");
+f.elements["operand"].value = x;
+f.submit();
+return;
+}
+this.cmdDeleteAll = function() {
+var v = window.confirm("Are you sure you want to delete all the events?");
+if (!v) return;
+var t = this.getSearchTable();
+var id = parseInt(t._o_iget("id"));
+var mac = t._o_iget("mac");
+var types = this.getEventTypes();
+if (WmEvents.deleteAllEvents(id, types, mac))
+this.search();
+return;
+}
+this.cmdChooseCategory = function(x) {
+if (!x) return;
+var f, s;
+if (!(f = x.form) ||
+!(s = f.elements["event-category"]))
+return;
+var v = s.options[s.selectedIndex].value;
+if (v == "clear")
+this.clearEventTypes();
+else if ((c = WmEvents.cats[v]))
+this.setEventTypes(c.types);
+}
+this.init = function() {
+this.mode = null;
+this.modeTitle = null;
+this.mode = this.query.getValue("mode");
+this.modeTitle = this.query.getValue("mode-title");
+if (!isFinite(this.id = parseInt(this.query.getValue("id"))) ||
+this.id < 0) this.id = -1;
+if ((this.mac = this.query.getValue("mac")) == null) this.mac = null;
+{
+var ts = this.query.getValues("type");
+for (var i = 0; ts && i < ts.length; i++) {
+var t = parseInt(ts[i]);
+if (isFinite(t))
+this.types[this.types.length] = t;
+}
+}
+if ((this.srt.groupBy = this.query.getValue("group-by")) == null) this.srt.groupBy = null;
+if (!isFinite(this.start = parseInt(this.query.getValue("start"))) ||
+this.start < 0) this.start = 0;
+if (!isFinite(this.pageSize = parseInt(this.query.getValue("page-size"))) ||
+this.pageSize < 0) this.pageSize = 10;
+this.start = WmsHelper.getStartIndex(this.start, this.pageSize);
+var cs = this.srt.sc;
+var x;
+if ((x = this.query.getValue("sort-criteria")) != null) {
+var y = x.split(",");
+for (var i = 0; i < y.length; i++) {
+y[i] = JsspCore.trim(y[i]);
+}
+for (var i = y.length - 2; i >= 0; i -= 2) {
+SrchH.scToggle(cs, y[i]);
+if ((y[i + 1] == "asc") != SrchH.scIsAsc(cs, y[i]))
+SrchH.scToggle(cs, y[i]);
+}
+}
+var t = this.getSearchTable();
+if (this.id >= 0) t._o_iset("id", this.id);
+if (this.mac) t._o_iset("mac", this.mac);
+this.setEventTypes(this.types);
+var f = this.getSearchForm();
+if (f) {
+t._o_iset(null, f.elements[".input.page-size"], this.pageSize);
+if (ArciHelper.isReadOnlyUser()) {
+f.elements[".input.save-as"].style.display = "none";
+f.elements[".input.delete-report"].style.display = "none";
+f.elements[".input.export-to-csv"].style.display = "none";
+f.elements[".input.delete-all"].style.display = "none";
+}
+}
+if (this.mode == "event-create-report") {
+this.setNavTree(this.mode);
+ArciHelper.setTitleII("Events", "Create Event Report");
+ArciHelper.setGlobalNavListII("Events", "");
+ArciHelper.toggleSearch();
+}
+else if (this.mode == "event-custom") {
+if (this.modeTitle == null) this.modeTitle = "";
+this.setNavTree("event-custom-" + escape(this.modeTitle));
+ArciHelper.setTitleII("Events", this.modeTitle);
+ArciHelper.setGlobalNavListII("Events", "");
+if (f && CustomReports.has(this.modeTitle) && !ArciHelper.isReadOnlyUser()) {
+f.elements[".input.delete-report"].style.display = "";
+}
+}
+else {
+this.setNavTree(null);
+ArciHelper.setTitleII("Events");
+ArciHelper.setGlobalNavListII("Events", "");
+}
+this.doRealSearch();
+}
+}
+var EventsMain = new EventsMain();
+</script>
+</head>
+<body>
+<div id="overDiv" style="position:absolute; visibility:hidden; z-index:1000;"></div>
+<div id="headercontent">
+<div id="pageheader">
+</div>
+<div id="globalnavcontainer"></div>
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0">
+<tr class="main">
+<td class="main-tree">
+<div id="sidenavcontainer">
+</div>
+</td>
+<td class="main-content">
+<div id="titlenbuttons">
+<h2 class="sectiontitle" id="title-name">Event List</h2>
+<div id="toppagebuttons"></div>
+</div>
+<div id="search-container" style="display: none">
+<table class="nsc" cellspacing="0" cellpadding="0"><tr><td class="nsc">
+<div class="containerheader">
+<h3>Search</h3>
+<a class="searchagain" href="javascript:void(ArciHelper.toggleSearch())">Hide Search</a>
+</div>
+<form id="event-search-form"
+onSubmit="EventsMain.search(); return false;">
+<table id="event-search-table" class="datatable"
+cellspacing="0">
+<colgroup>
+<col width="25%"><col width="25%">
+<col width="25%"><col width="25%">
+</colgroup>
+<tr>
+<td class="labelcell">
+Event Id
+</td>
+<td>
+<input type="text" name=".input.id" value="" >
+</td>
+<td class="labelcell">MAC</td>
+<td>
+<input type="text" name=".input.mac" value=""/>
+</td>
+</tr>
+<tr>
+<td class="labelcell">
+Choose Category
+</td>
+<td colspan="3">
+<select name="event-category">
+<option value="clear">Clear</option>
+<option value="load-balancing">Load Balancing Events</option>
+<option value="interference">Interference Events</option>
+<option value="bandwidth-exceeded">Bandwidth Exceeded Events</option>
+<option value="error-threshold">Error Threshold Exceeded</option>
+<option value="policy-violations">Policy Violations</option>
+<option value="unauthorized-devices-detected">Unauthorized Devices Detected</option>
+<option value="dos">Denial of Service Attacks</option>
+<option value="impersonation">Impersonation Attacks</option>
+<option value="signature-pattern-matches">Signature Pattern Matches</option>
+</select>
+<input type="button" class="button" name="choose"
+value="Choose" onClick="EventsMain.cmdChooseCategory(this)">
+</td>
+</tr>
+<tr>
+<td colspan="4">
+<script>
+document.write(WmEvents.genEventTypeSelectII());
+</script>
+</td>
+</tr>
+</table>
+<div class="formoptions">
+Number of results per page:
+<select name=".input.page-size">
+<option value="5">5</option>
+<option value="10" selected>10</option>
+<option value="25">25</option>
+<option value="50">50</option>
+<option value="100">100</option>
+<option value="1000">1000</option>
+<option value="2000">2000</option>
+</select>
+<input type="submit" class="button" name="Search"
+value="Search"></input>
+<input type="reset" class="button" name="Reset"
+value="Reset"></input>
+<input type="button" class="button" name=".input.save-as"
+value="Save As..." onclick="EventsMain.cmdSaveReport()">
+</input>
+<input type="button" class="button" style="display: none"
+name=".input.delete-report" value="Delete Report"
+onclick="EventsMain.cmdDeleteReport()">
+</input>
+<input type="button" class="button"
+name=".input.export-to-csv" value="Export..."
+onclick="EventsMain.cmdExport()">
+</input>
+<input type="button" class="button"
+name=".input.delete-all" value="Delete"
+onclick="EventsMain.cmdDeleteAll()">
+</input>
+</div>
+</form>
+</td></tr></table>
+</div>
+<div id="event-list">
+</div>
+</td>
+<form id="event-export-form" method="POST"
+action="/screens/wms/events.csv"
+style="display: none">
+<input type="hidden" name="opcode" value="search-events-ii">
+</input>
+<input type="hidden" name="operand" value=""></input>
+</form>
+</tr>
+</table>
+</div>
+<div id="footer">
+<script>
+document.write(ArciHelper.genCopyrightFooter());
+</script>
+</div>
+</body>
+<script>
+alert("You do not have permission to access this page.");
+window.location.href = "/screens/wmsi/monitoring.html?#nwpf";
+</script>
+</html>

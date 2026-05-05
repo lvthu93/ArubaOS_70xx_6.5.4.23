@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<root>
+	<feature_group>
+		<infrastructure_detection>
+			<d display_str="Detect AP Spoofing" value="detect-ap-spoofing" settings="low" applicable="" notapplicable="" feature="impersonation-profile"></d>
+			<d display_str="Detect AP Impersonation" value="detect-ap-impersonation" settings="high" applicable="" notapplicable="" feature="impersonation-profile"></d>
+			<d display_str="Detect Adhoc Networks" value="detect-adhoc-network" settings="high" applicable="" notapplicable="" feature="unauthorized-device-profile"></d>
+			<d display_str="Detect Valid SSID Misuse" value="detect-valid-ssid-misuse" settings="high" applicable="" notapplicable="" feature="unauthorized-device-profile"></d>
+			<d display_str="Detect Adhoc Network Using Valid SSID" value="detect-adhoc-using-valid-ssid" settings="medium" applicable="" notapplicable="" feature="unauthorized-device-profile"></d>
+			<d display_str="Detect Windows Bridge" value="detect-windows-bridge" settings="low" applicable="" notapplicable="" feature="unauthorized-device-profile"></d>
+			<d display_str="Detect Wireless Bridge" value="detect-wireless-bridge" settings="high" applicable="" notapplicable="" feature="unauthorized-device-profile"></d>
+			<d display_str="Detect 802.11n 40MHz Intolerance Setting" value="detect-ht-40mhz-intolerance" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect Active 802.11n Greenfield Mode" value="detect-ht-greenfield" settings="high" applicable="" notapplicable="" feature="unauthorized-device-profile"></d>
+			<d display_str="Detect AP Flood Attack" value="detect-ap-flood" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect Client Flood Attack" value="detect-client-flood" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect Bad WEP" value="detect-bad-wep" settings="high" applicable="WEP" notapplicable="" feature="unauthorized-device-profile"></d>
+			<d display_str="IDS Signature:Deauth-Broadcast" value="signature Deauth-Broadcast" settings="high" applicable="" notapplicable="" feature="signature-matching-profile"></d>
+			<d display_str="IDS Signature:Disassoc-Broadcast" value="signature Disassoc-Broadcast" settings="high" applicable="" notapplicable="" feature="signature-matching-profile"></d>
+            
+            <d display_str="IDS Signature:Deauth-Broadcast-From-Valid-AP" value="signature Deauth-Broadcast-From-Valid-AP" settings="low" applicable="" notapplicable="" feature="signature-matching-profile"></d>
+            <d display_str="IDS Signature:Disassoc-Broadcast-From-Valid-AP" value="signature Disassoc-Broadcast-From-Valid-AP" settings="low" applicable="" notapplicable="" feature="signature-matching-profile"></d>
+            
+			<d display_str="IDS Signature:Netstumbler Generic" value="signature 'Netstumbler Generic'" settings="advanced" applicable="" notapplicable="" feature="signature-matching-profile"></d>
+			<d display_str="IDS Signature:Netstumbler Version 3.3.0.x" value="signature 'Netstumbler Version 3.3.0x'" settings="advanced" applicable="" notapplicable="" feature="signature-matching-profile"></d>
+			<d display_str="IDS Signature:Wellenreiter" value="signature Wellenreiter" settings="advanced" applicable="" notapplicable="" feature="signature-matching-profile"></d>
+			<d display_str="Detect Misconfigured AP" value="detect-misconfigured-ap" settings="medium" applicable="MV" notapplicable="" feature="unauthorized-device-profile"></d>
+			<d display_str="" value="valid-and-protected-ssid" settings="" applicable="MV" notapplicable="" feature="unauthorized-device-profile"></d>
+			<d display_str="" value="cfg-valid-11a-channel" settings="" applicable="MV" notapplicable="" feature="unauthorized-device-profile"></d>
+			<d display_str="" value="cfg-valid-11g-channel" settings="" applicable="MV" notapplicable="" feature="unauthorized-device-profile"></d>
+			<d display_str="Privacy" value="privacy" settings="medium" applicable="MV,WEP" notapplicable="" feature="unauthorized-device-profile"></d>
+			<d display_str="Require WPA" value="require-wpa" settings="medium" applicable="MV,WPA" notapplicable="" feature="unauthorized-device-profile"></d>
+			<d display_str="Detect CTS Rate Anomaly" value="detect-cts-rate-anomaly" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect RTS Rate Anomaly" value="detect-rts-rate-anomaly" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect Invalid Address Combination" value="detect-invalid-address-combination" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect Malformed Frame - HT IE" value="detect-malformed-htie" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect Malformed Frame - Assoc Request" value="detect-malformed-association-request" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect Malformed Frame - Auth" value="detect-malformed-auth-frame" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect Malformed Frame - Large Duration" value="detect-malformed-large-duration" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect Overflow IE" value="detect-overflow-ie" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect Overflow EAPOL Key" value="detect-overflow-eapol-key" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect Beacon Wrong Channel" value="detect-beacon-wrong-channel" settings="high" applicable="" notapplicable="" feature="impersonation-profile"></d>
+			<d display_str="Detect Channel Based MitM" value="detect-ch-based-mitm" settings="low" applicable="" notapplicable="" feature="impersonation-profile"></d>
+			<d display_str="Detect Devices with an Invalid MAC OUI" value="detect-invalid-mac-oui" settings="high" applicable="" notapplicable="" feature="unauthorized-device-profile"></d>
+			<d display_str="Detect Wireless Hosted Network" value="detect-wireless-hosted-network" settings="high" applicable="" notapplicable="" feature="unauthorized-device-profile"></d>
+			<d display_str="" value="" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			
+			<!--<d display_str="" value="Detect-malformed-frame-assoc-req null-ssid [Marvell]" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="" value="Detect-malformed-overflow-attack tag-ie [Atheros]" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="" value="Detect-malformed-overflow-attack eapol-key [Marvell]" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="" value="detect-malformed-large-duration" settings="medium" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="" value="detect-malformed-frame-wrong-channel" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="" value="detect-malformed-frame-auth-algorithm" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="" value="Detect-malformed-frame-auth-xn-seq-num" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="" value="Detect-malformed-frame-assoc-req-basic-rate-set" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>-->
+		</infrastructure_detection>
+
+		<client_detection>
+			<d display_str="Detect Disconnect Station Attack" value="detect-disconnect-sta" settings="medium" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect EAP Rate Anomaly" value="detect-eap-rate-anomaly" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect Rate Anomalies" value="detect-rate-anomalies" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+
+			<!--<d display_str="Rate thresholds for Associate frames" value="assoc-rate-thresholds" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Rate thresholds for Authenticate frames" value="auth-rate-thresholds" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Rate thresholds for Deauthenticate frames" value="deauth-rate-thresholds" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Rate thresholds for Disassociate frames" value="disassoc-rate-thresholds" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Rate thresholds for Probe Request frames" value="probe-request-rate-thresholds" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Rate thresholds for Probe Response frames" value="probe-response-rate-thresholds" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>-->
+
+			<d display_str="Detect Omerta Attack" value="detect-omerta-attack" settings="medium" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect FATA-Jack Attack" value="detect-fata-jack-attack" settings="medium" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect Block ACK DoS" value="detect-block-ack-dos" settings="high" applicable="11n" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect ChopChop Attack" value="detect-chopchop-attack" settings="high" applicable="WEP" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect TKIP replay Attack" value="detect-tkip-replay-attack" settings="high" applicable="WPA" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect Hotspotter Attack" value="detect-hotspotter" settings="medium" applicable="" notapplicable="" feature="impersonation-profile"></d>
+			<d display_str="Detect Valid Client Misassociation" value="detect-valid-client-misassociation" settings="low" applicable="" notapplicable="" feature="unauthorized-device-profile"></d>
+			<d display_str="Detect Unencrypted Valid Clients" value="detect-unencrypted-valid-client" settings="medium" applicable="" notapplicable="OPEN" feature="unauthorized-device-profile"></d>
+			<d display_str="IDS Signature:AirJack" value="signature AirJack" settings="high" applicable="" notapplicable="" feature="signature-matching-profile"></d>
+			<d display_str="IDS Signature:ASLEAP" value="signature ASLEAP" settings="high" applicable="" notapplicable="" feature="signature-matching-profile"></d>
+			<d display_str="IDS Signature:Null Probe Response" value="signature Null-Probe-Response" settings="advanced" applicable="" notapplicable="" feature="signature-matching-profile"></d>
+			<d display_str="Detect Power Save DoS Attack" value="detect-power-save-dos-attack" settings="medium" applicable="" notapplicable="" feature="dos-profile"></d>
+			<d display_str="Detect WPA FT Attack" value="detect-wpa-ft-attack" settings="high" applicable="" notapplicable="" feature="dos-profile"></d>
+		</client_detection>
+
+		<infrastructure_protection>
+			<d display_str="Protect Misconfigured AP" value="protect-misconfigured-ap" settings="medium" applicable="" notapplicable="" detection_dependency="detect-misconfigured-ap" feature="unauthorized-device-profile"></d>
+			<d display_str="Protect From Adhoc Networks" value="protect-adhoc-network" settings="high" applicable="" notapplicable="" detection_dependency="" feature="unauthorized-device-profile"></d>
+			<d display_str="Protect From Adhoc Networks - Enhanced" value="protect-adhoc-enhanced" settings="high" applicable="" notapplicable="" detection_dependency="" feature="unauthorized-device-profile"></d>
+			<d display_str="Protect SSID" value="protect-ssid" settings="low" applicable="" notapplicable="" detection_dependency="detect-valid-ssid-misuse" feature="unauthorized-device-profile"></d>
+			<d display_str="Protect 802.11n High Throughput Devices" value="protect-high-throughput" settings="advanced" applicable="" notapplicable="" detection_dependency="" feature="unauthorized-device-profile"></d>
+			<d display_str="Protect 40MHz 802.11n High Throughput Devices" value="protect-ht-40mhz" settings="advanced" applicable="" notapplicable="" detection_dependency="" feature="unauthorized-device-profile"></d>
+			<d display_str="Protect from AP Impersonation" value="protect-ap-impersonation" settings="high" applicable="" notapplicable="" detection_dependency="detect-ap-impersonation" feature="impersonation-profile"></d>
+			<d display_str="Protect From Wireless Hosted Networks" value="protect-wireless-hosted-network" settings="high" applicable="" notapplicable="" detection_dependency="" feature="unauthorized-device-profile"></d>
+			<d display_str="Rogue Containment" value="rogue-containment" settings="low" applicable="" notapplicable="" detection_dependency="" feature="unauthorized-device-profile"></d>
+			<d display_str="Suspected Rogue Containment" value="suspect-rogue-containment" settings="medium" applicable="" notapplicable="" detection_dependency="" feature="unauthorized-device-profile"></d>
+			<d display_str="Suspected Rogue Confidence level > 90" value="suspect-rogue-conf-level '90'" settings="medium" applicable="" notapplicable="" detection_dependency="" feature="unauthorized-device-profile"></d>
+			<d display_str="Suspected Rogue Confidence level > 80" value="suspect-rogue-conf-level '80'" settings="high" applicable="" notapplicable="" detection_dependency="" feature="unauthorized-device-profile"></d>
+		</infrastructure_protection>
+
+		<client_protection>
+			<d display_str="Protect Valid Stations" value="protect-valid-sta" settings="low" applicable="" notapplicable="" feature="unauthorized-device-profile"></d>
+			<d display_str="Protect Windows Bridge" value="protect-windows-bridge" settings="high" applicable="" notapplicable="" feature="unauthorized-device-profile"></d>
+		</client_protection>
+
+
+	</feature_group>
+</root>
+<!--
+AA - All Aruba APs(deployment)
+MV - Multi-Vendor APs(deployment)
+Open - Network Security
+WEP - Network Security
+WPA - Network Security
+WPA2 - Network Security
+11n - 802.11n active
+-->

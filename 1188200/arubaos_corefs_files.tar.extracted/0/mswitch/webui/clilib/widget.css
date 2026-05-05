@@ -1,0 +1,24 @@
+.progressstatusbox {
+font-family: verdana;
+font-size: 11px;
+width:280px;
+border:1px solid #8a8888;
+text-align:center;
+position:relative;
+left:291px;
+background-color:#fff;
+}
+.progressstatusbox th {
+font-weight:bold;
+font-style:italic;
+background-color: #ff9a17;
+color:#ffffff;
+height:20px;
+text-align:left;
+padding-left:6px;
+}
+.progressstatusbox td {
+color:#000;
+text-align:left;
+padding:12px 0px 0px 12px;
+}

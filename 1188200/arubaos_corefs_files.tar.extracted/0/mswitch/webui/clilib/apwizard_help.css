@@ -1,0 +1,101 @@
+.helpBody {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 0.9em;
+font-style: normal;
+line-height: normal;
+font-weight: normal;
+font-variant: normal;
+color: #000000;
+text-decoration:none;
+}
+.level1Bullet {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 0.9em;
+font-style: normal;
+line-height: normal;
+font-weight: normal;
+font-variant: normal;
+color: #000000;
+text-decoration: none;
+list-style-position: inside;
+list-style-type:disc;
+}
+.level2Bullet {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 0.9em;
+font-style: normal;
+line-height: normal;
+font-weight: normal;
+font-variant: normal;
+list-style-position: inside;
+list-style-type: square;
+}
+.WizardStepHead {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 1.3em;
+font-style: normal;
+font-weight: bold;
+font-variant: normal;
+color: #000033;
+text-decoration: none;
+margin-top: 4px;
+margin-left: 4px;
+padding-bottom:5px;
+}
+.GUIFieldName {
+font-family: Arial, Helvetica, sans-serif;
+font-size: 1em;
+font-style: normal;
+font-weight: bold;
+font-variant: normal;
+text-decoration: none;
+margin-right: 5px;
+padding-right: 5px;
+}
+.level1Numbered {
+font-family: Arial, Helvetica, sans-serif;
+font-size: 0.9em;
+font-style: normal;
+line-height: normal;
+font-weight: normal;
+font-variant: normal;
+text-decoration: none;
+list-style-position: inside;
+}
+.level2Numbered {
+font-family: Arial, Helvetica, sans-serif;
+font-size: 0.9em;
+font-style: normal;
+font-weight: normal;
+font-variant: normal;
+text-decoration: none;
+list-style-position: inside;
+}
+.tabName {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 0.85em;
+font-style: normal;
+line-height: normal;
+font-weight: bold;
+font-variant: normal;
+color: #000066;
+text-decoration: none;
+}
+.subHead {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 0.95em;
+font-style: italic;
+font-weight: bold;
+font-variant: normal;
+text-decoration: none;
+}
+.noteHead {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 0.9em;
+font-style: normal;
+font-weight: bold;
+font-variant: normal;
+color: #0066CC;
+text-decoration: none;
+padding-right: 3px;
+}

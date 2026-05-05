@@ -1,0 +1,13 @@
+# $Id: //depot/margot/services-ctrl/dbbk/dbbk.ex-list#1 $
+#
+# MySQL to PGSQL DB migration inclusion list 
+#
+# Entry format
+# <db-name>[.<table-name>]
+#
+#
+
+userdbv3.rap_whitelist
+userdbv3.cpsec_whitelist
+userdbv3.userinfo
+# EOF

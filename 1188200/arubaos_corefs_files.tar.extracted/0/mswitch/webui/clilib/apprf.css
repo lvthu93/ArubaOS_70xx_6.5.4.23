@@ -1,0 +1,296 @@
+.exd-shadow {
+box-shadow: 3px 3px 3px #797979;
+-webkit-box-shadow: 3px 3px 3px #797979;
+-moz-box-shadow: 3px 3px 3px #797979;
+filter:
+progid:DXImageTransform.Microsoft.Shadow(color=#797979,direction=90,strength=2)
+progid:DXImageTransform.Microsoft.Shadow(color=#797979,direction=180,strength=2)
+progid:DXImageTransform.Microsoft.Shadow(color=#797979,direction=225,strength=1)
+progid:DXImageTransform.Microsoft.Shadow(color=#797979,direction=135,strength=5);
+}
+.margin5 {
+margin-left: 5px !important;
+}
+.ellipsis {
+-moz-binding: url("text-overflow.xml#ellipsis");
+overflow: hidden;
+text-overflow: ellipsis;
+}
+.exd-italic {
+font-style: italic;
+}
+.exd-button {
+background-image: url("/images/button-background.gif");
+background-position: left top;
+background-repeat: repeat-x;
+border-color: #ABAAAA #4C4C4C #4C4C4C #ABAAAA;
+border-style: solid;
+border-width: 1px;
+color: #000000;
+cursor: pointer;
+font-size: 11px;
+margin: 0;
+min-width: 30px;
+padding: 1px 4px;
+text-align: center;
+}
+.exd-button.dlg {
+min-width: 50px;
+font-weight: bold;
+padding: 2px 4px 1px;
+}
+.exd-button.img {
+min-width: 10px;
+width: 21px;
+}
+.exd-button:hover {
+cursor: pointer;
+color:#0866A7;
+}
+button.exd-button[disabled] {
+border-color: #C0C0C0 !important;
+color: #C0C0C0 !important;
+cursor: default;
+}
+.exd-img-inbutton {
+position: relative;
+top: 1px;
+}
+.exd-splitter {
+border-bottom: 1px solid #F5F5F5;
+border-top: 1px solid #BCC6D2;
+height: 0;
+padding: 0;
+margin: 0;
+}
+.exd-show-link-wrap {
+padding: 20px 0 10px 0;
+}
+.exd-show-link {
+background-position: left 5px;
+background-repeat: no-repeat;
+color: #0866A7;
+cursor: pointer;
+display: inline-block;
+padding-left: 15px;
+margin-left: 5px;
+}
+.exd-dual-link-wrap {
+padding: 0px 0 10px 0;
+}
+.exd-force-disable .exd-link {
+color: gray !important;
+}
+.exd-force-disable .exd-show-link {
+color: gray !important;
+}
+.exd-force-disable {
+color: gray !important;
+}
+.exd-link {
+color: #0866A7;
+cursor: pointer;
+}
+.exd-table-wrapper {
+display: inline-table;
+}
+.exd-tbody-wrapper {
+display: table-row-group;
+}
+.exd-row-wrapper {
+display: table-row;
+}
+.exd-cell-wrapper {
+display: table-cell;
+padding-bottom: 5px;
+vertical-align: middle;
+white-space: nowrap;
+cursor: default;
+}
+.exd-warning {
+display: inline-block;
+float: left;
+padding: 15px 10px 10px;
+}
+.exd-delete-popup-data {
+display: inline-block;
+max-width: 170px;
+padding-top: 20px;
+}
+.exd-error-message {
+background-image: url("/images/error-glyph.gif");
+background-repeat: no-repeat;
+background-position: left top;
+color: #CC0000;
+padding-left: 18px;
+margin: 0 0 10px 0;
+}
+.exd-dialog-content .exd-error-message {
+margin-bottom: 0;
+}
+.exd-error-input {
+border-color: #CC0000 !important;
+}
+.exd-hide-row {
+display: none;
+}
+.exd-dialog {
+background-image: url('/images/dialog-body-gradient.gif');
+border-color: #9DC2E0 #9DC2E0 #9DC2E0 #C4C8CB;
+border-style: solid;
+border-width: 1px;
+display: inline-block;
+position:absolute;
+top:15%;
+left:30%;
+z-index:1001;
+font-family: Verdana;
+font-size: 11px;
+}
+.exd-dialog-title {
+padding: 4px 10px 4px 5px;
+background-image: url('/images/dialog-header-background.gif');
+background-position: left top;
+background-repeat: repeat-x;
+background-size: 1px 100%;
+font-size: 12px;
+font-weight: bold;
+color: #FFFFFF;
+cursor: default;
+background-size:inherit;
+}
+.exd-dialog-buttons {
+text-align: right;
+padding: 7px;
+}
+.exd-dialog-container {
+padding-right: 15px;
+padding-left: 15px;
+padding-bottom: 5px;
+}
+.exd-dialog-content {
+padding: 7px;
+}
+.exd-bottom {
+margin-top: 7px;
+}
+.exd-modal-cover {
+position: absolute;
+top: 0px;
+left: 0px;
+bottom: 0px;
+right: 0px;
+z-index: 1000;
+background-color: transparent;
+}
+.exd-data-field {
+-moz-user-select: text;
+background-color: #FFFFFF;
+border-color: #768897 #94AABD #94AABD #768897;
+border-style: solid;
+border-width: 1px;
+color: #000000;
+font-family: Verdana;
+font-size: 11px;
+margin-left: 5px;
+padding: 0;
+}
+input.exd-data-field[type="text"] {
+height: 17px;
+}
+select.exd-data-field {
+height: 19px;
+}
+.exd-error-msg {
+background-image: url("/images/error-glyph.gif");
+background-position: left 2px;
+background-repeat: no-repeat;
+color: #CC0000;
+margin-left: 5px;
+padding-left: 18px;
+}
+.exd-popup {
+background-image: url('/images/dialog-popup-gradient.gif');
+background-position: left top;
+background-repeat: repeat;
+border-style: solid;
+border-width: 1px;
+border-color: #979FA9;
+color: #000000;
+position: absolute;
+z-index: 1002;
+padding:0 10px 10px;
+display: inline-block;
+font-family: Verdana;
+font-size: 11px;
+}
+.exd-popup-btns {
+margin-right: 5px;
+margin-top: 10px;
+text-align: right;
+}
+.exd-popup-title {
+padding: 4px 0;
+font-weight: bold;
+}
+.exd-table {
+display: inline-block;
+margin-bottom: 10px;
+}
+.exd-table-container {
+border-color: #768897 #94AABD #94AABD #768897;
+border-style: solid;
+border-width: 1px;
+background-color: #FFFFFF;
+}
+.exd-table-container.inactive {
+border-color: #D4D4D4 #D4D4D4 #D4D4D4 #D4D4D4;
+color: #C0C0C0;
+background-color: #F9F9F9;
+}
+.exd-table-title {
+background-color: #E2EBEE;
+overflow: hidden;
+padding: 3px 5px;
+cursor: default;
+}
+.exd-table-title.inactive {
+background-color: #F0EFEF;
+color: #F0EFEF;
+}
+.exd-table-header {
+background-color: transparent;
+border-bottom: 1px solid #C0C0C0;
+cursor: default;
+display: block;
+padding-left: 5px;
+}
+.exd-table-cell {
+cursor: default;
+display: table-cell;
+height: 18px;
+vertical-align: middle;
+white-space: nowrap;
+}
+.exd-table-cell.header {
+height: 19px;
+}
+.exd-innercell-centered {
+text-align: right;
+width: 40%;
+}
+.exd-table-row {
+background-color: transparent;
+cursor: default;
+display: block;
+padding-left: 5px;
+}
+.exd-table-row.selected {
+background-color: #FDF973 !important;
+}
+.exd-table-content {
+overflow: auto;
+}
+.exd-table-buttons {
+margin-top: 7px;
+}

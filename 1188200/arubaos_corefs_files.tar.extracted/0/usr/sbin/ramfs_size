@@ -1,0 +1,36 @@
+#!/bin/sh
+#
+# Calculates the space taken up by initramfs
+#
+
+if [ $# -eq 1 ]; then
+  tmout=$1
+else 
+  tmout=0
+fi
+
+ofile=/tmp/ramfs_size
+
+while [ 1 ] 
+do 
+  # get the old ramfs size
+  if [ -f $ofile ]; then 
+    osize=`cat $ofile`       
+  else 
+    osize=0
+  fi
+
+  # calculate the new ramfs size
+  total=`du -d 1 -x / | tail -n 1`
+  if [ $osize -ne $total ]; then  
+     # update only if size changed
+     echo $total > $ofile
+  fi
+
+  if [ $tmout -eq 0 ]; then 
+    echo $total
+    exit 0
+  fi
+
+  sleep $tmout
+done

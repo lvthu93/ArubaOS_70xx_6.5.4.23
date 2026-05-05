@@ -1,0 +1,39 @@
+body, html  {
+font-family: verdana;
+font-size: 10px;
+}
+.page_title {
+font-weight: bold;
+font-size: 24px;
+}
+.general {
+font-size: 10px;
+}
+.default_node, .default_node_title  {
+font-size: 10px;
+text-indent: 5px;
+}
+.default_table_node {
+margin-left: 25px;
+}
+.ap_name {
+font-size: 12px;
+font-weight: bold;
+vertical-align: middle;
+}
+.ap_number {
+width: 25px;
+}
+.highlight_text {
+font-weight: bold;
+font-style: italic;
+}
+.right {
+float: right;
+}
+hr {
+height: 3px;
+color: #C5C5C4;
+background-color: #C5C5C4;
+border-width: 0px;
+}

@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<link type="text/css" rel="Stylesheet" href="/clilib/widgets.css" />
+<link type="text/css" rel="Stylesheet" href="/clilib/page_header.css" />
+<link type="text/css" rel="Stylesheet" href="/clilib/wizard.css" />
+<link type ="text/css" rel="stylesheet" href="/clilib/onlinehelp.css"/>
+<link type ="text/css" rel="stylesheet" href="/clilib/remotenode.css"/>
+<link type="text/css" rel="Stylesheet" href="/clilib/help.css" />
+<link type="text/css" rel="Stylesheet" href="/clilib/style_pe.css" />
+<link type ="text/css" rel="stylesheet" href="/clilib/finish.css"/>
+<title></title>
+<script>
+<%@ /mswitch/webui/jscripts/oemdefs.js %>
+<%@ /mswitch/webui/jscripts/calendarDateInput.js %>
+<%@ /mswitch/webui/clilib/ext-lib.js %>
+<%@ /mswitch/webui/wmsi/chlist.js %>
+</script>
+<script type="text/javascript" src="/jscripts/wizard/group_config.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/fwdmode.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/group_controller.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/group_dhcp.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/group_dns.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/group_finish.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/framework.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/util.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/control_mode.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/basicinfo.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/boc_setup.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/commandbuilder.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/license.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/l2tp_pools.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/ssid_vlan.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/apgroup.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/airwave_setting.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/snmp_setting.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/syslog_setting.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery-1.8.1.min.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/ui.core.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/oopLib.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.tablePlugin.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.catchClick.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.clickAway.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.popUpComponent.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.button.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.maxlength.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.maxlength.js"></script>
+<script src="/jscripts/wizard/jquery.filestyle.js" type="text/javascript"></script>
+<script type="text/javascript" src="/jscripts/wizard/util_rapp_pe.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wired_lan.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/rap_prov.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/rap_auth.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/config_ap.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.tablePlugin.popUpField.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.tablePlugin.ckeckboxField.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.tablePlugin.selectField.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.preventSelection.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.xml2json.js"></script>
+<script type="text/javascript">
+var is_fipsmode = <% setup_isfips %>;
+var serno = "<% controller_serno %>";
+var isfactoryDefault = <% isfactoryDefault %>;
+function setImgSize() {
+if(isfactoryDefault && $.browser.msie == true) {
+var w = $(window).width() - 6;
+$('#bgimg').width(w);
+}
+}
+function noscroll(){
+if (isfactoryDefault) {
+}
+var browser = navigator;
+var imgpanel = document.getElementById('imgpanel');
+if(browser.appName == 'Microsoft Internet Explorer'){
+document.body.scroll='no';
+imgpanel.vAlign="middle";
+imgpanel.top=0;
+}
+else{
+document.body.style.overflowY = 'hidden';
+}
+resizetab();
+}
+function resizetab(){
+var mainpanel = document.getElementById('mainpanel');
+var template = document.getElementById('template');
+var subtaskpanel = document.getElementById('subtaskpanel');
+var panel = document.getElementById('panel');
+var welcomepanel = document.getElementById('welcomePanel');
+var wellcomePageWrapper = document.getElementById('wellcome_page_wrapper');
+var welcomeDiv = (wellcomePageWrapper)?wellcomePageWrapper:welcomepanel;
+if (welcomeDiv) {
+setWellcomeContentHeight(welcomeDiv);
+}
+if(subtaskpanel){
+win_resize();
+}
+}
+function getWindowHeight() {
+var windowHeight = 0;
+var toppanel = 0;
+var panel = document.getElementById('panel');
+var subtaskpanel = document.getElementById('subtaskpanel');
+subtaskpanel.style.height = 0;
+while(panel.offsetParent) {
+toppanel += panel.offsetTop;
+panel = panel.offsetParent;
+}
+if (typeof(window.innerHeight) == 'number')
+windowHeight = window.innerHeight;
+else {
+if (document.body && document.body.clientHeight)
+windowHeight = document.body.clientHeight;
+}
+return (windowHeight - toppanel - 25);
+}
+win_resize = function(){
+var subtaskpanel = document.getElementById('subtaskpanel');
+if (subtaskpanel)
+subtaskpanel.style.height = 0;
+var win_ht = getWindowHeight();
+if (subtaskpanel)
+subtaskpanel.style.height = win_ht + 'px';
+var mainpanel = document.getElementById('mainpanel');
+var main_header = document.getElementById('main_header');
+var sub_ht = subtaskpanel ? subtaskpanel.offsetHeight : 0;
+var header_ht = main_header ? main_header.offsetHeight : 0;
+if (mainpanel) {
+var new_height = sub_ht - 28 - header_ht;
+if (new_height>0)
+mainpanel.style.height = new_height + 'px';
+}
+if($.browser.msie == true){
+document.body.scroll='auto';
+}
+setImgSize();
+}
+setWellcomeContentHeight = function(welcomeDiv) {
+var overallHeight = $('#imgpanel').height() + $('#welcomePanel table:first tr:last').height() + $('h4').height() + 80;
+if($.browser.msie == true) {
+overallHeight +=20;
+}
+var bodyHeight = window.innerHeight || document.body.offsetHeight;
+var wellcomePageWrapper = welcomeDiv;
+if (wellcomePageWrapper)
+$(wellcomePageWrapper).height(bodyHeight - overallHeight);
+if($.browser.msie == true) {
+$(wellcomePageWrapper).css("overflow", "auto");
+}
+}
+function clearerr(){
+SetupWizard.clearerrmsg();
+}
+</script>
+</head>
+<body style="margin: 0px;" onload='noscroll()' onresize='resizetab()' onkeypress='clearerr()' >
+<table style='z-index:50; position:relative;top:0;left:0;top:0;bottom:0;display:none;' id='remotenodehelptable' >
+<tr> <td>
+<div  id='remotenodehelpcontainer' style="position:absolute;top:0px;left:0px;width:200px;height:200px;z-index:10;display:none;" onclick='Javascript:SetupWizard.hideRemoteNodeHelpContainer(event,this);'>
+<div id='remotenodehelpdiv' class='remotenodehelpdiv' onclick='Javascript:SetupWizard.stopPropagation(event,this);'> </div>
+</div>
+</td> </tr>
+</table>
+<table border=0 cellspacing=0 cellpadding=0 width=100% valign="top"><tr id="imgpanel"></tr></table>
+<table align ='left' border=0 cellspacing=0 cellpadding=0 width=100% height='100%' class='wizard_content_Table'>
+<tr id="titleRow" valign="top" style="background-color:#E3E3E3;height:25px;display:none;">
+<td id="titleBar" style='padding:5px 10px 5px 15px;height:25px'></td>
+</tr>
+<tr valign="top" id="welcomeRow" style="background-color:#eff3f5;display:none;"><td id="welcomePanel" colspan=2 padding=5></td></tr>
+<tr valign="middle" id="DeployWelcomeRow" style="background-color: rgb(220,220,220);height:100%;width:100%;display:none;" align="center" ><td align="center" > <div class="shadow" id="welcomepopup" > </div> </td></tr>
+<tr valign="top" id="wizardRow" style="display:none;width:100%">
+<td>
+<table id='contentSpace' border=0 cellspacing=0 cellpadding=0 width="100%">
+<tr valign ="top" style ='height: 23px; width: 100%;' id='taskpanel_row'><td colspan=4 id=taskpanel ></td></tr>
+<tr valign ="top">
+<td id='leftnav'>
+<table border=0 cellspacing=0 cellpadding=0 width=100% height=100%>
+<tr><td>
+<table border=0 cellspacing=0 cellpadding=0 width=100% height=100%>
+<tr height='22px' valign='top'><td>
+<div id='tablistcontainer' style="width:100%;height:22px;display:inline;"></div>
+</td></tr>
+<tr><td>
+<div class="tabcontentscontainer" style="height:100%;width:100%;bottom:60px;overflow-x:hidden;overflow-y:hidden;" >
+<div id="subtaskpanel" style='overflow-x:hidden;overflow-y:auto;width:100%;background-color:#EFF2F4;height:100%'></div>
+</div>
+</td></tr>
+</table>
+</td></tr>
+<tr id="trCopyright" class="wizard-footer-table" style="display:none;"><td style="width:100%;height:40px">
+<div id="copyright-content" width="100%"></div>
+</td></tr>
+</table>
+<td id='panel' valign="top">
+<table border=0 cellspacing=0 cellpadding=0 height=100% width="100%">
+<tr valign = "top" ><td>
+<div id="main_header"></div>
+<div id="mainpanel" style='overflow-x:hidden;overflow-y:auto;'>
+</div>
+<div id="del_item" class="dialog" style="display: none;">
+<table class="layout-table">
+<tr>
+<td>
+Are you sure to remove this item?
+</td>
+</tr>
+</table>
+</div>
+<div id="vlan_new" class="dialog" style="display: none;">
+<table class="layout-table" width='100%'>
+<tr>
+<td>
+<p> Create a new Named VLAN: </p>
+</td>
+</tr>
+<tr class="radius">
+<td>
+<input type="text" class="text-input name" style='width:101%;' /><br />
+</td>
+</tr>
+</table>
+</div>
+<div id="vlan_id_new" class="dialog" style="display: none;">
+<table class="layout-table">
+<tr>
+<td>
+Add to <span id ='selectedVLANID'> </span>
+</td>
+</tr>
+<tr class="radius">
+<td>
+<select id='newVLANID' length="1" class="srcalias">
+<option value="">-- Select VLAN ID --</option>
+</select>
+</td>
+</tr>
+</table>
+</div>
+<div id="auth_dialog" class="dialog" style="display: none;">
+<div>
+<div class="dialog_header">
+<label class='alignlabel serverLebelHeight'><input type="radio" class="radio auth_known" name="auth_radio" />Select from known servers</label><br />
+<label class='alignlabel'><input type="radio" class="radio auth_new" name="auth_radio" />Specify new server</label><br />
+</div>
+<div class="dialog_body">
+<div class="known" style="display:none;">
+Authentication servers:<br />
+<div class="step3_known_servers_list"></div>
+</div>
+<div class="new_server">
+<table class="layout-table">
+<tr>
+<td class='servertypHeight' valign='top'>
+Server type:
+</td>
+<td class='servertypHeight' valign='top'>
+<label class='alignlabel'><input type="radio" class="radio auth_type" name="auth_type" checked /> RADIUS</label>
+<label id = 'ldapcont' class='alignlabel'><input type="radio" class="radio auth_typeLDAP" name="auth_type"/> LDAP</label>
+</td>
+</tr>
+<tr class="radius">
+<td width='100px'>
+Name:
+</td>
+<td>
+<input type="text" class="text-input name" size="20" /><br />
+</td>
+</tr>
+<tr class="radius">
+<td>
+IP address:
+</td>
+<td>
+<input type="text" class="text-input ip" size="20" /><br />
+</td>
+</tr>
+<tr class="radius">
+<td>
+Auth port:
+</td>
+<td>
+<input type="text" class="text-input authport" size="20" /><br />
+</td>
+</tr>
+<tr class="radius">
+<td>
+Acct port:
+</td>
+<td>
+<input type="text" class="text-input accport" size="20" /><br />
+</td>
+</tr>
+<tr class="radius">
+<td>
+Shared key:
+</td>
+<td>
+<input type="password" class="text-input sharedkey" size="20" /><br />
+</td>
+</tr>
+<tr class="radius">
+<td>
+Retype key:
+</td>
+<td>
+<input type="password" class="text-input sharedkey_retype" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td class="tdWidth">
+Name:
+</td>
+<td>
+<input type="text" class="text-input name" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Host:
+</td>
+<td>
+<input type="text" class="text-input ip" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Base distinguished name:
+</td>
+<td>
+<input type="text" class="text-input base_dn" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Admin distinguished name:
+</td>
+<td>
+<input type="text" class="text-input admin_dn" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Admin password:
+</td>
+<td>
+<input type="password" class="text-input admin_passwd" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Retype password:
+</td>
+<td>
+<input type="password" class="text-input admin_passwd_retype" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Auth port:
+</td>
+<td>
+<input type="text" class="text-input authport" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Key attribute:
+</td>
+<td>
+<input type="text" class="text-input key_attr" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Filter:
+</td>
+<td>
+<input type="text" class="text-input filter" size="20" /><br />
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div id="edit_dialog" class="dialog" style="display: none;">
+<div>
+<div class="dialog_body">
+<table class="layout-table">
+<tr>
+<td class='tdWidth'>
+Server Name:
+</td>
+<td>
+<span class="name"></span>
+</td>
+</tr>
+<tr>
+<td>
+Server Type:
+</td>
+<td>
+<span class="server_type"></span>
+</td>
+</tr>
+<tr class='radius'>
+<td>
+IP address:
+</td>
+<td>
+<input type="text" class="text-input ip" size="20" /><br />
+</td>
+</tr>
+<tr>
+<td>
+Auth port:
+</td>
+<td>
+<input type="text" class="text-input authport" size="20" /><br />
+</td>
+</tr>
+<tr class='radius'>
+<td>
+Acct port:
+</td>
+<td>
+<input type="text" class="text-input accport" size="20" /><br />
+</td>
+</tr>
+<tr class='radius'>
+<td>
+Shared key:
+</td>
+<td>
+<input type="password" class="text-input sharedkey" size="20" /><br />
+</td>
+</tr>
+<tr class='radius'>
+<td>
+Retype key:
+</td>
+<td>
+<input type="password" class="text-input sharedkey_retype" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Host:
+</td>
+<td>
+<input type="text" class="text-input ip" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Base distinguished name:
+</td>
+<td>
+<input type="text" class="text-input base_dn" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Admin distinguished name:
+</td>
+<td>
+<input type="text" class="text-input admin_dn" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Admin password:
+</td>
+<td>
+<input type="password" class="text-input admin_passwd" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Retype password:
+</td>
+<td>
+<input type="password" class="text-input admin_passwd_retype" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Key attribute:
+</td>
+<td>
+<input type="text" class="text-input key_attr" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Filter:
+</td>
+<td>
+<input type="text" class="text-input filter" size="20" /><br />
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="pattern" id="steps_template_rapp">
+<div class="c-header">
+<span class="step step1"></span>
+<span class="step step2"></span>
+<span class="step step3"></span>
+<span class="step step4"></span>
+<span class="step step6"></span>
+</div>
+<div class='c-body'>
+<div class="step step1" style="display:none;">
+Do you want to enter a list of RAPs to be provisioned by users?<br>
+<ul>
+<li>
+<label class='alignlabel'><input id="step1_yes" class="radio" name="step1" type="radio" checked>Yes -- I want to enter the list now</label><br />
+</li>
+<li>
+<label class='alignlabel'><input id="step1_no" class="radio" name="step1" type="radio">No -- I will provision the RAPs later</label>
+</li>
+</ul>
+</div>
+<div class="step step2">
+<table class="layout-table">
+<tr>
+<td>
+RAPs assigned to Groups other than <span class="groupname blue">Default</span> (<span id='countRapsList'>0</span>):
+</td>
+<td />
+<td>
+RAPs assigned to Group <span class="groupname blue">Default</span> (<span class='countRapsListGroupDefault'>0</span>):
+</td>
+</tr>
+<tr>
+<td>
+<tr>
+<td>
+<div id='rapsList' class='step2_raps_list'></div>
+</td>
+<td style="width: 15px; margin: 0 auto;">
+<div class="buttonPE" id="step2_button_gt">&gt;</div>
+<div class="buttonPE" id="step2_button_lt">&lt;</div>
+<div class="buttonPE" id="step2_button_gtgt">&gt;&gt;</div>
+<div class="buttonPE" id="step2_button_ltlt">&lt;&lt;</div>
+</td>
+<td>
+<div id='rapsListGroupDefault' class='step2_raps_list'></div>
+</td>
+</tr>
+<tr>
+<td>
+<div class='dialogWraper'>
+<div id="import" class="dialog" style="display: none;">
+<div class="dialog_body">
+.CSV file to import:
+<form name="registerForm" enctype="multipart/form-data" method="POST" action="/screens/cmnutil/importFile.html" target="wms-cgi-create"  style="margin: 0;">
+<input id="input_import" name="csvFile" type="file" class="text-input" size="20" /><br />
+<input type='hidden' name='callback' />
+</form>
+</div>
+</div>
+<div id="add_rap" class="dialog" style="display: none;">
+<div class="dialog_body">
+<table class="layout-table">
+<tr>
+<td>
+Mac address:
+</td>
+<td>
+<input type="text" class="text-input rap_mac" size="20" /><br />
+</td>
+</tr>
+<tr>
+<td>
+Name:
+</td>
+<td>
+<input type="text" class="text-input rap_name" size="20" /><br />
+</td>
+</tr>
+<tr>
+<td>
+Description:
+</td>
+<td>
+<input type="text" class="text-input rap_desc" size="20" /><br />
+</td>
+</tr>
+<tr>
+<td>
+AP Name:
+</td>
+<td>
+<input type="text" class="text-input rap_apname" size="20" />
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="buttonPE" id="step2_button_import">Import...</div>
+<div class="buttonPE" id="step2_button_add">Add</div>
+<div class="buttonPE" id="step2_button_delete">Delete</div>
+<div class="buttonPE" id="step2_button_delete_all"><nobr>Delete All</nobr></div>
+</td>
+<td />
+<td>
+<span id="step1_show" class="blue underlined">Show Usernames & Descriptions</span>
+<span id="step1_hide" class="blue underlined" style="display:none;">Hide Usernames & Descriptions</span>
+</td>
+</tr>
+</table>
+<br />
+<div id="step1_bottom_table" style="display: none; width: 665px;">
+<div id='rapsListFull'  style="float:left;"></div>
+<div style="width: 85px; padding: 60px 0 0 5px; float: right;">
+Click to edit any entry. SHIFT-click or CTRL-click to edit multiple entries.
+</div>
+</div>
+<iframe id="import_result" name='wms-cgi-create' style='display: none'></iframe>
+</div>
+<div class="step step3">
+</div>
+<div class="step step4">
+<form name="generateForm" enctype="multipart/form-data" method="POST" action="/screens/wms/geninstrpdf.html" target="wms-cgi-create">
+<input id="step4_checkbox" class="input-checkbox" name="step4" type="checkbox" checked><label for="step4_checkbox">Generate provisioning instructions for users </label><br /><br />
+<span class="switchable_4">IP address or hostname of Master Controller: </span><br />
+<input type="text" name="ip" class="text-input switchable_4" id="step4_ip" size="30" maxlength="32" /><br /><br />
+<span class="switchable_4">Instruction text (256 chars max): </span><br />
+<textarea class="text-input switchable_4" name="description" id="step4_text" cols="30" rows="6"></textarea><br /><br />
+<input type='hidden' name='callback' />
+<div class="buttonPE switchable_4" id="step4_button">Generate &amp; Save File...</div>
+</form>
+<iframe id="pdfGenerate" name='wms-cgi-create' style='display: none'></iframe>
+</div>
+<div class="step step6">
+<div id="step6_table" class="step6_finish t_read_only" style="overflow: hidden;"></div>
+<br />
+<div style="margin: 30px 0 15px 0;"><img src="/images/wizard-finish-arrow.gif" /> To repeat Wizards 3-6 above for another Group, click <span id="step6_again" class="blue underlined">again</span>.</div>
+<div><img src="/images/wizard-finish-arrow.gif" /> To complete the Mobility Controller Setup, click the <strong>Finish</strong> button below.</div>
+</div>
+<div class="dialog" style="display: none;">
+<div class="dialog_header">
+<input class="radio" name="step1-dialog" type="radio" checked><label>First radio</label><br />
+<input class="radio" name="step1-dialog" type="radio"><label>Second radio</label>
+</div>
+<div class="dialog_body">
+<input type="text" class="text-input" size="20" /> Label 1<br />
+<input type="text" class="text-input" size="20" /> Label 2<br />
+<input type="text" class="text-input" size="20" /> Label 3<br />
+<input type="text" class="text-input" size="20" /> Label 4<br />
+</div>
+<div class="dialog_footer">
+<div class='buttonPE buttonCancel'>Cancel</div>
+<div class='buttonPE buttonOK'>Ok</div>
+</div>
+</div>
+</div>
+</div>
+<div id="steps_template_wired_lans"  class="pattern" >
+<div class="c-header">
+<span class="step step1"></span>
+<span class="step step2"></span>
+<span class="step step3"></span>
+<span class="step step4"></span>
+<span class="step step5"></span>
+<span class="step step6"></span>
+<span class="step step7"></span>
+<span class="step step8"></span>
+<span class="step step9"></span>
+</div>
+<div class='c-body'>
+<div class="step step1" style="display:none;">
+<div id='AP_model_section'>
+<p>Select the types of RAPS you anticipate having in Group <span class="groupname blue">Default</span>.</p>
+<table style='margin-left:-3px'>
+<tr><td>
+<div id='wdl_step1_modelsList'></div>
+</td><td>
+<div class='dialogWraper'>
+<div id="addModel_dialog" class="dialog" style="display: none">
+<div class="dialog_body">
+<input type='hidden' id='wdl_addmodel_confirmed' name='confirmed' value=''/>
+<div id='portsList' class='wdl_step1_models_dialog_list'>
+<div class="item-template" style="display: none">
+<div class="modalNames"><input type='checkbox' class="wdl_checkbox "/><label></label></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="buttonPE buttonPE-active" id="wdl_step1_button_add">Add</div><br /><br />
+<div class="buttonPE buttonPE-disabled" id="wdl_step1_button_remove">Remove</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="wdl_ports_to_conf" style='display: none'>
+<p class='paragraphSpacing'>Ports to configure:</p>
+<div id='wdl_ports_conf'>
+<div class='item-template' style='display: none'>
+<input type='checkbox' class="wdl_checkbox " /><label style='margin-right: 12px;'>Port </label> <span> </span>
+</div>
+<div class='items'>
+</div>
+</div>
+</div>
+<p> <div id='wdl_show_cur_port_conf'> <img  style='vertical-align:middle' src='/images/gpp_arrow_down.gif'/>&nbsp;<a href="" >Show current port configuration</a> </div> <div style="display: none" id='wdl_hide_cur_port_conf'><img  src='/images/gpp_arrow_up.gif' style='vertical-align:middle'/>&nbsp;<a href="">Hide current port configuration</a></div></p>
+<div style="display: none;" id="wdl_cur_port_conf_section">
+<p>
+The table that follows table shows the maximum numberof ports for the RAP types selected above.<br />
+Settings for ports not present on any particular RAP will be ignored by that RAP.</p>
+<div id="wdl_cur_port_conf" class='t_read_only'></div>
+</div>
+</div>
+<div class="step step2" style="display:none;">
+</div>
+<div class="step step3" style="display:none;">
+<div id="wdl_access_ports"></div>
+<p><div id='wdl_show_uplink_port'><img  style='vertical-align:middle' src='/images/gpp_arrow_down.gif'/>&nbsp;<a href="">View/edit uplink port settings</a> </div>
+<div id='wdl_hide_uplink_port' style="display: none"> <img  src='/images/gpp_arrow_up.gif' style='vertical-align:middle'/>&nbsp;<a href="">Hide uplink port settings</a></div></p>
+<div style="display: none;" id="wdl_uplink_port_section">
+<div id="wdl_uplink_port"></div>
+<p>Note: Steps 4-7 below apply only to the selected access ports -- there is no authentication for the uplink port.</p>
+</div>
+</div>
+<div class="step step4" style="display:none;">
+<p id='access' class='paragraphSpacing'>Access control:</p>
+<label id="wdl_static" class='alignlabel no-left-margin'><input type="radio" name="wdl_accessmethod" value="static"  class="wdl_checkbox"/>Assign all users to a statically specified Role <br /></label>
+<label id="wdl_user_auth" class='alignlabel no-left-margin'><input type="radio" name="wdl_accessmethod" value="user-auth"  class="wdl_checkbox "/>Assign access based on user authentication <br /></label>
+<label id="wdl_trusted" class='alignlabel no-left-margin'><input type="radio" name="wdl_accessmethod" value="trusted"  class="wdl_checkbox"/>Trusted -- open access</label>
+<br />
+<br />
+<br />
+<div id='msg' style='display:none'> </div>
+</div>
+<div class="step step5" style="display:none;">
+</div>
+<div class="step step6" style="display:none;">
+</div>
+<div class="step step7" style="display:none;">
+</div>
+<div class="step step8" style="display:none;">
+</div>
+<div class="step step9" style="display:none;">
+<br />
+<p><img src="/images/wizard-finish-arrow.gif" /> Click the <span style="font-weight: bold;">Continue</span></b> to configure Wireless LANs for Group <span id="wired_lans_grp"  style='color:2222cc' ></span>.</p>
+<p><img src="/images/wizard-finish-arrow.gif" /> You can go through the Wired LANs steps again, to <span id="wired_lans_again" class="blue underlined"> configure other ports in group <span id='wiredLansGrp'> </span> </span></b></p>
+<p><img src="/images/wizard-finish-arrow.gif" /> If you are all done, you can  <span id="wired_lans_finish" class="blue underlined">finish now</span>.</p>
+</div>
+</div>
+<div id="vlan1_3_ip_popup" style='display: none'>
+<div class="vlan1_3_ip_popup">
+<table border="0" cellspacing="2" cellpadding="0" width="100%" class="showAll">
+<tr height="25px">
+<td width="8%"><input type="radio" class="radio radio-switch ip_mask vlanPopradio" checked name="popup_ip_1_3" /></td>
+<td width="44%"><input class='ip  showAll' type="text" style="width:102px;"/></td>
+<td width="4%">/</td>
+<td width="44%"><input class='mask showAll' type="text" style="width:102px;"/></td>
+</tr>
+<tr height="25px">
+<td><input type="radio" class="radio radio-switch ip_mask" style="margin-top:-1px" checked name="popup_ip_1_3" /></td>
+<td colspan="3">Dynamic - learn from DHCP</td>
+</tr>
+</table>
+<span class="notShowAll"><input class='text-input text-input-new ip notShowAll' type="text" maxlength="15"/> / <input class='text-input mask notShowAll' type="text" maxlength="15"/></span>
+</div>
+</div>
+<div id="vlan1_4_ip_popup" style='display: none'>
+<div class="vlan1_4_ip_popup">
+<table border="0" cellspacing="2" cellpadding="0" width="100%" class="showAll">
+<tr height="25px">
+<td width="36%"><input class='mip  showAll' type="text" style="width:165px;"/></td>
+<td width="1%">/</td>
+<td width="55%"><input class='mmask showAll' type="text" style="width:35px;"/></td>
+</tr>
+</table>
+<div id="showAllipv6IPs"></div>
+</div>
+</div>
+<div id="vlan1_3_ports_popup" style='display: none'>
+<div class="vlan1_3_ports_popup">
+<table class="popuptable" border='0' cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td width="45%">Available:</td>
+<td width="10%"/>
+<td width="45%" align='right'style='padding-right:5px'>Selected:</td>
+</tr>
+<tr>
+<td class='vSpace'>
+<div class="popUpSelectDiv">
+<select multiple="" class='all_ports PopUpSelect portmemberBox'style='width:65px;margin-left: 0px;' size="10" name="popup-ports">
+</select>
+</div>
+</td>
+<td>
+<table  border='0' cellpadding="0" cellspacing="0">
+<tr>
+<td align="center" valign="bottom" width="10%">
+<div class="buttonPE btn_lt"><img src="/images/wizard-button-lt.gif"></div>
+</td>
+</tr>
+<tr><td height='6px'></td></tr>
+<tr>
+<td align="center" valign="top">
+<div class="buttonPE btn_gt"><img src="/images/wizard-button-gt.gif"></div>
+</td>
+</tr>
+<tr><td height='20px'></td></tr>
+<tr>
+<td align="center" valign="bottom">
+<div class="buttonPE btn_ltlt"><img src="/images/wizard-button-ltlt.gif"></div>
+</td>
+</tr>
+<tr><td height='6px'></td></tr>
+<tr>
+<td align="center" valign="top">
+<div class="buttonPE btn_gtgt"><img src="/images/wizard-button-gtgt.gif"></div>
+</td>
+</tr>
+</table>
+</td>
+<td class='vSpace'>
+<div class="popUpSelectDiv popUpSelectDiv2">
+<select multiple="" class='selected_ports PopUpSelect portmemberBox' style='width:65px;margin-left: 0px;'size="10" name="popup-ipports">
+</select>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="vlan1_3_dhcp_popup" style='display: none;'>
+<div class="vlan1_3_dhcp_popup">
+<ul class="pannelLiRadio">
+<li class="pannelLiRadio panelRadio">
+<label class='alignlabel'><input type="radio" class="radio radio-switch none" name="popup_dhcp_1_3" onclick='$(".extended_block").hide();' />None</label>
+</li>
+<li class="pannelLiRadio panelRadio">
+<label class='alignlabel'><input type="radio" class="radio radio-switch relay" name="popup_dhcp_1_3" onclick='$(".extended_block").hide(); $(".popup_dhcp_1_3_relay_block").show();' />Relay to external</label>
+</li>
+<li class="pannelLiRadio panelRadio" id="actAsServer">
+<label class='alignlabel'><input type="radio" class="radio radio-switch server" name="popup_dhcp_1_3" onclick='$(".extended_block").hide(); $(".popup_dhcp_1_3_server_block").show();' />Act as server</label>
+</li>
+</ul>
+<div class="popup_dhcp_1_3_relay_block extended_block" style="display: none;margin-left:0px;">
+<table class="popup_dhcp_1_3_table"style='margin-left: 0px;'>
+<tr><td> IP Address:</td></tr>
+<tr><td><input type="text" maxlength="15" name="dhcp_iphelper" style='width:125px;'/></td></tr>
+</table>
+</div>
+<table class="popup_dhcp_1_3_server_block extended_block popup_dhcp_1_3_table" style="display: none;margin-left: 0px;width:120px;">
+<tbody>
+<tr>
+<td nowrap="nowrap">Network:</td>
+</tr>
+<tr>
+<td>
+<input type="text" value="" name="dhcp_network" class='popup_dhcp_textbox' style='width:125px;'/>
+</td>
+</tr>
+<tr>
+<td nowrap="nowrap" class='lebelText'>Netmask:</td>
+</tr>
+<tr>
+<td>
+<input type="text" value="" name="dhcp_netmask" maxlength="15" class='popup_dhcp_textbox' style='width:125px;'/>
+</td>
+</tr>
+<tr>
+<td nowrap="nowrap" class='lebelText'>Domain name:</td>
+</tr>
+<tr>
+<td>
+<input type="text" value="" name="dhcp_domain" class='popup_dhcp_textbox' style='width:125px;'/>
+</td>
+</tr>
+<tr>
+<td nowrap="nowrap" class='lebelText'>Default router:</td>
+</tr>
+<tr>
+<td>
+<input type="text" value="" name="dhcp_def_router" class='popup_dhcp_textbox' style='width:125px;'/>
+</td>
+</tr>
+<tr>
+<td nowrap="nowrap" class='lebelText'>DNS server:</td>
+</tr>
+<tr>
+<td>
+<input type="text" value="" name="dhcp_dns1" class='popup_dhcp_textbox' style='width:125px;'/>
+</td>
+</tr>
+<tr>
+<td nowrap="nowrap" class='lebelText'>Netbios name servers:</td>
+</tr>
+<tr>
+<td>
+<input type="text" value="" name="dhcp_wins1" class='popup_dhcp_textbox' style='width:125px;'/>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id='popupSpeedDuplex' style='display:none'>
+<table class="popupSpeedDuplex_container">
+<tr><td>Speed:</td><td>Duplex:</td></tr>
+<tr>
+<td><select class="popupSpeedDuplex_speed"></select></td>
+<td><select class="popupSpeedDuplex_duplex"></select></td>
+</tr>
+</table>
+</div>
+<div id="vlan5_7_newserver_popup" style='display: none'>
+<div class="vlan5_7_newserver_popup">
+<select class="vlan5_7_newserver_select">
+<option>New Auth Server</option>
+</select>
+</div>
+</div>
+<div id="vlan5_7_sharedkey_popup" style='display: none'>
+<div class="vlan5_7_sharedkey_popup">
+<table>
+<tbody>
+<tr>
+<td nowrap="nowrap">Shared Key:</td>
+<td>
+<input type="password" value="" class="auth_sharedkey"/>
+</td>
+</tr>
+<tr>
+<td nowrap="nowrap">Retype:</td>
+<td>
+<input type="password" value="" class="auth_retype" />
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="vlan5_8_role_vlan_popup" style='display: none'>
+<div class="vlan5_8_role_vlan_popup">
+<table>
+<tr>
+<td>
+VLAN IDs:
+</td>
+<td>
+<span class='vlan5_8_role_vlan_popup_input_span'></span>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div id="vlan5_8_rules_1_popup" style='display: none'>
+<div class="vlan5_8_rules_1_popup">
+<select class="rules_select">
+<option value="any">any</option>
+<option value="user">user</option>
+<option value="host">host</option>
+<option value="network">network</option>
+<option value="alias">alias</option>
+</select>
+<div style="display: none;" class="srchostipdiv vlan5_8_rules">Host IP: <input length="1" class="srchostip"/></div>
+<div style="display: none;" class="srcnetworkdiv vlan5_8_rules">
+<table class="layouttable">
+<tbody>
+<tr>
+<td><input length="1" class="sip"/></td>
+<td>/</td>
+<td><input length="1" class="srcnetmask"/></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="display: none;" class="srcaliasdiv vlan5_8_rules">
+<select length="1" class="srcalias">
+<option value="mswitch">mswitch</option>
+<option value="any">any</option>
+<option value="user">user</option>
+</select>
+</div>
+</div>
+</div>
+<div id="vlan5_8_rules_service_popup" style="display: none;">
+<div class="vlan5_8_rules_service_popup">
+<select class="service">
+<option value="any">any</option>
+<option value="tcp">tcp</option>
+<option value="udp">udp</option>
+<option value="service">service</option>
+<option value="protocol">protocol</option>
+<option value="application">Application</option>
+<option value="applicationcategory">Application Category</option>
+</select>
+<div class="servicediv vlan5_8_service" style="display: none;">
+<table class="layouttable">
+<tbody>
+<tr>
+<td>
+<input class="port1" length="1">
+</td>
+<td>/</td>
+<td>
+<input class="port2" length="1">
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="servicenamediv vlan5_8_service" style="display: none;">
+Service:
+<select class="servicename" length="1">
+</select>
+</div>
+<div class="applicationnamediv vlan5_8_service" style="display: none;">
+Applications:
+<select class="applicationname" length="1">
+</select>
+</div>
+<div class="applicationcategorynamediv vlan5_8_service" style="display: none;">
+Application Categories:
+<select class="applicationcategoryname" length="1">
+</select>
+</div>
+<div class="serviceprotodiv vlan5_8_service" style="display: none;">
+Protocol:
+<input class="serprotonum" size="3" type="text">
+</div>
+</div>
+</div>
+<div id="vlan5_8_rules_action_popup" style="display: none;">
+<div class="vlan5_8_rules_action_popup">
+<select class="popup_action">
+<option value="permit">permit</option>
+<option value="deny">drop</option>
+<option value="deny send-deny-response">reject</option>
+<option value="dst-nat">dst-nat</option>
+<option value="redirect">redirect to tunnel</option>
+<option value="route">route</option>
+</select>
+<div style="display: none;" class="srcnatdiv vlan5_8_action">
+NAT Pool: <br />
+<select class="natpool"></select>
+</div>
+<div style="display: none;" class="dstnatdiv vlan5_8_action">
+<table class="layouttable">
+<tbody>
+<tr>
+<td>
+<input length="16" class="ipaddr"/>
+</td>
+<td>/</td>
+<td>
+<input length="4" class="port"/>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="display: none;" class="dualnatdiv vlan5_8_action">
+<table class="layouttable">
+<tbody>
+<tr>
+<td>Port:</td>
+</tr>
+<tr>
+<td>
+<input length="4" class="dualport"/>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="display: none;" class="opcodediv vlan5_8_action">
+Tunnel Id: <input size="4" class="opcodet"/>
+</div>
+<div style="display: none;" class="opcodediv2 vlan5_8_action">ESI Group
+<input type="text" size="10" value="" class="esigroup"/>
+<input type="button" onclick="SetupWizard.currPanelFunc.select_esi_group()" class="button esibutton" value="<--" />
+<select class="opcodeg"></select>
+<br/>Traffic Direction
+<select class="opcoded"></select>
+</div>
+<div style="display: none;" class="routediv vlan5_8_action">
+src-nat: <input type="checkbox" class="src-nats radiocheckbox"/>
+</div>
+</div>
+</div>
+<div id="vlan5_9_attr_popup" style='display: none'>
+<div class="vlan5_9_attr_popup">
+Attribute: <select class="attr_select"><option>select an attribute</option></select>
+</div>
+</div>
+<div id="vlan5_9_cond_popup" style='display: none'>
+<div class="vlan5_9_cond_popup">
+Condition:
+<select class="auth_cond"></select>
+</div>
+</div>
+<div id="vlan5_9_role_popup" style='display: none'>
+<div class="vlan5_9_role_popup">
+Role:
+<select class="auth_role"></select>
+</div>
+</div>
+<div id="auth_dialog" class="dialog" style="display: none;">
+<div>
+<div class="dialog_header select_servers">
+<label class='alignlabel'><input type="radio" class="radio auth_known" name="auth_radio" />Select from known servers</label><br />
+<label class='alignlabel'><input type="radio" class="radio auth_new" name="auth_radio" />Specify new server</label><br />
+</div>
+<div class="dialog_body select_authentication">
+<div class="known" style="display:none;">
+Authentication servers:<br />
+<div class="step3_known_servers_list"></div>
+</div>
+<div class="new_server">
+<table class="layout-table">
+<tr>
+<td>
+Server type:
+</td>
+<td>
+<label class='alignlabel'><input type="radio" class="radio auth_type" name="auth_type" checked />RADIUS</label>
+<label class='alignlabel'><input type="radio" class="radio auth_typeLDAP" name="auth_type"/>LDAP</label>
+</td>
+</tr>
+<tr class="radius">
+<td>
+Name:
+</td>
+<td>
+<input type="text" class="text-input name" size="20" /><br />
+</td>
+</tr>
+<tr class="radius">
+<td>
+IP address:
+</td>
+<td>
+<input type="text" class="text-input ip" size="20" /><br />
+</td>
+</tr>
+<tr class="radius">
+<td>
+Auth port:
+</td>
+<td>
+<input type="text" class="text-input authport" size="20" /><br />
+</td>
+</tr>
+<tr class="radius">
+<td>
+Acct port:
+</td>
+<td>
+<input type="text" class="text-input accport" size="20" /><br />
+</td>
+</tr>
+<tr class="radius">
+<td>
+Shared key:
+</td>
+<td>
+<input type="password" class="text-input sharedkey" size="20" /><br />
+</td>
+</tr>
+<tr class="radius">
+<td>
+Retype key:
+</td>
+<td>
+<input type="password" class="text-input sharedkey_retype" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Name:
+</td>
+<td>
+<input type="text" class="text-input name" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Host:
+</td>
+<td>
+<input type="text" class="text-input ip" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Base distinguished name:
+</td>
+<td>
+<input type="text" class="text-input base_dn" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Admin distinguished name:
+</td>
+<td>
+<input type="text" class="text-input admin_dn" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Admin password:
+</td>
+<td>
+<input type="password" class="text-input admin_passwd" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Retype password:
+</td>
+<td>
+<input type="password" class="text-input admin_passwd_retype" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Auth port:
+</td>
+<td>
+<input type="text" class="text-input authport" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Key attribute:
+</td>
+<td>
+<input type="text" class="text-input key_attr" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Filter:
+</td>
+<td>
+<input type="text" class="text-input filter" size="20" /><br />
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div id="connectivity_sharedkey_popup" style='display: none'>
+<div class="sharedkey_popup">
+<table>
+<tbody>
+<tr>
+<td nowrap="nowrap">Enter Key:</td>
+</tr>
+<tr>
+<td>
+<input type="password" value="" class="auth_sharedkey"/>
+</td>
+</tr>
+<tr>
+<td nowrap="nowrap">Retype:</td>
+</tr>
+<tr>
+<td>
+<input type="password" value="" class="auth_retype" />
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="edit_dialog" class="dialog" style="display: none;">
+<div>
+<div class="dialog_body">
+<table class="layout-table">
+<tr>
+<td>
+Server Name:
+</td>
+<td>
+<span class="name"></span>
+</td>
+</tr>
+<tr>
+<td>
+Server Type:
+</td>
+<td>
+<span class="server_type"></span>
+</td>
+</tr>
+<tr class='radius'>
+<td>
+IP address:
+</td>
+<td>
+<input type="text" class="text-input ip" size="20" /><br />
+</td>
+</tr>
+<tr>
+<td>
+Auth port:
+</td>
+<td>
+<input type="text" class="text-input authport" size="20" /><br />
+</td>
+</tr>
+<tr class='radius'>
+<td>
+Acct port:
+</td>
+<td>
+<input type="text" class="text-input accport" size="20" /><br />
+</td>
+</tr>
+<tr class='radius'>
+<td>
+Shared key:
+</td>
+<td>
+<input type="password" class="text-input sharedkey" size="20" /><br />
+</td>
+</tr>
+<tr class='radius'>
+<td>
+Retype key:
+</td>
+<td>
+<input type="password" class="text-input sharedkey_retype" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Host:
+</td>
+<td>
+<input type="text" class="text-input ip" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Base distinguished name:
+</td>
+<td>
+<input type="text" class="text-input base_dn" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Admin distinguished name:
+</td>
+<td>
+<input type="text" class="text-input admin_dn" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Admin password:
+</td>
+<td>
+<input type="password" class="text-input admin_passwd" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Retype password:
+</td>
+<td>
+<input type="password" class="text-input admin_passwd_retype" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Key attribute:
+</td>
+<td>
+<input type="text" class="text-input key_attr" size="20" /><br />
+</td>
+</tr>
+<tr class="ldap">
+<td>
+Filter:
+</td>
+<td>
+<input type="text" class="text-input filter" size="20" /><br />
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</td></tr>
+<tr id ='bottom_nav'valign ="bottom"><td id="navpanel" style='padding-left:0px;padding-bottom: 16px;'>navigation panel</td></tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr id="remoteNodeHelpRow"   valign=""top" style="background-color: rgb(220,220,220);display:none;height:25px;" align="center">  <td colspan='2' valign="top" align="right">
+<table> <tr> <td style='height:5px;' colspan='2'> </tr>
+<tr> <td>
+<div id='showhelphrefdiv'> <a href="javascript:SetupWizard.handleRemoteNodeHelp('Help');"> <font size='3'> Help </font> </a></div>
+<div id='showDonehrefdiv' style="background-color:#ffffff;width:310px;display:none;text-align:center;"> For Help, click any text in &nbsp &nbsp <font color='green' style='font-style:italic;'> green italics </font> &nbsp &nbsp <a href="javascript:SetupWizard.handleRemoteNodeHelp('Done');"> <font size='2'> Done </font> </a> </div> <div style='width:10px;'> </div>
+</td> <td style='width:5px;'> </td>
+</tr>
+</table>
+</td>
+</tr>
+<tr id="remoteNodeMidRow"    valign="middle" style="background-color: rgb(220,220,220);display:none;" align="center">  <td> <div class="shadow" id="remotenodepopup" > </div> <div class="shadow" id="rebootremotenodepopup" style="display:none;" >  </div> <div class="shadow" id="remotenodediagnosticspopup" style="display:none;" >  </div> </td>
+<td width="5%" valign="top" align="center"> </td>
+</tr>
+</table>
+<script>
+var vm = document.getElementById("imgpanel");
+if (vm) {
+var td = document.createElement('TD');
+var navapp = (navigator.vendor) ? navigator.vendor.indexOf("Apple") : -1;
+if (navapp != -1) {
+td.style.height = "51px";
+}
+vm.appendChild(td);
+var imgpanel=document.getElementById('imgpanel');
+if (isfactoryDefault) {
+imgpanel.style.display = 'none';
+imgpanel.vAlign="middle";
+if(oem_shortname.toLowerCase().match('dell')) {
+imgpanel.style.height="51px";
+var tbl = document.createElement('TABLE');
+tbl.setAttribute("width", "100%");
+tbl.setAttribute("cellspacing", "0");
+tbl.setAttribute("cellpadding", "0");
+td.appendChild(tbl);
+var tbdy = document.createElement('TBODY');
+tbl.appendChild(tbdy);
+var tr = document.createElement('TR');
+tbdy.appendChild(tr);
+var td = document.createElement('TD');
+td.setAttribute("id", "pageheader");
+tr.appendChild(td);
+var tr = document.createElement('TR');
+tbdy.appendChild(tr);
+} else {
+imgpanel.style.height = "51px";
+td.setAttribute("height", "51px");
+td.setAttribute("width", "100%");
+imgpanel.style.backgroundImage="url('/images/banner-gradient.gif')";
+var tbl = document.createElement('TABLE');
+tbl.setAttribute("cellspacing", "0");
+tbl.setAttribute("cellpadding", "0");
+td.appendChild(tbl);
+var tbdy = document.createElement('TBODY');
+tbl.appendChild(tbdy);
+var tr = document.createElement('TR');
+var td = document.createElement('TD');
+var td1 = document.createElement('TD');
+var td2 = document.createElement('TD');
+td2.setAttribute("style", "padding-left: 15px;");
+tr.appendChild(td);
+tr.appendChild(td1);
+tr.appendChild(td2);
+var bg_div = document.createElement('div');
+bg_div.setAttribute("id", "bgimg_container");
+if ($.browser.msie) $(bg_div).css('top', '0');
+if ($.browser.mozilla) $(bg_div).css('top', '3px')
+.css('left', '3px')
+.css('right', '3px');
+var img = document.createElement('img');
+img = document.createElement('img');
+img.setAttribute("id", "titleimg");
+img.setAttribute("src", "/images/setup-wizard-logo.gif");
+td.appendChild(img);
+td1.setAttribute("bgcolor", "#cccccc");
+var setupPageHeader = document.createElement('div');
+setupPageHeader.setAttribute("id", "setupPageHeader");
+td2.appendChild(setupPageHeader);
+tbdy.appendChild(tr);
+}
+} else {
+imgpanel.style.height="51px";
+var tbl = document.createElement('TABLE');
+tbl.setAttribute("width", "100%");
+tbl.setAttribute("cellspacing", "0");
+tbl.setAttribute("cellpadding", "0");
+td.appendChild(tbl);
+var tbdy = document.createElement('TBODY');
+tbl.appendChild(tbdy);
+var tr = document.createElement('TR');
+tbdy.appendChild(tr);
+var td = document.createElement('TD');
+td.setAttribute("id", "pageheader");
+tr.appendChild(td);
+var tr = document.createElement('TR');
+tbdy.appendChild(tr);
+var td = document.createElement('TD');
+td.setAttribute("id", "globalnavcontainer");
+tr.appendChild(td);
+}
+}
+if (isfactoryDefault) {
+SetupWizard.welcome_page();
+} else {
+var q = new JsxwQuery();
+var task = q.getValue("task");
+ArciHelper.setGlobalNavListII("Configuration");
+if(task == "config_lan") {
+SetupWizard.deploy = "default";
+SetupWizard.qtask = task;
+SetupWizard.showWizardPanel();
+} else if(task == "remote_lan") {
+SetupWizard.deploy = "remote";
+SetupWizard.qtask = task;
+SetupWizard.showWizardPanel();
+} else {
+for (var key in SetupWizard.en_task_list) {
+if (key!=task) {
+SetupWizard.en_task_list[key]=false;
+}
+}
+SetupWizard.showWizardPanel(0);
+}
+}
+setWellcomeContentHeight();
+document.title= SetupWizard.wztitle.firstChild.nodeValue;
+$(':text,:password').live('mouseup', function(event) {
+if (!this.readOnly) {
+if (this.wasBlurred || typeof this.wasBlurred=='undefined') {
+var obj = this;
+setTimeout(function(){obj.select(); obj=null}, 1);
+this.wasBlurred = false;
+}
+if (!this.isProcessed) {
+$(this).blur(function(){this.wasBlurred = true});
+this.isProcessed = true;
+}
+}
+});
+function printSelection(node){
+var vm1= document.getElementById(node);
+var content=vm1.innerHTML
+var pwin=window.open('','print_content','width=750,height=500,location=0,scrollbars=yes');
+pwin.document.open();
+pwin.document.write('<html style="overflow:auto;"> <head> ');
+pwin.document.write('<link type="text/css" rel="Stylesheet" href="/clilib/wizard.css" /> ');
+pwin.document.write(' <link type="text/css" rel="Stylesheet" href="/clilib/page_header.css" /> ');
+pwin.document.write('<link type="text/css" rel="Stylesheet" href="/clilib/style_pe.css" /> ');
+pwin.document.write(' </head> <body style="overflow:auto;">'+content+'</body>');
+pwin.document.write("<script defer language='javascript' type='text/javascript'>window.print();<\/script>")
+pwin.document.write('</html>');
+pwin.document.close();
+}
+function printCommands() {
+var vm = document.getElementById("commands_popup");
+var vmCommand = document.getElementById("command")
+if($.browser.msie == true) {
+if(parseFloat($.browser.version) < 10){
+$(vm).width(356);
+$(vmCommand).width(326);
+}
+}
+var vmHead =  document.getElementById("commands_head");
+if(vm) {
+vm.style.display = '';
+}
+var commandToBePushed = CommandBuilder.cmdReturn();
+var strCommands = commandToBePushed == "" ? "NO CHANGES MADE." : commandToBePushed;
+if(vmCommand)
+$(vmCommand).html(strCommands);
+}
+function commandClose() {
+var vm = document.getElementById("commands_popup");
+if(vm) {
+vm.style.display = 'none';
+}
+}
+function warmPopupClose() {
+var vm = document.getElementById("warning_popup");
+if(vm) {
+vm.style.display = 'none';
+}
+}
+</script>
+<div id='cmd_print'>
+</div>
+<div id='cmd-div'></div>
+<div id="exit_popup" style='display: none;'>
+<span class="exit-head"><strong>Exit now?</strong></span>
+<p>
+Exiting the Wizard now will discard all settings specified so far.
+</p>
+<span class="answer">
+<a onclick="$('#exit_popup').hide()" class="not-exit" href="#"></a>
+<a class="exit" href="#" onclick='SetupWizard.exit()'></a>
+</span>
+</div>
+<div id="cmd_debugging" style="display: none;">
+<table>
+<tbody>
+<tr>
+<td>
+<div id="setupdata"></div>
+</td>
+<td>
+<div id="commands"></div>
+</td>
+</tr>
+<tr>
+<td colspan="2" align="right">
+<input class="debugbutton" onclick="cbDriver.close()" value=" Close " type="button">
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id='cmd_debugging' style="display: none;">
+<table><tbody>
+<tr><td><div id='setupdata'></div></td>
+<td><div id='commands'></div></td></tr>
+<tr><td colspan='2' align='right'>
+<input type='button' class='debugbutton' onClick='cbDriver.close()' value=' Close ' />
+</td></tr></tbody></table>
+</div>
+<div id='commands_popup' style='display: none;'>
+<table><tbody>
+<tr><td><div class='headerText' id='headerText'> <b> Commands to be Pushed </b> </div></td></tr>
+<tr><td><div id='command'></div></td></tr>
+<tr><td align='right'>
+<a href='#' class='closebutton' onclick='commandClose()' />
+</td></tr></tbody></table>
+</div>
+<div id='warning_popup' style='display: none;'>
+<table><tbody>
+<tr><td><div class='headerText' id='headerText'> <b>  Warning </b> </div></td></tr>
+<tr><td>  <img  id='warn_img' style='float:left' src='/images/warning-icon-large.gif'/> <div id='warning_message'></div></td>
+<tr><td align='right'>
+<input type='image' id='btn_ok' class='closebutton' src='/images//wizard-button-ok.gif' onclick='warmPopupClose()' onmouseover='this.src="/images/wizard-button-ok-roll.gif"' onmouseout='this.src="/images/wizard-button-ok.gif"'/>
+</td></tr></tbody></table>
+</div>
+<div id='ssid_vlan_popup' style='display: none;'>
+<table><tbody>
+<tr><td><div class='headerText' id='headerText'> <b>  Specify VLAN Name </b> </div></td></tr>
+<tr height='23px'> <td> <div id="topMessage"> </div> </td> </tr>
+<tr height='23px'> <td> <table> <tr height="23px">  <td> Select the Name to use:    </td> </tr> <tr height='23px'>  <td> <select style="width:100px;" id="vlanNameList" onchange="SetupWizard.currPanelFunc.onActionChangeVLAN()" >  </select> </td> </tr> </table> </td> </tr>
+<tr height='23px'> <td> <div id="bottomMessage"> <p> Note: Make sure to run the Controller Wizard on each local controller associated with this master controller, and fill out the VLAN table appropriately. </p> </div> </td> </tr>
+<tr><td>  </td> </tr>
+<tr height='23px'><td align='right'>
+<input type='image' id='btn_ok' class='closebutton' src='/images//wizard-button-ok.gif' onclick='SetupWizard.currPanelFunc.ssidVlanPopupClose()' onmouseover='this.src="/images/wizard-button-ok-roll.gif"' onmouseout='this.src="/images/wizard-button-ok.gif"'/>
+</td></tr></tbody></table>
+</div>
+<script type="text/javascript" src="/jscripts/wizard/final_finish.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/connectivity.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/GolikGrid.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/vlan_interface.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/uplink.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/cc_ports.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/internalguest.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/auth_encrypt.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/captive_portal.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/role_policy.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/role_assignment.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/cb_driver.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wired_lan_2.js"></script>
+<script type="text/javascript">
+if(isfactoryDefault && oem_shortname.toLowerCase().match('dell')) {
+var model = "<% _switch_model_internal_ %>";
+var hName = "<img src='/images/img_title.png' />";
+var tCon = "<div id='oem_hdr'>";
+tCon += "<div id=\"logoimg\"><img src='/images/logo-mobility-switch.gif' /></div>" +
+"<div class='title_divider1'></div>" +
+"<img class='divide_title' src='/images/om_title.png'>" +
+"<div class='title_divider1'></div>" +
+"<div id='b_hostname'>"+hName+"</div>";
+tCon += "<img class='divide_title_pow' src='/images/poweredByAruba.png'>";
+tCon += "</div>";
+tCon += "<div id='dell_wave_title'><img src='/images/dell-wave.png' /></div>";
+var e=document.getElementById("pageheader");
+e.innerHTML=tCon;
+e.style.width = "100px";
+}
+if(jQuery){
+$("#config").children().eq(0).mouseover(function(){
+$("#config").children().eq(0).addClass("saveConfigurationHover");
+}).mouseout(function(){
+$("#config").children().eq(0).removeClass("saveConfigurationHover");
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+#!/bin/sh
+
+# Usage setup_config_create <switch-name> <ip addr> <netmask> <gateway ip> <master-local> [master-ip(if local)] <country-code> <timezone> <time> <date> <admin-pass> <enable-pass> <shutdown ports y/n>
+
+INP_FILE=/tmp/setupdialog.input
+
+rm -f $INP_FILE
+if [ $# -gt "1" ]; then
+echo $1 > $INP_FILE         # switch name
+echo $2 >> $INP_FILE        # switch IP address
+echo $3 >> $INP_FILE        # switch netmask
+echo $4 >> $INP_FILE        # gateway IP
+if [ $5 = "mux" ]; then
+echo $6 >> $INP_FILE        # master IP
+echo $7 >> $INP_FILE        # mux IP
+shift;
+else
+echo $5 >> $INP_FILE        # master/local
+if [ $5 = "local" ]; then 
+echo $6 >> $INP_FILE        # master IP
+shift;
+fi
+echo $6 >> $INP_FILE        # country code
+if [ $6 != "yes" ]; then 
+echo "yes" >> $INP_FILE     # accept country code. Always YES
+fi
+fi
+echo $7 >> $INP_FILE        # Timezone
+echo $8 >> $INP_FILE        # Time
+echo $9 >> $INP_FILE        # Date
+echo ${10} >> $INP_FILE        # admin password
+echo ${10} >> $INP_FILE        # admin password - repeat
+echo ${11} >> $INP_FILE        # enable password
+echo ${11} >> $INP_FILE        # enable password - repeat
+echo ${12} >> $INP_FILE        # shut down ports yes/no
+echo "yes" >> $INP_FILE     # Accept changes
+else
+echo $1 >> $INP_FILE        # country code
+echo "yes" >> $INP_FILE     # accept country code. Always YES
+fi
+
+/mswitch/bin/setupdialog -w < $INP_FILE

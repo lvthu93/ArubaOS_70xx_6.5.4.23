@@ -1,0 +1,74 @@
+@import "framework/block/b-tiled-dahsboard/b-tiled-dahsboard.css";
+@import "framework/block/b-window-popup/b-window-popup.css";
+@import "framework/block/b-container/b-container.css";
+@import "framework/block/b-container/_wrapper/b-container_wrapper.css";
+@import "framework/block/b-name-value-pair/b-name-value-pair.css";
+@import "framework/block/b-table/b-table.css";
+@import "framework/block/b-detailed_property_sheet/b-detailed_property_sheet.css";
+@import "framework/block/b-left-sidebar/b-left-sidebar.reset.css";
+@import "framework/block/b-left-sidebar/b-left-sidebar.css";
+@import "framework/block/b-filter-panel/b-filter-panel.css";
+@import "framework/block/b-squished/b-squished.css";
+@import "framework/block/b-fixed-distribution/b-fixed-distribution.css";
+@import "framework/block/b-fixed-distribution/_minimum/b-fixed-distribution_minimum.css";
+@import "framework/block/b-traffic-component/b-traffic-component.css";
+@import "framework/block/b-legend/b-legend.css";
+#bodycontainer {
+position: absolute;
+top: 62px;
+left: 0;
+right: 0;
+bottom: 30px;
+}
+table.body {
+height: 100%;
+}
+table.body td {
+padding: 0 !important;
+}
+.main-content-bgcolor {
+background-color: #EEEEEE;
+}
+#displayAreaWrapper {
+position: relative;
+height: 100%;
+overflow: auto;
+}
+#displayArea {
+position: absolute;
+top: 0;
+bottom: 0;
+left: 0;
+right: 0;
+height: 100%;
+min-height: 472px;
+min-width: 836px;
+}
+#displayArea {
+padding-left: 8px;
+}
+.b-container {
+right: 8px;
+top: 8px;
+}
+.body-table-bottom-space {
+height: 8px;
+}
+table.content-table td {
+vertical-align: top;
+padding: 0 !important;
+}
+#b_hostname {
+color: #2D558F;
+font-weight: bold;
+font-size:13px;
+}
+#globalnavcontainer {
+padding: 0 0 2px 0;
+}
+#footer {
+position: absolute;
+bottom: 0;
+left: 0;
+right: 0;
+}

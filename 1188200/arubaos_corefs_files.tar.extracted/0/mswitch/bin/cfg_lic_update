@@ -1,0 +1,29 @@
+#!/bin/sh
+
+ncfg=/tmp/new-cfg
+
+set -x
+if [ -f /flash/config/.config ]; then
+	defconfig=`cat /flash/config/.config`
+else
+	defconfig=/mswitch/commands/factory-default.cfg
+fi
+
+if [ -f /flash/lic-pef ]; then
+	echo "Adding Default Configuration for PEF to ${defconfig}"
+	grep -v ^end ${defconfig} > ${ncfg}
+	cat /mswitch/commands/aruba-new-fw.cfg >> ${ncfg}
+	echo end >> ${ncfg}
+	cp -f ${ncfg} ${defconfig}
+	rm -f /flash/lic-pef
+fi
+
+if [ -f /flash/lic-wip ]; then
+	echo "Adding Default Configuration for WIP to ${defconfig}"
+	grep -v ^end ${defconfig} > ${ncfg}
+	cat /mswitch/commands/aruba-new-wip.cfg >> ${ncfg}
+	echo end >> ${ncfg}
+	cp -f ${ncfg} ${defconfig}
+	rm -f /flash/lic-wip
+fi
+rm -f ${ncfg}

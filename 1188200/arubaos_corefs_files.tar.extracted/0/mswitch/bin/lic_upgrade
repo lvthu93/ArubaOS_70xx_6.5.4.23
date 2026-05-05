@@ -1,0 +1,7 @@
+#!/bin/sh
+
+mysql -u root -f -e "describe licensedb.licenseinfo" | grep inactive > /dev/null 2>&1
+if [ $? = 1 ]; then
+	mysql -u root -f -e "ALTER TABLE licensedb.licenseinfo ADD inactive VARCHAR(4) DEFAULT '0' NOT NULL"
+fi
+exit 0

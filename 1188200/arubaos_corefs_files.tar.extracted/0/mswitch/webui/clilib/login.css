@@ -1,0 +1,52 @@
+@import url(global.2_0.css);
+body {
+text-align: center;
+}
+#logincontainer {
+width: 350px;
+background-color: #fff;
+color: #000;
+margin: 30px auto;
+padding: 10px;
+-moz-border-radius: 15px;
+}
+#logincontainer img {
+margin: 15px auto;
+}
+#logincontainer h1 {
+font-size: large;
+}
+#logincontainer form {
+text-align: center;
+margin-bottom: 8px;
+}
+#logincontainer table {
+margin: 0 auto;
+text-align: left;
+}
+#system-info {
+text-align: center;
+padding: 10px;
+margin-bottom: 8px;
+}
+#system-info ul {
+margin: 0 auto;
+padding: 0;
+list-style-type: none;
+display: table;
+list-style-position: outside;
+text-align: left;
+}
+#system-info li {
+}
+* html #system-info ul {
+width: 250px;
+}
+#reason {
+border: 2px solid #c00;
+background-color: #fdd;
+padding: 5px;
+width: 250px;
+margin: 0 auto 8px auto;
+text-align: left;
+}

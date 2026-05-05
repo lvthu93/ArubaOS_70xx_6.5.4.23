@@ -1,0 +1,263 @@
+#!/bin/sh
+# New image upgrades produce two kinds of ancillary images. The OLD style 
+# untars the entire directory before reboot, and the NEW style that waits
+# until after the reboot to extract the files. Only one style will be 
+# seen on each reboot.
+
+# validate OLD STYLE fully extracted ancillary directory. 
+
+extlog=/tmp/extract_log;
+upgrade_log=/tmp/upgrade_log;
+digest_file=/mswitch/ancillary_file_digest.txt;
+
+#
+# dlog [stdio] <message>
+#
+dlog()
+{
+    option=$1;
+
+    if [ "$option" != "stdout" ]; then
+        $@ >> $upgrade_log;
+    else
+        shift;
+        $@ | tee -a $upgrade_log
+    fi
+}
+
+#
+# extract_tarball <image-partition-directory> [tarball]
+#
+extract_tarball()
+{
+    imgdir=$1;
+    tmpdir=/tmp/$imgdir;
+    tarball=$2;
+    retcode=0;
+
+    if [ "$tarball" != "" ]; then
+        rm -rf $tmpdir
+        mkdir -p $tmpdir
+
+        # untar the ancillary file into /tmp to save flash space
+        tar -xf $tarball -C $tmpdir >> $extlog 2>&1
+        retcode=$?;
+    else
+        tmpdir=/flash/$imgdir
+    fi
+
+    if [ $retcode -eq 0 ]; then 
+        dlog echo "OK"
+        dlog echo -n "Validating new ancillary partition $partition..."
+        # check the ancillary digest, no linking
+
+        /mswitch/bin/check_digest $tmpdir$digest_file $tmpdir/ >> $extlog
+	retcode=$?;
+    fi
+
+    if [ "$tarball" != "" ]; then
+        if [ $retcode -ne 0 ]; then
+            dlog echo "failed." 
+	else
+	    mv $tmpdir /flash;
+        fi
+    fi
+    return $retcode;
+}
+
+
+#
+# extract_fs [-t <tarball>] [-r <no. of retries>] <pattern[img|anc]>
+#
+extract_fs()
+{
+    exec_loop=1;
+    retry_max=1;
+    retcode=255;
+
+    # As the shell implemented is very basic, we don't have any
+    # advanced built-in functions of bash like getopt(). This 
+    # loop implements a similar functionality in a primitive
+    # fashion.
+    while  [ $exec_loop -gt 0 ];
+    do
+	if [ "$1" != "" ]; then
+	    :
+	else
+	    exec_loop=0;
+	    break;
+	fi
+
+	case "$1" in
+	    -r)
+		shift;
+		retry_max=$1;
+		shift;;
+	    -t)
+		shift;
+		tarball=$1;
+		shift;;
+	    img)
+		pattern=$1;
+		shift;;
+	    anc)
+		pattern=$1;
+		shift;;
+	    *)
+		if [ "$1" != "" ]; then
+                    dlog stdout echo ERROR: Invalid/NULL pattern found $1
+                    return $retcode;
+		else
+		    exec_loop=0;
+		fi
+		break;;
+	esac
+    done
+
+    # extract each new ancillary directory, NEW STYLE with just ancillary.tar
+    image_dirs=$(ls /flash | grep ^tmp$pattern);
+
+    # If the image directories didn't exist, it could be because of two reasons
+    # a. Either we did an old-style upgrade
+    # b. We did a successful upgrade and this is just a reboot
+    if [ "$image_dirs" != "" ]; then
+	:
+    else
+	return 0;
+    fi
+
+    for ldir in $(ls /flash | grep ^tmp$pattern);
+    do 
+        retry=0;
+        partition=$(echo $ldir | sed -e 's/.*tmp'$pattern'//')
+        ldir=/flash/$ldir
+        imgdir=img$partition
+        flashdir=/flash/$imgdir
+
+        if [ "$tarball" != "" ]; then
+            tarball=$ldir/$tarball;
+
+            # check for /flash/tmpanc*/ancillary.tar
+            if [ ! -f $tarball ]; then 
+                dlog echo Error: Ancillary file not found under $ldir
+                rm -rf $ldir
+                continue
+            fi
+            dlog echo -n "Extracting new ancillary partition $partition..."
+	    rm -rf $flashdir;
+        else
+            # move the extracted files to the rightful place
+            rm -rf $flashdir;
+            mv $ldir $flashdir;
+        fi
+
+        # try up to $retry_max times in case tar extraction fails
+        while [ $retry_max -gt $retry ];
+        do
+            if [ $retry -ne 0 ]; then 
+                dlog echo -n "Retrying extraction..."
+            fi
+
+            extract_tarball $imgdir $tarball;
+            if [ $? -eq 0 ]; then
+                break;
+            fi
+            retry=$(expr $retry + 1);
+        done
+
+        # Remove the temp. ancillary store directory as all is done
+        rm -rf $ldir
+
+        if [ $retry -eq $retry_max ]; then
+            # failed. Save the reason of why it failed
+            dlog tail -n 1 $extlog
+            cp $upgrade_log $flashdir/anc_failed
+        else
+	    retcode=0;
+            dlog echo "passed."
+        fi
+    done
+
+    return $retcode;
+}
+
+#
+# This is where the script starts
+#
+cat /dev/null > $extlog;
+cat /dev/null > $upgrade_log;
+
+if [ ! -f /arubaos_ancillary.tar ]; then
+# Try to extract old-style fs [where the ancillary tar-ball is 
+# pre-extracted by upgradeImage
+extract_fs img
+status=$?;
+if [ $status -ne 0 ]; then
+    # old-style fs is not found, this could either mean upgradeImage
+    # failed or u-boot extracted the tar-ball and placed it somewhere.
+    extract_fs -r 3 -t ancillary.tar anc
+    status=$?;
+    if [ $status -ne 0 ]; then
+	echo -e "\nEXTRACT-FS: failed with return code $status";
+	exit $status;
+    fi
+fi
+
+# Now that we extracted the ancillary filesystem, we need to create
+# soft-links from rootfs into the /flash/imgX directory
+boot_part=`nvram read 0x7ff7 1`
+
+set -- $boot_part
+default_part=$2
+
+if [ "$default_part" = "00" ]; then
+    default_part=0
+else
+    default_part=1
+fi
+ancfs_path="/flash/img""$default_part"
+else
+mkdir -p /.aruba_boot/
+cd /.aruba_boot && tar xf /arubaos_ancillary.tar && cd /
+ancfs_path="/.aruba_boot"
+fi
+
+# validate the ancillary partition, soft link only
+ancfs_err=""
+if test -d $ancfs_path; then
+    echo "    [ OK ]"
+    printf %-50s "Performing integrity check on ancillary partition $default_part   "
+    cmp -s $ancfs_path/mswitch/ancillary_file_digest.txt /mswitch/ancillary_file_digest.txt
+
+    if [ $? -ne 0 ]; then
+	ancfs_err="Ancillary image stored on flash is not for this release"
+    elif [ -f $ancfs_path/anc_failed ]; then
+	ancfs_err=`tail -n 1 $ancfs_path/anc_failed`
+    else
+	/mswitch/bin/check_digest /mswitch/ancillary_file_digest.txt $ancfs_path/ link-only >> /tmp/integrity_check_out
+	if [ $? -ne 0 ]; then
+	    ancfs_err=`tail -n 1 /tmp/integrity_check_out`
+	fi
+    fi
+
+    if [ "$ancfs_err" = "" ]; then
+	echo "[ OK ]";
+	status=0;
+    else
+	status=255;
+	echo -en "[ FAIL ";
+   fi
+else 
+    ancfs_err="Ancillary files are not present"
+    echo -en "[ FAIL ";
+    status=127;
+fi
+
+if [ "$ancfs_err" != "" ]; then 
+    echo ": $ancfs_err]";
+    touch /tmp/Integrity_failed
+    echo -e "\r\n"$ancfs_err"\r" > /tmp/integrity_check_result
+    cat /usr/local/integrity_failed_msg >> /tmp/integrity_check_result
+fi              
+
+exit $status;

@@ -1,0 +1,4 @@
+<via>
+	<platform>win32</platform>
+	<version>2.1.1.1.36296</version>
+</via>

@@ -1,0 +1,48 @@
+.vertical_slider {
+display: block;
+position: relative;
+}
+.vertical_slider .vertical_slider_cap_top {
+display: block;
+width: 100%;
+height: 5px;
+background: url('/images/vs_cap_top.png') no-repeat;
+}
+.vertical_slider .vertical_slider_cap_bottom {
+display: block;
+width: 100%;
+height: 3px;
+background: url('/images/vs_cap_bottom.png') no-repeat;
+}
+.vertical_slider .vertical_slider_body {
+display: block;
+width: 100%;
+background: url('/images/vs_bg.png') repeat-y;
+}
+.vertical_slider .vertical_slider_body .vertical_slider_item {
+display: block;
+width: 100%;
+background: url('/images/vs_empty.png') 0px 6px no-repeat;
+padding: 3px 0 0 25px;
+}
+.vertical_slider .vertical_slider_body .vertical_slider_item.active {
+background-image: url('/images/vs_spot.png');
+}
+.vertical_slider .vertical_slider_disable_mask {
+position: absolute;
+background-color: #7F9DB9;
+filter: alpha(opacity=0) !important;
+-ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=50)";
+opacity: 0 !important;
+top: 0;
+left: 0;
+z-index: 1000;
+display: none;
+}
+.edit_mode .vertical_slider .vertical_slider_disable_mask {
+display: block;
+}
+.edit_mode .vertical_slider * {
+opacity: 0.5;
+filter: alpha(opacity=50);
+}

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<Wizard_data>
+	<typedef>
+		<rnpbasicinfo1>
+			<grpname></grpname>
+			<grp_model></grp_model>
+		</rnpbasicinfo1>
+		<rnpbasicinfo>
+			<rngroupname></rngroupname>
+			<rngroupmodel></rngroupmodel>
+		</rnpbasicinfo>
+		<mgmtuser>
+			<group></group>
+			<user></user>
+			<passwd></passwd>
+			<role></role>
+		</mgmtuser>
+		<mobilitymanagerserver>
+			<group></group>
+			<host></host>
+			<username></username>
+			<port></port>
+			<interval></interval>
+			<retry></retry>
+			<rtlsport></rtlsport>
+			<snmppass></snmppass>
+		</mobilitymanagerserver>
+		<vlansNetworking_vlan>
+		    <group></group>
+			<vlanname></vlanname>
+			<vlanid></vlanid>
+		</vlansNetworking_vlan>	
+		<vlansNetworking_pool>
+		    <group></group>
+			<vlan_id></vlan_id>			
+			<vlan_name></vlan_name>
+			<vlan_name_id></vlan_name_id>
+			<vlan_id_del></vlan_id_del>
+			<vlan_name_del></vlan_name_del>
+		</vlansNetworking_pool>	
+		<vlansTunnel>
+			<group></group>
+		    <tunnel_id></tunnel_id>
+			<tunnel_source></tunnel_source>
+			<tunnel_source_del></tunnel_source_del>
+			<tunnel_dest></tunnel_dest>
+			<tunnel_dest_del></tunnel_dest_del>
+			<ospf_area></ospf_area>
+			<ospf_area_del></ospf_area_del>
+		</vlansTunnel>
+		<geport>
+			<group></group>
+			<port></port>
+			<slotport></slotport>
+			<desc></desc>
+			<admin></admin>
+			<fwmodw></fwmodw>
+			<trustedrn></trustedrn>
+			<poe></poe>
+			<portspeed type="geportspeed"></portspeed>	
+			<portduplex type="portduplex"></portduplex>
+			<native_vlan></native_vlan>
+			<portmode type="portmode"></portmode>
+			<trunkvlan></trunkvlan>
+			<porttype></porttype>
+		</geport>	
+		<iproute>
+			<group></group>
+			<destip></destip>
+			<destmask></destmask>
+			<nexthope></nexthope>
+			<oldnexthope></oldnexthope>
+			<ipsectunnel></ipsectunnel>
+			<ipsectunnel_old></ipsectunnel_old>
+		</iproute>
+		<dhcppools>
+			<group></group>
+			<pool></pool>
+			<pool_type></pool_type>
+			<pool_type_id></pool_type_id>
+			<domain_name></domain_name>
+			<startip></startip>
+			<endip></endip>
+			<host></host>
+		</dhcppools>
+		<dhcpospfarea>
+			<group></group>
+			<ospf_area></ospf_area>
+		</dhcpospfarea>
+		<rmpsnmptrapreceiver>
+			<group></group>
+			<host></host>
+			<version></version>
+			<securitystr></securitystr>
+			<interval></interval>
+			<retrycount></retrycount>
+			<udpport></udpport>
+			<engineid></engineid>
+			<type></type>
+		</rmpsnmptrapreceiver>
+		<rmpsnmpuser>
+			<group></group>
+			<snmpuser></snmpuser>
+			<authProtocol></authProtocol>
+			<snmppass></snmppass>
+			<privProtocol></privProtocol>
+			<passwordPriv></passwordPriv>
+		</rmpsnmpuser>		
+		<remotenodelist>
+			<macaddr></macaddr>
+			<hostname></hostname>
+			<remotegroup></remotegroup>
+			<old_hostname></old_hostname>
+			<old_remotegroup></old_remotegroup>
+		</remotenodelist>
+
+	</typedef>
+	<datasrc>
+		<geportspeed>
+			<d>auto</d>
+			<d>10</d>
+			<d>100</d>
+			<d>1000</d>			
+		</geportspeed>	
+		<portduplex>
+			<d>auto</d>
+			<d>full</d>
+			<d>half</d>
+		</portduplex>
+		<portmode>
+			<d>access</d>
+			<d>trunk</d>
+		</portmode>
+	</datasrc>	
+	<workflow>
+		<config_rn_profile>
+			<rnpbasicinfo_onlyGrp_noModel type="table" rowtype="rnpbasicinfo1"></rnpbasicinfo_onlyGrp_noModel>
+			<rnp_basic_info type="table" rowtype="rnpbasicinfo"></rnp_basic_info>
+			<rnp_management>
+				<mgmtUsers type="table" rowtype="mgmtuser"></mgmtUsers>
+				<mobilty_Manger_Servers type="table" rowtype="mobilitymanagerserver"></mobilty_Manger_Servers> 
+			</rnp_management>
+			<rnp_networking>
+				<rnp_networking_vlansid type="table" rowtype="vlansNetworking_vlan"></rnp_networking_vlansid>
+				<rnp_networking_vlanspool type="table" rowtype="vlansNetworking_pool"></rnp_networking_vlanspool>
+				<rnp_networking_tunnel type="table" rowtype="vlansTunnel"></rnp_networking_tunnel>
+				<group_o></group_o>
+				<spanningTree></spanningTree>
+				<rnmode></rnmode>
+				<forward_time></forward_time>
+				<forward_time_del></forward_time_del>
+				<hello_time></hello_time>
+				<hello_time_del></hello_time_del>
+				<maxage></maxage>
+				<maxage_del></maxage_del>
+				<priority></priority>
+				<priority_del></priority_del>
+			</rnp_networking>
+			<port_config>
+				<geports type="table" rowtype="geport"></geports>
+			</port_config>
+			<rnp_routing>
+				<ip_route type="table" rowtype="iproute"></ip_route>
+				<dhcp_pools type="table" rowtype="dhcppools"></dhcp_pools>
+				<dhcp_ospf type="table" rowtype="dhcpospfarea"></dhcp_ospf>
+				<router_id></router_id>
+				<router_id_del></router_id_del>
+				<router_vlan></router_vlan>
+				<router_vlan_del></router_vlan_del>
+				<router_status></router_status>
+				<router_status_del></router_status_del>
+				<controller_ip></controller_ip>
+				<controller_ip_del></controller_ip_del>
+				<domain_name_server></domain_name_server>
+				<domain_name_server_del></domain_name_server_del>
+				<newGrpName></newGrpName>
+			</rnp_routing>
+			<rnp_snmp>
+				<rnp_snmp_trapreceiver type="table" rowtype="rmpsnmptrapreceiver"></rnp_snmp_trapreceiver>
+				<rnp_snmp_user type="table" rowtype="rmpsnmpuser"></rnp_snmp_user>
+				<snmpCommunityStr></snmpCommunityStr>
+				<snmpCommunityStr_del></snmpCommunityStr_del>
+				<snmpenabletrap></snmpenabletrap>
+				<snmpenabletrap_del></snmpenabletrap_del>
+				<newGrpName></newGrpName>				
+			</rnp_snmp>
+			<rn_profile_validate>
+				<rn_profile_name></rn_profile_name>
+			</rn_profile_validate>			
+		</config_rn_profile>
+		<config_rnpnodes>
+			<rnp_node_list type="table" rowtype="remotenodelist"></rnp_node_list>
+		</config_rnpnodes>
+	</workflow>
+</Wizard_data>

@@ -1,0 +1,88 @@
+#!/bin/sh
+
+echo "#"
+echo "# formatting external flash"
+echo "#"
+
+# check for necessary files
+if [ ! -x /sbin/sfdisk ]; then
+	echo "sfdisk is missing; please contact support" 1>&2
+	exit 1
+fi
+
+if [ ! -x /mswitch/bin/dupDisk ]; then
+	echo "dupDisk is missing; please contact support" 1>&2
+	exit 1
+fi
+
+# check to make sure both source internal flash card and 
+# destination pcmcia flash cards are present
+if [ ! -x /proc/ide/hda ]; then
+	echo "Internal flash card is not present" 1>&2 
+	exit 1
+fi
+
+if [ ! -x /proc/ide/hdc ]; then
+	echo "No flash device found in PCMCIA drive" 1>&2 
+	exit 1
+fi
+
+intcap=`cat /proc/ide/hda/capacity`
+intsize=$(( $intcap * 512 / 1000000))
+
+extcap=`cat /proc/ide/hdc/capacity`
+extsize=$(( $extcap * 512 / 1000000))
+
+if [ $extsize -lt $intsize ]; then
+	echo "External ${extsize}MB flash is smaller than the internal ${intsize}MB flash" 1>&2
+	exit 1;
+fi
+
+geo=`cat /proc/ide/hdc/geometry`
+set -- $geo
+oifs=${IFS}
+IFS=/
+set -- $2
+cy=$1
+hd=$2
+se=$3
+IFS=${oifs}
+
+#echo debug1 $cy $hd $se
+
+#p1b=$((49 * 1024 * 1024))
+#p2b=$((49 * 1024 * 1024))
+p1b=50315264
+p2b=50462720
+
+p1s=$(( ${p1b} / 512 ))
+p1s=$(( ${p1s} + 1024 ))
+p1c=$(( ${p1s} / ${se} / ${hd} ))
+p2s=$(( ${p2b} / 512 ))
+p2s=$(( ${p2s} + 768 ))
+p2c=$(( ${p2s} / ${se} / ${hd} ))
+
+#echo debug2 $p1c $p2c
+
+p1c=$((${p1c} - 1))
+p2c=$((${p2c} - 1))
+
+(echo 0 ${p1c} 83 '*';
+ echo $((${p1c} + 1)) ${p2c} 83;
+ echo $((${p1c} + ${p2c} + 1))) | /sbin/sfdisk -D /dev/hdc
+
+if [ $? != 0 ]; then
+	echo "sfdisk failed; please contact support"
+	exit 1
+fi
+
+dupDisk
+
+if [ $? = 0 ]; then
+        echo "flash copy successful"
+        exit 0
+fi
+
+echo "flash copy failed; please contact support"
+exit 1
+

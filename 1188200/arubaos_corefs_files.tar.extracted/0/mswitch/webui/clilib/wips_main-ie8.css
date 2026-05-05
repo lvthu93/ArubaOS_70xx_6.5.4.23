@@ -1,0 +1,26 @@
+﻿.t_table td input {
+height: 14px;
+line-height: 13px;
+text-indent: 1px !important;
+margin-bottom: 1px;
+}
+.t_table td select {
+position: relative;
+left: 2px;
+top: 0px;
+height: 16px;
+margin-top: -1px;
+}
+td input[type="checkbox"] {
+top: 3px;
+}
+.wips_apgroup_add_list,
+.wips_rogue_ssid_list {
+height: 112px;
+}
+.span-for-radio {
+left: 4px;
+}
+input.winf_11n {
+margin-top: -1px;
+}

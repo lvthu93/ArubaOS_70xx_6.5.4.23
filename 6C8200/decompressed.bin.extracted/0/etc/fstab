@@ -1,0 +1,5 @@
+none    /proc               proc        defaults        0   0
+none    /dev/pts            devpts      mode=620        0   0
+none    /sys                sysfs       defaults        0   0
+none    /sys/kernel/debug   debugfs     defaults        0   0
+none    /config             configfs    defaults        0   0

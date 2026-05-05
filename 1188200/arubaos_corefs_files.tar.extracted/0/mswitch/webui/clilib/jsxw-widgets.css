@@ -1,0 +1,158 @@
+SPAN.button-up, #jsxw-pointer-cursor {
+border: 1px outset #333;
+padding: 2px 4px 2px 4px;
+background-color: #333;
+cursor: pointer;
+color: #fff;
+}
+SPAN.button-down, #jsxw-pointer-cursor {
+border: 1px outset #333;
+padding: 2px 4px 2px 4px;
+background-color: #333;
+cursor: pointer;
+color: #fff;
+}
+SPAN.button-hover, #jsxw-pointer-cursor {
+border: 1px outset #ee7d00;
+padding: 2px 4px 2px 4px;
+background-color: #ee7d00;
+cursor: pointer;
+color: #000;
+}
+SPAN.button-disabled {
+border: 1px outset #999;
+padding: 2px 4px 2px 4px;
+background-color: #ccc;
+color: #666;
+cursor: default;
+}
+SPAN.tbutton-up, #jsxw-pointer-cursor {
+border-width: 0px;
+padding: 1px 1px 1px 1px;
+cursor: pointer;
+}
+SPAN.tbutton-down, #jsxw-pointer-cursor {
+border-width: 1px;
+border-style: solid;
+border-color: #B25C00 #FFF2E5 #FFF2E5 #B25C00;
+background-color: #EE7D00;
+padding: 0px 0px 0px 0px;
+cursor: pointer;
+}
+SPAN.tbutton-hover, #jsxw-pointer-cursor {
+border-width: 1px;
+border-style: solid;
+border-color: #FFF2E5 #B25C00 #B25C00 #FFF2E5;
+background-color: #EE7D00;
+padding: 0px 0px 0px 0px;
+cursor: pointer;
+}
+SPAN.tbutton-disabled {
+border-width: 0px;
+padding: 1px 1px 1px 1px;
+color: #B25C00;
+cursor: default;
+}
+TABLE.tab-container {
+}
+TABLE.tab-button-container {
+border-width: 0px 0px 0px 0px;
+}
+TR.tab-row {
+}
+TD.tab-spacer {
+vertical-align: bottom;
+width: 5px;
+}
+TD.tab-passive-head, TD.tab-passive-tail, TD.tab-passive, #jsxw-pointer-cursor {
+border-width: 1px 1px 1px 1px;
+border-style: solid;
+border-color: white #B25C00 white white;
+background-color: #FFF2E5;
+color: #B25C00;
+padding: 0px 5px 0px 5px;
+cursor: pointer;
+vertical-align: bottom;
+}
+TD.tab-active, #jsxw-pointer-cursor {
+border-width: 1px 1px 1px 1px;
+border-style: solid;
+border-color: white #B25C00 #EE7D00 white;
+background-color: #EE7D00;
+padding: 0px 5px 0px 5px;
+cursor: pointer;
+vertical-align: bottom;
+}
+TD.tab-hbar {
+height: 2px;
+border-width: 0px;
+background-color: #EE7D00;
+}
+TD.tab-div-container {
+border-width: 0px 2px 2px 2px;
+border-style: solid;
+border-color: #EE7D00 #EE7D00 #EE7D00 #EE7D00;
+width: 100%;
+height: 100%;
+vertical-align: top;
+}
+DIV.tab-tab {
+height: 100%;
+overflow: visible;
+}
+DIV.tvPanel {
+}
+DIV.tvSubPanel {
+}
+DIV.tvNode, TABLE.tvNode {
+border: 1px solid #eee;
+padding: 1px;
+}
+DIV.tvNodeHover, TABLE.tvNodeHover {
+background-color: #ddd;
+border: 1px solid #666;
+padding: 1px;
+}
+DIV.tvLeaf, TABLE.tvLeaf {
+border: 1px solid #eee;
+padding: 1px;
+}
+DIV.tvLeafHover, TABLE.tvLeafHover {
+background-color: #ddd;
+border: 1px solid #666;
+padding: 1px;
+}
+DIV.tvNodeSel, TABLE.tvNodeSel, #jsxw-mozilla-no-bold {
+background-color: #ee7d00;
+color: #fff;
+border: 1px solid #000;
+font-weight: bold;
+padding: 1px;
+}
+DIV.tvNodeSelHover, TABLE.tvNodeSelHover, #jsxw-mozilla-no-bold {
+background-color: #ee7d00;
+border: 1px solid #666;
+font-weight: bold;
+padding: 1px;
+}
+DIV.tvLeafSel, TABLE.tvLeafSel, #jsxw-mozilla-no-bold {
+background-color: #ee7d00;
+border: 1px solid #666;
+color: #fff;
+font-weight: bold;
+padding: 1px;
+}
+DIV.tvLeafSelHover, TABLE.tvLeafSelHover, #jsxw-mozilla-no-bold {
+background-color: #ee7d00;
+border: 1px solid #666;
+font-weight: bold;
+padding: 1px;
+}
+SPAN.tvText, TD.tvText, #jsxw-pointer-cursor {
+cursor: pointer;
+}
+IMG.tvImgI {
+}
+IMG.tvImg, #jsxw-pointer-cursor {
+cursor: pointer;
+}

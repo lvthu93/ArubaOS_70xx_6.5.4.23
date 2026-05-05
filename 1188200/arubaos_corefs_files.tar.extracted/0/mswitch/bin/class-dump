@@ -1,0 +1,43 @@
+#!/bin/sh
+# vim: set ts=4 sw=4 expandtab:
+
+if [ $# = 0 ]; then
+    echo "usage: class-dump <prefix>"
+    exit 1
+fi
+
+dump_table()
+{
+    mysqldump --fields-terminated-by=, -uroot --tab=/tmp wms $2
+    st=$?
+    if [ $st != 0 ]; then
+        echo "SQL export of $1 table failed"
+        exit $st
+    fi
+
+    if [ $1 = AP ]; then
+        awk -F, '{printf("%s,%s\r\n", $3,$9)}' < /tmp/$2.txt > /tmp/cl-1$$
+        st=$?
+    else
+        awk -F, '{if ($5 == "no") {printf("%s,%s\r\n", $4,$7)}}' < /tmp/$2.txt > /tmp/cl-1$$
+        st=$?
+    fi
+
+    if [ $st != 0 ]; then
+        echo "Conversion of $1 table failed"
+        exit $st
+    fi
+
+    cp /tmp/cl-1$$ /flash/config/$4_$3.csv
+    st=$?
+    if [ $st != 0 ]; then
+        echo "Saving $1 table result failed"
+        exit $st
+    fi
+    rm -f /tmp/cl-1$$ /tmp/$2.txt /tmp/$2.sql
+}
+
+dump_table AP ap_table ap $1
+dump_table STA sta_table sta $1
+
+exit 0

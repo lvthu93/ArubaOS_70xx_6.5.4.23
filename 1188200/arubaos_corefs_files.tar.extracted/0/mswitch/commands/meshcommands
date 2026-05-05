@@ -1,0 +1,9 @@
+show ap mesh active
+show ap mesh topology
+show ap mesh neighbors
+show ap mesh debug current-cluster
+show ap mesh debug provisioned-clusters
+show ap mesh debug counters
+show ap mesh debug forwarding-table
+show ap mesh debug meshd-log
+show ap mesh debug hostapd-log 

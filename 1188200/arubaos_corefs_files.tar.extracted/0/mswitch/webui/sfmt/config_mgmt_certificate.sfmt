@@ -1,0 +1,109 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Switch Configuration</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<link href="/clilib/switchconfig.css" rel="stylesheet" media="screen" type="text/css" />
+<style type="text/css" media="screen">
+#certDetail {
+z-index:5000;
+background-color:#fff;
+position:absolute;
+border:1px solid black;
+}
+#mainTable tr {
+cursor:pointer;
+}
+</style>
+<script src="/clilib/ext-lib.js"></script>
+<script src="/jscripts/switch_main_tree.js"></script>
+<script src="/jscripts/config_switch_header.js"></script>
+<script src="/jscripts/cert_mgr.js"></script>
+</head>
+<body>
+<div id="pageheader">
+</div>
+<div id="globalnavcontainer">
+</div>
+<div id="headerbuttons">
+<a id="btn_commitchanges" href="javascript:void(ArciHelper.commitChanges())"></a>
+</div>
+<div id="globallinks">
+</div>
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0">
+<tbody>
+<tr class="main">
+<td class="main-tree">
+<div id="sidenavcontainer"></div>
+<div id="emailSupport"><script>document.write(ArciHelper.genCopyrightFooter());</script></div>
+</td>
+<td class="main-content">
+<div id="displayArea">
+<div id='certDetail' style="display:none"></div>
+<h2 class='sectiontitle' align='left'><em>Management > Certificates > </em> Upload</h2>
+<div id="sectioncontent">
+<script language='javascript'>
+document.write( ConfigSwitchHeader.getCertificateHeaderHTML("up") );
+</script>
+<div id='tabcontentscontainer'>
+<div class='containerheader'><h3>Upload a Certificate</h3></div>
+<form action='config_mgmt_certificate.html' method='post' enctype='multipart/form-data' onSubmit='return certUtil.validateUploadForm()'>
+<input type='hidden' name='opcode' value='uploadAction' />
+<table class='datatable'><tbody>
+<tr><td class='labelcell'>Certificate Name</td>
+<td><input type='text' name='certName' onKeyUp='certUtil.showCertStatus("certName", "cNameStatus")' value='' autocomplete='off' /></td><td><div id='cNameStatus'></div></td></tr>
+<tr><td class='labelcell'>Certificate Filename</td>
+<td colspan='2'>
+<div name='certFilename_div' id='certFilename_div' >
+<input type='file' class='' name='certFilename' onChange='certUtil.popExtension()' value='' autocomplete='off' />
+</div>
+</td></tr>
+<tr><td class='labelcell'>Passphrase (optional)</td>
+<td><input type='password' name='certPassphrase' onFocus='WebUtil.clearPassword("certPassphrase", "rcertPassphrase");certUtil.cleanResult()'/></td><td>
+<font color='blue'>For import purpose only, will not be stored in the system.</font></td></tr>
+<tr><td class='labelcell'>Retype Passphrase</td>
+<td colspan='2'><input type='password' name='rcertPassphrase' /></td></tr>
+<tr><td class='labelcell'>Certificate Format</td>
+<td colspan='2'><select name='certFormat' onChange='certUtil.cleanResult()'>
+</select></td></tr>
+<tr><td class='labelcell'>Certificate Type</td>
+<td colspan='1'><select name='certType' onChange='certUtil.popCertNames("certType", "certName", "cNameStatus")'>
+<option value='trustedCA'>Trusted CA</option>
+<option value='intermediateCA'>Intermediate CA</option>
+<option value='servercert' selected >Server Cert</option>
+<option value='publiccert'>Public Cert</option>
+<option value='crl'>CRL</option>
+<option value='OCSPSignerCert'>OCSP Signer Cert</option>
+<option value='OCSPResponderCert'>OCSP Responder Cert</option>
+</select> </td> <td> <div name='crl_no_expiry_check_div' style='display:none;' > &nbsp &nbsp &nbsp No Expiry Check  &nbsp <input type='checkbox' name='crl_no_expiry_check_checkbox'> </div> </td></tr>
+<tr><td>&nbsp;</td><td colspan='2'><input type='Submit' class='button' value=' Upload ' name='submitBtn' disabled />&nbsp;<input type='button' value=' Reset ' class='button' onClick='certUtil.cleanup("certName", "certFilename_div", "certPassphrase", "rcertPassphrase", "certType", "cNameStatus", "certFormat")' /></td></tr>
+</tbody></table>
+</form>
+<br /><div id='result'><% custom-status %></div><br />
+<div class='containerheader'><h3>Certificate Lists</h3></div>
+<div id='certListSummary'></div>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<script>
+JsxwUserAgent.checkBrowser();
+ArciHelper.setGlobalNavListII("Configuration");
+SwitchMainTree.setNavTree('Configuration');
+ArciNavList.setActive('Certificates');
+CertMgr.getAllCerts();
+CertMgr.showCertSummary("certListSummary");
+certUtil.popCertNames("certType");
+certUtil.buildCertFormatMenu();
+WebUtil.sortOptions(document.getElementsByName("certType")[0]);
+</script>
+<COMMENT>
+<div id='debugSection'></div>
+</COMMENT>
+</body>
+</html>

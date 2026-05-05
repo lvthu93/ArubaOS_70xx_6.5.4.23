@@ -1,0 +1,10 @@
+input[type="text"] {
+background-color:#FFFFFF;
+border:1px solid #999999;
+font-family:verdana,arial,helvetica,sans-serif;
+font-size:10px;
+}
+input:focus {
+background-color:#FFF2E5;
+border:1px solid #666666;
+}

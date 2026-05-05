@@ -1,0 +1,131 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Switch Configuration</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<link href="/clilib/switchconfig.css" rel="stylesheet" media="screen" type="text/css" />
+<style type="text/css">
+.cpthumbnail {
+float: left;
+margin-right: 5px;
+border: 4px solid #f6f6f6;
+width: 150px;
+}
+.cpthumbnails input {
+display: none;
+}
+.cpthumbnails img {
+cursor: pointer;
+display: block;
+}
+.cpthumbnailchoice {
+float: left;
+border: 4px solid #0c0;
+margin-right: 5px;
+width: 150px;
+}
+</style>
+<script src="/clilib/ext-lib.js"></script>
+<script src="/jscripts/switch_main_tree.js"></script>
+<script>
+function isLoggedIn() {
+var obj = WebUtil.getShowVersion();
+return (obj.model != "");
+}
+</script>
+</head>
+<body>
+<div id="pageheader">
+</div>
+<div id="globalnavcontainer">
+</div>
+<div id="headerbuttons">
+<a id="btn_commitchanges" href="javascript:void(ArciHelper.commitChanges())"></a>
+</div>
+<div id="globallinks">
+</div>
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0">
+<tbody>
+<tr class="main">
+<td class="main-tree">
+<div id="sidenavcontainer">
+</div>
+</td>
+<td class="main-content">
+<div id="displayArea">
+<h2 class='sectiontitle' align='left'><em>Hybrid &gt; </em> Upload Hybrid File</h2>
+<div align='left'>
+<div id="genericcontainer">
+<div id="sectioncontent">
+<form method="post" action="hybrid_upload.html" onSubmit="return isLoggedIn()"
+enctype="multipart/form-data">
+<table class="datatable" style="margin-bottom: 10px;"
+cellpadding="0" cellspacing="0">
+<colgroup>
+<col width="25%">
+<col width="75%">
+</colgroup>
+<tbody>
+<tr class="darkrow">
+<td>File to be imported:</td>
+<td><input type="file" name="hybridfile" /></td>
+</tr>
+<tr class="lightrow">
+<td colspan="2" alight="center">
+<input class="gold" type=SUBMIT name="Upload" value="Upload" >
+</td>
+</tr>
+</tbody>
+</table>
+</form>
+<div id="errstatus">
+<table>
+<tbody>
+<tr>
+<td>
+<% upload-status %>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="footer">
+<script>
+document.write(ArciHelper.genCopyrightFooter());
+</script>
+</div>
+<script>
+JsxwUserAgent.checkBrowser();
+ArciHelper.setTitle("Maintenance");
+ArciHelper.setGlobalNavListII("Maintenance");
+SwitchActionTree.setNavTree('Actions');
+ArciNavList.setActive('HybridUpload');
+var vm = document.getElementsByName('pagetype')[0];
+if (vm) {
+if (!WebUtil.isLicenseKeyInstalled(WebUtil.REMEDIATION)) {
+vm.options.length = 3;
+}
+}
+</script>
+<COMMENT>
+<div id='debugSection'></div>
+</COMMENT>
+</body>
+<script>
+var msg = "<% flash-warning %>";
+if (msg && msg.length > 0) {
+alert(msg);
+}
+</script>
+</html>

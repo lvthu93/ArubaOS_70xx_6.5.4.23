@@ -1,0 +1,40 @@
+.custom_settings_list_component {
+overflow-y: auto;
+overflow-x: hidden;
+background-color: #E5EBEF;
+border:1px solid #7F9DB9;
+}
+.edit_mode .custom_settings_list_component {
+background-color: white;
+}
+.custom_settings_list_component .item .control_wrapper input.item_switch {
+display: none;
+}
+.edit_mode .custom_settings_list_component .item .control_wrapper input.item_switch {
+display: block;
+margin: 1px 0 0 6px;
+}
+.custom_settings_list_component .item .label_wrapper {
+white-space: nowrap;
+}
+.custom_settings_list_component .item .control_wrapper {
+display: block;
+width: 25px;
+height: 16px;
+float: left;
+margin: 2px 0 0 2px;
+background: transparent;
+}
+.custom_settings_list_component .item.on .control_wrapper {
+background: url('/images/apwizard_big-green-checkmark.gif') center center no-repeat;
+}
+.edit_mode .custom_settings_list_component .item .control_wrapper {
+background: transparent;
+}
+.custom_settings_list_component .item .label_wrapper {
+display: block;
+margin: 2px 0 0 2px;
+float: left;
+height: 16px;
+padding-top: 2px;
+}

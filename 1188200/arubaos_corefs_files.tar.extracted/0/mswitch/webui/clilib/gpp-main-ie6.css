@@ -1,0 +1,56 @@
+#title ul {
+margin-top: -3px;
+}
+html, body {
+overflow: hidden;
+}
+#content-scroll {
+height: expression(document.body.clientHeight - (100) + "px");
+}
+#sidebar, #sidebar-edit {
+height: expression(document.body.clientHeight - (102) + "px");
+}
+#new_guest {
+height: expression(document.body.clientHeight - (30) + "px");
+}
+.new_guest_c {
+width: 100%;
+height: expression(document.body.clientHeight - (180) + "px");
+}
+a.tfirst,
+a.tfirst-grey {
+margin-left: expression(document.body.clientWidth/2 - (70) + "px");
+}
+input.comp-code,
+input.charg-code {
+width: 94px;
+}
+.radio_text {
+margin-top: 4px;
+}
+.guest_add_table .radio_text{
+margin-top: 4px;
+}
+.guest_add_table .radio_button{
+height: 6px;
+margin-top: 8px;
+}
+a.b-send-email {
+display: block;
+text-align: center;
+}
+#header img {
+padding-bottom: 0px;
+width: expression(document.getElementById('header_banner').width > 72 ? "72px" : "auto" );
+height: expression(document.getElementById('header_banner').height > 72 ? "72px" : "auto" );
+}
+.show-details {
+position: static;
+}
+.new-guest-header,
+.sidebar-header {
+height: 18px;
+}
+.close {
+margin-top: -9px;
+}

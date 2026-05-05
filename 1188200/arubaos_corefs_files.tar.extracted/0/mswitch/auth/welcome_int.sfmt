@@ -1,0 +1,19 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html>
+<head>
+<% cp_metainfo %>
+</head>
+<body bgcolor=white text=000000>
+<font face="Verdana, Arial, Helvetica, sans-serif" size=+1>
+<% cp_success_message %>
+<% cp_vpn_dialer %>
+<% cp_add_auto_redirect %>
+<% cp_add_bookmark %>
+<% cp_add_popup %>
+<form action="/cgi-bin/login">
+		<input type="submit" name="cmd" value="logout">
+</form>
+</font>
+</body>
+</html>

@@ -1,0 +1,17 @@
+if (typeof(categories)=="undefined") categories=new Array();
+var params=new Array();
+var category=new Array();
+var selections = new Array("Enabled","Disabled");
+params["File syncing"]=new ProfileParm("file_syncing_enable","file_syncing_prof","cbox","true","file-syncing-enable","File syncing","","0","Enable / Disable file syncing. ","true",null,null,null,null,selections);
+if (category[""]==null) category[""] = new Array();
+category[""]["File syncing"]=params["File syncing"];
+var selections=new Array(30, 180);
+params["Sync time (min)"]=new ProfileParm("file_sync_time","file_syncing_prof","inttext","30","sync-time","Sync time (min)","","0","Time between file syncs. The value must be in the range [30-180] minutes, Default: 30. ","30",null,null,null,null,selections);
+if (category[""]==null) category[""] = new Array();
+category[""]["Sync time (min)"]=params["Sync time (min)"];
+var opts=new Array();
+opts["single"]=true;
+var file_syncing = new ProfileBuilder("file_syncing_prof","file syncing profile","File syncing profile",null,category,opts);
+builders["file_syncing"]=file_syncing;
+if (categories["Other Profiles"]==null) categories["Other Profiles"] = new Array();
+categories["Other Profiles"]["file_syncing"]=file_syncing;

@@ -1,0 +1,209 @@
+#!/bin/sh
+MONITOR=1
+CPUS=`/mswitch/bin/watchdog`
+WDOG_PARAM=enable
+LOGFILE=/var/log/oslog/DOGMA.log
+NANNY_REPORT_FILE=/tmp/nanny/dogma.txt
+NANNY_REPORT_DIR=/tmp/nanny
+
+log_message()
+{
+    message=$1
+    time=$(date)
+    echo -n "[$time ($$)] " >> $LOGFILE
+    echo $message >> $LOGFILE
+}
+
+run_watchdog_one()
+{
+    oncpu=$1
+    /mswitch/bin/watchdog $WDOG_PARAM $oncpu &
+}
+
+run_watchdog_all()
+{
+    THREAD=0
+    while [ $THREAD -lt $CPUS ]; do
+        /mswitch/bin/watchdog $WDOG_PARAM $THREAD &
+        THREAD=`expr $THREAD + 1`
+    done
+}
+
+monitor()
+{
+    /bin/touch ${NANNY_REPORT_FILE}
+    sleep_counter=0
+
+    while [ 1 ]
+    do
+        ccpu=0
+        restart=0
+        while [ $ccpu -lt $CPUS ]
+        do
+            wdog_present=$(ps ax | grep -e "\/mswitch\/bin\/watchdog" | awk '{ print $7 }' | grep $ccpu)
+            #log_message "cpu $ccpu present: $wdog_present"
+            if [ "$wdog_present" = "" ];
+            then
+                log_message "Watchdog for CPU $ccpu was killed. Restarting... "
+                run_watchdog_one $ccpu
+                restart=`expr $restart + 1`
+            fi
+            ccpu=`expr $ccpu + 1`
+        done
+
+        #log_message "Sleeping for 20 seconds"
+        #check again after 20 seconds
+        sleep 20
+        sleep_counter=`/usr/bin/expr $sleep_counter + 1`
+        if [ "$sleep_counter" = "3" ];
+        then
+            /bin/touch ${NANNY_REPORT_FILE}
+            sleep_counter=0
+        fi
+        #log_message "Woken up!"
+    done
+}
+
+kill_watchdog_all()
+{
+    proc_name=$(basename $0)
+    for dogma_pid in `ps ax  | grep -v "COMMAND" | grep -e "$proc_name" | awk '{ print $1 }`
+    do
+        if [ $dogma_pid -ne $$ ];
+        then
+            log_message "Killing dogma with pid $dogma_pid"
+            kill -9 $dogma_pid >/dev/null 2>&1
+        fi
+    done
+
+    for pid in `ps ax  | grep -v "COMMAND" | grep -e "\/mswitch\/bin\/watchdog" | awk '{ print $1 }`
+    do
+        log_message "Killing watchdog with pid $pid"
+        kill -9 $pid >/dev/null 2>&1
+    done
+}
+
+main()
+{
+    # if not "no_monitor" we are started by nanny so we should
+    # monitor the watchdog processes.
+    #
+    # If specified with argument, it takes priority.
+    if [ "$1" = "nomonitor" ]
+    then
+        log_message "nomonitor specified as argument. Not monitoring watchdogs."
+        MONITOR=0
+    elif [ "$1" = "monitor" ]
+    then
+        log_message "monitor specified as argument. Will monitor watchdogs."
+        MONITOR=1
+    #Nothing specified on command line, check on command line and flash.
+    else
+        #check if command line arugments are there to override
+        grep -q dogma= /proc/cmdline
+        if [ $? -ne 0 ];
+        then
+            #dogma=monitor or dogma=no_monitor no present on cmdline,
+            #check flash for CLI configuration
+            if [ -e /flash/watchdog_nomon ];
+            then
+                log_message "no monitor specified by CLI. Will not monitor watchdogs."
+                MONITOR=0
+            else
+                log_message "monitor specified by CLI. Will monitor watchdogs."
+                MONITOR=1
+            fi
+        else
+            #dogma= is present in cmd line. parse further
+            grep -q dogma=nomonitor /proc/cmdline
+            if [ $? -eq 0 ];
+            then
+                log_message "cpboot command line specified no monitor. Not monitoring."
+                MONITOR=0
+            fi
+        fi
+    fi
+
+    # Kill all watchdog processes running prior to us
+    kill_watchdog_all
+
+	# Start a watchdog process on all Linux HW Threads
+    grep -q watchdog= /proc/cmdline
+    if [ $? -ne 0 ]
+    then
+        if [ -f /flash/watchdog_enableall ];
+        then
+            log_message "Enabling watchdog (ALL)"
+            WDOG_PARAM=enableall
+        else
+            log_message "Enabling watchdog"
+            WDOG_PARAM=enable
+        fi
+        run_watchdog_all
+    else
+        grep -q watchdog=disable /proc/cmdline
+        if [ $? -eq 0 ]
+        then
+            log_message "DISABLING WATCHDOG, watchdog=disable SET"
+            WDOG_PARAM=disable
+            /mswitch/bin/watchdog disable
+            #echo "    [ OK ]";
+        else 
+            grep -q watchdog=internal /proc/cmdline
+            if [ $? -eq 0 ]
+            then
+                log_message "Enabling only Internal watchdog"
+                WDOG_PARAM=internal
+                run_watchdog_all
+                #echo "    [ OK ]";
+            else
+                grep -q watchdog=enableall /proc/cmdline
+                if [ $? -eq 0 ]
+                then
+                    log_message "Enabling watchdog (All)"
+                    WDOG_PARAM=enableall
+                    run_watchdog_all
+                    #echo "    [ OK ]";
+                else
+                    grep -q watchdog=enable /proc/cmdline
+                    if [ $? -eq 0 ]
+                    then
+                        log_message "Enabling watchdog"
+                        WDOG_PARAM=enable
+                        run_watchdog_all
+                        #echo "    [ OK ]";
+                    else
+                        log_message "Unknown watchdog option. Enabling watchdog"
+                        WDOG_PARAM=enable
+                        run_watchdog_all enable
+                        #echo "    [ OK ]";
+                    fi
+                fi
+            fi
+        fi
+    fi
+
+    if [ $MONITOR -eq 1 ]
+    then
+        log_message "Start monitoring watchdog..."
+        monitor
+    fi
+
+    # if we are not monitoring, don't do anything
+    # and dont' get out either. Nanny might have
+    # spawned us and if we get out, nanny will
+    # restart system after 8 respawns.
+    while [ 1 ];
+    do
+        # Only if we were started by nanny
+        if [ -e ${NANNY_REPORT_DIR} ];
+        then
+            # Don't do anything bug keep reporting to
+            # nanny that we are alive.
+            /bin/touch ${NANNY_REPORT_FILE}
+        fi
+        sleep 40
+    done
+}
+
+main $1

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dhcpopt82>
+<circuit_id>
+    <param>
+        <type>var</type>
+        <val>bssid</val>
+    </param>
+</circuit_id>
+<remote_id>
+    <param>
+        <type>var</type>
+        <val>essid</val>
+    </param>
+</remote_id>
+</dhcpopt82>

@@ -1,0 +1,217 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Switch Configuration</title>
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<link href="/clilib/global.2_0.css" rel="stylesheet" media="screen" type="text/css" />
+<style type="text/css">
+.cpthumbnail {
+float: left;
+margin-right: 5px;
+border: 4px solid #f6f6f6;
+width: 150px;
+}
+.cpthumbnails input {
+display: none;
+}
+.cpthumbnails img {
+cursor: pointer;
+display: block;
+}
+.cpthumbnailchoice {
+float: left;
+border: 4px solid #0c0;
+margin-right: 5px;
+width: 150px;
+}
+</style>
+<script src="/clilib/ext-lib.js"></script>
+<script src="/jscripts/switch_main_tree.js"></script>
+<script src="/jscripts/profile.js"></script>
+<script src="/jscripts/authcfg.js"></script>
+<script>
+function profileSelect(elt, fname) {
+vm = document.getElementsByName(fname)[0];
+vm.value=elt.options[elt.selectedIndex].value;
+}
+function showProfileOptions(id, fname) {
+cplist = profileHelper.showAll("cp_auth");
+vm = document.getElementsByName(fname)[0];
+if (cplist.length> 0) {
+psel = document.getElementsByName(id)[0];
+psel.options.length=0;
+for (var i=0; i<cplist.length; i++) {
+psel.options[psel.options.length]=new Option(cplist[i], cplist[i]);
+if (cplist[i] == vm.value) {
+psel.selectedIndex = i;
+}
+}
+}
+}
+function showProfileSelect(id, fname) {
+cplist = profileHelper.showAll("cp_auth");
+vm = document.getElementsByName(fname)[0];
+var buf = "<sel"+"ect name='profile_selection' ";
+buf += " onChange='profileSelect(this,\""+fname+"\")'>";
+for (var i=0; i<cplist.length; i++) {
+buf += "<opt"+"ion value='"+cplist[i]+"'";
+if (cplist[i] == vm.value) {
+buf += " SELECTED";
+}
+buf += ">"+cplist[i]+"</opt"+"ion>";
+}
+buf += " </sel" + "ect>";
+var ar = document.getElementById(id);
+ar.innerHTML = buf;
+}
+function revertFactoryDefault() {
+var cpReset = document.getElementsByName("cpreset")[0];
+var cpFile = document.getElementsByName("cpfile")[0];
+var profSelection = document.getElementsByName("profile_selection")[0];
+var cpSelect = document.getElementsByName("pagetype")[0];
+if(cpReset.checked) {
+cpFile.value = "";
+cpSelect.selectedIndex = 0;
+cpSelect.options[cpSelect.selectedIndex].selected = true;
+}
+cpFile.disabled = cpReset.checked;
+profSelection.disabled = cpReset.checked;
+cpSelect.disabled = cpReset.checked;
+cpFile.style.backgroundColor = (cpReset.checked) ? "#f0f0f0" : "#ffffff";
+profSelection.style.backgroundColor = (cpReset.checked) ? "#f0f0f0" : "#ffffff";
+cpSelect.style.backgroundColor = (cpReset.checked) ? "#f0f0f0" : "#ffffff";
+}
+function isLoggedIn() {
+var cpFile = document.getElementsByName('cpfile')[0];
+if(!cpFile.disabled && cpFile.value == "")
+{
+document.getElementById("errorMsg").innerHTML = "<font color='red'>No file imported</font>";
+return false;
+}
+var obj = WebUtil.getShowVersion();
+return (obj.model != "");
+}
+</script>
+</head>
+<body onload='showProfileSelect("profilearea", "cp_profile")'>
+<div id="pageheader">
+</div>
+<div id="globalnavcontainer">
+</div>
+<div id="headerbuttons">
+<a id="btn_commitchanges" href="javascript:void(ArciHelper.commitChanges())"></a>
+</div>
+<div id="globallinks">
+</div>
+</div>
+<div id="bodycontainer">
+<table class="body" cellpadding="0" cellspacing="0">
+<tbody>
+<tr class="main">
+<td class="main-tree">
+<div id="sidenavcontainer">
+</div>
+</td>
+<td class="main-content">
+<div id="displayArea">
+<h2 class='sectiontitle' align='left'><em>Management &gt; Captive Portal > </em> Upload Login Pages</h2>
+<ul id="tablist">
+<li id="header-up">
+<a href="/screens/auth/captiveportal_customize.html">Customize</a>
+</li>
+<li id="header-up">
+<a class="active" href="/screens/auth/captiveportal_import.html">Upload</a>
+</li>
+</ul>
+<div id="tabcontentscontainer" align='left'>
+<div id="genericcontainer">
+<div id="sectioncontent">
+<form method="post" action="captiveportal_import.html" onSubmit="return isLoggedIn()"
+enctype="multipart/form-data">
+<input type="hidden" name="cp_profile" value="<% cp-profile-value %>" />
+<table class="datatable" style="margin-bottom: 10px;"
+cellpadding="0" cellspacing="0">
+<colgroup>
+<col width="25%">
+<col width="75%">
+</colgroup>
+<tbody>
+<tr class="darkrow">
+<td>Profile:</td>
+<td id=profilearea>
+</td>
+</tr>
+<tr class="darkrow">
+<td>File to be imported:</td>
+<td><input type="file" name="cpfile" /></td>
+</tr>
+<tr class="darkrow">
+<td>Page Type: </td>
+<td><select name=pagetype>
+<option value="ContentPage">Content</option>
+<option value="LoginPage">Captive Portal Login (top-level)</option>
+<option value="WelcomePage">Captive Portal Welcome Page</option>
+<option value="SygateFailurePage">Sygate Remediation Failure (top-level)</option>
+</select></td>
+</tr>
+<tr class="darkrow">
+<td>Revert to factory default settings</td>
+<td><input type="checkbox" class='radiocheckbox' name="cpreset" onClick='revertFactoryDefault()' /></td>
+</tr>
+<tr class="lightrow">
+<td colspan="2" alight="center">
+<input class="gold button" type=SUBMIT name="Apply"
+value="Apply">
+</td>
+</tr>
+</tbody>
+</table>
+</form>
+<div id="errstatus">
+<table>
+<tbody>
+<tr>
+<td id = "errorMsg">
+<% upload-status %>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="footer">
+<script>
+document.write(ArciHelper.genCopyrightFooter());
+</script>
+</div>
+<script>
+JsxwUserAgent.checkBrowser();
+ArciHelper.setTitle("Configuration");
+ArciHelper.setGlobalNavListII("Configuration");
+SwitchMainTree.setNavTree('Captive Portal');
+ArciNavList.setActive('Captive Portal');
+var vm = document.getElementsByName('pagetype')[0];
+if (vm) {
+if (!WebUtil.isLicenseKeyInstalled(WebUtil.REMEDIATION)) {
+vm.options.length = 3;
+}
+}
+</script>
+<COMMENT>
+<div id='debugSection'></div>
+</COMMENT>
+</body>
+<script>
+var msg = "<% flash-warning %>";
+if (msg && msg.length > 0) {
+alert(msg);
+}
+</script>
+</html>

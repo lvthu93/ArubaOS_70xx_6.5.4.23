@@ -1,0 +1,323 @@
+#!/bin/sh
+#
+# Periodically checks if controller is low on memory, then report
+# detailed application memory usage as needed. This uses PAPI calls
+# to supported applications so the operation can be expensive. 
+# Don't call it too often!
+#
+# example: mem_mon 10 (run memory check every 10 minutes)
+#
+#
+
+rotate_log()
+{
+  file=$1
+  i=$2
+
+  while [ $i -gt 1 ]
+  do 
+    j=`expr $i - 1`
+    if [ $i -lt 10 ]; then
+      i=0$i
+    fi
+    if [ $j -lt 10 ]; then
+      j=0$j
+    fi
+
+    mv ${file}.$j ${file}.$i 
+    i=`expr $i - 1`
+  done
+}
+
+#Summarizes control path memory parameters
+#This API calculates memory as per the kernel patch
+#https://patchwork.kernel.org/patch/8328531/
+#This is currently NOT USED. We are not using kernel 
+#patch#8328531 in our source code (meminfo.c)
+get_available_free_memory()
+{
+   resv=0
+   temp=0
+   i=1
+   waterlow=0
+   memAvailable=0
+   echo >> $tmpfile 
+   echo "=================================" >> $tmpfile
+   echo "Summary of additional memory info" >> $tmpfile
+   echo "=================================" >> $tmpfile
+   #Get page size
+   pagesize=$(cat /proc/1/smaps | grep -i pagesize | head -1 | awk -F" " '{print $2}')
+   echo "Page size: $pagesize KB" >> $tmpfile
+   #Get reserve pages
+   count=$(cat /proc/sys/vm/lowmem_reserve_ratio | awk '{print NF}')
+   while [ $i -le "$count" ]; do
+      temp=$(cat /proc/sys/vm/lowmem_reserve_ratio | awk -F" " '{print $'$i'}')
+      resv=$(expr $temp + $resv)
+      i=$(expr $i \+ 1)
+   done
+   echo "Total reserve memory pages: $resv" >> $tmpfile
+   
+   #Get low water mark value for each zone
+   temp=0
+   temp=$(cat /proc/zoneinfo | grep low | awk -F" " '{ print $2 }')
+   for i in $temp
+   do
+      waterlow=$(expr $waterlow + $i)   
+   done
+   echo "Total LowWaterMark pages: $waterlow" >> $tmpfile
+   temp=0
+   free_page=$(cat /proc/vmstat | grep nr_free_pages | awk -F" " '{ print $2 }')
+   echo "Free pages: $free_page" >> $tmpfile
+   act_file_page=$(cat /proc/vmstat | grep nr_active_file | awk -F" " '{ print $2 }')
+   echo "Active File pages: $act_file_page" >> $tmpfile
+   inactv_file_page=$(cat /proc/vmstat | grep nr_inactive_file | awk -F" " '{ print $2 }')
+   echo "Inactive File pages: $inactv_file_page" >> $tmpfile
+   slab_reclaim=$(cat /proc/vmstat | grep nr_slab_reclaimable | awk -F" " '{ print $2 }')
+   echo "Slab reclaimable pages: $slab_reclaim" >> $tmpfile
+
+   #We have all data now, lets start the memory calculation
+   if [ $free_page -ge $resv ]; then
+      memAvailable=$(expr $free_page - $resv)
+   fi
+   pagecache=$(expr $act_file_page + $inactv_file_page)
+   temp=$(expr $pagecache / 2)
+   if [ $temp -ge $waterlow ]; then
+      pagecache=$(expr $pagecache - $waterlow)
+   else
+      pagecache=$(expr $pagecache - $temp)
+   fi
+   temp=0
+   memAvailable=$(expr $memAvailable + $pagecache)
+   
+   temp=$(expr $slab_reclaim / 2)
+   if [ $temp -ge $waterlow ]; then
+      temp_slab=$(expr $slab_reclaim - $waterlow)
+   else
+      temp_slab=$(expr $slab_reclaim - $temp)
+   fi
+
+   memAvailable=$(expr $memAvailable + $temp_slab)
+   #non-aggressive
+   echo "Available free memory pages: $memAvailable" >> $tmpfile
+   
+}
+
+#Additional memory info. We can add more commands
+#as and when needed.
+
+get_additional_memory_info()
+{
+   echo >> $tmpfile 
+   echo "=============================" >> $tmpfile
+   echo "Additional memory information" >> $tmpfile
+   echo "=============================" >> $tmpfile
+   echo >> $tmpfile 
+   echo "/proc/zoneinfo" >> $tmpfile
+   echo "==============" >> $tmpfile
+   cat /proc/zoneinfo >> $tmpfile
+   echo >> $tmpfile 
+   echo "/proc/buddyinfo" >> $tmpfile
+   echo "===============" >> $tmpfile
+   cat /proc/buddyinfo >> $tmpfile
+   echo >> $tmpfile 
+   echo "/proc/pagetypeinfo" >> $tmpfile
+   echo "==================" >> $tmpfile
+   cat /proc/pagetypeinfo >> $tmpfile
+   echo >> $tmpfile 
+   echo "/proc/sys/vm/vfs_cache_pressure" >> $tmpfile
+   echo "===============================" >> $tmpfile
+   cat /proc/sys/vm/vfs_cache_pressure >> $tmpfile
+   echo >> $tmpfile 
+   echo "/proc/vmstat" >> $tmpfile
+   echo "============" >> $tmpfile
+   cat /proc/vmstat >> $tmpfile
+}
+usage="mem_mon [-v (verbose)] [-t <interval in minutes>]"
+
+verbose=0
+interval=0
+minutes=0
+elapsed=0
+dopoll=1
+poll_freq=0
+
+if [ $# -gt 3 ]; then
+  echo $usage
+  exit 1
+fi
+
+while [ $# -ge 1 ]; do
+  case $1 in
+    -v) verbose=1 ;;
+    -t) shift; interval=`expr $1 \* 60` ;;
+    *) echo $usage; exit 1;;
+  esac
+  shift
+done
+
+dir=/var/log/oslog/memlogs
+lastpoll=/tmp/mem_mon_last_poll
+
+if [ $interval -eq 0 ]; then
+  tmpfile=/tmp/mem_mon_once 
+else
+  tmpfile=/tmp/mem_mon_out 
+  rm -rf $dir
+  mkdir -p $dir
+  cd $dir  
+  tfile=mm_logs.tar
+  # periodic verbosity is controlled through support mode command, which 
+  # uses the file /flash/.mem_mon_verbose
+        
+  # wait 20 minutes before starting memory collection 
+  sleep 1200
+fi
+
+while [ 1 ] 
+do 
+  sleep $interval 
+
+  # don't run while doing image upgrade
+  if [ -f /tmp/upgrading ]; then
+    continue
+  fi
+
+  elapsed=`expr $elapsed + $interval / 60`
+
+  # verbose dumps mem map for all processes, not just large ones. 
+  if [ $interval -ne 0 ]; then
+    if [ -f /flash/.mem_mon_verbose ]; then
+      verbose=1
+    else
+      verbose=0
+    fi
+  fi
+
+  #slew aggressiveness according to how much memory is left 
+  free_mem=`sysmgr -m | cut -d':' -f4 | cut -d',' -f1`
+  if [ $free_mem -lt 50000 ]; then 
+    poll_freq=5
+  else 
+    poll_freq=15
+  fi
+
+  if [ $elapsed -ge $poll_freq ]; then 
+    dopoll=1
+    elapsed=0
+  fi
+
+  if [ $verbose -eq 1 ]; then
+    sysmgr -a > $tmpfile
+  else
+    if [ $dopoll -eq 1 ]; then 
+      sysmgr -d > $tmpfile
+    else 
+      sysmgr -n > $tmpfile
+    fi
+  fi
+
+  if [ $? -eq 255 ]; then
+    rm $tmpfile
+  else 
+    # process output
+    echo >> $tmpfile 
+    echo "==============" >> $tmpfile 
+    echo "Process Output" >> $tmpfile 
+    echo "==============" >> $tmpfile 
+    ps --user nobody -N -wo %cpu,state,pid,ppid,vsz,rss,start_time,cmd --sort=-rss | sed -e 's/\/mswitch\/bin\///' | sed -e 's/\/mswitch\///' >> $tmpfile
+
+    # disk usage
+    echo >> $tmpfile 
+    echo "======================" >> $tmpfile 
+    echo "File System Disk Space" >> $tmpfile 
+    echo "======================" >> $tmpfile 
+    nice df >> $tmpfile 
+
+    # memory stats
+    echo >> $tmpfile 
+    echo "==================" >> $tmpfile 
+    echo "Memory Statistics" >> $tmpfile 
+    echo "==================" >> $tmpfile 
+    cat /proc/meminfo >> $tmpfile
+    
+    # Dump additional memory information
+    get_additional_memory_info
+
+    if [ -f /tmp/ramfs_size ]; then 
+      echo >> $tmpfile 
+      echo "================" >> $tmpfile 
+      echo " Ramfs Size : " >> $tmpfile
+      echo "================" >> $tmpfile 
+      nice ramfs_size >> $tmpfile
+      echo "================" >> $tmpfile 
+      echo "File Space Usage" >> $tmpfile 
+      echo "================" >> $tmpfile 
+      nice du -d 1 -x / >> $tmpfile
+    fi
+    echo >> $tmpfile 
+    echo "=================================" >> $tmpfile 
+    echo "Kernel Slab Allocator Statistics " >> $tmpfile 
+    echo "=================================" >> $tmpfile 
+    cat /proc/slabinfo >> $tmpfile
+
+    # buffers
+    echo >> $tmpfile 
+    echo "====================" >> $tmpfile 
+    echo "Netstat Information " >> $tmpfile 
+    echo "====================" >> $tmpfile 
+    nice netstat -an | awk '($1 !~ /^unix$/) && ($1 !~ /^Active$/) && ($6 !~ /I-Node/) && (($2 != 0) || ($3 != 0))' >> $tmpfile 
+
+    # all large files
+    echo >> $tmpfile 
+    echo "===============================" >> $tmpfile 
+    echo "Large Files above 750K under / " >> $tmpfile 
+    echo "===============================" >> $tmpfile 
+    nice find / -mount -size +750k -type f -print | xargs ls -s >> $tmpfile
+
+    echo >> $tmpfile 
+    echo "====================================" >> $tmpfile 
+    echo "Files in /tmp directory (in blocks) " >> $tmpfile 
+    echo "====================================" >> $tmpfile 
+    nice find /tmp -type f -print | xargs ls -s >> $tmpfile
+
+    echo >> $tmpfile
+    echo "=====================================================" >> $tmpfile 
+    echo "Memory Usage (Kbytes) of All processes on the system " >> $tmpfile 
+    echo "=====================================================" >> $tmpfile 
+    nice ps --user nobody -N -wo rsz,cmd | sort -r | uniq >> $tmpfile
+
+    echo >> $tmpfile
+    if [ $interval -eq 0 ]; then
+      cat $tmpfile
+      rm $tmpfile
+      exit
+    fi 
+
+    # save the last poll for hourly archive
+    if [ $dopoll -eq 1 ]; then
+      cp $tmpfile $lastpoll
+      dopoll=0
+    fi
+
+    # unzip and rotate files
+    gunzip ${tfile}.gz
+    tar xf $tfile
+    rm $tfile
+
+    rotate_log ${dir}/memlog 12
+    mv $tmpfile ${dir}/memlog.01
+
+    # check if we need to do hourly archive
+    minutes=`expr $minutes + $interval`
+    if [ $minutes -ge 3600 ]; then 
+        rotate_log ${dir}/hourly 25
+        cp $lastpoll ${dir}/hourly.01    
+        minutes=0
+    fi
+
+    # zip everything back up 
+    tar cf $tfile *
+    gzip $tfile
+    rm memlog* hourly*
+  fi
+done

@@ -1,0 +1,878 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<Wizard_data>
+<typedef>
+<airwave>
+<airwave_ip ></airwave_ip>
+<airwave_wms></airwave_wms>
+</airwave>
+<snmp>
+<version></version>
+<smmp_host></smmp_host>
+<community_string></community_string>
+<snmp_community_string></snmp_community_string>
+<udp_port></udp_port>
+<snmp_type></snmp_type>
+<auth_pass></auth_pass>
+<privacy_pass></privacy_pass>
+<auth_protocol></auth_protocol>
+<priv_protocol></priv_protocol>
+<retry_account></retry_account>
+<time_interval></time_interval>
+<non_amp_traps></non_amp_traps>
+<new_user></new_user>
+</snmp>
+<syslog>
+<sys_log></sys_log>
+<syslogip></syslogip>
+<sys_cat></sys_cat>
+<sys_fac></sys_fac>
+<sys_sev></sys_sev>
+</syslog>
+<ntp_data>
+<ntp_server_airwave></ntp_server_airwave>
+</ntp_data>
+<server>
+<name size="1-32" vregexp="/\s/g"></name>
+<ip size="7-15" vfunc="validateIP"></ip>
+<authport size="1-5" range="1-65535"></authport>
+<accport size="1-5" range="1-65536"></accport>
+<sharedkey></sharedkey>
+</server>
+<ldap_server>
+<name size="1-32" vregexp="/\s/g"></name>
+<ip size="7-15" vfunc="validateIP"></ip>
+<authport size="1-5" range="1-65535"></authport>
+<key_attr size="1-64" vregexp="/\s/g"></key_attr>
+<filter size="1-64" vregexp="/\s/g"></filter>
+<base_dn size="1-64" vregexp="/\s/g"></base_dn>
+<admin_dn size="1-64" vregexp="/\s/g"></admin_dn>
+<admin_passwd></admin_passwd>
+</ldap_server>
+<apgrp>
+<grpname size="1-63"></grpname>
+</apgrp>
+<wiredlanname>
+<wiredlan_name size="1-32"></wiredlan_name>
+</wiredlanname>
+<wlanname>
+<wlan_name size="1-32"></wlan_name>
+</wlanname>
+<domainname>
+<domain_name size="1-128"></domain_name>
+</domainname>
+<ipseckey>
+<localip size="7-15" vfunc="validateIP"></localip>
+<shrkey type="passwd" size="6-64"></shrkey>
+</ipseckey>
+<cert>
+<mac_addr size ='7'></mac_addr>
+</cert>
+<ntp_servers>
+<server_ip size="7-15"></server_ip>
+</ntp_servers>
+<assocserver>
+<position></position>
+<name size="1-32" vregexp="/\s/g"></name>
+<server_type></server_type>
+</assocserver>
+<license>
+<key type="text"></key>
+<service_type></service_type>
+<expires></expires>
+<flags></flags>
+<installed></installed>
+</license>
+<lickey>
+<feature type="text"></feature>
+<status></status>
+</lickey>
+<liclimit>
+<feature_value type="text"></feature_value>
+<limit></limit>
+</liclimit>
+<timerangerule>
+<start_day></start_day>
+<start_time></start_time>
+<end_day></end_day>
+<end_time></end_time>
+</timerangerule>
+<timerange>
+<trange_name size="1-63" ></trange_name>
+<timerangerules type="table" rowtype="timerangerule"></timerangerules>
+</timerange>
+<policyrule>
+<source vfunc="validateRuleSrcDst"></source>
+<dest vfunc="valudateRuleSrcDst"></dest>
+<service></service>
+<action></action>
+<log></log>
+<mirror></mirror>
+<arm_scanning></arm_scanning>
+<queue></queue>
+<trange></trange>
+<blacklist></blacklist>
+<tos></tos>
+<dot1p></dot1p>
+<position></position>
+</policyrule>
+<policy>
+<policy_name size="1-63" ></policy_name>
+<policyrules type="table" rowtype="policyrule"></policyrules>
+</policy>
+<ipadd_netmask>
+<position></position>
+<ipaddress size="7-15" vfunc="validateIP"></ipaddress>
+<netmask size="7-15" vfunc="validatemask"></netmask>
+</ipadd_netmask>
+<netdestination>
+<name> </name>
+<ipadd_netmasks type="table" rowtype="ipadd_netmask"></ipadd_netmasks>
+</netdestination>
+<policyname>
+<position></position>
+<policy_name size="1-63" ></policy_name>
+</policyname>
+<nservice>
+<name></name>
+<proto></proto>
+<ports></ports>
+<type></type>
+</nservice>
+<napplications>
+<name></name>
+</napplications>
+<napplicationcategories>
+<name></name>
+</napplicationcategories>
+<role>
+<role_name size="1-63"></role_name>
+<role_type></role_type>
+<role_vlan></role_vlan>
+<old_role_vlan></old_role_vlan>
+<reauth_interval value="0-4096"></reauth_interval>
+<bw_contract></bw_contract>
+<cp_profile></cp_profile>
+<rpolicies type="table" rowtype="policyname"></rpolicies>
+</role>
+<rolerule>
+<priority></priority>
+<attribute></attribute>
+<condition></condition>
+<matchstring></matchstring>
+<assign_role></assign_role>
+</rolerule>
+<feport>
+<slotport></slotport>
+<porttype>fastethernet</porttype>
+<fe_ge_adminstate type="cbox">true</fe_ge_adminstate>
+<poe type="cbox">true</poe>
+<trusted type="cbox">true</trusted>
+<portspeed type="feportspeed">auto</portspeed>
+<portduplex type="portduplex">auto</portduplex>
+<native_vlan></native_vlan>
+<portmode type="portmode">access</portmode>
+<accessvlan></accessvlan>
+<trunkvlan></trunkvlan>
+<uplinkflag></uplinkflag>
+<oldpolicyname></oldpolicyname>
+<newpolicyname></newpolicyname>
+</feport>
+<geport>
+<slotport></slotport>
+<porttype>gigabitethernet</porttype>
+<fe_ge_adminstate type="cbox">true</fe_ge_adminstate>
+<trusted type="cbox">true</trusted>
+<portspeed type="geportspeed">auto</portspeed>
+<portduplex type="portduplex">auto</portduplex>
+<native_vlan></native_vlan>
+<accessvlan></accessvlan>
+<portmode type="portmode">access</portmode>
+<trunkvlan></trunkvlan>
+<uplinkflag></uplinkflag>
+<oldpolicyname></oldpolicyname>
+<newpolicyname></newpolicyname>
+</geport>
+<l2tppool>
+<name></name>
+<sipaddr></sipaddr>
+<eipaddr></eipaddr>
+</l2tppool>
+<vlan>
+<vlan_id type="text" size="1-4" range="1-4096" ></vlan_id>
+<vlan_name size="1-32"></vlan_name>
+<vlan_pool_member></vlan_pool_member>
+<vlan_oipaddress size="7-15" vfunc="validateIP"></vlan_oipaddress>
+<vlan_ipaddress size="7-15" vfunc="validateIP"></vlan_ipaddress>
+<vlan_netmask size="7-15" vfunc="validatemask"></vlan_netmask>
+<nat_status></nat_status>
+<vlan_portMembers></vlan_portMembers>
+<vlan_dhcp></vlan_dhcp>
+<pool_namedvlan></pool_namedvlan>
+<dflt_namedvlan></dflt_namedvlan>
+<dhcp_orighelper></dhcp_orighelper>
+<dhcp_iphelper></dhcp_iphelper>
+<dhcp_name></dhcp_name>
+<dhcp_network></dhcp_network>
+<dhcp_netmask></dhcp_netmask>
+<dhcp_domain></dhcp_domain>
+<dhcp_dns1></dhcp_dns1>
+<dhcp_dns2></dhcp_dns2>
+<dhcp_wins1></dhcp_wins1>
+<dhcp_wins2></dhcp_wins2>
+<dhcp_def_router></dhcp_def_router>
+<old_globalprefix1></old_globalprefix1>
+<old_globalprefix2></old_globalprefix2>
+<old_globalprefix3></old_globalprefix3>
+<globalprefix1></globalprefix1>
+<globalprefix2></globalprefix2>
+<globalprefix3></globalprefix3>
+</vlan>
+<vlanpool>
+<vlan_name type="text" size="1-32"></vlan_name>
+<vlan_mapping></vlan_mapping>
+</vlanpool>
+<apgroup>
+<profilenames>
+<apsys_prof native_vlan="1"></apsys_prof>
+</profilenames>
+<grpname size="1-63">default</grpname>
+<controllers>
+<primary size="7-15" vfunc="validateIP"></primary>
+<backup size="7-15" vfunc="validateIP"></backup>
+</controllers>
+<rap_dhcp>
+<enable_dhcp>false</enable_dhcp>
+<enable_dhcp_dns>false</enable_dhcp_dns>
+<dhcp_pool_start size="7-15" vfunc="validateIP">192.168.11.2</dhcp_pool_start>
+<dhcp_pool_end size="7-15" vfunc="validateIP">192.168.11.254</dhcp_pool_end>
+<dhcp_pool_mask size="7-15" vfunc="validateMask">255.255.255.0</dhcp_pool_mask>
+<dhcp_gateway size="7-15" vfunc="validateIP">192.168.11.1</dhcp_gateway>
+<dhcp_olddnsserver vfunc="validateIP"></dhcp_olddnsserver>
+<dhcp_newdnsserver vfunc="validateIP"></dhcp_newdnsserver>
+<dhcp_vlan type="text" size="1-4" range="1-4094"></dhcp_vlan>
+<dhcp_leasetime size="1-2" range="1-30">30</dhcp_leasetime>
+</rap_dhcp>
+<rap_debug>
+<debug_enable>false</debug_enable>
+<debug_url></debug_url>
+</rap_debug>
+<dns_routing>
+<dns_enable>false</dns_enable>
+<dns_entries type="table" rowtype="domainname"></dns_entries>
+</dns_routing>
+<wiredlans type="table" rowtype="wiredlanname"></wiredlans>
+<wlans type="table" rowtype="wlanname"></wlans>
+</apgroup>
+<basiccfg>
+<profilenames>
+<elink_prof></elink_prof>
+<wap_prof></wap_prof>
+</profilenames>
+<uplink_port>false</uplink_port>
+<basiccfgid></basiccfgid>
+<forward_mode>
+<fwdmode type="fwdmode"></fwdmode>
+</forward_mode>
+<accessctrl>
+<method datasrc="accessmethod">static</method>
+</accessctrl>
+<adminstate type="cbox">enabled</adminstate>
+<portspeed type="geportspeed">auto</portspeed>
+<portduplex type="portduplex">auto</portduplex>
+<portmode type="portmode">access</portmode>
+<native_vlan></native_vlan>
+<trunkvlan></trunkvlan>
+</basiccfg>
+<portcfg>
+<profilenames>
+<aaa_prof></aaa_prof>
+<cp_prof></cp_prof>
+<cp_srvgrp></cp_srvgrp>
+<dot1x_prof></dot1x_prof>
+<dot1x_srvgrp></dot1x_srvgrp>
+<mac_prof></mac_prof>
+<mac_srvgrp></mac_srvgrp>
+</profilenames>
+<portcfgid></portcfgid>
+<auth>
+<authentication_servers>
+<is_internal_auth>false</is_internal_auth>
+<servers type="table" rowtype="assocserver"></servers>
+<o_authsrv_code metatype="authsrvs">0</o_authsrv_code>
+<authsrv_code metatype="authsrvs"></authsrv_code>
+</authentication_servers>
+<method datasrc="authmethod"></method>
+</auth>
+<captive_portal>
+<enable>false</enable>
+<cptype></cptype>
+<cp_cleanup>true</cp_cleanup>
+<template>
+<pagedesign>
+<logo type="file"></logo>
+<background>default</background>
+<image type="file"></image>
+<bgcolor size="6" vregexp="^[0-9a-fA-F]{6}$"></bgcolor>
+</pagedesign>
+<welcometext></welcometext>
+<policytext></policytext>
+</template>
+<customhtml>
+<loginpage type="file"></loginpage>
+<welcomepage type="file"></welcomepage>
+</customhtml>
+</captive_portal>
+<role_assignment>
+<pre_authroleint metatype="role"></pre_authroleint>
+<default_role metatype="role"></default_role>
+<server_derivedrole metatype="role">false</server_derivedrole>
+<derivationMethod></derivationMethod>
+<rolerules type="table" rowtype="rolerule">
+</rolerules>
+</role_assignment>
+</portcfg>
+<selectedport>
+<profilenames>
+<wport_prof></wport_prof>
+</profilenames>
+<portnum></portnum>
+<rap_backup>true</rap_backup>
+<portcfgid></portcfgid>
+<basiccfgid></basiccfgid>
+</selectedport>
+<apmodel>
+<model></model>
+<numport></numport>
+</apmodel>
+<wiredlan>
+<wiredid></wiredid>
+<portselect>
+<apmodels type="table" rowtype="apmodel"></apmodels>
+<numofports>0</numofports>
+<selectedports type="table" rowtype="selectedport"></selectedports>
+</portselect>
+</wiredlan>
+<wlan>
+<profilenames>
+<vap_prof></vap_prof>
+<ssid_prof></ssid_prof>
+<aaa_prof></aaa_prof>
+<htssid_prof></htssid_prof>
+<dot1x_prof></dot1x_prof>
+<cp_prof></cp_prof>
+<srvgrp></srvgrp>
+</profilenames>
+<basic>
+<apgroup type="table" rowtype="apgrp">
+<row>
+<grpname>default</grpname>
+</row>
+</apgroup>
+<ssid size="1-32" vregexp="/\s/g"></ssid>
+<essid size="1-32" vregexp="/\s/g"></essid>
+<radiotype></radiotype>
+<supported_bands></supported_bands>
+<rate_selection></rate_selection>
+<ssid_broadcast></ssid_broadcast>
+<wlan_vlan></wlan_vlan>
+</basic>
+<forward_mode>
+<fwdmode type="fwdmode"></fwdmode>
+</forward_mode>
+<internal_guest>
+<type></type>
+</internal_guest>
+<authentication_servers>
+<is_internal_auth>false</is_internal_auth>
+<servers type="table" rowtype="assocserver"></servers>
+<o_authsrv_code metatype="authsrvs">0</o_authsrv_code>
+<authsrv_code metatype="authsrvs">-1</authsrv_code>
+</authentication_servers>
+<authentication_encryption>
+<internal>
+<security_level></security_level>
+<level>
+<authentication></authentication>
+<encryption></encryption>
+<passphrase option="encrypt" size="8-63"></passphrase>
+<txkey datasrc="txkey">1</txkey>
+<wepkey option="encrypt" size="10|26"></wepkey>
+</level>
+</internal>
+<guest>
+<security_level></security_level>
+</guest>
+</authentication_encryption>
+<captive_portal>
+<enable>false</enable>
+<cptype></cptype>
+<cp_cleanup>true</cp_cleanup>
+<template>
+<pagedesign>
+<logo type="file"></logo>
+<background>default</background>
+<image type="file"></image>
+<bgcolor size="6" vregexp="^[0-9a-fA-F]{6}$"></bgcolor>
+</pagedesign>
+<welcometext></welcometext>
+<policytext></policytext>
+</template>
+<customhtml>
+<loginpage type="file"></loginpage>
+<welcomepage type="file"></welcomepage>
+</customhtml>
+</captive_portal>
+<role_assignment>
+<pre_authRole metatype="role">guest-logon</pre_authRole>
+<pre_authroleint metatype="role"></pre_authroleint>
+<guest>
+<auth_role metatype="role">guest</auth_role>
+</guest>
+<internal>
+<default_role metatype="role">authenticated</default_role>
+<server_derivedrole metatype="role">false</server_derivedrole>
+<derivationMethod></derivationMethod>
+<rolerules type="table" rowtype="rolerule">
+</rolerules>
+</internal>
+</role_assignment>
+</wlan>
+<rap_entry>
+<mac_address size="7"></mac_address>
+<user_name size="64"></user_name>
+<description></description>
+<apgroup></apgroup>
+<ap_name></ap_name>
+</rap_entry>
+<rap>
+<prov_now>true</prov_now>
+<groupname></groupname>
+<rap_auth>
+<auth_enable>false</auth_enable>
+</rap_auth>
+<rap_instr>
+<instr_enable>false</instr_enable>
+<masterip size="7-15" vfunc="validateIP"></masterip>
+<instr_txt></instr_txt>
+</rap_instr>
+</rap>
+<cp_whitelist>
+<mac_address></mac_address>
+</cp_whitelist>
+<cp_ip_list>
+<start_ip size="7-15" vfunc="validateIP"></start_ip>
+<end_ip size="7-15" vfunc="validateIP"></end_ip>
+</cp_ip_list>
+<auto_cert_prov>
+<auto_cert>true</auto_cert>
+<allow_all>false</allow_all>
+<auto_cert_ip_list type="table" rowtype="cp_ip_list"></auto_cert_ip_list>
+</auto_cert_prov>
+</typedef>
+<datasrc>
+<raw_output>
+<result cmd="show ipv6 interface">
+<% show_ipv6_interface %>
+</result>
+<result cmd="show mgmt-servers">
+<% show_mgmt-servers %>
+</result>
+<result cmd="show snmp user-table">
+<% show_snmp_user-table %>
+</result>
+<result cmd ="show snmp trap-hosts">
+<% show_snmp_trap-hosts %>
+</result>
+<result cmd ="show logging server">
+<% show_logging_server %>
+</result>
+<result cmd="show switch ip">
+<% show_switch_ip %>
+</result>
+<result cmd="show vlan">
+<% show_vlan %>
+</result>
+<result cmd="show trunk">
+<% show_trunk %>
+</result>
+<result cmd="show vlan status">
+<% show_vlan_status %>
+</result>
+<result cmd="show ip dhcp database">
+<% show_ip_dhcp_database %>
+</result>
+<result cmd="show clock">
+<% show_clock %>
+</result>
+<result cmd="show clock timezone">
+<% show_clock_timezone %>
+</result>
+<result cmd="vlan_iphelper">
+<% vlan_iphelper %>
+</result>
+<result cmd="aliases">
+<% aliases %>
+</result>
+<result cmd="show apgroup">
+<% show_apgroup %>
+</result>
+<result cmd="show vlan mapping">
+<% show_vlan_mapping %>
+</result>
+<result cmd="show localip">
+<% show_localip %>
+</result>
+<result cmd="show ntp servers brief">
+<% show_ntp_servers %>
+</result>
+<result cmd="show local-cert-mac">
+<% show_local_cert_mac %>
+</result>
+</raw_output>
+<apgroups>
+<% apgroups %>
+</apgroups>
+<srvgroups>
+<% srvgroups %>
+</srvgroups>
+<cp_profiles>
+<% cp_profiles %>
+</cp_profiles>
+<wiredports>
+<% wired-ports %>
+</wiredports>
+<country>
+<%country_codes%>
+</country>
+<model><% sw_model %></model>
+<authport>1812</authport>
+<accport>1813</accport>
+<ldap_authport>389</ldap_authport>
+<ldap_keyattr>sAMAccountName</ldap_keyattr>
+<ldap_filter>(objectclass=*)</ldap_filter>
+<ldap_adminpasswd>Changeme</ldap_adminpasswd>
+<cc_restricted><% is_cc_restricted %></cc_restricted>
+<netservice>
+<d>svc-kerberos</d>
+<d>any</d>
+</netservice>
+<ssid_broadcast>
+<d>Yes</d>
+<d>No</d>
+</ssid_broadcast>
+<radiotype>
+<d>a</d>
+<d>b/g</d>
+<d>a + n</d>
+<d>b/g + n</d>
+<d>a + ac</d>
+<d>All</d>
+</radiotype>
+<supported_bands>
+<d>Both(default)</d>
+<d>2.4 GHz Only</d>
+<d>5 GHz Only</d>
+</supported_bands>
+<rate_selection>
+<d>High Performance</d>
+<d>Compatibility</d>
+</rate_selection>
+<feportspeed>
+<d>10</d>
+<d>100</d>
+<d>auto</d>
+</feportspeed>
+<geportspeed>
+<d>10</d>
+<d>100</d>
+<d>1000</d>
+<d>auto</d>
+</geportspeed>
+<portduplex>
+<d>auto</d>
+<d>full</d>
+<d>half</d>
+</portduplex>
+<portmode>
+<d>access</d>
+<d>trunk</d>
+</portmode>
+<controllermode>
+<d>master</d>
+<d>local</d>
+<d>standalone</d>
+</controllermode>
+<encryption>
+<d>aes</d>
+<d>tkip</d>
+<d>aes_tkip</d>
+</encryption>
+<l1auth>
+<d>static-wep</d>
+<d>dynamic-wep</d>
+</l1auth>
+<l2auth>
+<d>wpa2-psk</d>
+<d>wpa-psk</d>
+</l2auth>
+<l3auth>
+<d>wpa2</d>
+<d>wpa</d>
+</l3auth>
+<radattr>
+<% radiusattributes %>
+</radattr>
+<uplink_type>
+<d>cellular</d>
+<d>wired</d>
+</uplink_type>
+<roleinfo><% roleinfo %></roleinfo>
+<def_wired_priority><% def_wired_priority %></def_wired_priority>
+<def_cellular_priority><% def_cell_priority %></def_cellular_priority>
+<fwdmode>
+<d>split-tunnel</d>
+<d>tunnel</d>
+<d>bridge</d>
+</fwdmode>
+<accessmethod>
+<d>static</d>
+<d>user-auth</d>
+<d>trusted</d>
+</accessmethod>
+<authmethod>
+<d>dot1x</d>
+<d>mac</d>
+<d>captive-portal</d>
+</authmethod>
+<authsrvs>
+<d value="1">internal</d>
+<d value="2">radius</d>
+<d value="4">ldap</d>
+</authsrvs>
+<syslogcategory>
+<d value="">N/A</d>
+<d value="ap-debug">ap-debug</d>
+<d value="arm">arm</d>
+<d value="arm-user-debug">arm-user-debug</d>
+<d value="network">network</d>
+<d value="security">security</d>
+<d value="system">system</d>
+<d value="user">user</d>
+<d value="user-debug">user-debug</d>
+<d value="wireless">wireless</d>
+</syslogcategory>
+<syslogfacility>
+<d value="">N/A</d>
+<d value="local0">local0</d>
+<d value="local1">local1</d>
+<d value="local2">local2</d>
+<d value="local3">local3</d>
+<d value="local4">local4</d>
+<d value="local5">local5</d>
+<d value="local6">local6</d>
+<d value="local7">local7</d>
+</syslogfacility>
+<syslogseverity>
+<d value="">N/A</d>
+<d value="emergencies">emergencies</d>
+<d value="alerts">alerts</d>
+<d value="critical">critical</d>
+<d value="errors">errors</d>
+<d value="warnings">warnings</d>
+<d value="notifications">notifications</d>
+<d value="informational">informational</d>
+<d value="debugging">debugging</d>
+</syslogseverity>
+</datasrc>
+<workflow>
+<config_airwave>
+<airwave_connect></airwave_connect>
+<airwavedata type="table" rowtype="airwave">
+</airwavedata>
+<snmpdata type="table" rowtype="snmp">
+</snmpdata>
+<syslogdata type="table" rowtype="syslog">
+</syslogdata>
+<ntpdata type="table" rowtype="ntp_data"></ntpdata>
+</config_airwave>
+<config_controller>
+<basic_info>
+<en_fips_mode><% FIPS_CFG_MODE  %></en_fips_mode>
+<name type="text" size="1-<%SD_SYS_NAME_LEN%>"><%setup_sysname%></name>
+<countrycode type="select" datasrc="country" ></countrycode>
+<datetime_opt flag="update"><%DATE_TIME_OPT%></datetime_opt>
+<date></date>
+<time></time>
+<ntp_server><% NTP_SERVER %></ntp_server>
+<timezone><% TIMEZONE %></timezone>
+<admin_pass type="passwd" size="6-<%SD_ADMIN_LEN%>"><%ADMIN_PASS%></admin_pass>
+<enable_pass type="passwd" size="1-<%SD_ENABLE_LEN%>"><%ENABLE_PASS%></enable_pass>
+</basic_info>
+<ntp_entries type="table" rowtype="ntp_servers"></ntp_entries>
+<controller_mode>
+<is_modified>false</is_modified>
+<mode type="select" datasrc="controllermode"><%SD_MASTER_ROLE%></mode>
+<sharedkey type="passwd" size="6-64" ><%SD_SHARED_KEY%></sharedkey>
+<masterip type="text" size="7-15" vfunc="validateIP"><%SD_MASTER_IP%></masterip>
+<cert_type><%SD_CERT_TYPE%></cert_type>
+<mac_addr><%SD_MAC_ADDR%></mac_addr>
+<ipsec_keys type="table" rowtype="ipseckey"></ipsec_keys>
+<certs type="table" rowtype="cert"></certs>
+<usb_capable></usb_capable>
+<local_vlanid value="1-4094"></local_vlanid>
+<local_uplink></local_uplink>
+<localip_entries></localip_entries>
+</controller_mode>
+<vlan_IpAddress>
+<vlans type="table" rowtype="vlan">
+<row>
+<vlan_id>1</vlan_id>
+<vlan_name>Default</vlan_name>
+<vlan_pool_member></vlan_pool_member>
+<vlan_ipaddress><%setup_ipaddr%></vlan_ipaddress>
+<vlan_netmask><%setup_netmask%></vlan_netmask>
+<nat_status></nat_status>
+<vlan_portMembers>all</vlan_portMembers>
+<vlan_dhcp>none</vlan_dhcp>
+<dflt_namedvlan></dflt_namedvlan>
+<dhcp_orighelper></dhcp_orighelper>
+<dhcp_iphelper></dhcp_iphelper>
+<dhcp_name></dhcp_name>
+<dhcp_network></dhcp_network>
+<dhcp_netmask></dhcp_netmask>
+<dhcp_domain></dhcp_domain>
+<dhcp_dns1></dhcp_dns1>
+<dhcp_dns2></dhcp_dns2>
+<dhcp_wins1></dhcp_wins1>
+<dhcp_wins2></dhcp_wins2>
+<dhcp_def_router></dhcp_def_router>
+<old_globalprefix1></old_globalprefix1>
+<old_globalprefix2></old_globalprefix2>
+<old_globalprefix3></old_globalprefix3>
+<globalprefix1></globalprefix1>
+<globalprefix2></globalprefix2>
+<globalprefix3></globalprefix3>
+</row>
+</vlans>
+<vlanpools type="table" rowtype="vlanpool">
+</vlanpools>
+<service_dhcp>false</service_dhcp>
+<def_gw size="7-15" vfunc="validateIP"></def_gw>
+<odef_gw size="7-15" vfunc="validateIP"></odef_gw>
+<delvalue_vlan1_ipv6></delvalue_vlan1_ipv6>
+<addvalue_vlan1_ipv6></addvalue_vlan1_ipv6>
+<dgw_ipv6></dgw_ipv6>
+<odgw_ipv6></odgw_ipv6>
+</vlan_IpAddress>
+<uplink>
+<uplinkports></uplinkports>
+<uplinkfirewall></uplinkfirewall>
+<uplinkpolicyname></uplinkpolicyname>
+</uplink>
+<connectivity>
+<primary_uplink></primary_uplink>
+<secondary_uplink></secondary_uplink>
+<uplink_man_en><% upman_en %></uplink_man_en>
+<wired_vlan value="1-4094"><% wired_vlan %></wired_vlan>
+<wired_priority value="1-255"><% def_wired_priority %></wired_priority>
+<cellular_priority value="1-255"><% def_cell_priority %></cellular_priority>
+</connectivity>
+<port_config>
+<feports type="table" rowtype="feport">
+<%feports%>
+</feports>
+<geports type="table" rowtype="geport">
+<%geports%>
+</geports>
+<switch_ipaddr></switch_ipaddr>
+<switch_ipv6addr></switch_ipv6addr>
+<switch_ipv6addr_new></switch_ipv6addr_new>
+<stp_enabled><%SPAN_TREE%></stp_enabled>
+</port_config>
+<l2tp_config>
+<l2tppools type="table" rowtype="l2tppool">
+</l2tppools>
+</l2tp_config>
+</config_controller>
+<install_licence>
+<licenses type="table" rowtype="license" datasrc="licenseshow" >
+</licenses>
+<lickeys type="table" rowtype="lickey" datasrc="keyshow"></lickeys>
+</install_licence>
+<config_cmn>
+<whitelist type="table" rowtype="rap_entry"></whitelist>
+<vlanids type="table" rowtype="vlan"></vlanids>
+<timeranges type="table" rowtype="timerange"></timeranges>
+<netdestinations type="table" rowtype="netdestination">
+</netdestinations>
+<roles type="table" rowtype="role">
+</roles>
+<policies type="table" rowtype="policy">
+</policies>
+<auth_rad_servers type="table" rowtype="server">
+</auth_rad_servers>
+<auth_ldap_servers type="table" rowtype="ldap_server">
+<% ldap-servers %>
+</auth_ldap_servers>
+<auth_server_group></auth_server_group>
+<auth_server_name type="table" rowtype="assocserver"></auth_server_name>
+<auth_captive_portal>
+<authcp_enable>false</authcp_enable>
+</auth_captive_portal>
+<netservices type="table" rowtype="nservice">
+</netservices>
+<netapplications type="table" rowtype="napplications">
+</netapplications>
+<netapplicationcategories type="table" rowtype="napplicationcategories">
+</netapplicationcategories>
+</config_cmn>
+<config_wiredlan>
+<portcfgs type="table" rowtype="portcfg">
+</portcfgs>
+<basiccfgs  type="table" rowtype="basiccfg">
+</basiccfgs>
+<wiredlans type="table" rowtype="wiredlan">
+</wiredlans>
+</config_wiredlan>
+<config_wlan>
+<wlans type="table" rowtype="wlan">
+</wlans>
+</config_wlan>
+<config_rap>
+<raps type="table" rowtype="rap">
+</raps>
+</config_rap>
+<config_apgroup>
+<apgroups type="table" rowtype="apgroup">
+<% pop_apgrps %>
+</apgroups>
+<global_wired_profile>
+<global_wired_enable>false</global_wired_enable>
+<global_aaa_prof></global_aaa_prof>
+</global_wired_profile>
+</config_apgroup>
+<config_cp_sec>
+<cp_sec_list type="table" rowtype="cp_whitelist">
+</cp_sec_list>
+<auto_cert_prov>
+<auto_cert><% auto_cert_prov_boolean %></auto_cert>
+<allow_all><% auto_cert_allow_all_boolean %></allow_all>
+<auto_cert_ip_list type="table" rowtype="cp_ip_list">
+</auto_cert_ip_list>
+</auto_cert_prov>
+</config_cp_sec>
+<config_boc_info>
+<boc_master_ip></boc_master_ip>
+<boc_sectype></boc_sectype>
+<boc_preshare_key></boc_preshare_key>
+<boc_uptype></boc_uptype>
+<boc_wiredtype></boc_wiredtype>
+<boc_wiredport></boc_wiredport>
+<boc_wiredip></boc_wiredip>
+<boc_wirednmask></boc_wirednmask>
+<boc_wiredgway></boc_wiredgway>
+<boc_pppoeuname></boc_pppoeuname>
+<boc_pppoepwd></boc_pppoepwd>
+</config_boc_info>
+</workflow>
+</Wizard_data>

@@ -1,0 +1,14 @@
+if (typeof(categories)=="undefined") categories=new Array();
+var params=new Array();
+var category=new Array();
+var opts=new Array();
+opts["optional"]=true;
+params["IPv6 default gateway"]=new ProfileParm("default_gateway","ipv6_prof","ip6text",null,"default-gateway","IPv6 default gateway","","0","Specify IPv6 default gateway. X:X:X:X::X IPv6 address of default gateway. ",null,null,null,null,null,null,opts);
+if (category[""]==null) category[""] = new Array();
+category[""]["IPv6 default gateway"]=params["IPv6 default gateway"];
+var opts=new Array();
+opts["single"]=true;
+var ipv6_profile = new ProfileBuilder("ipv6_prof","ipv6-profile","ipv6-profile",null,category,opts);
+builders["ipv6_profile"]=ipv6_profile;
+if (categories[""]==null) categories[""] = new Array();
+categories[""]["ipv6_profile"]=ipv6_profile;

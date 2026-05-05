@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<Wizard_data>
+<typedef>
+ <mgmtuser>
+      <user></user>
+      <passwd></passwd>
+      <role></role>
+  </mgmtuser>
+  <mobiltymanagerserver>
+      <host></host>
+      <username></username>
+      <passwd></passwd>
+      <port></port>
+      <interval></interval>
+      <retry></retry>
+      <active></active>
+  </mobiltymanagerserver>
+    <portChannel>
+        <portChannelId></portChannelId>
+        <deleteFlag></deleteFlag>
+        <PCSwitchingProf></PCSwitchingProf>
+        <PCQosProf></PCQosProf>
+        <PCEnetLinkProf></PCEnetLinkProf>
+        <PCDescription></PCDescription>
+        <PCMembers></PCMembers>
+        <PCAdminState></PCAdminState>
+        <PCOldMembers></PCOldMembers>
+    </portChannel>
+    <member>
+      <memId></memId>
+      <memRole></memRole>
+      <memState></memState>
+      <poeMode></poeMode>
+    </member>
+    <loopbackIntf>
+       <loopbackid></loopbackid>       
+       <loopbackdesc></loopbackdesc>
+       <ospfprof></ospfprof>
+    </loopbackIntf>
+    <geport>
+      <slotport></slotport>
+      <adminstate type="cbox">true</adminstate>
+      <desc></desc>
+      <forwardingMode></forwardingMode>
+      <trusted type="cbox">true</trusted>
+      <portspeed type="geportspeed">auto</portspeed>
+      <portduplex type="portduplex">auto</portduplex>
+      <native_vlan></native_vlan>
+      <accessvlan></accessvlan>
+      <portmode type="portmode">access</portmode>
+      <trunkvlan></trunkvlan>
+      <switchingprof></switchingprof>
+      <lacpprof></lacpprof>
+      <tunneledprof></tunneledprof>
+      <poeprof></poeprof>
+      <aaaprof></aaaprof>
+      <enetlinkprof></enetlinkprof>
+      <qosprof></qosprof>
+      <qostrust></qostrust>
+    </geport>
+    <uplinkport>
+        <uplinkportname></uplinkportname>
+        <uplinkSlotNo></uplinkSlotNo>
+        <stacking></stacking>
+    </uplinkport>
+    <aaa_profile>
+        <method></method>
+        <aaaprofname></aaaprofname>
+        <cp_prof></cp_prof>
+        <dot1x_prof></dot1x_prof>
+        <dot1x_srvgrp></dot1x_srvgrp>
+        <mac_prof></mac_prof>
+        <mac_srvgrp></mac_srvgrp>
+        <macRole></macRole>
+        <dot1xRole></dot1xRole>
+        <initialRole></initialRole>
+        <radius_acc_srvgr></radius_acc_srvgr>
+        <radius_intrim_acc></radius_intrim_acc>        
+    </aaa_profile>
+    <poeprofile>
+        <poeprofname></poeprofname>
+        <poestate></poestate>
+        <maxpower></maxpower>
+        <poeciscocompatible></poeciscocompatible>
+        <poepriority></poepriority>
+    </poeprofile>
+    <tunneledprofile>
+        <tunneledprofname></tunneledprofname>
+        <controller_ip></controller_ip>
+        <keepalive></keepalive>
+        <backup_controller_ip></backup_controller_ip>
+        <tunneledprofRefs></tunneledprofRefs>
+    </tunneledprofile>
+    <lacpprofile>
+        <lacpprofname></lacpprofname>
+        <lacpgroupid></lacpgroupid>
+        <lacpmode></lacpmode>
+        <lacppriority></lacppriority>
+        <lacptimeout></lacptimeout>
+    </lacpprofile>
+    <switchingprofile>
+      <switchprofname></switchprofname>
+      <portmode></portmode>
+      <accessvlan></accessvlan>
+      <nativevlan></nativevlan>
+      <allowedvlans></allowedvlans>
+      <!--<associatedports></associatedports>-->
+    </switchingprofile>
+    <qosprofile>
+      <qosprofname></qosprofname>
+      <trafficclass></trafficclass>
+      <dropprecedence></dropprecedence>
+      <dscp></dscp>
+    </qosprofile>
+    <enetlinkprofile>
+      <enetlinkprofname></enetlinkprofname>
+      <speed></speed>
+      <duplex></duplex>
+      <flowcontrol></flowcontrol>
+      <autonegotiation></autonegotiation>
+    </enetlinkprofile>
+    <ospfprofile>
+       <ospfprofilename></ospfprofilename>
+        <areaid></areaid>        
+    </ospfprofile>
+    <lldpprofile>
+        <lldpprofname></lldpprofname>
+        <transmit></transmit>
+        <receive></receive>
+        <tarnsmithold></tarnsmithold>
+        <transmitinterval></transmitinterval>
+    </lldpprofile>
+    <voipprofile>
+        <voipprofname></voipprofname>
+        <dot1p></dot1p>
+        <dscp></dscp>
+        <mode></mode>
+        <vlan></vlan>
+    </voipprofile>
+    <policerprofile>
+        <policerprofname></policerprofname>
+        <cbs></cbs>
+        <cir></cir>
+        <ebs></ebs>
+        <exceedaction></exceedaction>
+        <violateaction></violateaction> 
+        <exceedprofile></exceedprofile>
+        <violateprofile></violateprofile>        
+    </policerprofile>   
+    <rndhcppool>
+        <poolname></poolname>
+        <domainname></domainname>
+        <type></type>
+        <typeid></typeid>
+        <startip></startip> 
+        <endip></endip>
+        <hosts></hosts>        
+    </rndhcppool> 
+    <pvstVlanCorvina>  
+     <pvst_vlan_id type="text" size="1-4" range="1-4096"></pvst_vlan_id> 
+     </pvstVlanCorvina>
+    <vlanCorvina>
+      <vlan_id type="text" size="1-4" range="1-4096"></vlan_id>     
+      <description></description>
+      <ospfprof></ospfprof>
+    </vlanCorvina>
+    <vlanController>
+      <vlan_id type="text" size="1-4" range="1-4096"></vlan_id>
+      <vlan_name></vlan_name>
+      <ospfprofile_areaid></ospfprofile_areaid>
+    </vlanController>
+    <tunnelid>
+    <tunnel_id type="text" size="1-4" range="1-4096"></tunnel_id>
+    </tunnelid>
+  <iproute>
+      <destip></destip>
+      <destmask></destmask>
+      <nexthop></nexthop>
+  </iproute>    
+  <communitystring>
+    <name></name>
+  </communitystring>
+  <trapreciever>
+      <ipaddress></ipaddress>
+      <snmpversion></snmpversion>
+      <securityname></securityname>
+      <udpport></udpport>
+      <type></type>
+      <retry></retry>
+      <timeout></timeout>
+      <snmpengineid></snmpengineid>
+  </trapreciever>
+  <snmpuser>
+      <user></user>
+      <authprotocol></authprotocol>
+      <authpasswd></authpasswd>
+      <privacyprotocol></privacyprotocol>
+      <privprotopasswd></privprotopasswd>
+      <type></type>    
+  </snmpuser>
+  <loggingfacilityList>
+       <name></name>
+  </loggingfacilityList>
+  <loggingserver>
+      <ipaddress></ipaddress>
+      <category></category>
+      <loggingfacility></loggingfacility>
+      <severity></severity>
+  </loggingserver>  
+</typedef>
+<datasrc>
+</datasrc>
+<workflow>
+<config_rn_profile>
+<rnp_basic_info>
+ <rngroupname type="text" size="1-128">RNF_Corvina</rngroupname>
+ <rngroupmodel type="text" size="1-128">Sx500</rngroupmodel>
+ <ntp_server>12.23.45.67</ntp_server>
+</rnp_basic_info>
+<rnp_management>
+<mgmtUsers type="table" rowtype="mgmtuser">
+    <row>
+          <user>root1</user>
+          <passwd>abcde</passwd>
+          <role>root</role>
+    </row>
+    <row>
+          <user>root2</user>
+          <passwd>abcd</passwd>
+          <role>root</role>
+    </row>
+</mgmtUsers>
+<mobiltyMangerServers type="table" rowtype="mobiltymanagerserver">   
+</mobiltyMangerServers> 
+</rnp_management>
+<rnp_networking>
+<vlansCorvina type="table" rowtype="vlanCorvina">
+    <row>
+    <vlan_id>2</vlan_id>
+    <description>vlan2description</description>
+    <ospfprof>ospfprofile_1.2.3.4</ospfprof>
+    </row>
+    <row>
+    <vlan_id>3</vlan_id>
+    <description>vlan3description</description>
+    <ospfprof>ospfprofile_1.2.3.4</ospfprof>
+    </row>
+    <row>
+    <vlan_id>4</vlan_id>
+    <description>vlan3description</description>
+    <ospfprof>ospfprofile_1.2.3.4</ospfprof>
+    </row>
+    <row>
+    <vlan_id>5</vlan_id>
+    <description>vlan3description</description>
+    <ospfprof></ospfprof>
+    </row>
+</vlansCorvina>
+
+<vlansController type="table" rowtype="vlanController">
+    <row>
+    <vlan_id>2</vlan_id>
+    <vlan_name>vlananme2</vlan_name>
+    </row>
+    <row>
+    <vlan_id>3</vlan_id>
+    <vlan_name>vlananme3</vlan_name>
+    </row>
+</vlansController>
+<tunnelids type="table" rowtype="vlan">
+</tunnelids>
+<spanningTree>
+    <stp_enabled>true</stp_enabled>
+    <stpMode>pvst</stpMode>
+    <corvinaMSTP>
+       <corvina_mstp_forward_time>4</corvina_mstp_forward_time>
+       <corvina_mstp_maxage>7</corvina_mstp_maxage>
+       <corvina_mstp_hello_time>3</corvina_mstp_hello_time>
+       <corvina_mstp_instance>4</corvina_mstp_instance> 
+       <corvina_mstp_max_hop>21</corvina_mstp_max_hop>
+       <corvina_mstp_region_name>21</corvina_mstp_region_name>
+       <corvina_mstp_revision>21</corvina_mstp_revision>
+    </corvinaMSTP>
+   <corvinaPVST>
+   <corvinaPVSTname>rnpname_pvst_profile </corvinaPVSTname>
+    <pvstVlansCorvina type="table" rowtype="pvstVlanCorvina">
+     <row>
+     <pvst_vlan_id>2</pvst_vlan_id>
+     </row>
+     <row>
+     <pvst_vlan_id>3</pvst_vlan_id>
+     </row>
+    </pvstVlansCorvina>    
+    <corvina_pvst_forward_time>4</corvina_pvst_forward_time>
+    <corvina_pvst_maxage>7</corvina_pvst_maxage>
+    <corvina_pvst_hello_time>3</corvina_pvst_hello_time>
+    <corvina_pvst_priority>4</corvina_pvst_priority> 
+    <corvina_pvst_enable>Enabled</corvina_pvst_enable>    
+    </corvinaPVST>   
+</spanningTree>    
+</rnp_networking>
+<rnp_ports>
+<profiles>
+<powerManagementMode></powerManagementMode>
+<poeprofiles type="table" rowtype="poeprofile">
+<row><poeprofname>default</poeprofname><poestate>Disabled</poestate><maxpower>30000</maxpower><poepriority>low</poepriority></row><row><poeprofname>poe-factory-initial</poeprofname><poestate>Enabled</poestate><maxpower>30000</maxpower><poepriority>low</poepriority></row>
+</poeprofiles>
+<tunneledprofiles type="table" rowtype="tunneledprofile">
+</tunneledprofiles>
+<switchingprofiles type="table" rowtype="switchingprofile">
+<row><switchprofname>default</switchprofname><portmode>access</portmode><accessvlan>1</accessvlan><nativevlan>1</nativevlan><allowedvlans>1-4094</allowedvlans></row>
+</switchingprofiles>
+<lacpprofiles type="table" rowtype="lacpprofile">
+</lacpprofiles>
+<qosprofiles type="table" rowtype="qosprofile">
+<row><qosprofname>default</qosprofname><trafficclass>0</trafficclass><dropprecedence>low</dropprecedence><dscp></dscp></row>
+</qosprofiles>
+<enetlinkprofiles type="table" rowtype="enetlinkprofile">
+<row><enetlinkprofname>default</enetlinkprofname><speed>auto</speed><duplex>auto</duplex><autonegotiation>Enabled</autonegotiation><flowcontrol>off</flowcontrol></row><row><enetlinkprofname>pc_default</enetlinkprofname><speed>1000</speed><duplex>full</duplex><autonegotiation>Enabled</autonegotiation><flowcontrol>off</flowcontrol></row>
+</enetlinkprofiles>
+<lldpprofiles type="table" rowtype="lldpprofile">
+        <row>
+                <lldpprofname>lldp_profile_new</lldpprofname>
+                <transmit>enable</transmit>
+                <receive>enable</receive>
+                <tarnsmithold>10</tarnsmithold>
+                <transmitinterval>12</transmitinterval>                
+         </row> 
+</lldpprofiles>         
+<voipprofiles type="table" rowtype="voipprofile">
+        <row>
+            <voipprofname>voip_prof_new</voipprofname>
+            <dot1p>7</dot1p>
+            <dscp>7</dscp>
+            <mode>static</mode>
+            <vlan>2</vlan>
+        </row>
+</voipprofiles>
+        
+<policerprofiles type="table" rowtype="policerprofile">
+        <row>
+            <policerprofname></policerprofname>
+            <cbs>4</cbs>
+            <cir>5</cir>
+            <ebs>6</ebs>
+            <exceedaction>permit</exceedaction>
+            <violateaction>drop</violateaction> 
+            <exceedprofile>default</exceedprofile>
+            <violateprofile>default</violateprofile>
+        </row>
+</policerprofiles>
+</profiles>
+<trunk_ports>
+<geports type="table" rowtype="geport"><row><slotport>gigabitethernet 1/0/0</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/1</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/2</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/3</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/4</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/5</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/6</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/7</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/8</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/9</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/10</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/11</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/12</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/13</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/14</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/15</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/16</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/17</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/18</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/19</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/20</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/21</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/24</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/25</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/26</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/27</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/28</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/29</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/30</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/31</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/32</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/33</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/34</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/35</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/36</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/37</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/38</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/39</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/40</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/41</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/42</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/43</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/44</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/45</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/46</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row><row><slotport>gigabitethernet 1/0/47</slotport><forwardingMode>bridged</forwardingMode><tunneledprof></tunneledprof><poeprof>poe-factory-initial</poeprof><enetlinkprof>default</enetlinkprof><lacpprof></lacpprof><aaaprof></aaaprof><adminstate>Up</adminstate><qostrust>Disabled</qostrust><description></description><switchingprof>default</switchingprof><trusted>true</trusted><qosprof>default</qosprof></row></geports>
+<members type="table" rowtype="member"><row><memId>1</memId><poeMode></poeMode><memRole>Primary  </memRole><memState>Active  </memState></row></members>
+<uplinkports type="table" rowtype="uplinkport">
+<row>
+<uplinkportname>ge-0/1/0</uplinkportname>
+<uplinkSlotNo>1/0</uplinkSlotNo>
+<stacking>Disabled</stacking>
+</row>
+<row>
+<uplinkportname>ge-0/1/1</uplinkportname>
+<uplinkSlotNo>1/1</uplinkSlotNo>
+<stacking>Disabled</stacking>
+</row>
+<row>
+<uplinkportname>ge-0/1/2</uplinkportname>
+<uplinkSlotNo>1/2</uplinkSlotNo>
+<stacking>Enabled</stacking>
+</row>
+<row>
+<uplinkportname>ge-0/1/3</uplinkportname>
+<uplinkSlotNo>1/3</uplinkSlotNo>
+<stacking>Enabled</stacking>
+</row>
+</uplinkports>
+<portChannels type="table" rowtype="portChannel"><row><portChannelId>33</portChannelId><PCEnetLinkProf>pc_default</PCEnetLinkProf><PCQosProf>default</PCQosProf><PCAdminState>Up</PCAdminState><PCDescription></PCDescription><PCSwitchingProf>default</PCSwitchingProf><PCMembers></PCMembers><PCOldMembers></PCOldMembers><deleteFlag></deleteFlag></row></portChannels>
+</trunk_ports>
+</rnp_ports>
+
+<rnp_routing>
+            <ipRoutes type="table" rowtype="iproute">
+                <row>
+                     <destip>10.11.12.24 </destip>
+                     <destmask>255.255.255.0</destmask>
+                     <nexthop>3.3.3.3</nexthop>
+                </row>
+            </ipRoutes>
+            <ospfprofiles type="table" rowtype="ospfprofile">
+                <row> 
+                   <ospfprofname>ospfprofile_1.2.3.4</ospfprofname>                 
+                   <areaid>1.2.3.4</areaid>                                         
+                </row>
+            </ospfprofiles>
+            <rndhcp_pool type="table" rowtype="rndhcppool">
+                <row>
+                    <poolname>aruab_pool</poolname>
+                    <domainname>arubanetworks.com</domainname>
+                    <type>vlan</type>
+                    <typeid>2</typeid>
+                    <startip>1.2.3.4</startip> 
+                    <endip>1.2.3.8</endip>
+                    <hosts>4</hosts>
+                </row>        
+            </rndhcp_pool>
+            <domainNameServer type="text" size="1-128">
+             10.12.34.56
+            </domainNameServer>
+            <controllerIp size="7-15" vfunc="validateIP">
+             10.16.2.22
+            </controllerIp>  
+            <loopbackIntfs type="table" rowtype="loopbackIntf">
+            <row>
+            <loopbackid>1</loopbackid>       
+            <loopbackdesc>xzzxzdescr</loopbackdesc> 
+            <ospfprof>ospfprofile_1.2.3.4</ospfprof>
+             </row>                    
+            </loopbackIntfs>    
+    </rnp_routing>
+<rnp_snmp>
+         <systemcontact type="text" size="1-128">         
+         george
+         </systemcontact>
+         <communityStrings type="table" rowtype="communitystring">
+             <row>
+              <name>abc</name>
+             </row>
+         </communityStrings>
+         <trapRecievers type="table" rowtype="trapreciever">
+             <row>
+                  <ipaddress>2.3.4.5</ipaddress>
+                  <snmpversion>3</snmpversion>
+                  <securityname>1234</securityname>
+                  <udpport>162</udpport>
+                  <type>inform</type>
+                  <retry>3</retry>
+                  <timeout>60</timeout>
+                  <snmpengineid>00000000001</snmpengineid>
+             </row>        
+         </trapRecievers>     
+         <snmpUsers type="table" rowtype="snmpuser">
+              <row>
+                  <user>abc</user>
+                  <authprotocol>MD5</authprotocol>
+                  <authpasswd>123456</authpasswd>
+                  <privacyprotocol>DES</privacyprotocol>
+                  <privprotopasswd>123456</privprotopasswd>
+                  <type></type> 
+              </row>              
+         </snmpUsers>
+ </rnp_snmp>
+<rnp_logging>  
+        <loggingFacility type="text" size="1-128">
+        local1
+        </loggingFacility>
+        <loggingServers type="table" rowtype="loggingserver">
+            <row>
+                <ipaddress>1.2.3.4</ipaddress>
+                <category>network</category>
+                <loggingfacility>local2</loggingfacility>
+                <severity>critical</severity>
+            </row>           
+        </loggingServers>
+</rnp_logging> 
+    
+    
+</config_rn_profile>
+</workflow>
+</Wizard_data>

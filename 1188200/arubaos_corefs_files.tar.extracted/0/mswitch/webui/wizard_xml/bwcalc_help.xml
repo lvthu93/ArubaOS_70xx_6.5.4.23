@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BWCalc>
+    <helpSingle>
+        <helpText>
+            <![CDATA[
+            <p class="heading2">Single Application</p>
+            <p class="bodytext">Use this option if your VoWLAN environment uses a single VOIP protocol or codec. For example, an environment with only SIP based PBX solution.</p>
+            <p class="bodytext">Enter the following details to calculate the ideal call capacity for your network. You will also be able to calculate the maximum bandwidth available for voice, which further helps in enhancing the QoS. After you enter the values, the call capacity and available bandwidth is displayed.</p>
+            <p class="heading2">Wireless</p>
+            <table width="95%" border="1" cellspacing="0" cellpadding="4">
+                <tr>
+                    <th width="7%" scope="col">Field</th>
+                    <th width="23%" scope="col">Description</th>
+                    <th width="70%" scope="col">Values</th>
+                </tr>
+                <tr>
+                    <td align="left" valign="top" class="bodytext">Band</td>
+                    <td align="left" valign="top" class="bodytext">This is your wireless network's operating frequency.</td>
+                    <td align="left" valign="top" class="bodytext">2.4 Ghz or 5 Ghz</td>
+                </tr>
+                <tr>
+                    <td align="left" valign="top" class="bodytext">Spectrum</td>
+                    <td align="left" valign="top" class="bodytext">The operational spectrum of your wireless network band.</td>
+                    <td align="left" valign="top" class="bodytext">
+                        <ul>
+                            <li>If your wireless network band is set to 2.4 Ghz, use the following spectrum:
+                                <ul>
+                                    <li>802.11b</li>
+                                    <li>802.11g</li>
+                                    <li>802.11n</li>
+                                </ul>
+                            </li>
+                            <li>If your wireless network band is set to 5 Ghz, use the following spectrum:
+                                <ul>
+                                    <li>802.11a</li>
+                                    <li>802.11n</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="left" valign="top" class="bodytext">Transmit Rate</td>
+                    <td align="left" valign="top" class="bodytext">The transmission rate of the spectrum.</td>
+                    <td align="left" valign="top" class="bodytext">
+                        <p>This value is based on the spectrum type.</p>
+                        <ul>
+                            <li>For 802.11b spectrum, select between 1, 2, 5.5, or 11.</li>
+                            <li>For 802.11a, 802.11g, and 802.11n spectrum, select between 6,9,12,18,24,36,48,or 54.</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+            <p class="heading2">Application</p>
+            <table width="95%" border="1" cellspacing="0" cellpadding="4">
+                <tr>
+                    <th width="7%" scope="col">Field</th>
+                    <th width="23%" scope="col">Description</th>
+                    <th width="70%" scope="col">Values</th>
+                </tr>
+                <tr>
+                    <td align="left" valign="top" class="bodytext">Protocol</td>
+                    <td align="left" valign="top" class="bodytext">The VOIP signaling or the control protocol used in your network.</td>
+                    <td align="left" valign="top" class="bodytext">
+                        <ul>
+                            <li>SIP</li>
+                            <li>Cisco Skinny</li>
+                            <li>Avaya H323</li>
+                            <li>Spectralink</li>
+                            <li>Alcatel NoE</li>
+                            <li>Vocera</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="left" valign="top" class="bodytext">Codec</td>
+                    <td align="left" valign="top" class="bodytext">The compression algorithm used by your voice client</td>
+                    <td align="left" valign="top" class="bodytext">
+                        <ul>
+                            <li>G711-64 Kbps</li>
+                            <li>G729 - 8 Kbps</li>
+                            <li>G728 - 16 Kbps</li>
+                            <li>G723.1a - 6.3 Kbps</li>
+                            <li>AMR - 12.2 Kbps</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="left" valign="top" class="bodytext">Sample</td>
+                    <td align="left" valign="top" class="bodytext">The time interval at which the voice samples are sent.</td>
+                    <td align="left" valign="top" class="bodytext">
+                        <ul>
+                            <li>10 ms</li>
+                            <li>20 ms</li>
+                            <li>30 ms</li>
+                            <li>40 ms</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="bodytext">Overhead</td>
+                    <td class="bodytext">Other protocol overheads.</td>
+                    <td class="bodytext">Select the checkbox if there are other protocol overheads and enter the value in Kbps.</td>
+                </tr>
+                <tr>
+                    <td class="bodytext">RTCP</td>
+                    <td class="bodytext">Select if you have RTCP overheads in voice communication.</td>
+                    <td class="bodytext">&nbsp;</td>
+                </tr>
+            </table>
+            ]]>
+        </helpText>
+    </helpSingle>
+    <helpMulti>
+        <helpText>
+            <![CDATA[
+            <p class="heading2">Multiple Applications</p>
+            <p class="bodytext">This option allows you to calculate available bandwidth in an environment that uses more than one VOIP protocol or codec. Additionally, you can also determine the capacity and bandwidth in each of the solutions.</p>
+            <table width="50%" border="0" cellspacing="0" cellpadding="4">
+                <tr>
+                    <td width="6%" class="notehead">NOTE</td>
+                    <td width="94%" class="notetext">The calculations are based on best case performance.</td>
+                </tr>
+            </table>
+            <p class="heading2">Wireless</p>
+            <table width="95%" border="1" cellspacing="0" cellpadding="4">
+                <tr>
+                    <th width="7%" scope="col">Field</th>
+                    <th width="23%" scope="col">Description</th>
+                    <th width="70%" scope="col">Value</th>
+                </tr>
+                <tr>
+                    <td align="left" valign="top" class="bodytext">Band</td>
+                    <td align="left" valign="top" class="bodytext">This is your wireless network's operating frequency.</td>
+                    <td align="left" valign="top" class="bodytext">2.4 Ghz or 5 Ghz</td>
+                </tr>
+                <tr>
+                    <td align="left" valign="top" class="bodytext">Spectrum</td>
+                    <td align="left" valign="top" class="bodytext">The operational spectrum of your wireless network band.</td>
+                    <td align="left" valign="top" class="bodytext">
+                        <ul>
+                            <li>If your wireless network band is set to 2.4 Ghz, use the following spectrum:
+                                <ul>
+                                    <li>802.11b</li>
+                                    <li>802.11g</li>
+                                    <li>802.11n</li>
+                                </ul>
+                            </li>
+                            <li>If your wireless network band is set to 5 Ghz, use the following spectrum:
+                                <ul>
+                                    <li>802.11a</li>
+                                    <li>802.11n</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="left" valign="top" class="bodytext">Transmit Rate</td>
+                    <td align="left" valign="top" class="bodytext">The transmission rate of the spectrum.</td>
+                    <td align="left" valign="top" class="bodytext">
+                        <p>This value is based on the spectrum type.</p>
+                        <ul>
+                            <li>For 802.11b spectrum, select between 1, 2, 5.5, or 11.</li>
+                            <li>For 802.11a, 802.11g, and 802.11n spectrum, select between 6,9,12,18,24,36,48,or 54.</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+            <p class="heading2">Applications</p>
+            <p class="bodytext">By default the bandwidth calculator provides option to specify values for on application. You can click the Add button to add more applications.</p>
+            <table width="95%" border="1" cellspacing="0" cellpadding="4">
+                <tr>
+                    <th width="7%" scope="col">Field</th>
+                    <th width="23%" scope="col">Description</th>
+                    <th width="70%" scope="col">Value</th>
+                </tr>
+                <tr>
+                    <td align="left" valign="top" class="bodytext">Name</td>
+                    <td align="left" valign="top" class="bodytext">Enter a name to identify the application in your environment.</td>
+                    <td align="left" valign="top" class="bodytext">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td align="left" valign="top" class="bodytext">Protocol</td>
+                    <td align="left" valign="top" class="bodytext">The VOIP signaling or the control protocol used in your network.</td>
+                    <td align="left" valign="top" class="bodytext">
+                        <ul>
+                            <li>SIP</li>
+                            <li>Cisco Skinny</li>
+                            <li>Avaya H323</li>
+                            <li>Spectralink</li>
+                            <li>Alcatel NoE</li>
+                            <li>Vocera</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="left" valign="top" class="bodytext">Codec</td>
+                    <td align="left" valign="top" class="bodytext">The compression algorithm used by your voice client</td>
+                    <td align="left" valign="top" class="bodytext">
+                        <ul>
+                            <li>G711-64 Kbps</li>
+                            <li>G729 - 8 Kbps</li>
+                            <li>G728 - 16 Kbps</li>
+                            <li>G723.1a - 6.3 Kbps</li>
+                            <li>AMR - 12.2 Kbps</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="left" valign="top" class="bodytext">Sample</td>
+                    <td align="left" valign="top" class="bodytext">The time interval at which the voice samples are sent.</td>
+                    <td align="left" valign="top" class="bodytext">
+                        <ul>
+                            <li>10 ms</li>
+                            <li>20 ms</li>
+                            <li>30 ms</li>
+                            <li>40 ms</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="bodytext">Calls</td>
+                    <td class="bodytext">This is the number of simultaneous calls that you want to support in your environment.</td>
+                    <td class="bodytext">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td class="bodytext">Details</td>
+                    <td class="bodytext">Move your mouse over the Details link to view the values used to calculate the available bandwidth.</td>
+                    <td class="bodytext">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td class="bodytext">Overhead</td>
+                    <td class="bodytext">Other protocol overheads.</td>
+                    <td class="bodytext">
+                        <p>Select the checkbox if there are other protocol overheads and enter the value in Kbps.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="bodytext">RTCP</td>
+                    <td class="bodytext">Select if you have RTCP overheads in voice communication.</td>
+                    <td class="bodytext">&nbsp;</td>
+                </tr>
+                <tr>
+                <td colspan="3" class="bodytext">To remove any application click the<span class="bodytextbold">x</span> button.</td>
+            </tr>
+        </table>
+        <p class="bodytext">&nbsp;</p>
+        <p class="bodytext">&nbsp;</p>
+        ]]>
+    </helpText>
+</helpMulti>
+</BWCalc>

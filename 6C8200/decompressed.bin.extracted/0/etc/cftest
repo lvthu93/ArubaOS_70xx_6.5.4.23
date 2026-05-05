@@ -1,0 +1,122 @@
+#! /bin/sh
+#
+#  This assumes the following is true.
+#  The exit code returned by fsck.ext3 is the sum ofy the following conditions:
+#            0    - No errors
+#            1    - File system errors corrected
+#            2    - File system errors corrected, system should
+#                   be rebooted if file system was mounted
+#            4    - File system errors left uncorrected
+#            8    - Operational error
+# 
+#  This writes the terse output to stdout and the verbose output to stderr.
+#  
+
+if [ $# = 0 ]; then
+    echo "Usage: cftest <device[/dev/sda3 | /dev/sdb3 ]> [r|w]";
+    exit 16;
+fi
+
+drive=$1;
+badblks=/tmp/bad_blocks;
+no_badblocks=0;
+final_check=0;
+new_t_mode="-n";
+t_mode=;
+
+if [ ! -b $drive ]; then
+# putting incremental sleep so that if udev rule kick had taken time  to time then give them 
+# enough time be to complete. If still see the issue then declare error.
+    sleep 2
+    if [ ! -b $drive ]; then
+        sleep 5
+        if [ ! -b $drive ]; then
+            echo "eUSB flash not recognized; Consider power cycling the system.\n";
+            exit 254;
+        fi
+    fi
+fi
+
+if [ $# -eq 1 ]; then
+    printf %-50s "Performing eUSB Flash fast test...       ";
+    no_badblocks=1;
+else
+    case "$2" in
+	f)
+	    printf %-50s "Performing eUSB Flash fast test...              ";
+	    new_t_mode=;
+	    no_badblocks=1;
+	    break;;
+	r)
+	    printf %-50s "Performing eUSB Flash media READ-ONLY test...   ";
+	    break;;
+	w)
+	    printf %-50s "Performing eUSB Flash media READ/WRITE test...  ";
+	    t_mode="-n";
+	    break;;
+	*)
+	    echo "Incorrect testing mode chosen. (must be 'r', 'w' or 'f')";
+	    exit 16;;
+    esac
+fi
+
+# Initial drive probe only, to find out the state of the fs, discard the output
+fsck.ext3 -n $drive  > /dev/null 2>&1;
+responseCode=$?
+echo "    [ DONE ]";
+if [ $responseCode -eq 8 ]; then
+    #double check, verify a backup superblock
+    fsck.ext3 -n -b 32768 $drive > /dev/null 2>&1;
+    responseCode=$?
+    if [ $responseCode -eq 8 ]; then
+        # consider it a new device.
+        printf %-50s "Newly formatted eUSB Flash! Creating file system: ";
+        mkfs -t ext3 -j $drive  1>&2;
+        echo "    [ OK ]";
+        fsck.ext3 -v -v -y $drive 1>&2
+        responseCode=$?
+    else 
+        # not sure what to do here? This should not happen frequently 
+        # Normal power on test then.
+        echo -e "";
+        fsck.ext3 -v -v -y $drive 1>&2
+        responseCode=$?
+    fi
+else
+    # Run test for an previously formatted drive.
+	fsck.ext3 -v -v -y $drive 1>&2
+    responseCode=$?
+fi
+
+#
+# Recoverable errors will be reported as passed here.
+#
+case "$responseCode" in
+    0)
+	break;;
+    1)
+	break;;
+    2)
+	break;;
+    4)
+	echo "    [FAIL ($responseCode)]";
+	echo -e "\nUnrecoverable eUSB flash errors; try reformatting";
+	exit $responseCode;;
+    8)
+	echo "    [FAIL ($responseCode)]";
+	echo -e "\nUnrecoverable eUSB flash errors; try reformatting";
+	exit $responseCode;;
+    *)
+	echo "    [FAIL ($responseCode)]";
+	exit $responseCode;;
+esac
+
+if test -s /tmp/badblk; then 
+    echo -e "    [ OK ]"
+    echo -e "\neUSB Flash has some blocks marked as bad\nPartition is still usable"
+    dumpe2fs -b $drive
+else
+    echo -e "    [ OK ]";
+fi
+
+exit 0;

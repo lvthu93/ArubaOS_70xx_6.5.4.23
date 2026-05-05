@@ -1,0 +1,18 @@
+if (typeof(categories)=="undefined") categories=new Array();
+var params=new Array();
+var category=new Array();
+var selections = new Array("Enabled","Disabled");
+params["Aruba Central Connection"]=new ProfileParm("athena_enable","provision","cbox","true","enable","Aruba Central Connection","","0","Enable or disable connection to Aruba Central. ","true",null,null,null,null,selections);
+if (category[""]==null) category[""] = new Array();
+category[""]["Aruba Central Connection"]=params["Aruba Central Connection"];
+var opts=new Array();
+opts["optional"]=true;
+params["Aruba Central Server"]=new ProfileParm("central_server","provision","text",null,"server","Aruba Central Server","","0","Aruba Central Server URL or IP address. ",null,null,null,null,null,null,opts);
+if (category[""]==null) category[""] = new Array();
+category[""]["Aruba Central Server"]=params["Aruba Central Server"];
+var opts=new Array();
+opts["single"]=true;
+var provision = new ProfileBuilder("provision","aruba-central","Aruba Central",null,category,opts);
+builders["provision"]=provision;
+if (categories[""]==null) categories[""] = new Array();
+categories[""]["provision"]=provision;

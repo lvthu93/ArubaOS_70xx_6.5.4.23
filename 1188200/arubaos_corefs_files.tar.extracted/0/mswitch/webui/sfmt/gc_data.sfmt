@@ -1,0 +1,14 @@
+<GuestConnect>
+<typedef>
+<% populate_typedef %>
+</typedef>
+<datasrc>
+<carriers>
+<% carriers_list %>
+</carriers>
+<total_guest ix="<% show_start_index %>"><% show_total_guest %></total_guest>
+</datasrc>
+<guests type="table" rowtype="guest">
+<% show_local_userdb_guest %>
+</guests>
+</GuestConnect>

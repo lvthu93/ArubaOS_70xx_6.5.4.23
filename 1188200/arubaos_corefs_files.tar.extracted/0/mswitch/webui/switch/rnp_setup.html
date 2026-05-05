@@ -1,0 +1,586 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon"/>
+<link type="text/css" rel="Stylesheet" href="/clilib/widgets.css" />
+<link type="text/css" rel="Stylesheet" href="/clilib/page_header.css" />
+<link type="text/css" rel="Stylesheet" href="/clilib/wizard.css" />
+<link type ="text/css" rel="stylesheet" href="/clilib/onlinehelp.css"/>
+<link type ="text/css" rel="stylesheet" href="/clilib/remotenode.css"/>
+<link type="text/css" rel="Stylesheet" href="/clilib/help.css" />
+<link type="text/css" rel="Stylesheet" href="/clilib/style_pe.css" />
+<link type ="text/css" rel="stylesheet" href="/clilib/finish.css"/>
+<link type ="text/css" rel="stylesheet" href="/clilib/ui.dropdownchecklist.css"/>
+<title></title>
+<script type="text/javascript" src="/jscripts/oemdefs.js"></script>
+<script type="text/javascript" src="/jscripts/calendarDateInput.js"></script>
+<script type="text/javascript" src="/wmsi/chlist.js"></script>
+<script src="/clilib/ext-lib.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/framework.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/util.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/commandbuilder.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery-1.3.1.min.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/ui.core.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/oopLib.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.tablePlugin.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.catchClick.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.clickAway.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.popUpComponent.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.button.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.maxlength.js"></script>
+<script src="/jscripts/wizard/jquery.filestyle.js" type="text/javascript"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.tablePlugin.popUpField.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.tablePlugin.ckeckboxField.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.tablePlugin.selectField.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/jquery.preventSelection.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/wiredswitch_wizard_common.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/rnpWiz_common.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/rnpwiz_basicinfo.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/rnpwiz_management.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/rnpwiz_networking.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/rnpwiz_port.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/rnpwiz_routing.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/ui.dropdownchecklist.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/rnwizard_finish.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/rnpwiz_nodelist.js"></script>
+<script type="text/javascript" src="/jscripts/wizard/rnpwiz_snmp.js"></script>
+<script type="text/javascript">
+var is_fipsmode = false;
+var isfactoryDefault = false;
+function pouplateRnpWizSetupData() {
+if(SDModel.dataXMLDoc==null){
+SDModel.dataXMLDoc =  WebUtil.execXml("/screens/wzxml/rnp_setupdata.xml");
+SDModel.typedefNode = SDModel.dataXMLDoc.getElementsByTagName("typedef")[0];
+SDModel.datasrcNode = SDModel.dataXMLDoc.getElementsByTagName("datasrc")[0];
+SDModel.workflowNode = SDModel.dataXMLDoc.getElementsByTagName("workflow")[0];
+}
+}
+function setImgSize() {
+if(isfactoryDefault && $.browser.msie == true) {
+var w = $(window).width() - 6;
+$('#bgimg').width(w);
+}
+}
+function noscroll(){
+if (isfactoryDefault) {
+}
+var browser = navigator;
+var imgpanel = document.getElementById('imgpanel');
+if(browser.appName == 'Microsoft Internet Explorer'){
+document.body.scroll='no';
+imgpanel.vAlign="middle";
+imgpanel.top=0;
+}
+else{
+document.body.style.overflowY = 'hidden';
+}
+resizetab();
+}
+function resizetab(){
+var mainpanel = document.getElementById('mainpanel');
+var template = document.getElementById('template');
+var subtaskpanel = document.getElementById('subtaskpanel');
+var panel = document.getElementById('panel');
+var welcomepanel = document.getElementById('welcomePanel');
+var wellcomePageWrapper = document.getElementById('wellcome_page_wrapper');
+var welcomeDiv = (wellcomePageWrapper)?wellcomePageWrapper:welcomepanel;
+if (welcomeDiv) {
+setWellcomeContentHeight(welcomeDiv);
+}
+if(subtaskpanel){
+win_resize();
+}
+}
+function getWindowHeight() {
+var windowHeight = 0;
+var toppanel = 0;
+var panel = document.getElementById('panel');
+var subtaskpanel = document.getElementById('subtaskpanel');
+subtaskpanel.style.height = 0;
+while(panel.offsetParent) {
+toppanel += panel.offsetTop;
+panel = panel.offsetParent;
+}
+if (typeof(window.innerHeight) == 'number')
+windowHeight = window.innerHeight;
+else {
+if (document.body && document.body.clientHeight)
+windowHeight = document.body.clientHeight;
+}
+return (windowHeight - toppanel - 25);
+}
+win_resize = function(){
+var subtaskpanel = document.getElementById('subtaskpanel');
+if (subtaskpanel)
+subtaskpanel.style.height = 0;
+var win_ht = getWindowHeight();
+if (subtaskpanel)
+subtaskpanel.style.height = win_ht + 'px';
+var mainpanel = document.getElementById('mainpanel');
+var main_header = document.getElementById('main_header');
+var sub_ht = subtaskpanel ? subtaskpanel.offsetHeight : 0;
+var header_ht = main_header ? main_header.offsetHeight : 0;
+if (mainpanel) {
+var new_height = sub_ht - 28 - header_ht;
+if (new_height>0)
+mainpanel.style.height = new_height + 'px';
+}
+if($.browser.msie == true){
+document.body.scroll='auto';
+}
+setImgSize();
+}
+setWellcomeContentHeight = function(welcomeDiv) {
+var overallHeight = $('#imgpanel').height() + $('#welcomePanel table:first tr:last').height() + $('h4').height() + 80;
+if($.browser.msie == true) {
+overallHeight +=20;
+}
+var bodyHeight = window.innerHeight || document.body.offsetHeight;
+var wellcomePageWrapper = welcomeDiv;
+if (wellcomePageWrapper)
+$(wellcomePageWrapper).height(bodyHeight - overallHeight);
+if($.browser.msie == true) {
+$(wellcomePageWrapper).css("overflow", "auto");
+}
+}
+function clearerr(){
+SetupWizard.clearerrmsg();
+}
+</script>
+<style type="text/css">
+.ports1_6_ports_popup
+{
+margin: 0 -3px;
+}
+</style>
+</head>
+<body style="margin: 0px;" onload='noscroll()' onresize='resizetab()' onkeypress='clearerr()' >
+<table style='z-index:50; position:relative;top:0;left:0;top:0;bottom:0;display:none;' id='remotenodehelptable' >
+<tr> <td>
+<div  id='remotenodehelpcontainer' style="position:absolute;top:0px;lfet:0px;width:200px;height:200px;z-index:10;display:none;" onclick='Javascript:SetupWizard.hideRemoteNodeHelpContainer(event,this);'>
+<div id='remotenodehelpdiv' class='remotenodehelpdiv' onclick='Javascript:SetupWizard.stopPropagation(event,this);'> </div>
+</div>
+</td> </tr>
+</table>
+<table border=0 cellspacing=0 cellpadding=0 width=100% valign="top"><tr id="imgpanel"></tr></table>
+<table align ='left' border=0 cellspacing=0 cellpadding=0 width=100% height='100%' class='wizard_content_Table'>
+<tr id="titleRow" valign="top" style="background-color:#E3E3E3;height:25px;display:none;">
+<td id="titleBar" style='padding:5px 10px 5px 15px;height:25px'></td>
+</tr>
+<tr valign="top" id="welcomeRow" style="background-color:#eff3f5;display:none;"><td id="welcomePanel" colspan=2 padding=5></td></tr>
+<tr valign="middle" id="DeployWelcomeRow" style="background-color: rgb(220,220,220);height:100%;width:100%;display:none;" align="center" ><td align="center" > <div class="shadow" id="welcomepopup" > </div> </td></tr>
+<tr valign="top" id="wizardRow" style="display:none;width:100%">
+<td>
+<table id='contentSpace' border=0 cellspacing=0 cellpadding=0 width="100%">
+<tr valign ="top" style ='height: 23px; width: 100%;' id='taskpanel_row'><td colspan=4 id=taskpanel ></td></tr>
+<tr valign ="top">
+<td id='leftnav'>
+<table border=0 cellspacing=0 cellpadding=0 width=100% height=100%>
+<tr><td>
+<table border=0 cellspacing=0 cellpadding=0 width=100% height=100%>
+<tr height='22px' valign='top'><td>
+<div id='tablistcontainer' style="width:100%;height:22px;display:inline;"></div>
+</td></tr>
+<tr><td>
+<div class="tabcontentscontainer" style="height:100%;width:100%;bottom:60px;overflow-x:hidden;overflow-y:hidden;" >
+<div id="subtaskpanel" style='overflow-x:hidden;overflow-y:auto;width:100%;background-color:#EFF2F4;height:100%'></div>
+</div>
+</td></tr>
+</table>
+</td></tr>
+<tr id="trCopyright" class="wizard-footer-table" style="display:none;"><td style="width:100%;height:40px">
+<div id="copyright-content" width="100%"></div>
+</td></tr>
+</table>
+<td id='panel' valign="top">
+<table border=0 cellspacing=0 cellpadding=0 height=100% width="100%">
+<tr valign = "top" ><td>
+<div id="main_header"></div>
+<div id="mainpanel" style='overflow-x:hidden;overflow-y:auto;'>
+</div>
+<div id="del_item" class="dialog" style="display: none;">
+<table class="layout-table">
+<tr>
+<td>
+Are you sure to remove this item?
+</td>
+</tr>
+</table>
+</div>
+<div id="vlan1_3_ports_popup" style='display: none'>
+<div class="vlan1_3_ports_popup">
+<table class="popuptable" border='0' cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td width="45%">Available:</td>
+<td width="10%"/>
+<td width="45%" align='right'style='padding-right:5px'>Selected:</td>
+</tr>
+<tr>
+<td class='vSpace'>
+<div class="popUpSelectDiv">
+<select multiple="" class='all_ports PopUpSelect portmemberBox'style='width:60px;margin-left: 0px;' size="10" name="popup-ports">
+</select>
+</div>
+</td>
+<td>
+<table  border='0' cellpadding="0" cellspacing="0">
+<tr>
+<td align="center" valign="bottom" width="10%">
+<div class="buttonPE btn_lt"><img src="/images/wizard-button-lt.gif"></div>
+</td>
+</tr>
+<tr><td height='6px'></td></tr>
+<tr>
+<td align="center" valign="top">
+<div class="buttonPE btn_gt"><img src="/images/wizard-button-gt.gif"></div>
+</td>
+</tr>
+<tr><td height='20px'></td></tr>
+<tr>
+<td align="center" valign="bottom">
+<div class="buttonPE btn_ltlt"><img src="/images/wizard-button-ltlt.gif"></div>
+</td>
+</tr>
+<tr><td height='6px'></td></tr>
+<tr>
+<td align="center" valign="top">
+<div class="buttonPE btn_gtgt"><img src="/images/wizard-button-gtgt.gif"></div>
+</td>
+</tr>
+</table>
+</td>
+<td class='vSpace'>
+<div class="popUpSelectDiv popUpSelectDiv2">
+<select multiple="" class='selected_ports PopUpSelect portmemberBox' style='width:60px;margin-left: 0px;'size="10" name="popup-ipports">
+</select>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</td></tr>
+<tr id ='bottom_nav'valign ="bottom"><td id="navpanel" style='padding-left:0px;padding-bottom: 16px;'>navigation panel</td></tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr id="remoteNodeHelpRow"   valign=""top" style="background-color: rgb(220,220,220);display:none;height:25px;" align="center">  <td colspan='2' valign="top" align="right">
+<table> <tr> <td style='height:5px;' colspan='2'> </tr>
+<tr> <td>
+<div id='showhelphrefdiv'> <a href="javascript:SetupWizard.handleRemoteNodeHelp('Help');"> <font size='3'> Help </font> </a></div>
+<div id='showDonehrefdiv' style="background-color:#ffffff;width:310px;display:none;text-align:center;"> For Help, click any text in &nbsp &nbsp <font color='green' style='font-style:italic;'> green italics </font> &nbsp &nbsp <a href="javascript:SetupWizard.handleRemoteNodeHelp('Done');"> <font size='2'> Done </font> </a> </div> <div style='width:10px;'> </div>
+</td> <td style='width:5px;'> </td>
+</tr>
+</table>
+</td>
+</tr>
+<tr id="remoteNodeMidRow"    valign="middle" style="background-color: rgb(220,220,220);display:none;" align="center">  <td> <div class="shadow" id="remotenodepopup" > </div> <div class="shadow" id="rebootremotenodepopup" style="display:none;" >  </div> <div class="shadow" id="remotenodediagnosticspopup" style="display:none;" >  </div> </td>
+<td width="5%" valign="top" align="center"> </td>
+</tr>
+</table>
+<div style="display: none;" class="dialog" id="mgmtusr_password_dialog">
+<table  style="clear:left">
+<tbody><tr>
+<td>
+Password
+</td></tr><tr>
+<td>
+<input type="password" id="mgmtuser_password" size="15" ><br>
+</td>
+</tr>
+<tr >
+<td>
+Retype Password
+</td></tr><tr>
+<td>
+<input type="password" id="mgmtuser_password_retype" size="15" ><br>
+</td>
+</tr>
+</tbody></table>
+</div>
+<div style="display: none;" class="dialog" id="dhcp_range_popup">
+<table  style="clear:left">
+<tbody><tr>
+<td>
+Password
+</td></tr><tr>
+<td>
+<input type="password" id="dhcp_range_popup_password" size="15" ><br>
+</td>
+</tr>
+<tr >
+<td>
+Retype Password
+</td></tr><tr>
+<td>
+<input type="password" id="dhcp_range_popup_password_retype" size="15" ><br>
+</td>
+</tr>
+</tbody></table>
+</div>
+<div style="display: none;" class="dialog" id="rndhcp_range_popup">
+<table  style="clear:left">
+<tbody>
+<tr>
+<td>Start IP: </td>
+<td><input type="text" id="rndhcp_start_ip" size="15" ></td>
+</tr>
+<tr>
+<td >End IP: </td>
+<td><input type="text" id="rndhcp_end_ip" size="15"></td>
+</tr>
+<tr>
+<td>hosts: </td>
+<td><input type="text" id="rndhcp_no_hosts" size="15" ></td>
+</tr>
+</tbody>
+</table>
+</div>
+<script>
+var vm = document.getElementById("imgpanel");
+if (vm) {
+var td = document.createElement('TD');
+var navapp = (navigator.vendor) ? navigator.vendor.indexOf("Apple") : -1;
+if (navapp != -1) {
+td.style.height = "51px";
+}
+vm.appendChild(td);
+var imgpanel=document.getElementById('imgpanel');
+if (isfactoryDefault) {
+imgpanel.style.display = 'none';
+imgpanel.vAlign="middle";
+if(oem_shortname.toLowerCase().match('dell')) {
+imgpanel.style.height="51px";
+var tbl = document.createElement('TABLE');
+tbl.setAttribute("width", "100%");
+tbl.setAttribute("cellspacing", "0");
+tbl.setAttribute("cellpadding", "0");
+td.appendChild(tbl);
+var tbdy = document.createElement('TBODY');
+tbl.appendChild(tbdy);
+var tr = document.createElement('TR');
+tbdy.appendChild(tr);
+var td = document.createElement('TD');
+td.setAttribute("id", "pageheader");
+tr.appendChild(td);
+var tr = document.createElement('TR');
+tbdy.appendChild(tr);
+} else {
+imgpanel.style.height = "51px";
+td.setAttribute("height", "51px");
+td.setAttribute("width", "100%");
+imgpanel.style.backgroundImage="url('/images/banner-gradient.gif')";
+var tbl = document.createElement('TABLE');
+tbl.setAttribute("cellspacing", "0");
+tbl.setAttribute("cellpadding", "0");
+td.appendChild(tbl);
+var tbdy = document.createElement('TBODY');
+tbl.appendChild(tbdy);
+var tr = document.createElement('TR');
+var td = document.createElement('TD');
+var td1 = document.createElement('TD');
+var td2 = document.createElement('TD');
+td2.setAttribute("style", "padding-left: 15px;");
+tr.appendChild(td);
+tr.appendChild(td1);
+tr.appendChild(td2);
+var bg_div = document.createElement('div');
+bg_div.setAttribute("id", "bgimg_container");
+if ($.browser.msie) $(bg_div).css('top', '0');
+if ($.browser.mozilla) $(bg_div).css('top', '3px')
+.css('left', '3px')
+.css('right', '3px');
+var img = document.createElement('img');
+img = document.createElement('img');
+img.setAttribute("id", "titleimg");
+img.setAttribute("src", "/images/setup-wizard-logo.gif");
+td.appendChild(img);
+td1.setAttribute("bgcolor", "#cccccc");
+var setupPageHeader = document.createElement('div');
+setupPageHeader.setAttribute("id", "setupPageHeader");
+td2.appendChild(setupPageHeader);
+tbdy.appendChild(tr);
+}
+} else {
+imgpanel.style.height="51px";
+var tbl = document.createElement('TABLE');
+tbl.setAttribute("width", "100%");
+tbl.setAttribute("cellspacing", "0");
+tbl.setAttribute("cellpadding", "0");
+td.appendChild(tbl);
+var tbdy = document.createElement('TBODY');
+tbl.appendChild(tbdy);
+var tr = document.createElement('TR');
+tbdy.appendChild(tr);
+var td = document.createElement('TD');
+td.setAttribute("id", "pageheader");
+tr.appendChild(td);
+var tr = document.createElement('TR');
+tbdy.appendChild(tr);
+var td = document.createElement('TD');
+td.setAttribute("id", "globalnavcontainer");
+tr.appendChild(td);
+}
+}
+if (isfactoryDefault) {
+SetupWizard.welcome_page();
+} else {
+var q = new JsxwQuery();
+var task = q.getValue("task");
+ArciHelper.setGlobalNavListII("Configuration");
+if(task == "config_lan") {
+SetupWizard.deploy = "default";
+SetupWizard.qtask = task;
+SetupWizard.showWizardPanel();
+} else if(task == "remote_lan") {
+SetupWizard.deploy = "remote";
+SetupWizard.qtask = task;
+SetupWizard.showWizardPanel();
+}
+else if(task == "config_rnprofile") {
+SetupWizard.deploy = "rnprofile";
+SetupWizard.qtask = task;
+SetupWizard.showWizardPanel();
+}
+else {
+for (var key in SetupWizard.en_task_list) {
+if (key!=task) {
+SetupWizard.en_task_list[key]=false;
+}
+}
+SetupWizard.showWizardPanel(0);
+}
+}
+setWellcomeContentHeight();
+$(':text,:password').live('mouseup', function(event) {
+if (!this.readOnly) {
+if (this.wasBlurred || typeof this.wasBlurred=='undefined') {
+var obj = this;
+setTimeout(function(){obj.select(); obj=null}, 1);
+this.wasBlurred = false;
+}
+if (!this.isProcessed) {
+$(this).blur(function(){this.wasBlurred = true});
+this.isProcessed = true;
+}
+}
+});
+function printSelection(node){
+var vm1= document.getElementById(node);
+var content=vm1.innerHTML
+var pwin=window.open('','print_content','width=750,height=500,location=0,scrollbars=yes');
+pwin.document.open();
+pwin.document.write('<html style="overflow:auto;"> <head> ');
+pwin.document.write('<link type="text/css" rel="Stylesheet" href="/clilib/wizard.css" /> ');
+pwin.document.write(' <link type="text/css" rel="Stylesheet" href="/clilib/page_header.css" /> ');
+pwin.document.write('<link type="text/css" rel="Stylesheet" href="/clilib/style_pe.css" /> ');
+pwin.document.write(' </head> <body style="overflow:auto;">'+content+'</body>');
+pwin.document.write("<script defer language='javascript' type='text/javascript'>window.print();<\/script>")
+pwin.document.write('</html>');
+pwin.document.close();
+}
+function printCommands() {
+var vm = document.getElementById("commands_popup");
+var vmCommand = document.getElementById("command")
+if($.browser.msie == true) {
+if(parseFloat($.browser.version) < 10){
+$(vm).width(356);
+$(vmCommand).width(326);
+}
+}
+var vmHead =  document.getElementById("commands_head");
+if(vm) {
+vm.style.display = '';
+}
+var commandToBePushed = CommandBuilder.cmdReturn();
+var cmdArray = commandToBePushed.split("<br />");
+if(cmdArray.length === 1 && cmdArray[0].match("validate")){
+commandToBePushed = "";
+}
+else if(cmdArray.length >= 2 && cmdArray[1].match("local-userdb-remote-node")){
+commandToBePushed = "";
+for(var c=1;c < cmdArray.length;c++){
+commandToBePushed+= cmdArray[c]+"<br />";
+}
+}
+var strCommands = commandToBePushed == "" ? "NO CHANGES MADE." : commandToBePushed;
+if(vmCommand)
+$(vmCommand).html(strCommands);
+}
+function commandClose() {
+var vm = document.getElementById("commands_popup");
+if(vm) {
+vm.style.display = 'none';
+}
+}
+function warmPopupClose() {
+var vm = document.getElementById("warning_popup");
+if(vm) {
+vm.style.display = 'none';
+}
+}
+</script>
+<div id='cmd_print'>
+</div>
+<div id='cmd-div'></div>
+<div id="exit_popup" style='display: none;'>
+<span class="exit-head"><strong>Exit now?</strong></span>
+<p>
+Exiting the Wizard now will discard all settings specified so far.
+</p>
+<span class="answer">
+<a onclick="$('#exit_popup').hide()" class="not-exit" href="#"></a>
+<a class="exit" href="#" onclick='SetupWizard.exit()'></a>
+</span>
+</div>
+<div id="cmd_debugging" style="display: none;">
+<table>
+<tbody>
+<tr>
+<td>
+<div id="setupdata"></div>
+</td>
+<td>
+<div id="commands"></div>
+</td>
+</tr>
+<tr>
+<td colspan="2" align="right">
+<input class="debugbutton" onclick="cbDriver.close()" value=" Close " type="button">
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id='cmd_debugging' style="display: none;">
+<table><tbody>
+<tr><td><div id='setupdata'></div></td>
+<td><div id='commands'></div></td></tr>
+<tr><td colspan='2' align='right'>
+<input type='button' class='debugbutton' onClick='cbDriver.close()' value=' Close ' />
+</td></tr></tbody></table>
+</div>
+<div id='commands_popup' style='display: none;'>
+<table><tbody>
+<tr><td><div class='headerText' id='headerText'> <b> Commands to be Pushed </b> </div></td></tr>
+<tr><td><div id='command'></div></td></tr>
+<tr><td align='right'>
+<a href='#' class='closebutton' onclick='commandClose()' />
+</td></tr></tbody></table>
+</div>
+<div id='warning_popup' style='display: none;'>
+<table><tbody>
+<tr><td><div class='headerText' id='headerText'> <b>  Warning </b> </div></td></tr>
+<tr><td>  <img  id='warn_img' style='float:left' src='/images/warning-icon-large.gif'/> <div id='warning_message'></div></td>
+<tr><td align='right'>
+<input type='image' id='btn_ok' class='closebutton' src='/images//wizard-button-ok.gif' onclick='warmPopupClose()' onmouseover='this.src="/images/wizard-button-ok-roll.gif"' onmouseout='this.src="/images/wizard-button-ok.gif"'/>
+</td></tr></tbody></table>
+</div>
+</body>
+<script type="text/javascript" src="/jscripts/wizard/rnpwiz_final_finish.js"></script>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<link href="/clilib/global.2_0.css" rel="stylesheet" type="text/css"/>
+<title>HTTP Request</title>
+<script>
+function WmsHelperII() {
+this.tStart = 0;
+this.showElapsedTime = function() {
+var x = document.getElementById("time-block");
+if (!x) return;
+var t = Math.round(((new Date()).getTime() - this.tStart) / 1000);
+x.innerHTML = t + " seconds";
+window.setTimeout("WmsHelperII.showElapsedTime()", 500);
+}
+this.setDesc = function(txt) {
+var x = document.getElementById("desc-block");
+if (!x) return;
+x.innerHTML = txt;
+}
+this.start = function() {
+var title = "HTTP Request", opener = null, desc = "";
+if (dialogArguments) {
+var i = 0, l = dialogArguments.length;
+if (l > i) opener = dialogArguments[i++];
+if (l > i) desc = dialogArguments[i++];
+}
+if (!desc || desc.length <= 0) desc = "HTTP Request";
+document.title = title;
+this.setDesc(desc);
+this.tStart = (new Date()).getTime();
+this.showElapsedTime();
+}
+}
+var WmsHelperII = new WmsHelperII();
+</script>
+</head>
+<body style="background-color: #eee;">
+<div id="bodycontainer" style="padding: 5px 5px 5px 5px;">
+<div id="desc-block"></div>
+Elapsed time: <span id="time-block">0</span>.
+</div>
+</div>
+</body>
+<script>
+WmsHelperII.start();
+</script>
+</html>

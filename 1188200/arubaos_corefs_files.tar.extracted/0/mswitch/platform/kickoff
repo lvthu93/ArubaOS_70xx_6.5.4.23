@@ -1,0 +1,81 @@
+#!/bin/sh
+# this file is called from /etc/init.d/rcS
+#
+# this starts all the one time processes. Some of them finish their work and exit
+# and the other remain around forever e.g. nanny
+#
+
+skipsibyte=1
+skippinotsosdownload=1
+skipsosdownload=0
+
+/mswitch/bin/sbHeartbeat -t 1 -m 30 &
+
+#
+# PORF_REVISIT:
+#
+# On Porfidio-platforms supporting PINOT/SOLAIA, we need to
+# enable pinotdownload too...
+SOS=sos.7220.elf
+test \( `platid -i` = A7210 \) && SOS=sos.7210.elf
+test \( `platid -i` = A7240 \) && SOS=sos.7240.elf
+test \( `platid -i` = A7240XM \) && SOS=sos.7240xm.elf
+test \( `platid -i` = A7010 \) && SOS=sos.7010.elf
+test \( `platid -i` = A7005 \) && SOS=sos.7005.elf
+test \( `platid -i` = A7008 \) && SOS=sos.7008.elf
+test \( `platid -i` = A7030 \) && SOS=sos.7030.elf
+test \( `platid -i` = A7205 \) && SOS=sos.7205.elf
+test \( `platid -i` = A7024 \) && SOS=sos.7024.elf
+if [ $skipsosdownload -ne 1 ]; then
+    /mswitch/bin/sos_download -f /mswitch/bin/${SOS} > /mswitch/logs/sos.log 2>&1
+    ifconfig eth1 up;
+#else
+    # Tell sbConsoled to exit after sos is downloaded
+    # sbConsoled exits only after it sees the sos> prompt else reboots the switch
+#    echo -e "Starting sbConsoled"
+#    /mswitch/bin/sbConsoled 1
+#    echo -e "Started sbConsoled"
+fi
+
+#If bootargs say use software crypto, do it.
+grep -q sw_crypto /proc/cmdline;
+if [ $? -eq 0 ]; then
+touch /tmp/sw_crypto;
+fi
+
+cat /proc/aruba/sw/sos_console/data >> /mswitch/logs/sos.log 2>&1
+
+# TODO skipping all sibyte stuff for now
+if [ $skipsibyte -ne 1 ]; then
+    echo -en "\nStarting sbMachInfo"
+    # Tell sibyte code (SOS) what kind of SC we are - wait till we hear back from SOS.
+    # sbMachInfo reboots the switch in case it hits an error. Here we check for
+    # return value just in case...I being paranoid.
+    /mswitch/bin/sbMachInfo
+    rtnVal=$?
+    if [ $rtnVal -ne 0 ]; then
+	echo "    [ FAIL ($rtnVal) ]";
+	reboot;
+    fi
+    echo -e "    [ OK ]";
+fi # TODO skipsibyte
+
+# PORF_TODO: Once HwMon task is supported on Porfidio, enable the same
+# Start the HwMon task.
+#/mswitch/bin/hwMon -m -v >> /mswitch/logs/startup.log 2>&1
+
+killall -9 sbHeartbeat
+
+# Prepare CP image servers
+rm -rf /flash/apimages/
+mkdir -p /flash/apimages/
+chown root:root /etc/vsftpd.conf
+
+# make nanny and its slew of processes have /tmp as default dir,
+# quick hack to get them to core there.
+cd /tmp
+
+# PORF_TODO: Enable ramfs_diet when supported on Porfidio
+# cleanup unnecessary files
+/usr/sbin/ramfs_diet
+/mswitch/bin/nanny /mswitch/bin/nanny_list 0  > /dev/null 2>&1 &

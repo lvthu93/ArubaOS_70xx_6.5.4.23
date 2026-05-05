@@ -1,0 +1,31 @@
+#!/bin/sh
+echo "This will reboot your machine...Press CRTL-C now if you want to stop."
+sleep 3
+sync
+rm -rf /tmp/flash > /dev/null 2>&1
+echo "mkdir /tmp/flash"
+mkdir /tmp/flash  > /dev/null 2>&1
+echo "copy files to /tmp"
+sync
+cp -R /flash/* /tmp/flash > /dev/null 2>&1
+echo "kill all processes"
+killall -9 nanny  > /dev/null 2>&1
+killall -9 mysqld msgHandler cfgm fpapps l2tpd pptpd isakmpd  > /dev/null 2>&1
+killall -9 rra wms sapm sbConsoled soed master mmgr  > /dev/null 2>&1
+killall -9 auth stm udbserver certmgr dhcpdwrap  > /dev/null 2>&1
+killall -9 hwMon sbHeartbeat > /dev/null 2>&1
+echo "umount /flash"
+umount /flash > /dev/null 2>&1
+echo "mke2fs EXT3"
+mke2fs -j /dev/hda3 > /dev/null 2>&1
+sleep 3
+echo "mount /flash"
+mount /dev/hda3 /flash > /dev/null 2>&1
+echo "restore files back"
+cp -R /tmp/flash/* /flash > /dev/null 2>&1
+sync
+sync
+echo 
+echo "Done! Flash upgraded to EXT3!"
+echo 
+reboot

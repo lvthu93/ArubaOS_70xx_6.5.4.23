@@ -1,0 +1,13 @@
+var oem_name = "Aruba Networks";
+var oem_shortname = "Aruba";
+var oem_buildprefix = "A";
+var oem_legal = "(c) Copyright 2022 Hewlett Packard Enterprise Development LP.";
+var oem_website = "http://www.arubanetworks.com";
+var oem_supportsite = "http://www.arubanetworks.com/support";
+var oem_supportemail = "support@arubanetworks.com";
+var oem_licensesite = "https://h10145.www1.hpe.com/";
+var oem_rapconsoledomain = "arubanetworks.com";
+var oem_instantfactoryname = "SetMeUp";
+var oem_master_switch = "aruba-master";
+var oem_trademark = "Aruba Networks&#174";
+var oem_lcd_string = "     Aruba;    Networks";

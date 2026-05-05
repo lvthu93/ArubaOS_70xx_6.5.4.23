@@ -1,0 +1,155 @@
+﻿<?xml version="1.0"?>
+<WIPS_data>
+    <page_data>
+        <company>Aruba</company>
+        <page_title>Aruba WIP Wizard</page_title>
+    </page_data>
+    <tasks>
+        <task id='wips_rogue'>
+            <menu_title>Rogue Classification</menu_title>
+            <page id='default'>
+                <texts>
+                    <header>Define Rogue Classification Rules</header>
+                    <body>
+	        <![CDATA[  You can optionally define Rogue Classification rules using the table below.
+                         ]]>
+	                </body>
+                </texts>
+
+                <elements>
+                    <id>wips_rogue</id>
+                </elements>
+            </page>
+        </task>
+
+        <task id='wips_policy'>
+            <menu_title>WIP Policy</menu_title>
+            <page id="default">
+                <texts>
+                    <header>Specify WIP Policy to Configure</header>
+                    <body>
+	        <![CDATA[  Specify WIP policy to configure in this Wizard, and which AP Groups the policy is assigned to. <a href="#" onclick="showHelpTab();">More...</a>
+                         ]]>
+	                </body>
+                </texts>
+                <elements>
+                    <id>wips_policy</id>
+                </elements>
+            </page>
+        </task>
+
+        <task id='wips_infrastructure'>
+            <menu_title>Infrastructure</menu_title>
+            <page id='default'>
+                <texts>
+                    <header>Describe the Infrastructure to be Protected</header>
+                    <body>
+                        <![CDATA[Identify whether the APs you are protecting are all Aruba or whether you are protecting a multi-vendor network. <a href="#" onclick="showHelpTab();">More...</a>
+                        ]]>
+                    </body>
+                </texts>
+
+                <elements>
+                    <id>wips_infrastructure</id>
+                </elements>
+            </page>
+        </task>
+
+        <task id='wips_intrusion'>
+            <menu_title>Intrusion Detection</menu_title>
+            <page id='default'>
+                <texts>
+                    <header><![CDATA[Configure Intrusion Detection for Policy  <span class="selectedWIPSName"></span>]]></header>
+                    <body>
+                        <![CDATA[Use the sliders to set the desired level of intrusion detection, or click "Allow custom settings" to enable/disable
+                        specific detection features. NOTE: The higher the level of intrusion detection, the more alerts will be generated. <a href="#" onclick="showHelpTab();">More...</a>
+                        ]]>
+                    </body>
+                </texts>
+
+                <elements>
+                    <id>wips_intrusion</id>
+                </elements>
+            </page>
+        </task>
+
+        <task id='wips_protection'>
+            <menu_title>Protection</menu_title>
+            <page id='default'>
+                <texts>
+                    <header><![CDATA[Configure Protection for Policy  <span class="selectedWIPSName"></span>]]></header>
+                    <body>
+                        <![CDATA[Enable/disable specific protection features. <a href="#" onclick="showHelpTab();">More...</a>
+                        ]]>
+                    </body>
+                </texts>
+
+                <elements>
+                    <id>wips_protection</id>
+                </elements>
+            </page>
+        </task>
+
+        <task id='finish'>
+            <menu_title>Finish</menu_title>
+            <page id='default'>
+                <texts>
+                    <header><![CDATA[Configuration of WIP Policy <span class="selectedWIPSName"></span>&nbsp;is Complete]]></header>
+                    <body>
+                        <![CDATA[
+                        Ready to push the settings you have specified to the Controller.
+                        ]]>
+                    </body>
+                </texts>
+                <elements>
+                    <id>finish</id>
+                </elements>
+            </page>
+            <page id='complete'>
+                <texts>
+                    <header><![CDATA[WIPS Configuration is Complete]]></header>
+                    <body></body>
+                </texts>
+                <elements>
+                    <id>finish_complete</id>
+                </elements>
+            </page>
+        </task>
+
+    </tasks>
+
+    <menu_tree>
+        <branch id='default'>
+            <item>
+                <task>wips_rogue</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>wips_policy</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>wips_infrastructure</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>wips_intrusion</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>wips_protection</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>finish</task>
+                <page>default</page>
+            </item>
+            <item>
+                <task>finish</task>
+                <page>complete</page>
+            </item>
+
+        </branch>
+    </menu_tree>
+
+</WIPS_data>

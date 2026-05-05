@@ -1,0 +1,443 @@
+#
+# vim:set ts=4 sw=4:
+# Updated 97/06/13 to livingston-radius-2.01 miquels@cistron.nl
+#
+#	This file contains dictionary translations for parsing
+#	requests and generating responses.  All transactions are
+#	composed of Attribute/Value Pairs.  The value of each attribute
+#	is specified as one of 4 data types.  Valid data types are:
+#
+#	string - 0-253 octets
+#	ipaddr - 4 octets in network byte order
+#	integer - 32 bit value in big endian order (high byte first)
+#	date - 32 bit value in big endian order - seconds since
+#					00:00:00 GMT,  Jan.  1,  1970
+#	pseudo string  - 0-253 octets
+#   location - b.f.l (8.8.16 bits)
+#
+#	Enumerated values are stored in the user file with dictionary
+#	VALUE translations for easy administration.
+#
+#	Example:
+#
+#	ATTRIBUTE	  VALUE
+#	---------------   -----
+#	Framed-Protocol = PPP
+#	7		= 1	(integer encoding)
+#
+
+#
+#	Following are the proper new names. Use these.
+#
+ATTRIBUTE	User-Name		1	string
+ATTRIBUTE	Password		2	string
+ATTRIBUTE	CHAP-Password		3	string
+ATTRIBUTE	NAS-IP-Address		4	ipaddr
+ATTRIBUTE	NAS-Port-Id		5	integer
+ATTRIBUTE	Service-Type		6	integer
+ATTRIBUTE	Framed-Protocol		7	integer
+ATTRIBUTE	Framed-IP-Address	8	ipaddr
+ATTRIBUTE	Framed-IP-Netmask	9	ipaddr
+ATTRIBUTE	Framed-Routing		10	integer
+ATTRIBUTE	Filter-Id		11	string
+ATTRIBUTE	Framed-MTU		12	integer
+ATTRIBUTE	Framed-Compression	13	integer
+ATTRIBUTE	Login-IP-Host		14	ipaddr
+ATTRIBUTE	Login-Service		15	integer
+ATTRIBUTE	Login-TCP-Port		16	integer
+ATTRIBUTE	Reply-Message		18	string
+ATTRIBUTE	Callback-Number		19	string
+ATTRIBUTE	Callback-Id		20	string
+ATTRIBUTE	Framed-Route		22	string
+ATTRIBUTE	Framed-IPX-Network	23	ipaddr
+ATTRIBUTE	State				24	string
+ATTRIBUTE	Class				25	string
+ATTRIBUTE	Vendor-Specific		26	string
+ATTRIBUTE	Session-Timeout		27	integer
+ATTRIBUTE	Idle-Timeout		28	integer
+ATTRIBUTE	Termination-Action	29	integer
+ATTRIBUTE	Called-Station-Id	30	string
+ATTRIBUTE	Calling-Station-Id	31	string
+ATTRIBUTE	NAS-Identifier		32	string	
+ATTRIBUTE	Proxy-State 		33	string	
+ATTRIBUTE   Login-LAT-Service   34  string
+ATTRIBUTE   Login-LAT-Node      35  string
+ATTRIBUTE   Framed-AppleTalk-Link   37  integer
+ATTRIBUTE   Framed-AppleTalk-Network 38 integer
+ATTRIBUTE   Framed-AppleTalk-Zone   39  string
+ATTRIBUTE	Acct-Status-Type	40	integer
+ATTRIBUTE	Acct-Delay-Time		41	integer
+ATTRIBUTE	Acct-Input-Octets	42	integer
+ATTRIBUTE	Acct-Output-Octets	43	integer
+ATTRIBUTE	Acct-Session-Id		44	string
+ATTRIBUTE	Acct-Authentic		45	integer
+ATTRIBUTE	Acct-Session-Time	46	integer
+ATTRIBUTE	Acct-Input-Packets	47	integer
+ATTRIBUTE	Acct-Output-Packets	48	integer
+ATTRIBUTE	Acct-Terminate-Cause	49	integer
+ATTRIBUTE	Acct-Multi-Session-Id	50	string
+ATTRIBUTE	Acct-Link-Count			51	integer
+ATTRIBUTE	Acct-Input-Gigawords    52      integer
+ATTRIBUTE	Acct-Output-Gigawords   53      integer
+ATTRIBUTE	Event-Timestamp         55      date
+ATTRIBUTE	CHAP-Challenge		60	string
+ATTRIBUTE	NAS-Port-Type		61	integer
+ATTRIBUTE	Port-Limit			62	integer
+ATTRIBUTE	Login-LAT-Port		63	string
+ATTRIBUTE	Tunnel-Type			64	integer	
+ATTRIBUTE	Tunnel-Medium-Type		65	integer
+ATTRIBUTE	Tunnel-Client-Endpoint	66	string
+ATTRIBUTE	Tunnel-Server-Endpoint	67	string
+ATTRIBUTE	Tunnel-Connection-Id	68	string
+ATTRIBUTE	Tunnel-Password			69	string
+ATTRIBUTE	Tunnel-Private-Group-Id	81	string
+ATTRIBUTE	Tunnel-Assignment-Id	82	string
+ATTRIBUTE	Tunnel-Preference		83	integer
+ATTRIBUTE   Acct-Interim-Interval   85  integer
+ATTRIBUTE   Acct-Tunnel-Packets-Lost	86	integer
+ATTRIBUTE	Tunnel-Client-Auth-Id		90	string
+ATTRIBUTE	Tunnel-Server-Auth-Id		91	string
+ATTRIBUTE	ARAP-Password       70      string
+ATTRIBUTE	ARAP-Features       71      string
+ATTRIBUTE	ARAP-Zone-Access    72      integer
+ATTRIBUTE	ARAP-Security       73      integer
+ATTRIBUTE	ARAP-Security-Data  74      string
+ATTRIBUTE	Password-Retry      75      integer
+ATTRIBUTE	Prompt              76      integer
+ATTRIBUTE	Connect-Info		77	string
+ATTRIBUTE	EAP-Message			79	string
+ATTRIBUTE	Message-Auth		80	string
+ATTRIBUTE	Chargeable-User-Identity	89	string
+ATTRIBUTE	Error-Cause			101	integer
+
+ATTRIBUTE	Digest-Response		206	string
+#
+#	Attributes and values defined in RFC 5580.
+#	http://www.ietf.org/rfc/rfc5580.txt
+#
+#	$Id$
+#
+ATTRIBUTE	Operator-Name			126	string
+ATTRIBUTE	Location-Information	127	string
+ATTRIBUTE	Location-Data			128	string
+ATTRIBUTE	Location-Capable		131	integer
+ATTRIBUTE	Requested-Location-Info	132	integer
+#
+#	Attributes and values defined in RFC 3162.
+#	http://www.ietf.org/rfc/rfc3162.txt
+#
+#	$Id$
+#
+ATTRIBUTE	NAS-IPv6-Address			95	ipv6addr
+ATTRIBUTE	Framed-Interface-Id			96	ifid
+ATTRIBUTE	Framed-IPv6-Prefix			97	ipv6prefix
+ATTRIBUTE	Login-IPv6-Host				98	ipv6addr
+ATTRIBUTE	Framed-IPv6-Route			99	string
+ATTRIBUTE	Framed-IPv6-Pool			100	string
+#
+#	Attributes and values defined in RFC 6911.
+#	http://www.ietf.org/rfc/rfc6911.txt
+#
+#	$Id$
+#
+ATTRIBUTE	Framed-IPv6-address			168	ipv6addr
+#
+#	Non-Protocol Attributes
+#	These attributes are used internally by the Aruba
+#
+ATTRIBUTE	Rad-Code		        300	string
+ATTRIBUTE	Server-Name		        301	string
+ATTRIBUTE	Domain-Name		        302	string
+ATTRIBUTE	Rad-Authenticator		303	string
+ATTRIBUTE   essid                	304 string
+ATTRIBUTE   bssid                	305 string
+ATTRIBUTE	macaddr					306 string
+ATTRIBUTE	location				307	string
+ATTRIBUTE   encryption-type			308	string
+ATTRIBUTE   Rad-Id					309	string
+ATTRIBUTE   Rad-Length				310	integer
+ATTRIBUTE   dhcp-option-77			312	string
+ATTRIBUTE   Server-Group			313	string
+ATTRIBUTE   AP-Group				314	string
+ATTRIBUTE   Full-Name				315	string
+ATTRIBUTE   Revoke-Text				316	string
+ATTRIBUTE   AP-Name	    			317	string
+ATTRIBUTE   DB-Entry-State			318	string
+ATTRIBUTE   User-Vlan	   			319	string
+ATTRIBUTE   fw_mode	   			    321	integer
+ATTRIBUTE   Authentication-Type                 322     string
+ATTRIBUTE   Authentication-Sub-Type             323     string
+
+#
+#	Experimental Non Protocol Attributes used by Cistron-Radiusd
+#
+ATTRIBUTE	Huntgroup-Name		221	string
+ATTRIBUTE	User-Category		1029	string
+ATTRIBUTE	Group-Name		1030	string
+ATTRIBUTE	Simultaneous-Use	1034	integer
+ATTRIBUTE	Strip-User-Name		1035	integer
+ATTRIBUTE	Fall-Through		1036	integer
+ATTRIBUTE	Add-Port-To-IP-Address	1037	integer
+ATTRIBUTE	Exec-Program		1038	string
+ATTRIBUTE	Exec-Program-Wait	1039	string
+ATTRIBUTE	Hint			1040	string
+
+#
+#	Non-Protocol Attributes
+#	These attributes are used internally by the server
+#
+ATTRIBUTE	Expiration		  21	date
+ATTRIBUTE	Auth-Type		1000	integer
+ATTRIBUTE	Menu			1001	string
+ATTRIBUTE	Termination-Menu	1002	string
+ATTRIBUTE	Prefix			1003	string
+ATTRIBUTE	Suffix			1004	string
+ATTRIBUTE	Group			1005	string
+ATTRIBUTE	Crypt-Password		1006	string
+ATTRIBUTE	Connect-Rate		1007	integer
+
+#
+#	Integer Translations
+#
+
+#	User Types
+
+VALUE		Service-Type		Login-User		1
+VALUE		Service-Type		Framed-User		2
+VALUE		Service-Type		Callback-Login-User	3
+VALUE		Service-Type		Callback-Framed-User	4
+VALUE		Service-Type		Outbound-User		5
+VALUE		Service-Type		Administrative-User	6
+VALUE		Service-Type		NAS-Prompt-User		7
+VALUE		Service-Type		Call-Check			10
+
+#	Framed Protocols
+
+VALUE		Framed-Protocol		PPP			1
+VALUE		Framed-Protocol		SLIP			2
+
+#	Framed Routing Values
+
+VALUE		Framed-Routing		None			0
+VALUE		Framed-Routing		Broadcast		1
+VALUE		Framed-Routing		Listen			2
+VALUE		Framed-Routing		Broadcast-Listen	3
+
+#	Framed Compression Types
+
+VALUE		Framed-Compression	None			0
+VALUE		Framed-Compression	Van-Jacobson-TCP-IP	1
+
+#	Login Services
+
+VALUE		Login-Service		Telnet			0
+VALUE		Login-Service		Rlogin			1
+VALUE		Login-Service		TCP-Clear		2
+VALUE		Login-Service		PortMaster		3
+
+#	Status Types
+
+VALUE		Acct-Status-Type	Start			1
+VALUE		Acct-Status-Type	Stop			2
+VALUE		Acct-Status-Type	Interim-Update		3
+VALUE		Acct-Status-Type	Accounting-On		7
+VALUE		Acct-Status-Type	Accounting-Off		8
+
+#	Authentication Types
+
+VALUE		Acct-Authentic		RADIUS			1
+VALUE		Acct-Authentic		Local			2
+VALUE		Acct-Authentic		PowerLink128		100
+
+#	Termination Options
+
+VALUE		Termination-Action	Default			0
+VALUE		Termination-Action	RADIUS-Request		1
+
+#	NAS Port Types, available in 3.3.1 and later
+
+VALUE		NAS-Port-Type		Async		            	0
+VALUE		NAS-Port-Type		Sync		             	1
+VALUE		NAS-Port-Type		ISDN			            2
+VALUE		NAS-Port-Type		ISDN-V120		            3
+VALUE		NAS-Port-Type		ISDN-V110		            4
+VALUE		NAS-Port-Type		Virtual			            5
+VALUE		NAS-Port-Type		PIAFS			            6
+VALUE		NAS-Port-Type		HDLC-Clear-Channel			7
+VALUE		NAS-Port-Type		X.25     		            8
+VALUE		NAS-Port-Type		X.75	    	            9
+VALUE		NAS-Port-Type		G.3 			            10
+VALUE		NAS-Port-Type		SDSL			            11
+VALUE		NAS-Port-Type		ADSL-CAP		            12
+VALUE		NAS-Port-Type		ADSL-DMT		            13
+VALUE		NAS-Port-Type		IDSL    		            14
+VALUE		NAS-Port-Type		Ethernet		            15
+VALUE		NAS-Port-Type		xDSL			            16
+VALUE		NAS-Port-Type		Cable			            17
+VALUE		NAS-Port-Type		Wireless-Other		        18
+VALUE		NAS-Port-Type		Wireless-IEEE802.11		    19
+
+#	Acct Terminate Causes, available in 3.3.2 and later
+
+VALUE           Acct-Terminate-Cause    User-Request                    1
+VALUE           Acct-Terminate-Cause    Lost-Carrier                    2
+VALUE           Acct-Terminate-Cause    Lost-Service                    3
+VALUE           Acct-Terminate-Cause    Idle-Timeout                    4
+VALUE           Acct-Terminate-Cause    Session-Timeout                 5
+VALUE           Acct-Terminate-Cause    Admin-Reset                     6
+VALUE           Acct-Terminate-Cause    Admin-Reboot                    7
+VALUE           Acct-Terminate-Cause    Port-Error                      8
+VALUE           Acct-Terminate-Cause    NAS-Error                       9
+VALUE           Acct-Terminate-Cause    NAS-Request                     10
+VALUE           Acct-Terminate-Cause    NAS-Reboot                      11
+VALUE           Acct-Terminate-Cause    Port-Unneeded                   12
+VALUE           Acct-Terminate-Cause    Port-Preempted                  13
+VALUE           Acct-Terminate-Cause    Port-Suspended                  14
+VALUE           Acct-Terminate-Cause    Service-Unavailable             15
+VALUE           Acct-Terminate-Cause    Callback                        16
+VALUE           Acct-Terminate-Cause    User-Error                      17
+VALUE           Acct-Terminate-Cause    Host-Request                    18
+VALUE           Acct-Terminate-Cause    Supplicant-Restart              19
+VALUE           Acct-Terminate-Cause    Reauthentication-Failure        20
+VALUE           Acct-Terminate-Cause    Port-Reinitialized              21
+VALUE           Acct-Terminate-Cause    Port-Administratively-Disabled  22
+
+
+#
+#	Non-Protocol Integer Translations
+#
+
+VALUE		Auth-Type		Local			0
+VALUE		Auth-Type		System			1
+VALUE		Auth-Type		SecurID			2
+VALUE		Auth-Type		Crypt-Local		3
+VALUE		Auth-Type		Reject			4
+
+#
+#	Cistron extensions
+#
+VALUE		Auth-Type		Pam			253
+VALUE		Auth-Type		None			254
+
+#
+#	Experimental Non-Protocol Integer Translations for Cistron-Radiusd
+#
+VALUE		Fall-Through		No			0
+VALUE		Fall-Through		Yes			1
+VALUE		Add-Port-To-IP-Address	No			0
+VALUE		Add-Port-To-IP-Address	Yes			1
+
+VALUE		Aruba-Encrption-Type	open			0
+VALUE		Aruba-Encrption-Type	static-wep		1
+VALUE		Aruba-Encrption-Type	dynamic-wep		2
+VALUE		Aruba-Encrption-Type	static-tkip		3
+VALUE		Aruba-Encrption-Type	dynamic-tkip	4
+
+
+VALUE   Aruba-AirGroup-Device-Type  Personal-Device  1
+VALUE   Aruba-AirGroup-Device-Type  Shared-Device    2
+VALUE   Aruba-AirGroup-Device-Type  Deleted-Device   3
+
+# 1 is not in use. The only possible value is 2.
+#VALUE   Aruba-AirGroup-Version      Aruba-AirGroup-Version-1 1 
+VALUE   Aruba-AirGroup-Version      Aruba-AirGroup-Version-2 2
+
+#
+#	Configuration Values
+#	uncomment these two lines to turn account expiration on
+#
+
+#VALUE		Server-Config		Password-Expiration	30
+#VALUE		Server-Config		Password-Warning	5
+
+VENDOR      Cisco       9
+VSA         Cisco       Cisco-AVPair            1       string
+
+VENDOR      Microsoft   311
+VSA         Microsoft   MS-CHAP-Response        1       string
+VSA         Microsoft   MS-CHAP-Error           2       string
+VSA         Microsoft   MS-CHAP-CPW-1           3       string
+VSA         Microsoft   MS-CHAP-CPW-2           4       string
+VSA         Microsoft   MS-CHAP-LM-Enc-PW       5       string
+VSA         Microsoft   MS-CHAP-NT-Enc-PW       6       string
+VSA         Microsoft   MS-MPPE-Encryption-Policy   7       string
+VSA         Microsoft   MS-MPPE-Encryption-Types    8       string
+VSA         Microsoft   MS-RAS-Vendor           9       string
+VSA         Microsoft   MS-CHAP-Domain          10      string
+VSA         Microsoft   MS-CHAP-Challenge       11      string
+VSA         Microsoft   MS-CHAP-MPPE-Keys       12      string
+VSA         Microsoft   MS-BAP-Usage            13      string
+VSA         Microsoft   MS-Link-Utilization-Threshold  14       string
+VSA         Microsoft   MS-Link-Drop-Time-Limit 15      string
+VSA         Microsoft   MS-MPPE-Send-Key        16      string
+VSA         Microsoft   MS-MPPE-Recv-Key        17      string
+VSA         Microsoft   MS-RAS-Version          18      string
+VSA         Microsoft   MS-Filter               22      string
+VSA         Microsoft   MS-CHAP2-Response       25      string
+VSA         Microsoft   MS-CHAP2-Success        26      string
+VSA         Microsoft   MS-CHAP2-CPW            27      string
+
+VENDOR      Aruba   14823
+VSA			Aruba		Aruba-User-Role 		1		string
+VSA			Aruba		Aruba-User-Vlan 		2		integer
+VSA			Aruba		Aruba-Priv-Admin-User	3		integer
+VSA			Aruba		Aruba-Admin-Role		4		string
+VSA			Aruba		Aruba-Essid-Name		5		string
+VSA			Aruba		Aruba-Location-Id		6		string
+VSA			Aruba		Aruba-Port-Id			7		string
+VSA			Aruba		Aruba-Template-User		8		string
+VSA			Aruba		Aruba-Named-User-Vlan   9		string
+VSA			Aruba		Aruba-AP-Group			10		string
+VSA			Aruba		Aruba-Framed-IPv6-Address	11		string
+VSA			Aruba		Aruba-Device-Type		12		string
+VSA			Aruba 		Aruba-No-DHCP-Fingerprint	14		integer
+VSA			Aruba 		Aruba-Mdps-Device-Udid		15		string
+VSA			Aruba 		Aruba-Mdps-Device-Imei		16		string
+VSA			Aruba 		Aruba-Mdps-Device-Iccid		17		string
+VSA			Aruba 		Aruba-Mdps-Max-Devices		18		integer
+VSA			Aruba 		Aruba-Mdps-Device-Name		19		string
+VSA			Aruba		Aruba-Mdps-Device-Product	20		string
+VSA			Aruba		Aruba-Mdps-Device-Version	21		string
+VSA			Aruba		Aruba-Mdps-Device-Serial	22		string
+VSA			Aruba		Aruba-CPPM-Role             23      string
+VSA         Aruba       Aruba-AirGroup-User-Name    24      string
+VSA         Aruba       Aruba-AirGroup-Shared-User  25      string
+VSA         Aruba       Aruba-AirGroup-Shared-Role  26      string
+VSA         Aruba       Aruba-AirGroup-Device-Type  27      integer
+VSA         Aruba       Aruba-Auth-Survivability    28      string
+VSA         Aruba       Aruba-AS-User-Name          29      string
+VSA         Aruba       Aruba-AS-Credential-Hash    30      string
+VSA         Aruba       Aruba-WorkSpace-App-Name    31      string
+VSA         Aruba       Aruba-Mdps-Provisioning-Settings    32      string
+VSA         Aruba       Aruba-Mdps-Device-Profile   33      string
+VSA         Aruba       Aruba-AP-IP-Address         34      ipaddr
+VSA         Aruba       Aruba-AirGroup-Shared-Group 35      string
+VSA         Aruba       Aruba-User-Group            36      string
+VSA         Aruba       Aruba-Network-SSO-Token     37      string
+VSA         Aruba       Aruba-AirGroup-Version      38      integer
+VSA         Aruba       Aruba-Auth-SurvMethod       39      integer
+VSA         Aruba       Aruba-Port-Bounce-Host      40      integer
+VSA         Aruba       Aruba-Calea-Server-Ip       41      ipaddr
+VSA         Aruba       Aruba-Admin-Path            42      string
+
+VENDOR      WISPr   14122
+VSA			WISPr		WISPr-Location-ID 		            1		string
+VSA			WISPr		WISPr-Location-Name 	            2		string
+VSA			WISPr		WISPr-Logoff-URL 	                3		string
+VSA			WISPr		WISPr-Redirection-URL 	            4		string
+VSA			WISPr		WISPr-Bandwidth-Min-Up 	            5		integer
+VSA			WISPr		WISPr-Bandwidth-Min-Down	        6		integer
+VSA			WISPr		WISPr-Bandwidth-Max-Up 	            7		integer
+VSA			WISPr		WISPr-Bandwidth-Max-Down 	        8		integer
+VSA			WISPr		WISPr-Session-Term-Time 	        9		string
+VSA			WISPr		WISPr-Session-Term-End-Of-Day       10	    integer
+VSA			WISPr		WISPr-Billing-Class-Of-Service      11	    integer
+
+VENDOR      RTTS   10923
+VSA			RTTS		RTTS-Estimated-Throughput           1		integer
+VSA			RTTS		RTTS-Result                         2		integer
+VSA			RTTS		RTTS-Backoff-Time                   3		integer
+VSA			RTTS		RTTS-Reestimation-Period            4		integer
+VSA			RTTS		RTTS-Reest-Below-Throughput         5		integer
+VSA			RTTS		RTTS-Reest-Keepalive-Num            6		integer
+VSA			RTTS		RTTS-Earlylift-Threshold            7		integer

@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="../../../AppData/Local/Microsoft/Windows/Temporary Internet Files/Content.Outlook/BAN2XVHD/help.css" type="text/css" charset="UTF-8"?>
+
+<Wizard_data>
+	<config_controller>
+		<basic_info>			
+			<helpText><![CDATA[<DIV>
+<!-- BASIC INFO -->
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-999825"></A>Name</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999846"></A>Enter a name (up to 63 characters) for this controller. The name appears in login and CLI prompts.</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-999827"></A>Password for user &quot;admin&quot;</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999856"></A>Enter a passphrase (up to 32 characters) for the admin user to log into the controller. The current login session will continue once the passphrase is changed. However, the new passphrase will be required to enter a new login session.</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-999828"></A>Password for Enable Mode</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999860"></A>Enter a passphrase (up to 15 characters) for the admin user to access the command line interface (CLI) Enable mode. The &quot;@&quot; symbol is not allowed. The current login session will continue once the passphrase is changed. However, the new passphrase will be required to enter a new login session.</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-999829"></A>Date and Time</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999867"></A>You can set the date and time on the controller using one of the following methods:</P>
+<UL>
+<LI CLASS="Texts">
+<A NAME="0_pgfId-999872"></A>Manually set the date and time, and GMT time zone.</LI>
+<LI CLASS="Texts">
+<A NAME="0_pgfId-999876"></A>Specify the IP address of an NTP server from which the controller will obtain its date and time settings.</LI>
+</UL>
+<P CLASS="Body">
+<EM CLASS="Bold">Note</EM>: If you wish to keep the controller's current settings, click <EM CLASS="Bold">Next</EM> to move on to the next configuration step.</P>
+</DIV>
+</DIV>
+]]></helpText>			
+		</basic_info>
+
+		<basic_info fips_mode="Enabled">			
+			<helpText><![CDATA[<DIV>
+<!-- BASIC INFO -->
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-999825"></A>Name</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999846"></A>Enter a name (up to 63 characters) for this controller. The name appears in login and CLI prompts.</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-999827"></A>Password for user &quot;admin&quot;</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999856"></A>Enter a passphrase (up to 32 characters) for the admin user to log into the controller. The current login session will continue once the passphrase is changed. However, the new passphrase will be required to enter a new login session.</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-999828"></A>Password for Enable Mode</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999860"></A>Enter a passphrase (up to 15 characters) for the admin user to access the command line interface (CLI) Enable mode. The &quot;@&quot; symbol is not allowed. The current login session will continue once the passphrase is changed. However, the new passphrase will be required to enter a new login session.</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-999829"></A>Date and Time</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999867"></A>You can set the date and time on the controller using one of the following methods:</P>
+<UL>
+<LI CLASS="Texts">
+<A NAME="0_pgfId-999872"></A>Manually set the date and time, and GMT time zone.</LI>
+<LI CLASS="Texts">
+<A NAME="0_pgfId-999876"></A>Specify the IP address of an NTP server from which the controller will obtain its date and time settings.</LI>
+</UL>
+<P CLASS="Body">
+<EM CLASS="Bold">Note</EM>: If you wish to keep the controller's current settings, click <EM CLASS="Bold">Next</EM> to move on to the next configuration step.</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">FIPS mode for Mobility Controller</H3>
+<P CLASS="Body">Enable or disable FIPS mode. FIPS mode restricts the controller to the use of FIPS certified encryption modes. If enabled, certified FIPS modes appear for selection in the "Authentication and Encryption" section of the WLAN Wizard.</P>
+</DIV>
+</DIV>
+]]></helpText>			
+		</basic_info>
+
+
+		<controller_mode>			
+			<helpText><![CDATA[<DIV>
+<!-- CONTROLLER MODE -->
+<P CLASS="Body">
+<A NAME="0_pgfId-999830"></A>Select <EM CLASS="Bold">
+Standalone</EM>
+ if this is the only controller on the network.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006797"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999919"></A>Select <EM CLASS="Bold">
+Master</EM>
+ if this controller will manage other controllers in the network.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006798"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-999925"></A>Select <EM CLASS="Bold">
+Local</EM>
+ if this controller will be managed by a master controller in the network.</P>
+<P CLASS="Body">
+<EM CLASS="Bold">Note</EM>: If you change the controller's mode, for instance, from Standalone to Master or Local, the system will prompt you to reboot the controller when you reach the final configuration page in this wizard. The change will not take effect until a reboot has taken place.</P>
+</DIV>
+
+]]></helpText>			
+		</controller_mode>	
+        <vlan_IpAddress role="master/standalone">
+            <helpText><![CDATA[<DIV>
+<!-- VLANs & IP INTERFACES -->
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1007839"></A>VLAN 1</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007847"></A>The controller requires an IP address to communicate with APs. The controller takes its IP address from VLAN 1. Select the VLAN 1 entry to modify the IP address and netmask.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007848"></A>&nbsp;</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1007875"></A>VLAN IDs</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1004074"></A>Each authenticated client is placed into a VLAN, which determines the client's DHCP server, IP address, and layer-2 connection. You can group wireless clients into separate VLANs; for example, you can place authorized employee clients into one VLAN and guest clients into another VLAN.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1008841"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1008842"></A>Typically, the VLANs into which wireless users will be placed already exist on the wired network, for example a &quot;Sales&quot; VLAN or a &quot;Finance&quot; VLAN. In this scenario, create VLANs on the controller with the same ID and IP addresses as the existing VLANs. You do not need to assign ports on the controller to these VLANs. To connect the controller to an uplink switch or router, create a VLAN with the same ID as the VLAN on the switch or router. In the Ports configuration page, you need to add the physical port that will connect to the switch or router to this VLAN. Configure the port as a trunk port to carry traffic for all VLANs on the controller.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1008859"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1008860"></A><EM CLASS="Bold">
+Note</EM>
+: In the above scenario, wired and wireless clients must have a default gateway on a switch or router in the wired network.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1008866"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1008867"></A>In a less typical scenario, the VLANs into which the wireless users will be placed can exist on the controller itself and nowhere else in the wired network. In addition to creating the VLANs on the controller (and enabling DHCP), static routes need to be configured within the wired network to allow traffic to pass to and from the wireless users.</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="#"></A>Creating a VLAN Name</H3>
+<P CLASS="Body">
+<A NAME="#"></A>A VLAN name is a set of VLAN IDs grouped together to efficiently manage multi-controller networks from a single location. For example, policies and virtual application configurations map users to different VLANs which may exist at different controllers. This creates redundancy where one controller has to back up many other controllers. With the Named VLANs feature you can assign one or more VLAN IDs to a Named VLAN and control your configuration globally.</P>
+<P>Configure the following for a user VLAN:</P>
+<OL id="step1">
+<LI>In the Named VLANs table click New and enter the name of the new VLAN and click OK.</LI>
+<LI>Select the named VLAN and click Add to add an existing or new VLAN ID to the named VLAN. For a new VLAN ID, select the following:</LI>
+    <UL>
+    <LI>An ID number between 2 and 4096</LI>
+    <LI>An IP address and netmask in dotted-quad format (a.b.c.d) or select Learn through DHCP (if this VLAN interface will be connected to an uplink switch or server that dynamically assigns IP addresses via DHCP)</LI>
+ <LI>An Internet Protocol Version 6 address in X:X:X:X::X format, with a prefix length value range of 1 - 128. When the controller is configured using the startup wizard only one IP address can be configured for a VLAN. Multiple IPv6 addresses can be configured later using the WebUI.</LI>
+    <LI>Check the Enable NAT option if you want to enable NAT for this VLAN</LI>
+    <LI>Ports that belong to the VLAN (you can configure characteristics of individual ports in the next step)</LI>
+    <LI>DHCP settings, which can be:</LI>
+        <UL>
+        <LI>None (this is automatically selected when you choose Learn through DHCP)</LI>
+        <LI>Relay to external: For this VLAN, the controller forwards client DHCP requests to an external DHCP server. You are prompted for the IP address of the server</LI>
+        <LI>Act as server: For this VLAN, the controller will provide DHCP service to clients. You are prompted for the network address and netmask for this subnetwork, a DNS domain name, default router IP address, primary/secondary DNS server, and primary/secondary WINS server.</LI>
+        </UL>
+    </UL>
+</OL>
+</P>
+</DIV>
+]]></helpText>
+        </vlan_IpAddress>
+        <vlan_IpAddress role="local">
+            <helpText><![CDATA[<DIV>
+<!-- VLANs & IP INTERFACES -->
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1007839"></A>VLAN 1</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007847"></A>The controller requires an IP address to communicate with APs. The controller takes its IP address from VLAN 1. Select the VLAN 1 entry to modify the IP address and netmask.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007848"></A>&nbsp;</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1007875"></A>VLAN IDs</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1004074"></A>Each authenticated client is placed into a VLAN, which determines the client's DHCP server, IP address, and layer-2 connection. You can group wireless clients into separate VLANs; for example, you can place authorized employee clients into one VLAN and guest clients into another VLAN.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1008841"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1008842"></A>Typically, the VLANs into which wireless users will be placed already exist on the wired network, for example a &quot;Sales&quot; VLAN or a &quot;Finance&quot; VLAN. In this scenario, create VLANs on the controller with the same ID and IP addresses as the existing VLANs. You do not need to assign ports on the controller to these VLANs. To connect the controller to an uplink switch or router, create a VLAN with the same ID as the VLAN on the switch or router. In the Ports configuration page, you need to add the physical port that will connect to the switch or router to this VLAN. Configure the port as a trunk port to carry traffic for all VLANs on the controller.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1008859"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1008860"></A><EM CLASS="Bold">
+Note</EM>
+: In the above scenario, wired and wireless clients must have a default gateway on a switch or router in the wired network.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1008866"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1008867"></A>In a less typical scenario, the VLANs into which the wireless users will be placed can exist on the controller itself and nowhere else in the wired network. In addition to creating the VLANs on the controller (and enabling DHCP), static routes need to be configured within the wired network to allow traffic to pass to and from the wireless users.</P>
+</DIV>
+<DIV>
+<P CLASS="Body">
+<A NAME="0_pgfId-1010597"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1010598"></A>Configure the following for a user VLAN:</P>
+<UL>
+<LI CLASS="Texts">
+<A NAME="0_pgfId-1004094"></A>An ID number between 2 and 4096</LI>
+<LI CLASS="Texts">
+<A NAME="0_pgfId-1006796"></A>A name for this VLAN</LI>
+<LI CLASS="Texts">
+<A NAME="0_pgfId-1004099"></A>An IP address and netmask in dotted-quad format (a.b.c.d) or select <EM CLASS="Bold">
+Learn through DHCP</EM>
+ (if this VLAN interface will be connected to an uplink switch or server that dynamically assigns IP addresses via DHCP)</LI>
+<LI>An Internet Protocol Version 6 address in X:X:X:X::X format, with a prefix length value range of 1 - 128. When the controller is configured using the startup wizard only one IP address can be configured for a VLAN. Multiple IPv6 addresses can be configured later using the WebUI.</LI>
+ <LI CLASS="Texts">
+<A NAME="0_pgfId-1010612"></A>Ports that belong to the VLAN (you can configure characteristics of individual ports in the next step)</LI>
+<LI CLASS="Texts">
+<A NAME="0_pgfId-1010615"></A>DHCP settings, which can be:</LI>
+<P CLASS="Indented">
+<A NAME="0_pgfId-1010627"></A>None (this is automatically selected when you choose Learn through DHCP)</P>
+<P CLASS="Indented">
+<A NAME="0_pgfId-1010633"></A>Relay to external: For this VLAN, the controller forwards client DHCP requests to an external DHCP server. You are prompted for the IP address of the server</P>
+<P CLASS="Indented">
+<A NAME="0_pgfId-1010638"></A>Act as server: For this VLAN, the controller will provide DHCP service to clients. You are prompted for the network address and netmask for this subnetwork, a DNS domain name, default router IP address, primary/secondary DNS server, and primary/secondary WINS server.</P>
+</UL>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006808"></A>&nbsp;</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-1004100"></A><EM CLASS="Bold">
+Note</EM>
+: Only one VLAN on the controller can obtain its IP address through DHCP.</P>
+</DIV>
+]]></helpText>
+        </vlan_IpAddress>
+        <connectivity usb_capable="true">
+            <helpText><![CDATA[
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="#"></A>Controller IP Address</H3>
+<P CLASS="Body">From the drop-down list, select the VLAN IP address used to communicate with Aruba Access Points (APs).</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1006889"></A>Default Gateway</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006904"></A>To connect the controller to a switch or router, set the default gateway to the interface IP address of the switch or the router. Select the Static option if the default gateway is known and configure the IPv6 address manually. Select the Dynamic gateway to obtain the default gateway from the DHCP/PPPoE/Cellular interfaces. The Dynamic Gateway configuration is applicable only for IPv4 address.
+</P>
+</DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1006889"></A>Communication with Local Controller</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999919"></A>When the controller is in Master/Local mode, it communicates with local controllers. All controllers in the network must share the same key in order to communicate.</P><br />
+<P CLASS="Indented">
+<A NAME="0_pgfId-1010627"></A><b>IP address of master controller</b><br />Enter an IP address of the master controller.</P><br />
+<P CLASS="Indented">
+<A NAME="0_pgfId-1010627"></A><b>Shared key</b><br />Enter a string that all controllers in this network share. Enter between 6 and 64 characters.</P><br />
+<P CLASS="Indented">
+<A NAME="0_pgfId-1010627"></A><b>Retype shared key</b><br />Enter the shared key string again.</P>
+<P CLASS="Body">
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1006889"></A>Source of IP address</H3>
+<P CLASS="Body">From the drop down menu, select the IP address source. This can be the IP address of the current controller or the IP address of a VLAN ID</P>
+                ]]></helpText>
+        </connectivity>
+        <connectivity usb_capable="false">
+            <helpText><![CDATA[
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="#"></A>Controller IP Address</H3>
+<P CLASS="Body">From the drop-down list, select the VLAN IP address used to communicate with Aruba Access Points (APs).</P>
+</DIV>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1006889"></A>Default Gateway</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006904"></A>To connect the controller to a switch or router, set the default gateway to the interface IP address of the switch or the router. Select the Static option if the default gateway is known and configure the IPv6 address manually. Select the Dynamic gateway to obtain the default gateway from the DHCP/PPPoE/Cellular interfaces. The Dynamic Gateway configuration is applicable only for IPv4 address.
+</DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1006889"></A>Communication with Master Controller</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-999919"></A>When the controller is in Master / Local mode, it communicates with local controllers. All controllers in the network must share the same key in order to communicate.</P><br />
+<P CLASS="Indented">
+<A NAME="0_pgfId-1010627"></A><b>IP address of master controller</b><br />Enter an IP address of the master controller.</P><br />
+<P CLASS="Indented">
+<A NAME="0_pgfId-1010627"></A><b>Shared key</b><br />Enter a string that all controllers in this network share. Enter between 6 and 64 characters.</P><br />
+<P CLASS="Indented">
+<A NAME="0_pgfId-1010627"></A><b>Retype shared key</b><br />Enter the shared key string again.</P>
+<P CLASS="Body">
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1006889"></A>Source of IP address</H3>
+<P CLASS="Body">From the drop down menu, select the IP address source. This can be the IP address of the current controller or the IP address of a VLAN ID</P>
+                ]]></helpText>
+        </connectivity>
+		<ports>			
+			<helpText><![CDATA[<DIV>
+<!-- PORTS -->
+<P CLASS="Body">
+<A NAME="0_pgfId-999951"></A>This page lists all physical ports on the controller. Ports on the controller are shown in the format &lt;slot&gt;/&lt;port&gt;:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1004129"></A>&lt;slot&gt; is always 1 except when referring to interfaces on the 6000 controller. On the 6000 controller, the lower left slot is 0, the lower right slot is 1, the upper left slot is 2, and the upper right slot is 3. A Multi-Service Mobility Module Mark I or supervisor card must always be present in slot 0. You should always populate the lower numbered slots first.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1004130"></A>&lt;port&gt; refers to the network interfaces embedded in the front panel of the controller, or a line card installed in the 6000 controller; port numbers start at 0 from the left-most position.</LI>
+</UL>
+<P CLASS="Body">
+<A NAME="0_pgfId-1007933"></A>For each port, you can set the following characteristics:</P>
+<UL>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1004124"></A>Enabled: By default, all ports are enabled.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1004140"></A>PoE: By default, Power over Ethernet is enabled.</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1004141"></A>Trusted: By default, ports are trusted. Trusted ports are typically connected to internal networks while untrusted ports connect to third-party APs, public areas, or other networks to which access controls should be applied. If you connect Aruba APs directly to the controller, set the port to be trusted. </LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1004144"></A>Speed/Duplex: By default, ports are set to autosense speed and duplex. </LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1007966"></A>Native VLAN: Sets the native VLAN for a trunk port (traffic for the native VLAN is not 802.1q tagged).</LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1004146"></A>Trunk mode: By default, ports are set to access mode. A trunk port carries traffic for multiple VLANs using 802.1q VLAN tagging, while an access port carries traffic only for the VLAN to which it belongs. </LI>
+<LI CLASS="Bulleted">
+<A NAME="0_pgfId-1004147"></A>VLANs for Trunk Mode: If trunk mode is selected, this option sets the VLANs for which this port will carry traffic. A trunk port carries traffic for multiple VLANs using 802.1q VLAN tagging.</LI>
+</UL>
+<DIV>
+<H3 CLASS="Heading2">
+<A NAME="0_pgfId-1006889"></A>Spanning Tree</H3>
+<P CLASS="Body">
+<A NAME="0_pgfId-1006812"></A>By default, Spanning Tree Protocol is enabled for all ports on the controller.</P>
+<P CLASS="Body">
+<A NAME="0_pgfId-998322"></A>&nbsp;</P>
+</DIV>
+</DIV>
+]]></helpText>			
+		</ports>
+
+		<config_controller_finish>
+			<helpText><![CDATA[<DIV>
+			
+			
+<!-- CONTROLLER CONFIGURED -->
+<<p CLASS="Body">
+  <A NAME="0_pgfId-1007965"></A>Click 
+  <strong>Finish</strong> to apply the changes. A page displays stating that the configuration has been pushed successfully. Optionally, click on the <strong>Printable config summary</strong> link to display a Controller Configuration Summary that can be printed. Optionally, click on the <strong>Commands that were pushed</strong> link to display a list of CLI commands that were executed. Click <strong>Close</strong> to return to the Configuration page.</p>
+<br />
+ <p CLASS="Body">
+<A NAME="0_pgfId-1007965"></A>Click <strong> Finish & Reboot Now </strong>to save all configuration changes. You can click  and immediately reboot the controller. Configuration changes will take effect once the controller is rebooted. Clicking Finish & Reboot Now causes pending configuration changes made outside of the Controller Wizard to be saved.</p>
+ <br />
+<P CLASS="Body">
+<EM CLASS="Bold">Note</EM>: A message displays prompting you to click Finish & Reboot Now if specific configuration changes took place during the wizard session. For instance, this option displays when the IP address for VLAN 1 was changed. After the reboot, you will need to log into the controller using the new IP address. This option also displays if the controller mode was changed, or if a port association changed to a new VLAN when the port was previously associated with VLAN management.</P><br />
+<P CLASS="Body">
+<A NAME="0_pgfId-1007967"></A>Click <strong> Cancel</strong> to return to the top level page of the WebUI section from which you launced the Controller Wizard. Any configuration changes you have entered into the wizard until this point are cleared and not saved.</P>
+<br />
+<P CLASS="Body">
+<A NAME="0_pgfId-1007991"></A>Click <strong> Back</strong> to return to the previous configuration step within the Controller Wizard.</P>
+<br />
+
+]]></helpText>			
+		</config_controller_finish>
+	<uplink>
+		<helpText><![CDATA[<DIV>
+        <h2>Enable Uplink Manager</h2>	
+		<p>Use this option only if you have a redundant celluar link. Use the drop-down menus to select your Primary and Secondary Uplink. The acceptable combinations are:</p>
+		<p><strong>Cell only</strong></p>
+		<ul>
+		  <li>Primary Uplink: Cellular</li>
+          <li>Secondary Uplink: None</li>
+</ul>
+		<p><strong>Cell Preferred</strong></p>
+		<p>You are using a supported device and a wire backup</p>
+		<ul>
+		  <li>Primary Uplink: Cellular</li>
+		  <li>Secondary Uplink: Wired</li>
+</ul>
+        <p>Note:Supported EVDO devices are:</p>
+        <ul>
+          <li>Novatel Wireless U720 - Sprint</li>
+          <li>Verizon USB720 - Verizon</li>
+          <li>Novatel Wireless Ovation U727 - Sprint</li>
+          <li>Sierra Wireless Compass U597 - Sprint</li>
+          <li>Sierra Wireless AirCard 881 U - AT&amp;T USBConnect 881 GSM Modem</li>
+          <li>Huawei E272 (HSPA)</li>
+        </ul>
+        <p>Note:Supported 4G devices are:</p>
+        <ul>
+          <li>Pantech UML290 Modem</li>
+        </ul>
+        <p><strong>Wired Only</strong>You are using a Wired Uplink only</p>
+        <ul>
+          <li>Primary Uplink: Wired</li>
+          <li>Secondary Uplink: None</li>
+        </ul>
+        <p><strong>Wired Preferred</strong>
+        You are using a wired uplink and a supported EVDO device backup</p>
+        <ul>
+          <li>Primary Uplink: Wired</li>
+          <li>Secondary Uplink: Cellular</li>
+        </ul>
+        <p><strong>Source of IP address</strong></p>
+        <p>From the drop down menu, select the IP address source. This can be the IP address of the current controller or the IP address of a VLAN ID</p>
+
+<h2>Enable Uplink Firewall</h2>	
+	<p>This option creates an Uplink-firewall policy that is based on the selected interface. It also associates the policy with the selected uplink ports. To specify ports and firewall for the uplink:</p>
+	<ol>
+	  <li>Click the <strong>Enable Uplink Firewall</strong> option.</li>
+      <li>Select the <strong>Uplink Ports:Edit</strong> option.</li>
+      <li>Select the ports in the <strong>Available</strong> column on the ports pop-up and add them to the <strong>Selected</strong> column. Click <strong>OK</strong>.</li>
+      <li>Select the Management and Aruba interfaces on which the uplink-firewall policy is to be based.</li>
+      <li>Click the <strong>Show Policy rules</strong> link to display the current rules for the uplink-firewall policy. </li>
+      <li>Click the <strong>New</strong> button below the uplink-firewall rules table to add new or delete rules.</li>
+</ol>
+	<p></p>
+	<p></p>
+	<h2></h2>	
+</DIV>
+]]></helpText>
+ </uplink>
+ <install>
+		<helpText><![CDATA[
+<!-- INSTALL LICENSE -->
+<h1>Licenses</h1>
+<p>ArubaOS consists of base software with optional software modules that you can activate by installing license keys. A license key is a unique 32-character alphanumeric string created for an individual controller, supervisor card, or Multi-Service Mobility Module Mark I and is only valid for the designated device.</p>
+
+<p>Currently-installed licenses that appear on this page can be licenses that you installed using a previous ArubaOS version or licenses that were pre-installed in the controller at the factory. This page also allows you to install license keys that you received from the Aruba Software License Management web site at <a href="https://licensing.arubanetworks.com" target="_blank">https://licensing.arubanetworks.com</a>. (See the following instructions on how to obtain a license key from the Aruba Software License Management web site.)</p>
+<p>Before you log into the Aruba Software License Management web site, you must have the following:</p>
+<ul id="level1">
+     <li>Software license certificate for the ArubaOS software module, obtained from your sales account manager or authorized reseller.</li>
+     <li>System serial number of the device on which you are installing the license. This is specified on the rear of the controller chassis or on the supervisor card or Multi-Service Mobility Module Mark I.</li>
+</ul>
+<p>To obtain a license key from the Aruba Software License Management web site:</p>
+<ol id="step1">
+     <li>Log into the Aruba Software License Management web site. If you already have a user account, log in with your username and password. If you are a first-time user of the licensing site, use the ID number on the software license certificate to log in to request a user account.</li>
+     <li>Once logged in, you are presented with several options. Select <span class="GUIButton">Activate a Certificate</span>.</li>
+     <li>Enter the certificate ID number and the serial number of the device on which you are installing the license.</li>
+     <li>Review the license agreement and select <span class="GUIButton">Yes</span> to accept the agreement.</li>
+     <li>Click <span class="GUIButton">Activate it</span>. A copy of the transaction and the software license key will be sent to you at the email address you entered for your user account.</li>
+</ol>
+<h2>Install</h2>
+<p>This section describes how to add a license key to your controller.</p>
+<ol>
+     <li>Enter the license key that you received in your email from Aruba Networks and click the <span class="GUIButton">Add</span> button </li>
+     <li>Click <span class="GUIButton">OK</span> to add the key to the list.</li>
+     <li>Click <span class="GUIButton">Next</span> to see the final list of licenses in your controller.</li>
+</ol>
+]]></helpText>
+	</install>			
+	</config_controller>
+</Wizard_data>

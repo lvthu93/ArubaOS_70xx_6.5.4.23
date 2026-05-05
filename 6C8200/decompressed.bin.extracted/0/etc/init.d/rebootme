@@ -1,0 +1,241 @@
+#!/bin/sh
+# vim:set ts=4 sw=4 expandtab:
+#
+
+dispMessage()
+{
+    lcmMessage=$1;
+    tstamp=`date -u "+%T"`
+    echo -e "[$tstamp]:$lcmMessage";
+}
+
+
+# void do_dbbk(void)
+# backing up database from memory to flash
+do_dbbk ()
+{
+    # we do not use estimated time, because of import.
+    # instead it's 30 minutes now
+    ET=1800;
+    RC=1800;
+    T=`date +"%s"`;
+    FC=`df|grep "flash$"|awk '{print $5}'|sed -n 's/%//p'`;
+    if [ ${FC} -gt 90 ]; then
+        RC=3;
+    fi
+
+    dispMessage "Syncing data..."
+    # sending HUP signal
+    killall -HUP dbbk > /dev/null 2>&1 ;
+
+    while true; do
+	X=`ps ax | grep dbbk | grep periodic-backup`;
+	if [ "${X}" = "" ]; then
+        echo -e "\n"
+	    dispMessage "done.";
+	    break;
+	fi
+        TT=`date +"%s"`;
+        X=`expr ${TT} - ${T}`;
+        if [ ${X} -gt ${ET} ]; then
+            dispMessage "aborting.";
+            killall -15 dbbk;
+            break;
+        fi
+
+        echo -n ".";
+        sleep 1;
+        RC=`expr ${RC} - 1`;
+        if [ ${RC} -eq 0 ]; then
+            dispMessage "aborting";
+            killall -15 dbbk;
+            break;
+        fi
+
+    done
+}
+
+# void save_audit_trail(void)
+# backing up last 50 audit-trail lines to /flash/config/AUDITTRAIL-xx-HISTORY.log
+save_audit_trail ()
+{
+    NO_LINE=50;
+    TMP_PATH="/tmp";
+    CFG_PATH="/flash/config";
+    LOG_PATH="/var/log/oslog";
+
+    AUDIT_NAME=$1;
+    AUDIT_HIST="${AUDIT_NAME}-HISTORY";
+    AUDIT_STAGE_FILE="${TMP_PATH}/${AUDIT_HIST}_stage.log";
+    AUDIT_HIST_FILE="${CFG_PATH}/${AUDIT_HIST}.log";
+    AUDIT_NEW_FILE="${TMP_PATH}/${AUDIT_HIST}_new.log";
+
+    if !(test -f ${AUDIT_HIST_FILE}); then
+        touch ${AUDIT_HIST_FILE}
+    fi
+
+    data=`ls -1tr ${LOG_PATH}/${AUDIT_NAME}.log* | xargs cat | tail -${NO_LINE} > ${AUDIT_STAGE_FILE}`;
+    count=`cat ${AUDIT_STAGE_FILE} | wc -l | sed 's/^ *//g'`;
+    
+    if [ ${count} -lt ${NO_LINE} ]; then
+        concatf=`cat ${AUDIT_HIST_FILE} ${AUDIT_STAGE_FILE} | tail -${NO_LINE} > ${AUDIT_NEW_FILE}`;
+        movef=`mv ${AUDIT_NEW_FILE} ${AUDIT_HIST_FILE}`;
+        removef=`rm ${AUDIT_STAGE_FILE}`;
+    else
+        movef=`mv ${AUDIT_STAGE_FILE} ${AUDIT_HIST_FILE}`;
+    fi
+}
+
+save_audit_trail_all ()
+{
+
+# backing up last 50 audit-trail lines to /flash/config/AUDITTRAIL-HISTORY.log
+    save_audit_trail AUDITTRAIL;
+
+# backing up last 50 audit-trail login lines to /flash/config/AUDITTRAIL-LOGIN_OUT.log
+    save_audit_trail AUDITTRAIL-LOGIN_OUT;
+}
+
+#
+# dispMessage's to console are done in background in case device open fails for some
+# reason
+#
+echo -e "\n"
+dispMessage "Starting rebootme"
+
+echo > /dev/console &
+dispMessage "Shutdown processing started" 
+
+if (test -f /flash/webcert/cert.pem);then
+    rm -f /flash/webcert/cert.pem;
+fi
+
+if [ -f /tmp/debugreboot ]; then
+    ps ax -o "pid,ppid,pgrp,cmd" > /dev/console 2>&1 &
+    set -x
+fi
+# stop nanny from respawning things
+killall nanny > /dev/null 2>&1
+
+# kill all airos processes, except the watchdog and dbbk
+grep -v '^#' /mswitch/bin/nanny_list | grep -v watchdog | grep -v dbbk | awk '{print $2}' | while read foo; do
+    killall `basename $foo` > /dev/null 2>&1
+done
+
+# kill stragglers that are using the flash
+killall fpweb > /dev/null 2>&1
+killall dhcpd > /dev/null 2>&1
+
+# save last 50 audit trail lines
+save_audit_trail_all;
+
+dispMessage "Starting database backup"
+# backup database from memory to flash
+do_dbbk;
+
+# stop the database
+dispMessage "Shutting down database server"
+mysqladmin shutdown > /dev/null 2>&1
+sleep 2
+
+# Store the reboot time
+date > /flash/.reboot_time
+
+# A7240: add an explicit sync to ensure flush before unmounting filesystem.
+sync
+
+#save the current time to RTC
+dispMessage "Starting Time sync"
+/mswitch/bin/rtc set
+dispMessage "Time sync [Done]"
+
+
+dispMessage "kill all process"
+kill -15  `lsof | grep "/mswitch/sap/images" | cut -c10-15`
+kill -15  `lsof | grep "/flash1" | cut -c10-15`
+kill -15  `lsof | grep "/flash" | cut -c10-15`
+#kill `ps -o pid= T -N 1` > /dev/null 2>&1
+sleep 1
+
+dispMessage  "Sending SIGSTP to all processes, except init process"
+kill -15 `ps -o pid= T -N 1` > /dev/null 2>&1  # SENDING SIGSTOP
+dispMessage  "Sending SIGKILL to all processes, except init process"
+kill -9 `ps -o pid= T -N 1` > /dev/null 2>&1 # SENDING SIGKILL
+
+sync
+#First unmount /mswitch/sap/images if present before umounting flash
+if [ -d "/mswitch/sap/images" ]; then
+
+done=0
+limit=3 
+# unmount the file system
+
+while [ $done -le "$limit" ]
+do
+    umount -f /mswitch/sap/images > /dev/null 2>&1
+    if [ $? != 0 ]; then
+            sleep 1
+            sync
+       #     kill -15  `lsof | grep "/mswitch/sap/images" | cut -c10-15`
+       #    kill -9  `lsof | grep "/mswitch/sap/images" | cut -c10-15`
+            done=`expr $done + 1`
+    else
+       break
+    fi
+done
+
+
+fi
+
+#First unmount flash1 if present before umounting flash
+if [ -d "/flash1" ]; then
+
+done=0
+limit=3
+# unmount the file system
+
+while [ $done -le "$limit" ]
+do
+    umount -f /flash1 > /dev/null 2>&1
+    if [ $? != 0 ]; then
+            sleep 1
+            sync
+         #   kill -15 `lsof | grep "/flash1" | cut -c10-15`
+         #   kill -9  `lsof | grep "/flash1" | cut -c10-15`
+            done=`expr $done + 1`
+    else
+       break
+    fi
+done
+
+
+fi
+
+done=0
+limit=3
+# unmount the file system
+
+while [ $done -le "$limit" ]
+do
+    umount -f /flash > /dev/null 2>&1
+    if [ $? != 0 ]; then
+            sleep 1
+            sync
+           # kill -15 `lsof | grep "/flash" | cut -c10-15`
+           # kill -9  `lsof | grep "/flash" | cut -c10-15`
+            done=`expr $done + 1`
+    else
+       break
+    fi
+done
+
+dispMessage "kill all process again"
+kill `ps -o pid= T -N 1` > /dev/null 2>&1
+
+dispMessage "Running fsck  fsck.ext3 -n /dev/sda4 ...Flash1"
+fsck.ext3 -n /dev/sda4
+sleep 1
+dispMessage "Running fsck  fsck.ext3 -n /dev/sda3 ...Flash"
+fsck.ext3 -n /dev/sda3
+sleep 1
+dispMessage "Rebooting ..."

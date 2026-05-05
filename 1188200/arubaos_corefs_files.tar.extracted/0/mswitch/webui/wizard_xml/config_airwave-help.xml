@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="../../../AppData/Local/Microsoft/Windows/Temporary Internet Files/Content.Outlook/BAN2XVHD/help.css" type="text/css" charset="UTF-8"?>
+<Wizard_data>
+    <config_airwave>
+        <airwave>
+            <helpText><![CDATA[<DIV><div>
+                <H3 CLASS="Heading2">Specify IP Address for AirWave </H3>
+                <P CLASS="Body">You can use this screen to specify the IP address of the AirWave  server.</p>
+                <ul>
+                <li><EM CLASS="Bold">Connect to AirWave</EM>: Select <EM CLASS="Bold">Yes</EM> to configure an AirWave server. Select <EM CLASS="Bold">No</EM> to clear any existing AirWave configuration. <EM CLASS="Bold">No</EM> is disabled for the first time configuration as there are no AirWave settings to clear.</li>
+                <li><EM CLASS="Bold">AirWave IP address</EM>: Specify the IP address of the AirWave server.</li></ul>
+
+                <P CLASS="Body"><EM CLASS="Bold">Note</EM>: If more than one AirWave is configured, the first AirWave IP address is displayed in the wizard </p>
+                <P CLASS="Body">Click <EM CLASS="Bold">Next</EM> to move to the next step of the wizard.</p>
+                </div>
+                </DIV> ]]></helpText>
+        </airwave>
+        <snmp>
+            <helpText><![CDATA[<DIV><div>
+                <H3 CLASS="Heading2">Specify SNMP Parameters</H3>
+                <P CLASS="Body">You can use this screen to choose the SNMP version and specify the appropriate parameters for the AirWave server.</p>
+                <ul>
+                <li><EM CLASS="Bold">SNMP Version</EM>: You can select the SNMP version as <EM CLASS="Bold">v2</EM> or <EM CLASS="Bold">v3</EM>.
+                <p><strong>v2</strong></p>
+
+                <P CLASS="Body"> For SNMP v2, specify a string value under community string with a minimum of four characters.</p>
+                <p><strong>v3</strong></p>
+
+                <P CLASS="Body"> For SNMP v3, specify the values for the following parameters:</p>
+                <ul><li><EM CLASS="Bold">Username</EM>: Specify the SNMP v3 username.</li>
+                <li><EM CLASS="Bold">Authentication password</EM>: Specify the authentication password for SNMP v3.</li>
+                <li><EM CLASS="Bold">Retype</EM>: Re-type the authentication password for confirmation.</li>
+                <li><EM CLASS="Bold">Privacy password</EM>: Specify the privacy password for SNMP v3.</li>
+                <li><EM CLASS="Bold">Retype</EM>: Re-enter the privacy password for confirmation.</li>
+                <li><EM CLASS="Bold">NTP server</EM>: Specify the NTP sever to be configured. You cannot edit this field if an NTP server is already configured on the controller which is automatically populated in this field.</li>
+                </ul>
+
+                <li><EM CLASS="Bold">Disable non-AirWave traps</EM>: Select <EM CLASS="Bold">Yes</EM> to disable all the Non-AirWave traps; select <EM CLASS="Bold">No</EM> if you want to retain the non-AirWave traps configured for your device.</li></ul>
+                <P CLASS="Body">Click <EM CLASS="Bold">Next</EM> to move to the next step of the wizard.</p>
+                </div>
+                </DIV>]]></helpText>
+        </snmp>
+        <syslog>
+            <helpText><![CDATA[<DIV><div>
+                <H3 CLASS="Heading2">Specify Syslog Parameters</H3>
+                <P CLASS="Body">You can use this screen to enable logging and specify the syslog parameters.</p>
+                <ul>
+                <li><EM CLASS="Bold">Syslog</EM>: Select <EM CLASS="Bold">Enable</EM> to enable logging on the AirWave server. Select <EM CLASS="Bold">Disable</EM> to disable logging on the AirWave server. By default, this is enabled.</li>
+                <li><EM CLASS="Bold">SysLog category</EM>: Select the category under which the AirWave related messages are to be logged.</li>
+                <li><EM CLASS="Bold">SysLog facility</EM>: Select the facility under which the AirWave related messages are to be logged.</li>
+                <li><EM CLASS="Bold">SysLog severity:</EM>: Select the severity of the log messages for AirWave. The severity, <EM CLASS="Bold">errors</EM> is selected by default.</li></ul>
+                <P>Click <EM CLASS="Bold">Next</EM> to move to the next step of the wizard.</p>
+                </div>
+                </DIV>]]></helpText>
+        </syslog>
+        <config_airwave_finish>
+            <helpText><![CDATA[<H3 CLASS="Heading2">Ready to Push Configuration</H3>
+                <P CLASS="Body">This screen allows you to see the summary of the configuration, take a print-out of the configuration summary, and complete the configuration.</p>
+                <ul>
+                <li><EM CLASS="Bold">AirWave Wizard Configuration Summary </EM>: Displays the summary of the configurations made in the previous screens.</li>
+                <li><EM CLASS="Bold">Printable Config Summary</EM>: Click the hyperlink to view a printable format of the summary.</li>
+                <li><EM CLASS="Bold">Commands to be pushed</EM>: Click the hyperlink to view the set of CLI commands that get executed to complete the configuration.</li>
+                </ul>
+                <P CLASS="Body">Click <EM CLASS="Bold">Finish</EM> to save and complete the AirWave configuration.</p>
+                </div>
+                </DIV>]]></helpText>
+        </config_airwave_finish>
+    </config_airwave>
+</Wizard_data>

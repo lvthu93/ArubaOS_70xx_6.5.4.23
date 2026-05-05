@@ -1,0 +1,14 @@
+lock
+defaultroute
+mru 1464
+mtu 1464
+nopcomp
+nodeflate
+nodeflatedraft
+nobsdcomp
+usepeerdns
+nopredictor1
+nobsdcomp
+novj
+novjccomp
+plugin rp-pppoe.so

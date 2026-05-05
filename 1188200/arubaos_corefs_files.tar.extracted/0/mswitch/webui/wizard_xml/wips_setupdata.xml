@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?> 
+<wips_wizard>
+	<typedef>
+		<new_wips_profile>
+			<profile_name></profile_name>
+		</new_wips_profile>
+
+		<clone_wips_profile>
+			<clone_from_profile></clone_from_profile>
+			<profile_name></profile_name>
+		</clone_wips_profile>
+
+		<delete_wips_profile>
+			<profile_name></profile_name>
+			<assigned_ap_groups type="table" rowtype="ap_group_list"></assigned_ap_groups>
+		</delete_wips_profile>
+		
+		<ap_group_list>
+			<ap_group_name></ap_group_name>
+		</ap_group_list>
+		
+		<SSID_list>
+			<SSID></SSID>
+		</SSID_list>
+
+		<rogue_rule_list>
+			<action>new/update/delete</action>
+			<rule_name></rule_name>
+			<min_max>min/max</min_max>
+			<min_max_num></min_max_num>
+			<min_signal></min_signal>
+			<max_signal></max_signal>
+			<SSID_match>true</SSID_match><!--match = true, doesnotmatch = false-->
+			<config_ssid type="table" rowtype="SSID_list"></config_ssid>
+			<classification></classification>
+			<confidence></confidence>
+			<enable>true/false</enable>
+		</rogue_rule_list>
+		
+		<general_profile_params>
+			<profile_name></profile_name>
+			<assigned_ap_groups type="table" rowtype="ap_group_list"></assigned_ap_groups>
+			<unassigned_ap_groups type="table" rowtype="ap_group_list"></unassigned_ap_groups>
+			<multi_vendor>true</multi_vendor>
+			<encryption_method>
+				<WPA2>true/false</WPA2>
+				<WPA>true/false</WPA>
+				<WEP>true/false</WEP>
+				<open>true/false</open>
+			</encryption_method>
+			<assign_ssid type="table" rowtype="SSID_list"></assign_ssid>
+			<a_channel></a_channel>
+			<g_channel></g_channel>
+			<lln_active>true</lln_active>
+			<Intrusion_Infra_details>
+				<ID_Infra_SSID type="table" rowtype="SSID_list"></ID_Infra_SSID>
+				<ID_Infra_list></ID_Infra_list>
+			</Intrusion_Infra_details>
+			<Intrusion_Client_details></Intrusion_Client_details>
+			<Protection_Infra_details>
+				<P_Infra_SSID type="table" rowtype="SSID_list"></P_Infra_SSID>
+				<P_Infra_list></P_Infra_list>
+			</Protection_Infra_details>
+			<Protection_Client_details></Protection_Client_details>
+			<wired_containment></wired_containment>
+			<wireless_containment></wireless_containment>
+		</general_profile_params>
+	</typedef>
+	
+	<datasrc>
+		<classification>
+			<d>suspected-rogue</d>
+			<d>neighbor</d>
+		</classification>
+		<containment>
+			<d>On</d>
+			<d>deauth-only</d>
+			<d>tarpit-non-valid-sta</d>
+			<d>tarpit-all-sta</d>
+			<d>none</d>
+		</containment>
+	</datasrc>
+	
+	<workflow>
+		<Wips_Config>
+		<config_rules type="table" rowtype="rogue_rule_list"></config_rules>
+		<config_delete_profile type="table" rowtype="delete_wips_profile"></config_delete_profile>
+		<config_new_profile type="table" rowtype="new_wips_profile"></config_new_profile>
+		<config_clone_profile type="table" rowtype="clone_wips_profile"></config_clone_profile>
+		<config_general_params type="table" rowtype="general_profile_params"></config_general_params>
+		</Wips_Config>
+	</workflow>
+</wips_wizard>

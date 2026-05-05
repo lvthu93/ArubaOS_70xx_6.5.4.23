@@ -1,0 +1,6 @@
+<GuestConnectConfig>
+<% show_page_design %>
+<% show_guest_pass %>
+<% show_email_tmpl %>
+<% show_guest_fields %>
+</GuestConnectConfig>

@@ -1,0 +1,231 @@
+ <?xml version="1.0" encoding="ISO-8859-1"?>
+ <aruba_help_docs>
+     <definition>
+        <name>Aruba Networks</name>
+        <short_name>Aruba</short_name>
+    </definition>
+    <style>
+    <!--Styles-->
+        <header>
+        <!--Styles of header text-->
+            <font_family>Verdana</font_family>
+            <font_size>11</font_size>
+            <font_weight>bold</font_weight>
+            <color>blue</color>
+        </header>
+        <content>
+        <!--Styles of content text-->
+            <font_family>Verdana</font_family>
+            <font_size>11</font_size>
+            <font_weight>normal</font_weight>
+            <color>#000</color>
+        </content>
+        <link>
+        <!--Styles of links-->
+            <font_family>Verdana</font_family>
+            <font_size>11</font_size>
+            <font_weight>normal</font_weight>
+            <color>blue</color>
+        </link>
+    </style>
+
+ 	 <data>
+ 	  <!-- Help data-->
+	 	 <help_details>
+			 <help_entry>
+				  <id>
+				  <!--Type of component-->
+				   	<![CDATA[Main]]>
+				  </id> 
+				 <help_header>
+				 <!--Component header text-->
+					 <![CDATA[Overview]]>
+				  </help_header>
+				 <help_content>
+				 <!--Component content text-->
+				 <!--Here is the example of link in content text.-->
+				 <!--More infromation about what tags you can use in content text you can see were http://livedocs.adobe.com/flex/3/html/help.html?content=FlexApolloComponents_09.html-->
+				 	<![CDATA[<p>The spectrum analysis software module on selected AP models examines the radio frequency (RF) environment in which the Wi-Fi network operates, identifies interference and classifies its sources. An analysis of the results can quickly isolate issues with packet transmission, channel quality and traffic congestion caused by contention with other devices operating in the same band or channel. AP radios that gather spectrum data but do not service clients are called spectrum monitors, or SMs. Each SM will scan and analyze the spectrum band used by the SM's radio (2.4Ghz or 5Ghz). An AP in hybrid AP mode can serve clients as an access point while it scans and analyzes spectrum analysis data for a single radio channel.</p>]]>
+				  </help_content>
+			  </help_entry>
+		  </help_details>
+		 <help_details>
+			 <help_entry>
+				  <id><![CDATA[SpecMon]]></id> 
+				 <help_header>
+					 <![CDATA[Spectrum Monitors]]>
+				  </help_header>
+				 <help_content> <![CDATA[<p>Configure a group of APs to operate as spectrum monitors by setting them to <b>spectrum mode</b> in the AP group's 802.11a/g radio profiles, or turn an individual AP into a spectrum monitor by adding the AP to the local spectrum override profile. You can convert regular APs into hybrid APs by selecting the <b>spectrum monitoring</b> option in the AP group’s 802.11a and 802.11g radio profiles.  When you are done viewing data for a spectrum monitor, you should release your client's subscription to that spectrum monitor to allow other clients to view data from that monitor.</p>]]></help_content>
+			  </help_entry>
+		  </help_details>
+		 <help_details>
+			 <help_entry>
+				  <id><![CDATA[SpecDash]]></id> 
+				 <help_header>
+					 <![CDATA[Spectrum Dashboards]]>
+				  </help_header>
+				 <help_content>
+					 <![CDATA[<p>Once you have connected spectrum monitors or hybrid APs to your spectrum analysis client, you can begin to monitor data in the spectrum analysis dashboards. Each chart in the dashboard can be replaced with other chart types, or reconfigured to show data for a different spectrum monitor. Once you have selected the graphs you want to appear in the dashboard view, click the <b>Save Spectrum Views</b> button at the top of the window to save your spectrum dashboard settings.</p>]]>
+				  </help_content>
+			  </help_entry>
+		  </help_details>
+		  <help_details>
+			 <help_entry>
+				  <id><![CDATA[RealTimeFFT]]></id> 
+				 <help_header>
+					 <![CDATA[Real-time FFT]]>
+				  </help_header>
+				 <help_content>
+				 	<![CDATA[<p>The Real-time FFT chart displays the instantaneous Fast Fourier Transform (FFT) signature of the RF signal seen by the radio. The Fast Fourier Transform (FFT) converts a RF signal from time domain to frequency domain. The frequency domain representation divides RF signals into discrete frequency bins; small frequency ranges whose width depends on the resolution bandwidth of the spectrum monitor (i.e., how many Hz are represented by a single signal strength value). Each frequency bin has a corresponding signal strength value. Since there may be a large number of FFT signatures received by the radio every second, an algorithm selects one FFT sample to display in the Real-time FFT chart every second.</p> 
+<p>This chart can show an average for all samples taken over the last second, the maximum FFT power measured for all samples taken over the ten channel sweeps, and the greatest FFT power recorded since the chart was last reset. By default, this chart shows the maximum power level recorded for any device on all channels or frequencies monitored by the spectrum monitor radio.</p>]]>
+				  </help_content>
+			  </help_entry>
+		  </help_details>
+		  <help_details>
+			 <help_entry>
+				  <id><![CDATA[ChannelUtilizationByCh]]></id> 
+				 <help_header>
+					 <![CDATA[Device Duty Cycle]]>
+				  </help_header>
+				 <help_content>
+					 <![CDATA[<p>The Device Duty Cycle Chart is a stacked bar chart that shows the duty cycle of each device type on a channel. The duty cycle is the percentage of time each device type operates or transmits on that channel. Though Wi-Fi devices do not transmit if there is another Wi-Fi or non-Wi-Fi device active at that time, most non-Wi-Fi devices do not follow such a protocol for transmissions. Since these devices operate independently without regard to any other devices operating on the same channel, the total duty cycle of all device types may add up to more than 100% on a channel. For example, one or more video bridges may be active on a channel, each with 100% duty cycle. The same channel may have a cordless transmitter with 10% duty cycle and a microwave oven with 50% duty cycle. </p>
+]]>
+				  </help_content>
+			  </help_entry>
+		  </help_details>
+		  <help_details>
+			 <help_entry>
+				  <id><![CDATA[InterferencePower]]></id> 
+				 <help_header>
+					 <![CDATA[Interference Power]]>
+				  </help_header>
+				 <help_content>
+					 <![CDATA[<p>The Interference Power chart displays various power levels of interest, including the Wi-Fi AP with maximum signal strength, noise, and interferer types with maximum signal strength. The ACI displayed in the Interference Power Chart is the ACI power level based on the signal strength(s) of the Wi-Fi APs on adjacent channels. A higher ACI value in Interference Power Chart does not necessarily mean higher interference since the AP that is contributing to the maximum ACI may or may not be very actively transmitting data to other clients at all times. The ACI power levels are derived from the signal strength of the beacons. This chart displays the noise floor of each selected channel in dBm. The noise floor of a channel depends on the noise figure of the RF components used in the radio, temperature, presence of certain types of interferers or noise, and the width of the channel. For example, in a clean RF environment, a 20 MHz channel have a noise floor around -95 dBm and a 40 MHz channel will have a noise floor around -92 dBm. Certain types of fixed-frequency continuous transmitters such as video bridges, fixed-frequency phones, and wireless cameras typically elevate the noise floor seen by the spectrum monitor. Other interferers such as frequency-hopping phones, Bluetooth and Xbox may not affect the noise floor of the radio. A Wi-Fi radio can only reliably decode Wi-Fi signals that are a certain dB above the noise floor and therefore estimating and understanding the actual noise floor of the radio is critical to understanding the reliability of the RF environment.</p>]]>
+				  </help_content>
+			  </help_entry>
+		  </help_details>
+		  <help_details>
+			 <help_entry>
+				  <id><![CDATA[ChannelUtilizationByTime]]></id> 
+				 <help_header>
+					 <![CDATA[Channel Utilization Trend]]>
+				  </help_header>
+				 <help_content>
+					 <![CDATA[<p>The Channel Utilization Trend chart is a line chart that shows the percentage of total utilization on each channel over a time interval. The channel utilization includes the utilization due to Wi-Fi as well as utilization due to non-Wi-Fi interferers and Adjacent Channel Interference (ACI).</p>]]>
+				  </help_content>
+			  </help_entry>
+		  </help_details>
+		  <help_details>
+			 <help_entry>
+				  <id><![CDATA[ActiveDevice]]></id> 
+				 <help_header>
+					 <![CDATA[Active Devices]]>
+				  </help_header>
+				 <help_content>
+					 <![CDATA[<p>This graph appears as a pie chart showing the percentages and total numbers of each device type for all active devices seen by the spectrum monitor radio. This chart is useful for determining which type of devices are sending signals on the specified radio band. The Active Devices graph can be configured to show data for several different device types on a single radio channel or range of channels.</p>]]>
+				  </help_content>
+			  </help_entry>
+		  </help_details>
+		  <help_details>
+			 <help_entry>
+				  <id><![CDATA[DevicesByChannel]]></id> 
+				 <help_header>
+					 <![CDATA[Devices vs Channel]]>
+				  </help_header>
+				 <help_content>
+					 <![CDATA[<p>This stacked bar chart shows the current number of devices using each channel in the radio’s frequency band. This chart can show separate per-channel statistics for the numbers of Wi-Fi devices, cordless phones, bluetooth devices, microwaves, and other non-Wi-Fi devices. If a device affects more than one channel, it will be recorded as a device on all channels it affects. For example, if a 20Mhz Wi-Fi AP has a center frequency of 2437 Ghz (channel 6) it will be counted as a device on channels 3-9 because it affects all those channels. Similarly, if a channel-hopping device uses all channels within a frequency band, it will be counted as a device on all channels in that band.</p>]]>
+				  </help_content>
+			  </help_entry>
+		  </help_details>
+		  <help_details>
+			 <help_entry>
+				  <id><![CDATA[DevicesByTime]]></id> 
+				 <help_header>
+					 <![CDATA[Active Devices Trend]]>
+				  </help_header>
+				 <help_content>
+					 <![CDATA[<p>The Active Devices Trend chart is a line chart that shows the numbers of Wi-Fi and non-Wi-Fi devices seen on each radio channel during the displayed time interval. The data in this chart updates every five seconds. When you hover your mouse over any line in the chart, a tooltip displays the number of active devices for the selected device type.</p>]]>
+				  </help_content>
+			  </help_entry>
+		  </help_details>
+		  <help_details>
+			 <help_entry>
+				  <id><![CDATA[ChannelQualityByCh]]></id> 
+				 <help_header>
+					 <![CDATA[Channel Metrics]]>
+				  </help_header>
+				 <help_content>
+					 <![CDATA[<p>This stacked bar chart can show one of three different types of channel metrics; channel utilization, channel availability, or channel quality. By default, this chart displays channel utilization data, showing both the percentage of each channel that is currently being used by Wi-Fi devices, and the percentage of each channel being used by non-Wi-Fi devices and 802.11 adjacent channel interference (ACI). The Channel Metrics graph can also show channel availability, the percentage of each channel that is available for use, or display the current relative quality of selected channels in the 2.4 GHz or 5 GHz radio. In the spectrum analysis feature, channel quality is a relative measure that indicates the ability of the channel to support reliable Wi-Fi communication. Channel quality, which is represented as a percentage in this chart, is a weighted metric derived from key parameters that can affect the communication quality of a wireless channel, including noise, non-Wi-Fi (interferer) utilization and duty-cycles, and certain types of retries. Note that channel quality is not directly related to Wi-Fi channel utilization, as a higher quality channel may or may not be highly utilized.</p>]]>
+				  </help_content>
+			  </help_entry>
+		  </help_details>
+		  <help_details>
+			 <help_entry>
+				  <id><![CDATA[ChQualityByTime]]></id> 
+				 <help_header>
+					 <![CDATA[Channel Metrics Trend]]>
+				  </help_header>
+				 <help_content>
+					 <![CDATA[<p>Channel quality is determined by the percentage of packets or bytes that were successfully transmitted on that channel on the first transmission attempt. By default, this line chart shows the current relative quality of selected channels over a period of time. It can also be configured to display trends for the current availability of selected channels.</p>]]>
+				  </help_content>
+			  </help_entry>
+		  </help_details>
+		  <help_details>
+			 <help_entry>
+				  <id><![CDATA[PacketSpectro]]></id> 
+				 <help_header>
+					 <![CDATA[Quality Spectrogram]]>
+				  </help_header>
+				 <help_content>
+					 <![CDATA[<p>This plot shows the channel quality statistics for selected range of channels or frequencies. This chart can also be configured to show channel availability, the percentage of each channel that is unused and available for additional traffic. Channel Quality is a weighted metric derived from key parameters which include noise, non-Wi-Fi (interferer) utilization and duty-cycles and certain types of retries. Quality levels are indicated by a range of colors between dark blue, which represents a higher channel quality, and red, which represents a lower channel quality. Channel availability is indicated by a range of colors between dark blue, which represents 100% channel availability, and red, which represents 0% availability.</p>]]>
+				  </help_content>
+			  </help_entry>
+		  </help_details>
+		  <help_details>
+			 <help_entry>
+				  <id><![CDATA[FFTDutyCycle]]></id> 
+				 <help_header>
+					 <![CDATA[FFT Duty Cycle]]>
+				  </help_header>
+				 <help_content>
+					 <![CDATA[<p>The FFT Duty Cycle chart is a line chart that shows the duty cycle for each frequency bin. The width of the each frequency bin depends on the resolution bandwidth of the spectrum monitor.  The spectrum analysis feature considers a frequency bin to be utilized if the detected power in that bin is at least 20 dB higher than the noise floor on that channel. The FFT Duty Cycle provides a more granular view of the duty cycle per bin as opposed to the aggregated channel utilization reported in the Channel Metrics chart. This chart can show an average for all samples taken over the last second, the maximum FFT duty cycle measured for all samples taken over the last ten sweeps, and the greatest FFT duty cycle recorded since the chart was last reset. By default, this chart shows the current average duty cycle for devices on all channels being monitored by the spectrum monitor radio.</p>]]>
+				  </help_content>
+			  </help_entry>
+		  </help_details>
+		  <help_details>
+			 <help_entry>
+				  <id><![CDATA[SweptSpectro]]></id> 
+				 <help_header>
+					 <![CDATA[Swept Spectrogram]]>
+				  </help_header>
+				 <help_content>
+					 <![CDATA[<p>A spectrogram is a chart that shows how the density of the quantity being plotted varies with time. The spectrum analysis Swept Spectrogram chart plots real-time FFT Maximums, real-time FFT Averages or the FFT Duty Cycle. In this swept spectrogram, the x-axis represents frequency or channel and the y-axis represents time. Each line in the swept spectrogram corresponds to the data displayed in the Real-Time FFT or FFT Duty Cycle chart.</p>
+<p>The power or duty cycle values recorded in each sweep are mapped to a range of colors. In the average or maximum FFT power Swept Spectrogram charts, the signal strength levels are indicated by a range of colors between dark blue, which represents -90 dBm, and red, which represents a higher -50 dBm. The duty cycle Swept Spectrogram chart shows the percentage of the time tick interval that the selected channel or frequency was broadcasting a signal. These percentages are indicated by a range of colors between dark blue, which represents a duty cycle of 0% percent, and red, which represents a duty cycle of 100%.</p>]]>
+				  </help_content>
+			  </help_entry>
+		  </help_details>
+		  <help_details>
+			 <help_entry>
+				  <id><![CDATA[ActiveDeviceTable]]></id> 
+				 <help_header>
+					 <![CDATA[Active Devices Table]]>
+				  </help_header>
+				 <help_content>
+					 <![CDATA[<p>This table lets view, sort and you search for data about the devices are sending signals on the specified radio band. Click any of the column headings to sort the information in the table by that column criteria. Make a column wider or narrower by clicking the border of a column heading and dragging the border to a new position. You can save the data in the<i> Active Devices</i> table for later analysis by exporting it as data file in .csv format. To export this table, click the down arrow in the upper right corner of this chart and select <b>Export</b>. A window will open and let you browse to the location to which you want to save the file. Once you have identified the location where you want to save the file, click <b>Save</b>. You can also filter table entries by signal strength, duty cycle, discovery time, activity duration, channels affected and device ID number by clicking the icon below any column heading and specifying the values or value ranges that should appear in the table.</p>]]>
+				  </help_content>
+			  </help_entry>
+		  </help_details>
+		  <help_details>
+			 <help_entry>
+				  <id><![CDATA[ChannelSummaryTable]]></id> 
+				 <help_header>
+					 <![CDATA[Channel Summary Table]]>
+				  </help_header>
+				 <help_content>
+					 <![CDATA[<p>The <i>Channel Summary</i> table provides a summarized or aggregated view of key statistics from all channels in the selected radio.</p>
+<p>Click any of the column headings to sort the information in the table by that column criteria. Make a column wider or narrower by clicking the border of a column heading and dragging the border to a new position.</p>]]>
+				  </help_content>
+			  </help_entry>
+		  </help_details>
+	  </data>
+</aruba_help_docs>

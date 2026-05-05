@@ -1,0 +1,677 @@
+<?xml version="1.0" ?>
+<Wizard_data>
+	<task>
+         <config_boc title="Branch Office Controller (BOC)">
+                <subtask>
+			<boc_basic_info title="Basic Info" panelFunc="bocbasicinfo">
+			<headerTitle>Specify Basic Information for this Branch Office Controller</headerTitle>
+			<headerText>Specify the name, country code, and data/time for this BOC Controller.</headerText>
+			<helpText></helpText>			
+                        <!-- all data here is inherited from basicinfo -->
+                        </boc_basic_info>
+                </subtask>
+                <subtask>
+                        <boc_master_info title="BOC Master Controller" panelFunc="bocmasterinfo">
+			<headerTitle>Specify BOC Master Controller</headerTitle>
+			<headerText>Specify how to communicate with the BOC Master Controller.</headerText>
+                        <boc_master_ip>IP address of BOC Master Controller:</boc_master_ip>
+                        <boc_shared>Shared key for communication with BOC Master Controller:</boc_shared>
+                        </boc_master_info>
+                </subtask>
+                <subtask>
+                        <boc_uplink title="Uplink" panelFunc="bocuplink">
+			<headerTitle>Specify Uplink Information</headerTitle>
+			<headerText>Specify how to uplink to the BOC Master Controller.</headerText>
+                        </boc_uplink>
+                </subtask>
+                <subtask>
+                    <config_boc_finish title="Finish" panelFunc="bocfinish">
+                        <headerTitle>Setup of Branch Office Controller is Complete</headerTitle>
+                        <headerText>You have completed the setup of this BOC Controller, with the settings specified below.</headerText>
+                <finishtext><![CDATA[When you click <b>Finish</b>, the controller will reboot, and you can access the web-based<br/>Mobility Controller Management Console at the BOC Master Controller IP address]]></finishtext>
+            </config_boc_finish>
+        </subtask>
+ </config_boc>
+</task>
+<task>
+ <config_controller title="Controller">
+        <subtask>
+                <basic_info title="Basic Info" panelFunc="basicinfo">
+                <headerTitle>Specify Basic Information for this Controller</headerTitle>
+                <headerText>Specify the name, country code, date/time, and passwords for this controller.</headerText>
+                <helpText></helpText>			
+                <name></name>
+                <countrycode>Country Code:</countrycode>
+                <date>Date:</date>
+                <time>Time:</time>
+                <timezone>TimeZone:</timezone>
+                <admin_pass>Password for User "Admin"</admin_pass>
+                <admin_pass_retype>Retype:</admin_pass_retype>
+                <enable_mode>Password for Enable Mode Access:</enable_mode>
+                <enable_mode_retype>Retype:</enable_mode_retype>
+    <en_fips_cfg_txt>FIPS mode for Controller:</en_fips_cfg_txt>
+                <error_msg>
+                        <err_adminpass></err_adminpass>
+                </error_msg>
+                <!--<summery_data></summery_data> -->
+        </basic_info>
+        </subtask>
+        <subtask>
+        <controller_mode title="Controller Mode" panelFunc="controllerMode">
+                <headerTitle>Specify Mode for this Controller: Standalone/Master/Local</headerTitle>
+                <headerText>In a single-controller installation, the WLANs are managed by the single standalone controller. You may deploy multiple controllers on the network, where one is designated as the master, and the others as local. The WLAN configuration info is stored by the master, and dynamically downloaded to all the local controllers.</headerText>
+                <helpText></helpText>
+                <mode_headertext>Mode for this controller:</mode_headertext>
+                <mode_data>
+                        <data>Standalone</data>
+                        <data>Master</data>
+                        <data>Local</data>
+                </mode_data>
+                <sharedkey>Shared key for communication with master controller:</sharedkey>
+                <ipaddress>IP address of master controller:</ipaddress>
+        </controller_mode>
+        </subtask>
+        <subtask>
+        <vlan_IpAddress title="VLANs and IP Interfaces" panelFunc="vlanipinterface">
+                <headerTitle>Configure VLANs and IP Interfaces</headerTitle>
+                <headerText>Configure  VLANs for this controller.</headerText>
+                <helpText></helpText>
+                <vlans>
+                        <vlans_headerText>Click on any row in the table below to edit an existing VLAN, or click New to create a new VLAN</vlans_headerText>
+                        <vlan_data>
+                                <vlan_id>ID</vlan_id>
+                                <vlan_name>Name</vlan_name>
+                                <vlan_vlanpools>VLAN Pools</vlan_vlanpools>
+                                <vlan_ipaddress>IP Address</vlan_ipaddress>
+                                <vlan_netmask>Netmask</vlan_netmask>
+                                <vlan_portMembers>Port Members</vlan_portMembers>
+                                <vlan_dhcp>DHCP Settings</vlan_dhcp>
+                        </vlan_data>
+                </vlans>
+                <vlanpools>
+                        <vlanpools_data>
+            <vpText>To manage large numbers of mobile users, you can create a VLAN pool that maps to multiple VLAN IDs</vpText>
+            <vp_header>VLAN Pools</vp_header>
+            <vp_c_vlanname>VLAN Pool</vp_c_vlanname>
+            <vp_c_poolstatus>Enable VLAN Name Pool</vp_c_poolstatus>
+            <vp_c_vlanmapping>VLAN ID Mappings for this Controller</vp_c_vlanmapping>
+                        </vlanpools_data>
+                </vlanpools>
+        </vlan_IpAddress>
+        </subtask>
+<subtask>
+<connectivity title="Connectivity" panelFunc="connectivity">
+    <headerTitle>Connectivity</headerTitle>
+    <headerText>Specify essential connectivity parameters for this controller.</headerText>
+    <cip_text>Controller IP address:</cip_text>
+    <sel_src_ipaddr_txt>IP of this Controller</sel_src_ipaddr_txt>
+    <dgw_text>Default Gateway:</dgw_text>
+        <dgw_data>
+            <rdata1>Static:</rdata1>
+            <rdata2>Dynamic</rdata2>
+        </dgw_data>
+    <mc_headerText>Communication with Local Controller</mc_headerText>
+    <lc_headerText>Communication with Master Controller</lc_headerText>
+    <ipaddr_text>IP of Master Controller:</ipaddr_text>
+    <shkey_text>Shared key:</shkey_text>
+    <re_shkey_text>Retype shared key:</re_shkey_text>
+    <lsrc_ipaddr>Source of IP address:</lsrc_ipaddr>
+    <summary_cip>Controller IP:</summary_cip>
+    <summary_dgw>Default Gateway:</summary_dgw>
+    <summary_mip>Master Controller IP:</summary_mip>
+</connectivity>
+</subtask>
+        <subtask>
+        <ports title="Ports" panelFunc="ports">
+                <headerTitle>Configure Ports</headerTitle>
+                <headerText>Settings for all ports are shown in the table below. Select any row to edit it.</headerText>
+                <helpText></helpText>			
+                <port_data>
+                        <portno>Port</portno>
+                        <enabled>Enabled</enabled>
+                        <poe>PoE</poe>
+                        <trusted>Trusted</trusted>
+                        <speed_duplex>Speed/Duplex</speed_duplex>	
+                        <native_vlan>Native VLAN</native_vlan>
+                        <trunkmode>Trunk Mode</trunkmode>
+                        <vlan_trunkmode>VLANs for Trunk Mode</vlan_trunkmode>
+                </port_data>
+                <STP_text>Spanning tree protocol (STP) ensures a single active path between any two network nodes, thus avoiding bridge loops. If this controller has only a single uplink to the network, you should disable STP.</STP_text>
+                <enable_STP>Enable STP for all ports</enable_STP>
+                <disable_STP>Disable STP for all ports</disable_STP>
+        </ports>
+        </subtask>
+
+        <subtask>
+        <l2tp_pools title="IP Address Pools" panelFunc="l2tp_pools" deploy="remote" usage="reusable">
+                <headerTitle>Specify IP Address Pools</headerTitle>
+                <headerText>Specify least one IP address pool to define the inner IP addresses assigned to access points connecting to this controller.</headerText>
+                <helpText></helpText>			
+    <l2tp>
+        <l2tp_name>Name</l2tp_name>
+        <l2tp_s_ipaddr>Start IP Address</l2tp_s_ipaddr>
+        <l2tp_e_ipaddr>End IP Address</l2tp_e_ipaddr>
+    </l2tp>
+        </l2tp_pools>
+        </subtask>
+
+        <subtask>
+    <config_controller_finish title="Controller Configured" panelFunc="config_controller_finish">
+        <headerTitle>Controller Configuration is Complete</headerTitle>
+        <headerText><![CDATA[<br>Configuration of this controller is complete.]]></headerText>
+    </config_controller_finish>
+        </subtask>
+</config_controller>		
+</task>
+<task>
+<install_licence title="Licenses">
+        <subtask>
+                <install title="Install" panelFunc="install">
+        <headerTitle>Install Software Licenses</headerTitle>
+        <headerText><![CDATA[The table below lists all the currently-installed licenses. Click <b>New</b> to install an additional license. <span class='rap_licdiv'></span>]]></headerText>
+        <helpText></helpText>
+        <licenses>
+                <licenses_data>
+                        <key>Key</key>
+                        <service_type>Service Type</service_type>
+                        <expires>Expires</expires>
+    </licenses_data>
+    <serialnum>The Serial Number of this Controller:</serialnum>
+        </licenses>
+        </install>
+        </subtask>
+        <subtask>
+    <install_license_finish title="Licenses Installed" panelFunc="install_license_finish">>
+                <headerTitle>Installation of Licenses is Complete</headerTitle>
+                <headerText><![CDATA[<br>License installation is complete.]]></headerText>
+            </install_license_finish>
+		</subtask>
+	</install_licence>
+</task>
+	<task>
+	<config_apgroup title="Group">
+		<subtask>
+		    <grp_config  title="Group to Configure" panelFunc="group_config">
+                <headerTitle>Specify Group to Configure</headerTitle>
+				<headerText>An AP group is a set of APs that share Wireless LAN parameters. Initially there is a single group named Default. If you wish, you can create multiple groups.</headerText>
+				<grp_confg_text>Group</grp_confg_text>
+				<grp_note_text>NOTE: The setting you select in 4-6 above will apply to the Group you select here. If you wish to configure multiple groups you can make multiple passess through Wizards 3-6</grp_note_text>
+				<grp_note_text_reusable><![CDATA[Note: The setting you select in the <span id ='avalwz'></span> will apply to the Group you select here. If you wish to configure multiple groups you can make multiple passes through Wizards.]]></grp_note_text_reusable>
+
+            </grp_config>
+		</subtask>	
+		<subtask>
+		    <grp_controller  title="Controller" panelFunc="group_controller" crole="master">
+			    <headerTitle><![CDATA[Controller Address <span id='header_formula'></span>]]></headerTitle>
+                <headerText>Specify the IP addresses of the controllers to which the APs will connect when in operation. Both are optional.</headerText>
+				<grp_primary_text>Primary Controller (optional): </grp_primary_text>
+				<grp_backup_text>Backup Controller (optional): </grp_backup_text>
+			</grp_controller>
+		</subtask>	
+
+		<subtask>
+		    <grp_dhcp  title="RAP DHCP Settings" panelFunc="group_dhcp" deploy="remote">
+				<headerTitle><![CDATA[Specify RAP DHCP Settings <span id='header_formula'></span>]]></headerTitle>
+				<headerText>Each remote AP has a DHCP server which can provide IP address to wired and wireless clients connected to bridged ports or wireless SSIDs. If you intend to use bridge forwarding mode and wish to use internal DHCP servers, specify the parameters below. </headerText>
+				<dhcp_enable_text>Use internal DHCP server</dhcp_enable_text>
+				<dhcp_pool_start_text>DHCP pool start: </dhcp_pool_start_text>
+				<dhcp_pool_end_text>DHCP pool end: </dhcp_pool_end_text>
+				<dhcp_pool_mask_text>DHCP pool netmask: </dhcp_pool_mask_text>
+				<dhcp_gateway_text>Default router: </dhcp_gateway_text>
+				<dhcp_dnsserver_text>DNS server: </dhcp_dnsserver_text>
+				<dhcp_vlan_text>VLAN ID: </dhcp_vlan_text>
+				<dhcp_lease_text>DHCP lease time: </dhcp_lease_text>
+			</grp_dhcp>
+		</subtask>
+			<subtask>
+		    <grp_dns  title="RAP DNS Query Routing" panelFunc="group_dns" deploy="remote">
+				<headerTitle><![CDATA[Specify RAP DNS Query Routing <span id='header_formula'></span>]]></headerTitle>
+				<headerText>The parameters on this page are relevant if you intend to use split-tunnel forwarding mode for your wired and wireless LANs. By default, all domains will be resolved by your corporate DNS server. You can avoid always using to the corporate DNS server by specifying a list of internal domains below. DNS queries for all other domains will be forwarded directly to the DNS server of your ISP. </headerText>
+				<dns_text>DNS query routing</dns_text>
+				<dns_names_text>DNS names to be resolved by a corporate server: </dns_names_text>
+			</grp_dns>
+		</subtask>
+	
+			<subtask>
+            <group_finish title="Finish" panelFunc="group_finish">
+                <headerTitle><![CDATA[Ready to Configure <span id='wzttl'></span> for Group <span id ='apgrps' class='blutext' ></span>]]></headerTitle>
+				<headerText><![CDATA[Now that you have configured basic settings you can configure <span id='wzs'></span> for group <span id = 'grp' class='blutext'></span>.]]></headerText>
+            </group_finish>
+		</subtask>
+
+	</config_apgroup>
+	</task>
+	<task>
+	<config_wiredlan title="Wired LANs">
+        <subtask>
+            <wired_ports  title="Ports to Configure" panelFunc="wired_ports">
+                <headerTitle><![CDATA[Select Ports to Configure for Group <span class='rap_grpdiv'></span>]]></headerTitle>
+                <headerText>Select one or more ports, then use this wizard to create a configuration to apply to these ports. You can repeat this wizard to configure other ports as required.</headerText>
+            </wired_ports>
+        </subtask>
+        <subtask>
+            <wired_fwdmode  title="Forwarding Mode" panelFunc="wired_fwdmode">
+                <headerTitle><![CDATA[Select Forwarding Mode for <span class='rap_portsdiv'></span> <span id='header_formula'></span>]]></headerTitle>
+                <headerText>The forwarding mode provides a range of options for forwarding traffic back to the controller through the IPsec tunnel.</headerText>
+            </wired_fwdmode>
+        </subtask>
+        <subtask>
+            <wired_basic title="Basic Settings" panelFunc="wired_basic">
+                <headerTitle><![CDATA[Specify Basic Settings for <span class='rap_portsdiv'></span> <span id='header_formula'></span>]]></headerTitle>
+                <headerText>The basic settings for the selected access ports are shown in the table below. You can also view the settings for the dedicated uplink port. Click to edit either table.</headerText>
+            </wired_basic>
+        </subtask>
+        <subtask>
+            <wired_access title="Access Control" panelFunc="wired_access">
+                <headerTitle><![CDATA[Specify Access Control Method for <span class='rap_portsdiv'></span> in Group <span class='saucetxt'></span>]]></headerTitle>
+                <headerText>For your RAP-based wired LAN, you can control network access based on dynamic user authentication or the port on which the connection is made.</headerText>
+            </wired_access>
+        </subtask>
+        <subtask>
+            <wired_auth title="Authentication" panelFunc="wired_auth"> <!-- Aruba change for bugS #39291 &amp; #39343 (Issues on Final Finish Summary for Wired LAN) -->
+                <headerTitle><![CDATA[Specify Authentication Method for <span class='rap_portsdiv'></span> <span id='header_formula'></span>]]></headerTitle>
+                <headerText>Specify authentication method and authentication servers for the selected ports.</headerText>
+            </wired_auth>
+        </subtask>
+		<subtask>
+		<wired_captiveportal title="Captive Portal" panelFunc="wired_captiveportal">
+			<headerTitle><![CDATA[Specify Captive Portal Options for <span class='rap_portsdiv'></span> <span id='header_formula'></span>]]></headerTitle>
+			<headerText>The Captive Portal option provides web-based authentication. If captive portal is enabled, users who connect to the selected ports will need to authenticate by opening a web browser. They will be automatically redirected to the captive portal page and required to provide a username and password. Usernames and passwords can be stored either in a local database or on an external RADIUS server.</headerText>
+			<helpText>Help for Captive Portal</helpText>
+			<captive_enable>Enable Captive Portal</captive_enable>
+			<template>
+			    <templateTitle>Template</templateTitle>
+				<pagedesign>
+					<pagedesignTitle>Page Design</pagedesignTitle>
+					<logo>Logo:</logo>
+					<background>Background:</background>
+					<backgroundImage>Image:</backgroundImage>
+					<backgroundColor>Color:</backgroundColor>
+					<hexcolor>(RGB - 6 HEX digits)</hexcolor>
+				</pagedesign>
+				<welcomeText>Welcome Text</welcomeText>
+				<welcomeTitle>Enter up to 16K of HTML text.</welcomeTitle>
+				<policyText>Policy Text</policyText>
+                <policyTitle>Enter up to 32K of HTML text describing Acceptable Use Policy for guests</policyTitle>
+			</template>
+			<customHtml>
+			<customTitle>Custom HTML</customTitle>
+				<customtext>Upload a file with custom HTML for both the Login page and the Welcome page.</customtext>
+                <tagsused>For the Login page, use these tags:</tagsused>
+                <loginpage>File for Login page:</loginpage>
+                <ccwelcomepage>File for Welcome page:</ccwelcomepage>
+			</customHtml>
+		</wired_captiveportal>
+		</subtask>
+		<subtask>
+		    <wired_rolepolicy title="Roles &amp; Policies" panelFunc="wired_rolepolicy">
+                <headerTitle><![CDATA[Specify Roles & Policies for <span class='rap_portsdiv'></span> <span id='header_formula'></span>]]></headerTitle>
+                <headerText>Each authenticated client is assigned a role, which determines the resources to which the client will have access. Each role has a list of policies, and each policy has a list of rules. The rules are applied in order, and the client's access is determined by the first rule that matches. Individual policies can be shared and used by multiple roles.</headerText>
+                <helpText>Help for Role &amp; Policy</helpText>
+            </wired_rolepolicy>
+		</subtask>
+
+        <subtask>
+            <wired_roleassignment title="Role Assignment" panelFunc="wired_roleassignment">
+                <headerTitle><![CDATA[Configure Role Assignment for <span class='rap_portsdiv'></span> <span id='header_formula'></span>]]></headerTitle>
+                <headerText>After being authenticated, each client is assigned a role, which determines the resources to which the client will have access. You can assign the same role to all clients, or assign server-derived roles based on attributes returned by the authentication server at authentication time.</headerText>
+                <helpText>Help for Role Assignment</helpText>
+                <role_type></role_type>
+                <server_dervierols>Server derived roles</server_dervierols>
+                <derivationMethod></derivationMethod>
+                <pre_authRole>Pre-authentication role:</pre_authRole>
+                <auth_role>Authenticated role:</auth_role>
+                <default_role>Authenticated role:</default_role>
+                <derived_role>Server-derived roles:</derived_role>
+                <method>Derivation method:</method>
+                <filter_id>Use literal value returned from auth server</filter_id>
+                <defined_rule>Use rules defined in table below</defined_rule>
+                <notes_literal>Note: You must configure the authentication server to return the role name. If using a RADIUS server, configure the role name to be returned as the value of the "Filter-ID" attribute. If using the internal server, the "Role" attribute will be applied automatically.</notes_literal>
+                <notes_rules>Configure server-derived roles by defining rules in the table below. For each role there is a condition if the condition is met, the specified role is assigned to the client. You can specify more than one rule; the rules are evaluated in order, and the first rule with a matching condition is applied. Note: You must also configure your authentication server (or servers) to return the proper attributes.</notes_rules>
+                <rolerules_data>
+                    <rolerules_rule></rolerules_rule>
+                    <rolerules_attribute></rolerules_attribute>
+                    <rolerules_condition></rolerules_condition>
+                    <rolerules_string></rolerules_string>
+                    <rolerules_assign></rolerules_assign>
+                </rolerules_data>
+            </wired_roleassignment>
+        </subtask>
+        <subtask>
+            <config_wiredlan_finish title="Finish" panelFunc="config_wiredlan_finish">>
+                <headerTitle><![CDATA[Configuration of <span class='rap_portsdiv'></span>&nbsp;for Group <span class='rap_grpdiv' ></span>&nbsp;is Complete]]></headerTitle>
+            <headerText>The current port configuration is shown in the table below.</headerText>
+        </config_wiredlan_finish>
+        </subtask>
+	</config_wiredlan>
+	</task>
+
+	<task>
+	<config_wlan title="Wireless LANs">
+        <subtask>
+            <ap_group  title="WLAN" panelFunc="apgroup">
+                <headerTitle><![CDATA[Specify Wireless LAN (WLAN) for Group <span id='apgrps' class='saucetxt'></span>]]></headerTitle>
+	                <headerText>APs are organized into AP groups, and each AP group can advertise up to 8 WLANs. You can edit an existing WLAN or create a new WLAN. If you choose to edit an existing WLAN, note that WLANs can be assigned to multiple AP groups. Edit the shared WLAN if you wish to affect all AP groups, or edit a copy of the WLAN if you wish to affect only the selected AP group.</headerText>
+                <apgroup_helpText>Help for SSID Page</apgroup_helpText>
+            </ap_group>
+        </subtask>
+	<subtask >
+		<forward_mode title="Forwarding Mode" panelFunc="fwdmode">
+			<headerTitle><![CDATA[Specify Forwarding Mode <span id='header_formula'></span>]]></headerTitle>
+			<headerText>The Forwarding Mode provides a range of options for forwarding traffic back to the controller through the IPsec tunnel. </headerText>
+			<fwd_text>Forward Mode: </fwd_text>
+			<split_desc>Split-tunnel mode allows the network administrator to determine a remote AP's forwarding behavior by creating rules based on applications and/or destination networks. This allows the remote AP to tunnel traffic through the IPsec tunnel back to the controller in the data center, locally route traffic, or drop/deny the traffic.</split_desc>
+			<tunnel_desc>In Tunnel mode, the traffic is forwarded back to the controller through the IPsec tunnel.</tunnel_desc>
+			<dtunnel_desc>In Decrypt-Tunnel mode, an AP decrypts and decapsulates all 802.11 frames from a client and forwards the traffic back to the controller through the IPsec tunnel.</dtunnel_desc>
+			<rout_desc>In Bridge mode, all  user traffic is locally routed/switched (no traffic is sent through the IPsec tunnel).</rout_desc>
+			<split-tunnel_text>Split-tunnel</split-tunnel_text>
+			<tunnel_text>Tunnel</tunnel_text>
+			<decrypt_tunnel_text>Decrypt-Tunnel</decrypt_tunnel_text>
+			<local_routed_text>Bridge</local_routed_text>
+        </forward_mode>
+	</subtask>       
+	
+        <subtask>
+            <ssid_vlan  title="Radio &amp; VLAN" panelFunc="ssidvlan">
+                <headerTitle><![CDATA[Specify Radio Type and VLAN <span id='header_formula'></span>]]></headerTitle>
+                <headerText>Specify the radio type on which this SSID is available, as well as the VLAN in which users connecting to this SSID are to be placed by default. Note: you can override the VLAN specified below by configuring per-role VLANs in Step 8.</headerText>
+                <ssid_helpText>Help for SSID Page</ssid_helpText>
+                <ssid_vlan_data>
+                    <wlanOp>WLAN:</wlanOp>
+                    <ssid>SSID:</ssid>
+	                <ssid_name>New_SSID</ssid_name>		
+                    <radiotype>Radio Type:</radiotype>
+                    <vlan>VLAN:</vlan>
+                </ssid_vlan_data>			
+            </ssid_vlan>
+        </subtask>
+
+        <subtask>
+            <internal_guest title="Internal/Guest" panelFunc="internalguest">
+                <headerTitle><![CDATA[Specify whether WLAN is for Internal or Guest use <span id='header_formula'></span>]]></headerTitle>
+                <headerText>Guest WLANs allow guests to access the Internet, while blocking access to the internal network. Guest WLANs are not encrypted, and at most require Web-based authentication. Internal WLANs typically employ encryption and stronger layer 2 authentication.</headerText>
+                <helpText>Help for WLAN type</helpText>
+                <internaltext>Is this WLAN intended for internal use or for use by guests?</internaltext>
+                <internal_type>Internal</internal_type>
+                <guest_type>Guest</guest_type>
+            </internal_guest>
+        </subtask>
+
+        <subtask>
+            <authentication_encryption title="Authentication and Encryption" panelFunc="authencrypt">
+                <headerTitle><![CDATA[Specify Authentication and Encryption <span id='header_formula'></span>]]></headerTitle>
+                <headerText>The authentication and encryption options below are grouped by the level of security they guarantee.</headerText>
+                <fips_additional_headerText><![CDATA[The Controller is currently running in <a href='#' onClick='SetupWizard.onClickTab("help")' >FIPS mode</a>. The following options are available:]]></fips_additional_headerText>
+                <encryp_helpText>Help for Authentication and Encryption</encryp_helpText>
+                <wlan_title>Select Security Level and authentication/encryption options:</wlan_title>
+                <wlan_more>More Secure</wlan_more>
+                <wlan_less>Less Secure</wlan_less>
+                <internal_wlan_level>
+                    <internal_wlan_peruser>Strong encryption with dynamic per-user keys generated by an authentication server.</internal_wlan_peruser>
+                    <internal_wlan_allusers1>Strong encryption but without link-layer authentication.</internal_wlan_allusers1>
+                    <internal_wlan_allusers2>All users share the same encryption key</internal_wlan_allusers2>
+                    <internal_wlan_weak>Weak encryption, with optional authentication </internal_wlan_weak>
+                    <internal_wlan_open>Open - no authentication or encryption</internal_wlan_open>
+                </internal_wlan_level>
+                <guest_wlan_level>
+                    <guest_wlan_user1>Captive portal with authentication via credentials</guest_wlan_user1>
+                    <guest_wlan_user2>(username and password) provided by user.</guest_wlan_user2>
+                    <guest_wlan_email1>Captive portal with email registration. User's email</guest_wlan_email1>
+                    <guest_wlan_email2>is required but not verified</guest_wlan_email2>
+                    <guest_wlan_noauth>Captive portal with no authentication or registration</guest_wlan_noauth>
+                    <guest_wlan_direct>Direct access to Internet (no Captive Portal)</guest_wlan_direct>
+                </guest_wlan_level>
+                <wlan_authentication>Authentication:</wlan_authentication>
+                <wlan_auth_peruser_data1>WPA-2 Enterprise</wlan_auth_peruser_data1>
+                <wlan_auth_peruser_data2>WPA Enterprise</wlan_auth_peruser_data2>
+                <wlan_auth_alluser_data1>WPA-2 personal</wlan_auth_alluser_data1>
+                <wlan_auth_alluser_data2>WPA personal</wlan_auth_alluser_data2>
+                <wlan_auth_weak_data1>Static WEP</wlan_auth_weak_data1>
+                <wlan_auth_weak_data2>Dynamic WEP with 802.1x </wlan_auth_weak_data2>
+                <wlan_digits>Enter 10hex digits (9-0,a-f or A-F)</wlan_digits>
+                <wlan_encryption>Encryption:</wlan_encryption>
+                <wlan_pass>Passphrase:</wlan_pass>
+                <wlan_repass>Retype Passphrase:</wlan_repass>
+                <data></data>
+            </authentication_encryption>
+        </subtask>
+
+		<subtask>
+		<captive_portal title="Captive Portal" panelFunc="captiveportal">
+			<headerTitle><![CDATA[Specify Captive Portal Options <span id='header_formula'></span>]]></headerTitle>
+			<headerText>Captive portal provides web-based authentication. If captive portal is enabled, users who connect to this WLAN must authenticate by opening a web browser. They will be automatically redirected to the captive portal page and required to provide a username and password. Usernames and passwords can be stored either in a local database or on an external RADIUS server.</headerText>
+			<helpText>Help for Captive Portal</helpText>
+			<captive_enable>Enable Captive Portal</captive_enable>
+			<template>
+			    <templateTitle>Template</templateTitle>
+				<pagedesign>
+					<pagedesignTitle>Page Design</pagedesignTitle>
+					<logo>Logo:</logo>
+					<background>Background:</background>
+					<backgroundImage>Image:</backgroundImage>
+					<backgroundColor>Color:</backgroundColor>
+					<hexcolor>(RGB - 6 HEX digits)</hexcolor>
+				</pagedesign>
+				<welcomeText>Welcome Text</welcomeText>
+				<welcomeTitle>Enter up to 16K of HTML text.</welcomeTitle>
+				<policyText>Policy Text</policyText>
+                <policyTitle>Enter up to 32K of HTML text describing acceptable use policy for guests</policyTitle>
+			</template>
+			<customHtml>
+			<customTitle>Custom HTML</customTitle>
+				<customtext>Upload a file with custom HTML for both the Login page and the Welcome page.</customtext>
+                <tagsused>For the Login page, use these tags:</tagsused>
+                <loginpage>File for Login page:</loginpage>
+                <ccwelcomepage>File for Welcome page:</ccwelcomepage>
+			</customHtml>
+		</captive_portal>
+		</subtask>
+
+        <subtask>
+        <authentication_server title="Authentication Server" panelFunc="rap_auth">
+            <headerTitle><![CDATA[Specify Authentication Server <span id='header_formula'></span>]]></headerTitle>
+            <headerText>An enterprise environment typically uses an external RADIUS server for authentication. The controller also has an internal database that can be used for small scale or test deployments.</headerText>
+            <auth_helpText>Help for Auth server</auth_helpText>
+            <server_type>Radius</server_type>
+            <data>
+                <authserv_name>IAS</authserv_name>
+                <authserv_ip>127.0.0.1</authserv_ip>
+                <authserv_authport>1812</authserv_authport>
+                <authserv_accport>1813</authserv_accport>
+                <authserv_sharedkey>A533F1</authserv_sharedkey>
+            </data>
+        </authentication_server>
+        </subtask>
+
+		<subtask>
+		<role_policy title="Roles &amp; Policies" panelFunc="rolepolicy">
+			<headerTitle><![CDATA[Specify Roles &amp; Policies <span id='header_formula'></span>]]></headerTitle>
+			<headerText>Each authenticated client is assigned a role, which determines the resources to which the client will have access. Each role has a list of policies, and each policy has a list of rules. The rules are applied in order, and the client's access is determined by the first rule that matches. Policies can be shared and used by multiple roles.</headerText>
+			<helpText>Help for Role &amp; Policy</helpText>
+            <bridge_fwdmode_warning>Note: The only firewall actions that are applicable for bridge mode SSIDs/ports are "route", "drop" and "reject". Since the "permit" action implies sending traffic into the secure tunnel to the controller, it does not apply to the bridge mode ports/SSIDs</bridge_fwdmode_warning>
+		</role_policy>
+		</subtask>
+
+        <subtask>
+            <role_assignment title="Role Assignment" panelFunc="roleassign">
+                <headerTitle><![CDATA[Configure Role Assignment <span id='header_formula'></span>]]></headerTitle>
+                <headerText>After being authenticated, each client is assigned a role, which determines the resources to which the client will have access. You can assign the same role to all clients, or assign server-derived roles based on attributes returned by the authentication server at authentication time.</headerText>
+                <helpText>Help for Role Assignment</helpText>
+                <role_type></role_type>
+                <server_dervierols>Server derived roles</server_dervierols>
+                <derivationMethod></derivationMethod>
+                <pre_authRole>Pre-authentication role:</pre_authRole>
+                <auth_role>Authenticated role:</auth_role>
+                <default_role>Authenticated role:</default_role>
+                <derived_role>Server-derived roles:</derived_role>
+                <method>Derivation method:</method>
+                <filter_id>Use literal value returned from auth server</filter_id>
+                <defined_rule>Use rules defined in table below</defined_rule>
+                <notes_literal>Note: You must configure the authentication server to return the role name. If you are using an external RADIUS server, configure the role name to be returned as the value of the "Filter-ID" attribute. If you are using the internal server, the "Role" attribute will be applied automatically.</notes_literal>
+                <notes_rules>Configure server-derived roles by defining rules in the table below. Each role has a condition, and if the condition is met, the specified role is then assigned to the client. You can specify more than one rule; the rules are evaluated in order, and the first rule with a matching condition is applied. Note: You must also configure your authentication server(s) to return the proper attributes.</notes_rules>
+                <rolerules_data>
+                    <rolerules_rule></rolerules_rule>
+                    <rolerules_attribute></rolerules_attribute>
+                    <rolerules_condition></rolerules_condition>
+                    <rolerules_string></rolerules_string>
+                    <rolerules_assign></rolerules_assign>
+                </rolerules_data>
+            </role_assignment>
+        </subtask>
+
+        <subtask>
+        <config_WLAN_finish title="WLAN Configured" panelFunc="config_WLAN_finish">>
+            <headerTitle>WLAN Configuration is Complete</headerTitle>
+            <headerText><![CDATA[<br>Configuration of the WLAN <span id = 'ssidname' style='color:#026fae'></span>is complete.]]></headerText>
+        </config_WLAN_finish>
+        </subtask>
+	</config_wlan>
+	</task>
+	<task>
+	<config_ap title="APs">
+        <subtask>
+            <ap_whitelist title="AP Whitelist" panelFunc="ap_whitelist">
+                <headerTitle><![CDATA[Specify AP Whitelist for Secure Connection]]></headerTitle>
+                <headerText>Specify the whitelist of APs allowed for secure connection with this controller. If you want the controller to automatically add APs to the whitelist, go to the next step and enable Auto Cert Provisioning.</headerText>
+            </ap_whitelist>
+        </subtask>
+        <subtask>
+            <ap_autocert title="Auto Cert Provisioning" panelFunc="ap_autocert">
+                <headerTitle><![CDATA[Auto Cert Provisioning for Secure Connection]]></headerTitle>
+                <headerText>Enable Auto Cert Provisioning to allow APs to automatically register/certify to connect securely to this controller.</headerText>
+            </ap_autocert>
+		</subtask>
+        <subtask>
+            <ap_finish title="Finish" panelFunc="ap_finish">
+                <headerTitle><![CDATA[Preparation of Initial Connection of APs is Complete]]></headerTitle>
+                <headerText>Help text for finish step here</headerText>
+            </ap_finish>
+		</subtask>
+		
+	</config_ap>		
+	</task>
+	<task>
+	<config_raps title="RAPs">
+        <subtask>
+            <rap_prov title="Provisioning Method" panelFunc="rap_prov">
+                <headerTitle><![CDATA[Select RAPs to be Provisioned by Users for Group <span class='rap_grpdiv'></span>]]></headerTitle>
+                <headerText>There are two ways to provision remote APs. 1) Send the unprovisioned remote APs directly to each user, who then follows a simple auto-provisioning process, and 2) bulk provisioning, in which the IT administrator provisions remote APs by connecting them to the controller. For the first method, you need to enter a list of remote APs approved for user provisioning</headerText>
+            </rap_prov>
+        </subtask>
+        <subtask>
+            <rap_list title="List of Approved RAPs" panelFunc="rap_list">
+                <headerTitle><![CDATA[RAPs Approved for User Provisioning for Group <span class='rap_grpdiv'></span>]]></headerTitle>
+                <headerText><![CDATA[There is a global "whitelist" of all remote APs approved for user provisioning. Each remote AP is assigned to a group. Use this page to manage the whitelist and to make the desired remote AP assignments to group <span id='rap_grptxt></span>]]>.</headerText>
+            </rap_list>
+        </subtask>
+	
+        <subtask>
+        <rap_auth title="Authentication" panelFunc="rap_auth">
+            <headerTitle><![CDATA[Specify Authentication Behavior for Group <span class='rap_grpdiv'></span>]]></headerTitle>
+            <headerText>Specify the authentication behavior when the user first connects the remote AP.</headerText>
+        </rap_auth>
+        </subtask>
+
+		<subtask>
+		<rap_instr title="Instructions for Users" panelFunc="rap_instr">
+			<headerTitle><![CDATA[Generate User Provisioning Instructions for Group <span class='rap_grpdiv'></span>]]></headerTitle>
+			<headerText>Use this page to generate a printable quick-start guide for your users.</headerText>
+		</rap_instr>
+		</subtask>
+
+<!--
+		<subtask>
+		<rap_debug title="Troubleshooting" panelFunc="rap_debug">
+			<headerTitle><![CDATA[Specify Troubleshooting Behavior for Group <span class='rap_grpdiv'></span>]]></headerTitle>
+			<headerText>With troubleshooting mode enabled, when a remote AP cannot connect to any Aruba controller, it will automatically switch to a troubleshooting mode, in which all ports will be locally routed, and any firewall policies will be temporarily disabled. The user can access a special Troubleshooting page on the remote AP through any port.</headerText>
+		</rap_debug>
+		</subtask>
+-->
+
+        <subtask>
+        <config_raps_finish title="Finish" panelFunc="config_rap_finish">>
+            <headerTitle><![CDATA[Preparation for User Provisioning of RAPs in Group <span class='rap_grpdiv'></span> is Complete]]></headerTitle>
+            <headerText><![CDATA[<br>Configuration of the WLAN <span id = 'ssidname' style='color:#026fae'></span>is complete.]]></headerText>
+        </config_raps_finish>
+        </subtask>
+	</config_raps>
+	</task>
+	<common_controls>
+		<buttons>
+		<but_delete>Delete</but_delete>
+		<but_add>Add</but_add>
+		<but_apply>Apply</but_apply>
+		<but_cancel>Cancel</but_cancel>
+		<but_back>Back</but_back>
+		<but_next>Next</but_next>
+		<but_done>Done</but_done>
+		<but_new>New</but_new>
+		<but_ok>OK</but_ok>
+		<but_continue>Continue</but_continue>
+		<but_browse>Browse</but_browse>
+		</buttons>
+		<tabs>
+			<wrk_tab>Workflow</wrk_tab>
+			<help_tab>Help</help_tab>
+		</tabs>
+	</common_controls>
+	<setup_title>ArubaOS Setup Wizard</setup_title>
+    <r_welcomepage_hdr>Welcome to the WLAN/LAN Configuration Wizard</r_welcomepage_hdr>
+    <r_welcomepage_d1>Campus Only -- all of the access points will be physically connected to the local controller</r_welcomepage_d1>
+    <r_welcomepage_d2>Remote Networking -- some of the access points will be deployed at remote locations</r_welcomepage_d2>
+	<welcomepage><![CDATA[<tr><td height="3px"</td></tr>
+		<table cellspacing=0 cellpadding=0 width=100% height=100%><tbody><tr><td valign=top align=left>
+		<h4>Welcome to the Controller Setup Wizard</h4>
+		<hr>
+		<p> The process should take from 5 minutes to 30 minutes, depending on the optional tasks you choose to perform. </p>  
+     	<p> After you have completed this wizard, the controller will automatically reboot and become operational.</p>  
+     	<p>Before begining, specify whether you are deploying the Aruba system to support wireless connectivity in a campus setting or to exclusively support remote access from home or branch offices</p>  
+     	<p>Deployment scenario:  <input class='radiocheckbox' type='radio' name ='deploy' onclick='SetupWizard.deploymode(0)'><label>Campus wireless</label> <input class='radiocheckbox' name ='deploy' type='radio' checked defaultchecked onclick='SetupWizard.deploymode(1)'><label>Remote networking</label><input class='radiocheckbox' name ='deploy' type='radio' onclick='SetupWizard.deploymode(2)'><label>Branch Office</label></p> 
+		<p> Before you begin, you can <a href='#' onclick='SetupWizard.showInfoList()'>view checklist of information</a> required to complete the wizard.</p> 
+		<div id = 'info_list' style='font-size:11px;display:none;overflow-x: hidden; overflow-y: auto;height:200px'>
+		</div>
+		</td></tr>]]></welcomepage>
+	<checklist_campus><![CDATA[
+		You will need to supply the following information:<ul class ='list'>
+		<li >Name for this controller </li>
+		<li>Password for admin user and for Enable mode access</li>
+		<li>Shared key for communication with local controllers (if configuring this controller as the master in a multi-controller deployment)</li>
+		<li>Shared key and IP address of master (if configuring this controller as the master in a multi-controller deployment)</li>
+		<li>IP address and netmask for at least one VLAN</li>
+
+		<br/>
+		Optional information includes: 
+		<br/><br/>
+		<li>Keys for desired licenses, obtainable from <span id='licenselink'></span></li>
+		<li>SSID for each WLAN you wish to create</li>  
+	    <li>Name, IP address and shared key for any authentication servers you wish to configure</li>  
+    	<li>Logo and terms of usage text if configuring a captive portal</li>
+		</ul>]]></checklist_campus>
+	<checklist_boc><![CDATA[<tr><td height="3px"</td></tr>
+		You will need to supply the following information:<ul class ='list'>
+		<li>Name for this controller </li>
+                <li>IP address of the Branch Office Controller Master</li>
+		<li>Shared key information for communication with Branch Office Controller Master</li>
+		<li>Uplink transport information</li>
+		<li>VLAN id for wired uplink communication type</li>
+		<li>Static IP address or PPPoE information of wired uplink VLAN</li>
+		</ul>]]></checklist_boc>
+
+        <final_finish_top><![CDATA[<table border=0 cellspacing=0 cellpadding=0 width=100% ><tr id='finishtoph'><td class='dot-bottom-border'><H4>Ready to Push Configuration to Controller</H4></td></tr><tr><td id='finishtopc'><p>The configuration you have specified is summarized below.</p></td></tr></table>]]></final_finish_top>
+        <final_rfinish_top><![CDATA[<table border=0 cellspacing=0 cellpadding=0 width=100% ><tr id='finishtoph'><td class='dot-bottom-border'><H4>WLAN Configuration is Complete</H4></td></tr><tr><td id='finishtopc'><p>The configuration you have specified is summarized below. Configuration settings will be applied when you click the Finish button.</p></td></tr></table>]]></final_rfinish_top>
+        <final_finish_bottom><![CDATA[When you click <b>Finish</b>, this configuration will be sent to the controller and the controller will reboot and become operational.]]></final_finish_bottom>
+        <final_finish_top_progress><![CDATA[<table border=0 cellspacing=0 cellpadding=0 width=100% ><tr id='finishtoph'><td class='dot-bottom-border'><H4 style='font-family:14px;font-size:14px;color:#00991b;font-weight:bold;font-style: italic;'>Pushing Configuration to Controller...</H4></td></tr><tr><td id='finishtopc'><p>The configuration you have specified is summarized below.</p></td></tr></table>]]></final_finish_top_progress>
+        <final_finish_top_title_progress><![CDATA[Configuration in Progress...]]></final_finish_top_title_progress>
+        <final_finish_top_content_progress><![CDATA[The Configuration you have specified is being pushed to the controller...]]></final_finish_top_content_progress>
+        <final_finish_top_rbprogress><![CDATA[<table border=0 cellspacing=0 cellpadding=0 width=100% ><tr id='finishtoph'><td class='dot-bottom-border'><H4 style='font-family:14px;font-size:14px;color:#00991b;font-weight:bold;font-style: italic;'>Controller is Being Rebooted...</H4></td></tr></table>]]></final_finish_top_rbprogress>
+        <final_finish_top_title_rbprogress><![CDATA[Reboot in Progress...]]></final_finish_top_title_rbprogress>
+        <final_finish_top_content_rbprogress><![CDATA[The controller is being rebooted with the new licenses and configuration settings...]]></final_finish_top_content_rbprogress>
+        <final_finish_top_content_rbcprogress><![CDATA[The controller is being rebooted with the new configuration settings...]]></final_finish_top_content_rbcprogress>
+        <final_finish_top_img_progress><![CDATA[/images/progress-animated.gif]]></final_finish_top_img_progress>
+        <final_finish_top_post><![CDATA[<table border=0 cellspacing=0 cellpadding=0 width=100% ><tr id='finishtoph'><td class='dot-bottom-border'><H4 style='font-family:14px;font-size:14px;color:#000;font-weight:bold;'>Controller has been configured & rebooted</H4></td></tr><tr><td id='finishtopc'><p>The configuration you have specified is summarized below.</p></td></tr></table>]]></final_finish_top_post>
+        <final_rfinish_top_post><![CDATA[<table border=0 cellspacing=0 cellpadding=0 width=100% ><tr id='finishtoph'><td class='dot-bottom-border'><H4 style='font-family:14px;font-size:14px;color:#000;font-weight:bold;'>Controller Has Been Configured</H4></td></tr><tr><td id='finishtopc'><p>The configuration you have specified is summarized below.</p></td></tr></table>]]></final_rfinish_top_post>
+	<final_finish_bottom_post><![CDATA[<tr><td>The controller has been configured and rebooted. To access the Controller Management Console:</td></tr><tr><td>1. Connect the controller to your network<br /><span id='vlan1ipaddr'></span><br />3. Log in using the username and password you specified in the Setup Wizard<br /><br /></td></tr>]]></final_finish_bottom_post>
+        <final_finish_top_error><![CDATA[<table border=0 cellspacing=0 cellpadding=0 width=100% ><tr id='finishtoph'><td class='dot-bottom-border'><H4 style='font-family:14px;font-size:14px;color:#000;font-weight:bold;'>Unable to Configure Controller</H4></td></tr><tr><td id='finishtopc'><p>The configuration you have specified is summarized below.</p></td></tr></table>]]></final_finish_top_error>
+        <final_finish_bottom_title_error><![CDATA[Controller Configuration Failed]]></final_finish_bottom_title_error>
+	<boc_final_finish_bottom_post><![CDATA[<tr><td>The Branch Office Controller has been configured and rebooted. You can access the web-based<br/>Mobility Controller Management Console at the BOC Master Controller IP address provided by your administrator<br/><br/></td></tr>]]></boc_final_finish_bottom_post>
+</Wizard_data>

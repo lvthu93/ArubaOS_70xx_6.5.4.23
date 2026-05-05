@@ -1,0 +1,763 @@
+div.step img {
+vertical-align: bottom;
+}
+div.dialog .buttonPE {
+float: right;
+margin-left: 6px;
+}
+div.dialog_body {
+padding-bottom: 15px;
+}
+div#import div.dialog_footer {
+width: 197px !important;
+}
+div#add_rap div.dialog_footer {
+width: 210px !important;
+}
+div.step6 .t_cell_3 {
+width: 150px;
+}
+div.dialog_header {
+padding-bottom: 8px;
+margin-bottom: 10px;
+}
+input.input-checkbox {
+vertical-align: top;
+}
+.dialog {
+position: absolute;
+width: 220px;
+padding: 10px;
+top: 20px;
+}
+.buttonPE {
+display: block;
+float: left;
+height: 18px;
+padding: 0 12px;
+margin-right: 12px;
+line-height: 17px;
+border: 1px solid;
+text-decoration: none;
+}
+.dialogWraper {
+position: relative;
+}
+.step2_raps_list{
+width: 302px;
+height: 136px;
+}
+.step2_raps_list_full{
+width: 570px;
+height: 140px;
+}
+.step6_finish {
+width: 673px;
+height: 200px;
+}
+.scroll_cell {
+width: 18px;
+}
+.t_table {
+width: 100%;
+}
+.table-header tr {
+height: 20px;
+}
+.table-header td, .t_table td{
+text-indent:4px;
+}
+.wdl_step1_models_dialog_list{
+width: 302px;
+height: 136px;
+}
+#add_rap {
+left: 82px;
+}
+#edit_dialog {
+left: 53px;
+width:225px;
+}
+#addModel_dialog {
+width: 162px;
+}
+input.input-checkbox {
+margin:0 3px 0 0;
+}
+label.alignlabel {
+font-size: 11px;
+line-height: 1.5em;
+}
+label.alignlabel input.radio {
+margin-top: 0px;
+margin-bottom: 0px;
+margin-left: 8px;
+margin-right: 4px;
+vertical-align: text-bottom;
+}
+label.no-left-margin input.radio {
+margin-left: 0;
+}
+#panel input.text-input {
+margin-left: 0;
+margin-top: 5px;
+}
+#panel ul, #panel li {
+list-style:none;
+margin-left: 0;
+padding-left: 0;
+line-height: 20px;
+}
+#portsList {
+width: 160px;
+height: 110px;
+}
+#rapsListFull .t_table {
+width: 550px;
+}
+#step6_table .t_table {
+width: 650px;
+}
+.wdl_checkbox {
+margin: 2px;
+border: 0;
+background: none;
+}
+#wdl_cur_port_conf, #wdl_cur_access_port_conf {
+width: 598px;
+}
+#wdl_cur_port_conf_header, #wdl_cur_access_port_conf_header {
+width: 600px;
+}
+#wdl_access_ports .t_table{
+width: 575px;
+}
+#wdl_access_ports{
+width: 593px;
+background-color: white;
+}
+#wdl_access_ports_header{
+width: 595px;
+}
+#wdl_uplink_port .t_table{
+width: 425px;
+}
+#wdl_uplink_port {
+width: 443px;
+background-color: white;
+}
+#wdl_uplink_port_header {
+width: 445px;
+}
+.step3_serversList {
+width: 175px;
+height: 70px;
+}
+#wdl_step1_modelsList {
+width: 140px;
+height: 110px;
+}
+#wdl_step1_modelsList td {
+line-height: 1.5em !important;
+}
+#wdl_step1_button_remove,
+#wdl_step1_button_add {
+width: 40px;
+margin-left: 6px;
+}
+#wdl_cur_access_port_conf input, #wdl_cur_port_conf input, #wdl_access_ports input, #wdl_uplink_port input {
+width: 100%;
+}
+#wdl_cur_access_port_conf td, #wdl_cur_access_port_conf_header td,
+#wdl_cur_port_conf td, #wdl_cur_port_conf_header td,
+#wdl_access_ports_header td, #wdl_access_ports td,
+#wdl_uplink_port_header td, #wdl_uplink_port td{
+padding: 0;
+height: 20px;
+}
+#wdl_cur_access_port_conf .t_cell_0, #wdl_cur_access_port_conf_header .t_cell_0,
+#wdl_cur_port_conf .t_cell_0, #wdl_cur_port_conf_header .t_cell_0,
+#wdl_access_ports_header .t_cell_0, #wdl_access_ports .t_cell_0,
+#wdl_uplink_port_header .t_cell_0, #wdl_uplink_port .t_cell_0{
+text-align: center;
+width: 35px;
+}
+#wdl_cur_access_port_conf .t_cell_1, #wdl_cur_access_port_conf_header .t_cell_1,
+#wdl_cur_port_conf .t_cell_1, #wdl_cur_port_conf_header .t_cell_1,
+#wdl_access_ports_header .t_cell_1, #wdl_access_ports .t_cell_1,
+#wdl_uplink_port_header .t_cell_1, #wdl_uplink_port .t_cell_1 {
+text-align: center;
+width: 45px;
+}
+#wdl_cur_access_port_conf .t_cell_2, #wdl_cur_access_port_conf_header .t_cell_2,
+#wdl_cur_port_conf .t_cell_2, #wdl_cur_port_conf_header .t_cell_2 {
+text-align: center;
+width: 110px;
+}
+#wdl_cur_access_port_conf .t_cell_3, #wdl_cur_access_port_conf_header .t_cell_3,
+#wdl_cur_port_conf .t_cell_3, #wdl_cur_port_conf_header .t_cell_3 {
+text-align: center;
+width: 45px;
+}
+#wdl_cur_access_port_conf .t_cell_4, #wdl_cur_access_port_conf_header .t_cell_4,
+#wdl_cur_port_conf .t_cell_4, #wdl_cur_port_conf_header .t_cell_4,
+#wdl_access_ports_header .t_cell_2, #wdl_access_ports .t_cell_2,
+#wdl_uplink_port_header .t_cell_2, #wdl_uplink_port .t_cell_2 {
+text-align: center;
+width: 60px;
+}
+#wdl_cur_access_port_conf .t_cell_5, #wdl_cur_access_port_conf_header .t_cell_5,
+#wdl_cur_port_conf .t_cell_5, #wdl_cur_port_conf_header .t_cell_5,
+#wdl_access_ports_header .t_cell_3, #wdl_access_ports .t_cell_3,
+#wdl_uplink_port_header .t_cell_3, #wdl_uplink_port .t_cell_3 {
+text-align: center;
+width: 140px;
+}
+#wdl_cur_access_port_conf .t_cell_6, #wdl_cur_access_port_conf_header .t_cell_6,
+#wdl_cur_port_conf .t_cell_6, #wdl_cur_port_conf_header .t_cell_6,
+#wdl_access_ports_header .t_cell_4, #wdl_access_ports .t_cell_4,
+#wdl_uplink_port_header .t_cell_4, #wdl_uplink_port .t_cell_4 {
+text-align: center;
+width: 40px;
+}
+#wdl_cur_access_port_conf .t_cell_7, #wdl_cur_access_port_conf_header .t_cell_7,
+#wdl_cur_port_conf .t_cell_7, #wdl_cur_port_conf_header .t_cell_7,
+#wdl_access_ports_header .t_cell_5, #wdl_access_ports .t_cell_5,
+#wdl_uplink_port_header .t_cell_5, #wdl_uplink_port .t_cell_5 {
+text-align: center;
+width: 105px;
+}
+#wdl_access_ports_header .t_cell_6, #wdl_access_ports .t_cell_6 {
+text-align: center;
+width: 150px;
+}
+#step1_bottom_table .t_cell_0 {
+width: 120px;
+height: 22px;
+}
+#step1_bottom_table .t_cell_1 {
+width: 124px;
+}
+#step1_bottom_table .t_cell_2 {
+width: 167px;
+}
+#step1_bottom_table .t_cell_3 {
+width: 127px;
+}
+.step3_known_servers_list {
+width: 220px;
+height: 100px;
+margin-top: 5px;
+}
+#step2_button_import,
+#step2_button_delete,
+.step3_button_add,
+.step3_button_edit {
+margin-right: 5px;
+}
+#step2_button_add {
+margin-right: 23px;
+}
+#step2_button_gt,
+#step2_button_lt,
+#step2_button_gtgt,
+#step2_button_ltlt {
+width: 15px;
+margin-bottom: 5px;
+}
+.step3_button_up,
+.step3_button_down {
+width: 32px;
+padding-left: 4px;
+padding-right: 4px;
+margin-bottom: 5px;
+}
+.step3_button_up {
+text-align: center;
+}
+.step2_raps_list, .step2_raps_list_full, .step6_finish, .wdl_step1_models_dialog_list,
+.step3_serversList, #wdl_step1_modelsList, #portsList, .step3_known_servers_list
+{
+overflow: auto;
+}
+div.dialog_header {
+border-bottom: 1px dotted #A4B2C2;
+}
+.blue {
+color: #004BA3;
+}
+.buttonPE-active{
+background-color: transparent;
+border-color: #fff #90b5d0 #90b5d0 #fff;
+color: #000;
+}
+.buttonPE-higlight {
+background-color: #e9f0f4;
+}
+.buttonPE-disabled {
+color: #C2C5C6 !important;
+border-color: #C2C5C6 !important;
+}
+.buttonPE-pressed {
+border-color: #8aafcb #fff #fff #8aafcb !important;
+background-color: #9ec1db;
+}
+.dialog {
+background-color: #E0EFFA;
+border: solid 1px;
+border-color: #fff #68A4CC #68A4CC #fff;
+}
+.disabled {
+border-color: #A3A5A6 !important;
+color: #A3A5A6 !important;
+}
+.t_row_marked {
+background-color: #0483C6;
+color: white;
+}
+#rapsListFull, #step6_table, #wdl_cur_port_conf,#wdl_access_ports, #wdl_uplink_port, #wdl_cur_access_port_conf {
+border-bottom: 1px solid #7F9DB9;
+}
+#rapsList, #rapsListGroupDefault, .step3_serversList, #wdl_step1_modelsList, #portsList  {
+border-width: 1px;
+border-style: solid;
+border-color: #7F9DB9;
+}
+#panel input.text-input, .vlan2_1_key_input {
+background-color: white;
+color: black;
+border-color: #91A8BA;
+}
+#panel input.radio, input.input-checkbox {
+background: transparent;
+border: transparent;
+}
+.t_table, .step6_finish, .wdl_step1_models_dialog_list, .step2_raps_list, .step2_raps_list_full,
+.step3_serversList, .step3_known_servers_list, #wdl_step1_modelsList, #portsList {
+background-color: white;
+}
+.scroll_cell {
+border-top: 1px solid white;
+border-right: 1px solid #7F9DB9;
+}
+#panel, .c-body, .buttonPE, .layout-table, .t_table, .dialog, #auth{
+font-family: verdana;
+font-size: 11px;
+}
+.popUp_body,
+.dialog_header .alignlabel,
+.vlan1_3_dhcp_popup .alignlabel,
+.popUp_button,
+.dialog_body,
+.dialog_footer .buttonPE,
+#portsList .modalNames *,
+.new_server .layout-table * {
+font-size: 10px;
+}
+#portsList .modalNames label {
+position:relative;
+top: -3px;
+*top: -1px;
+}
+.buttonPE-disabled {
+cursor: default;
+}
+.buttonPE, #step1_show, #step1_hide, #step6_again, #wired_lans_again, #wired_lans_skip, #wired_lans_finish {
+cursor: pointer;
+}
+.disabled {
+cursor: default !important;
+}
+.step, .pattern {
+display: none;
+}
+.underlined {
+text-decoration: underline;
+}
+.popUp_container {
+position:absolute;
+padding: 10px;
+background-color:#E0EFFA;
+border-color:#FFF #68a4cc  #68a4cc #fff;
+border-style:solid;
+border-width:1px;
+}
+.popUp_button {
+float: right;
+margin-top: 12px;
+}
+.popUp_button .buttonPE {
+float: right;
+margin-left: 10px;
+}
+.popUp_container .ldap {
+display: none;
+}
+.popUp_container input {
+margin-left: 0;
+}
+.t_table *, .t_header *, .t_title {
+margin: 0;
+padding: 0;
+line-height: 19px;
+}
+.t_table {
+width: 100%;
+}
+.t_table *, .t_header *, .t_title, .popUp_container * {
+font-size: 10px;
+font-family: verdana;
+}
+.t_container {
+border:1px solid #7F9DB9;
+background-color: white;
+}
+.t_title {
+background-color:#BBCFE7;
+}
+.t_header {
+background-color: #E5EBEF;
+cursor: default;
+}
+.t_header td {
+border:1px solid white;
+border-left: 0px;
+}
+.t_header td, .t_table td, .t_title {
+text-indent:4px;
+}
+.t_headerHighlight{
+background-color: #FBFDD8;
+}
+.t_wrapper {
+overflow-x: hidden;
+overflow-y: auto;
+}
+.scroll_cell {
+border-right: 0px !important;
+}
+.t_table input {
+margin: 0 0 2px -2px;
+line-height: 13px;
+}
+.t_resetButton{
+background-color:#DDEBFF;
+border:1px solid;
+border-color:#FFF rgb(102, 150, 180) rgb(102, 150, 180) #fff;
+color:#000;
+float: right;
+margin: -16px 2px 0 0 ;
+padding: 0 8px 1px 4px;
+line-height: 10px;
+cursor: pointer;
+height:11px;
+}
+.t_resetButton_active {
+background-color: #ECF1F3;
+}
+.t_read_only,
+.t_read_only .t_table {
+background-color: #E3EAEE;
+}
+.t_table .t_cell_popUp_input {
+background-color: #e0eff9 ;
+}
+.t_table td select {
+height: 16px;
+margin-left: -6px;
+}
+.t_table td{
+overflow: hidden;
+}
+td input[type="checkbox"] {
+position: relative;
+top: 4px;
+left: -1px;
+}
+div.t_cell_popUp_input_image_holder {
+position: absolute;
+right: 2px;
+top:  -18px;
+}
+#wdl_cur_port_conf .t_table, #wdl_cur_port_conf .t_header {
+text-align: center;
+}
+#wdl_uplink_port .t_table, #wdl_uplink_port .t_header {
+text-align: center;
+}
+#wdl_access_ports .t_table, #wdl_access_ports .t_header {
+text-align: center;
+}
+#wdl_cur_access_port_conf .t_table, #wdl_cur_access_port_conf .t_header {
+text-align: center;
+}
+#wdl_cur_access_port_conf input, #wdl_access_ports input, #wdl_uplink_port input {
+width: 100%;
+}
+.popUp_container {
+position:absolute;
+padding: 10px;
+background-color:#E0EFFA;
+border-color:#FFF #68a4cc  #68a4cc #fff;
+border-style:solid;
+border-width:1px;
+}
+.popUp_body {
+padding-bottom: 6px;
+}
+.popUp_container .new-role,
+.popUp_container .new-group,
+.popUp_container .clone-group,
+.popUp_container .add-dns {
+width: 100%;
+margin: 0;
+}
+.popUp_container .popUp_button {
+float: right;
+margin: 4px 0 0 0;
+}
+.vlan1_3_ip_popup .text-input {
+width: 101px;
+*width: 100px;
+border-color: #91A8BA;
+}
+.vlan1_3_ports_popup {
+margin: 0 -3px;
+}
+.popUp_container .select_servers {
+padding-bottom: 4px !important;
+margin-bottom: 2px !important;
+}
+.select_authentication {
+padding-bottom: 0 !important;
+margin-bottom: -4px;
+}
+.vlan1_3_ports_popup .buttonPE {
+border-color: #FFFFFF #90B5D0 #90B5D0 #FFFFFF;
+width: 10px;
+height: 12px;
+padding: 3px 10px 3px 5px;
+}
+.vlan1_3_ports_popup .buttonPE-disabled {
+border-color: transparent !important;
+cursor: default !important;
+}
+.vlan1_3_ports_popup .popUpSelectDiv {
+border: 1px solid #68A4CC;
+overflow: hidden;
+float: left;
+width: auto;
+}
+.vlan1_3_ports_popup .popUpSelectDiv2 {
+float: right;
+}
+.vlan1_3_ports_popup .popUpSelect {
+border: 3px solid transparent;
+margin: -3px !important;
+width: 60px;
+}
+.vlan1_3_dhcp_popup {
+width: 100%;
+margin-top: -10px;
+}
+.vlan1_3_dhcp_popup ul, .vlan1_3_ip_popup ul{
+list-style:none;
+margin: 0 0 0 -5px;
+padding-left: 0;
+line-height: 20px;
+}
+.vlan1_3_dhcp_popup .radio-switch, .vlan1_3_ip_popup .radio-switch {
+background: transparent;
+border: transparent;
+}
+.vlan1_3_dhcp_popup input {
+border-color: #91A8BA;
+}
+table.popup_dhcp_1_3_table {
+margin-left: 15px;
+}
+table.popup_dhcp_1_3_table input{
+margin: 0;
+width: 132px;
+}
+.wizard-errorcell img {
+margin-right: 3px;
+width: 19px;
+height: 19px;
+}
+.step2_raps_list {
+line-height: 13px;
+}
+#l2tpPoolsTable tr{
+height: 19px;
+}
+#l2tpPoolsTable input {
+width: 99% !important;
+}
+.popupSpeedDuplex_container td{
+width: 68px;
+}
+.popupSpeedDuplex_container select{
+width: 62px;
+}
+.vlan2_1_key_input {
+margin-left: 0;
+float: left;
+}
+.vlan2_1_license_key_span img{
+height: 13px;
+width: 15px;
+}
+#authServerTable {
+margin-top: 10px;
+}
+#authServerTable tr{
+height: 19px;
+}
+#authServerTable input {
+width: 99% !important;
+}
+#authServerTable .t_cell_popUp_input{
+margin-top: 0 !important;
+*margin-top: 1 !important;
+}
+#roleRulesTable tr{
+height: 19px;
+}
+#roleRulesTable input {
+width: 98% !important;
+}
+#roleRulesTable .t_cell_popUp_input{
+width: 97% !important;
+*width: 98% !important;
+}
+.vlan5_9_cond_popup .auth_cond {
+width: 85px;
+}
+.vlan5_9_role_popup .auth_role {
+width: 189px;
+}
+#gePortsGridContainer .t_cell_adminstate,
+#gePortsGridContainer .t_cell_trusted,
+#gePortsGridContainer .t_cell_portmode ,
+#gePortsGridContainer .t_header_1,
+#gePortsGridContainer .t_header_2,
+#gePortsGridContainer .t_header_5,
+#fePortsGridContainer .t_header_1,
+#fePortsGridContainer .t_header_2,
+#fePortsGridContainer .t_header_5,
+#fePortsGridContainer .t_cell_adminstate,
+#fePortsGridContainer .t_cell_trusted,
+#fePortsGridContainer .t_cell_portmode {
+text-align: center;
+}
+#gePortsGridContainer .t_cell_native_vlan select,
+#fePortsGridContainer .t_cell_native_vlan select{
+width: 100%;
+margin-left: -6px !important;
+}
+#t1_table_roles,
+#roleVlanTable {
+margin-top: 4px;
+margin-left: 4px;
+margin-bottom: 10px;
+}
+#roleVlanTable tr{
+height: 19px;
+}
+#roleVlanTable input {
+width: 98% !important;
+}
+.buttons_vertical_container {
+margin-left: 4px;
+width: 20px;
+}
+.buttons_vertical_container .buttonPE{
+margin-bottom: 5px;
+}
+.wdatatable .selectContainer {
+width: 150px;
+}
+.wdatatable .popUpSelectDiv {
+overflow: hidden;
+float: left;
+width: auto;
+}
+.wdatatable .popUpSelect {
+border: 3px solid transparent !important;
+margin: -3px !important;
+width: 156px;
+}
+.datatable .container {
+margin-right: -5px;
+}
+.vlan5_8_rules_1_popup .rules_select {
+margin-bottom: 5px;
+}
+.vlan5_7_newserver_select {
+width: 101%;
+}
+.vlan5_8_rules_1_popup input {
+margin-left: 0;
+}
+.vlan5_8_rules_service_popup .service {
+margin-bottom: 5px;
+}
+.vlan5_8_rules_service_popup input {
+margin-left: 0;
+}
+.vlan5_8_rules_action_popup .popup_action {
+margin-bottom: 5px;
+}
+.vlan5_8_rules_action_popup input {
+margin-left: 0;
+}
+#table_rules tr {
+height: 19px;
+}
+#table_rules .t_cell_log,
+#table_rules .t_cell_mirror,
+#table_rules .t_cell_blacklist,
+#table_rules .t_header_4,
+#table_rules .t_header_5,
+#table_rules .t_header_10 {
+text-align: center;
+}
+#dns_div #adddns_btn {
+padding-right: 27px;
+}
+.popUp_container .ldap {
+display: none;
+}
+#vlanPoolsTable tr {
+height: 19px;
+}
+#vlanPoolsTable input {
+width: 98% !important;
+}
+.interface_tabs_1_3 {
+border-bottom: 1px solid transparent !important;
+}
+#vlanInterfaceTable,  #vlanPoolsTable{
+margin-top: -1px;
+}
+#vlanInterfaceTable .t_cell_vlan_id input {
+width: 26px !important;
+}
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+.t_table input {
+margin-top: -1px;
+margin-bottom: 1px;
+height: 15px;
+padding: 0px 0 0px 0;
+line-height: 14px;
+}
+.t_table td select {
+height: 21px;
+margin-left: -2px;
+}
+td input[type="checkbox"] {
+top: 7px;
+left: 0px;
+}
+}

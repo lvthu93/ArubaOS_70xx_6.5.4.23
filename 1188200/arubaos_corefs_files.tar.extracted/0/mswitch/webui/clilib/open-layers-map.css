@@ -1,0 +1,308 @@
+.ol-attribution.ol-logo-only,
+.ol-attribution.ol-uncollapsible {
+max-width: calc(100% - 3em);
+height: 1.5em;
+}
+.ol-attribution ul {
+font-size: 1rem;
+}
+.ol-control button, .ol-attribution, .ol-scale-line-inner {
+font-family: 'Lucida Grande',Verdana,Geneva,Lucida,Arial,Helvetica,sans-serif;
+}
+.ol-zoom {
+left: inherit;
+right: 6px;
+top: 6px;
+}
+.ol-control .ol-zoom-in {
+display: inline-block;
+}
+.ol-control .ol-zoom-out {
+display: inline-block;
+}
+.default-zoom {
+top: 80px;
+right: 0.5em;
+top: 0.5em;
+}
+.default-zoom button {
+width: inherit;
+}
+button.disabled {
+background-color: rgba(109, 117, 128, 0.6);
+pointer-events: none;
+cursor: default;
+}
+.map {
+height: 600px;
+width: 1200px;
+position: relative;
+border:1px solid black;
+}
+.map-legend {
+height: 0;
+position: relative;
+}
+.map-legend .map-legend-overlay {
+position: absolute;
+top: -68px;
+left: 12px;
+border: 1px solid #cccccc;
+border-radius: 5px;
+background-color: rgba(255, 255, 255, 0.8);
+-webkit-filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+}
+.map-legend .map-legend-title {
+padding-left: 3px;
+font-size: 1.2em;
+}
+.map-legend table {
+border-collapse: separate;
+border-spacing: 2px;
+}
+.map-legend .colors td {
+height: 20px;
+width: 35px;
+}
+.map-legend .labels td {
+font-size: 10px;
+white-space: nowrap;
+}
+.threats-map .map-legend .colors .none {
+background-color: rgba(107, 186, 49, 0.6);
+}
+.threats-map .map-legend .colors .low {
+background-color: rgba(252, 250, 77, 0.6);
+}
+.threats-map .map-legend .colors .medium {
+background-color: rgba(247, 138, 41, 0.6);
+}
+.threats-map .map-legend .colors .high {
+background-color: rgba(239, 69, 8, 0.7);
+}
+.traffic-map .map-legend .colors .none {
+background-color: rgba(204, 204, 204, 0.6);
+}
+.traffic-map .map-legend .colors .gt_0 {
+background-color: rgba(237, 248, 233, 0.8);
+}
+.traffic-map .map-legend .colors .gt_20 {
+background-color: rgba(186, 228, 179, 0.8);
+}
+.traffic-map .map-legend .colors .gt_40 {
+background-color: rgba(116, 196, 118, 0.8);
+}
+.traffic-map .map-legend .colors .gt_60 {
+background-color: rgba(49, 163, 84, 0.8);
+}
+.traffic-map .map-legend .colors .gt_80 {
+background-color: rgba(0, 109, 44, 0.8);
+}
+.traffic-map .map-legend .map-legend-overlay {
+padding-right: 21px;
+}
+.traffic-map .map-legend .labels td {
+position: relative;
+left: 18px;
+}
+.traffic-map .map-legend .labels td.gt_80 {
+position: relative;
+left: 22px;
+}
+.map-legend .labels {
+font-size: xx-small;
+text-align: center;
+}
+.ol-popup {
+position: absolute;
+background-color: rgba(255, 255, 255, 0.85);
+-webkit-filter: drop-shadow(0 1px 4px rgba(0,0,0,0.2));
+filter: drop-shadow(0 1px 4px rgba(0,0,0,0.2));
+padding: 6px 10px 10px;
+border-radius: 10px;
+border: 2px solid #cccccc;
+min-width: 235px;
+}
+.ol-popup.north  {
+bottom: 25px;
+}
+.ol-popup.south  {
+top: 25px;
+}
+.ol-popup.east {
+left: 22px;
+}
+.ol-popup.west  {
+right: 20px;
+}
+.ol-popup.north.east {
+border-radius: 10px 10px 10px 0;
+}
+.ol-popup.north.west {
+border-radius: 10px 10px 0 10px;
+}
+.ol-popup.south.east {
+border-radius: 0 10px 10px 10px;
+}
+.ol-popup.south.west {
+border-radius: 10px 0 10px 10px;
+}
+.ol-popup-arrow {
+position: absolute;
+content: " ";
+width: 0;
+height: 0;
+border-top: 30px solid transparent;
+border-right: 15px solid #cccccc;
+border-bottom: 30px solid transparent;
+-webkit-transform: rotate(63deg);
+-moz-transform: rotate(63deg);
+-ms-transform: rotate(63deg);
+-o-transform: rotate(63deg);
+transform: rotate(63deg);
+}
+.ol-popup-arrow:after {
+position: absolute;
+content: " ";
+width: 0;
+height: 0;
+border-top: 25px solid transparent;
+border-right: 13px solid rgba(255, 255, 255, 0.85);
+border-bottom: 25px solid transparent;
+top: -27px;
+left: 0;
+}
+.ol-popup.north.west .ol-popup-arrow:after,
+.ol-popup.south.east .ol-popup-arrow:after {
+top: -23px;
+}
+.ol-popup.north .ol-popup-arrow {
+bottom: -37px;
+}
+.ol-popup.south .ol-popup-arrow {
+top: -37px;
+}
+.ol-popup.east .ol-popup-arrow {
+left: -6px;
+}
+.ol-popup.west .ol-popup-arrow {
+right: -6px;
+}
+.ol-popup.north.east .ol-popup-arrow {
+-webkit-transform: rotate(63deg);
+-moz-transform: rotate(63deg);
+-ms-transform: rotate(63deg);
+-o-transform: rotate(63deg);
+transform: rotate(63deg);
+}
+.ol-popup.north.west .ol-popup-arrow {
+-webkit-transform: rotate(117deg);
+-moz-transform: rotate(117deg);
+-ms-transform: rotate(117deg);
+-o-transform: rotate(117deg);
+transform: rotate(117deg);
+}
+.ol-popup.south.east .ol-popup-arrow {
+-webkit-transform: rotate(-63deg);
+-moz-transform: rotate(-63deg);
+-ms-transform: rotate(-63deg);
+-o-transform: rotate(-63deg);
+transform: rotate(-63deg);
+}
+.ol-popup.south.west .ol-popup-arrow {
+-webkit-transform: rotate(-117deg);
+-moz-transform: rotate(-117deg);
+-ms-transform: rotate(-117deg);
+-o-transform: rotate(-117deg);
+transform: rotate(-117deg);
+}
+.ol-popup-closer {
+text-decoration: none;
+position: absolute;
+top: 2px;
+right: 8px;
+}
+.ol-popup-closer:after {
+content: "x";
+font-weight: bold;
+}
+.ol-popup .ol-popup-closer {
+display: none;
+}
+.ol-popup.pinned .ol-popup-closer {
+display: block;
+}
+.ol-popup.pinned .popup-note {
+visibility: hidden;
+}
+.ol-popup .popup-title {
+font-weight: bold;
+border-bottom: 2px solid #757575;
+margin-bottom: 4px;
+}
+.ol-popup .popup-detail {
+font-size: 0.9em;
+}
+.ol-popup table {
+border-collapse: collapse;
+border-spacing: 0;
+}
+.ol-popup .popup-detail td {
+padding-top: 6px !important;
+padding-right: 8px !important;
+}
+.ol-popup .popup-label {
+white-space: nowrap;
+}
+.ol-popup .popup-label.sub-item {
+padding-left: 1.5em !important;
+}
+.ol-popup .popup-detail .others {
+font-style: italic;
+}
+.ol-popup .popup-note {
+font-size: 0.7em;
+color: #757575;
+margin-top: 5px;
+}
+.control-icons,
+.ol-control .ol-zoom-in,
+.ol-control .ol-zoom-out {
+display: inline-block;
+background-image: url(/images/geolocalisation.png);
+height: 24px;
+width: 24px;
+}
+.ol-control .ol-zoom-in {
+background-position: 0px 104px;
+}
+.ol-control .ol-zoom-out {
+background-position: 0px 54px;
+}
+.control-icons.reset-view-button {
+background-position: 0px -48px;
+}
+.ol-control button {
+vertical-align: middle;
+font-size: 17px;
+height: 24px;
+width: 24px;
+}
+.reset-view {
+right: 68px;
+top: 6px;
+}
+.reset-view button {
+width: inherit;
+}
+.ui-icon {
+display: inline-block;
+height: 16px;
+width: 16px;
+background-repeat: no-repeat;
+background-position: 0 0;
+}
+.icon-home {
+background-image: url(img/home.png) !important;
+}

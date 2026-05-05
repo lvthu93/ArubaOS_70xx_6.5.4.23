@@ -1,0 +1,333 @@
+body {
+font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
+font-size: 12px;
+margin: 0;
+padding: 0;
+}
+td, p, li, ul, ol, h1, h2, h3, h4, h5 {
+font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
+font-size: 12px;
+}
+h1, h2, h3, h4, h5 {
+margin: 0;
+padding: 0;
+}
+img {
+border: 0;
+}
+#globallinks {
+position: absolute;
+right: 0;
+top: 0;
+background-color: #fff;
+color: #000;
+font-size: 12px;
+font-weight: bold;
+padding: 4px 8px;
+border-left: 4px solid #ee7d00;
+}
+table.body {
+width: 100%;
+border-bottom: 2px solid #EE7D00;
+}
+.main-content {
+width: 90%;
+vertical-align: top;
+padding: 5px;
+}
+#arubalogo {
+float: left;
+}
+.title-name {
+position: relative;
+left: 10px;
+top: 10px;
+font-size: 16pt;
+font-weight: bold;
+}
+.title-path {
+border-top: 2px solid #fff;
+border-bottom: 2px solid #ee7d00;
+background-color: #333;
+color: #fff;
+padding: 5px 10px;
+font-size: 9pt;
+}
+.title-path a:link{
+color: #fff;
+background-color: inherit;
+text-decoration: none;
+}
+.title-path a:visited {
+color: #fff;
+}
+.title-path a:hover {
+color: #ee7d00;
+background-color: inherit;
+text-decoration: underline;
+}
+#globaljump {
+font-size: 9pt;
+}
+.pagedesc {
+background-color: #ffc;
+padding: 4px;
+border: 1px solid #000;
+margin-bottom: 10px;
+}
+form {
+padding: 0;
+margin: 0;
+}
+input {
+border: 1px solid #999;
+background-color: #fff;
+font: verdana, arial, helvetica, sans-serif;
+}
+input:focus {
+background-color: #fff2e5;
+border: 1px solid #666;
+}
+input.gold, input.button {
+background-color: #333;
+color: #fff;
+border: 1px ridge #333;
+}
+input.button:hover {
+background-color: #ee7d00;
+color: #fff;
+border: 1px ridge #ee7d00;
+}
+input.checkbox {
+border: 0;
+background: none;
+}
+.main-tree {
+vertical-align: top;
+padding: 5px;
+background-color: #eee;
+border-right: 2px solid #ccc;
+}
+.detailsrow {
+padding: 0;
+}
+.gold-grid td.detailscell {
+padding: 0;
+}
+.details {
+background-color: #e3e3e3;
+border-bottom: 3px double #666;
+border-left: 3px solid #ee7d00;
+padding: 10px;
+}
+.row-odd, .darkrow {
+background-color: #f6f6f6;
+}
+.row-even, .lightrow {
+background-color: #fff;
+}
+.groupbyrow {
+background-color: #ccc;
+}
+table.gold-grid, .datatable {
+border-width: 1px 0 1px 1px;
+border-style: solid;
+border-color: #999;
+font-size: 12px;
+width: 100%;
+}
+table.gold-grid th, .datatable th {
+background-color: #666;
+color: #fff;
+font-size: 12px;
+font-weight: bold;
+text-align: left;
+padding: 3px;
+}
+table.gold-grid td, .datatable td {
+padding: 2px 3px;
+border-right: 1px solid #999;
+}
+TABLE TR.row-invalid {
+background-color: #FFF2E5;
+font-style: italic;
+background-color: #c00;
+}
+.gold-title {
+background-color: #EE7D00;
+}
+.gold-box {
+background-color: #666;
+color: #fff;
+padding: 5px;
+}
+.gold-grid th a.jumplink:link {
+color: #fff;
+text-decoration: none;
+}
+.gold-grid th a.jumplink:visited {
+color: #fff;
+}
+.gold-box td a.jumplink {
+color: #000;
+}
+.datazoom {
+width: 100%;
+margin-bottom: 10px;
+border: 1px solid #999;
+border-collapse: collapse;
+background-color: #f3f3f3;
+}
+table.datazoom:last-child {
+margin-bottom: 0;
+}
+.datazoom td {
+border: 0;
+}
+.datazoom th {
+background-color: #bbb;
+color: #000;
+}
+.datazoom ul {
+margin: 0;
+}
+.datazoom ul li {
+list-style: disc;
+}
+.copyright {
+padding: 5px 10px;
+font-size: 11px;
+}
+.copyright a:link {
+text-decoration: none;
+color: #000;
+}
+.copyright a:visited {
+color: #000;
+}
+.copyright a:hover {
+text-decoration: underline;
+color: #555;
+}
+h3 a:link {
+color: #333;
+text-decoration: none;
+}
+h3 a:visited {
+color: #333;
+}
+h3 a:hover, h3 a:link .underline {
+color: #ee7d00;
+text-decoration: underline;
+}
+h3 a:visited .underline {
+color: #ee7d00;
+}
+a:link, a:active, a.jumpLink:link, a.jumpLink:active {
+color: #000;
+text-decoration: underline;
+background-color: transparent;
+}
+a:visited, a.jumpLink:visited {
+color: #000;
+}
+SPAN.sortable-arrow-link {
+}
+SPAN.active-sortable-arrow-link {
+color: #ee7d00;
+}
+#overviewcontent ul {
+list-style: none;
+margin: 4px;
+padding: 0;
+}
+#overviewcontent li {
+padding: 2px;
+}
+#overviewcontent h3 {
+background-color: #666;
+color: #fff;
+padding: 3px;
+}
+#summaryAPs, .summaryAPs {
+border: 1px solid #999;
+min-width: 250px;
+width: 250px;
+}
+#summaryevents {
+border: 1px solid #999;
+margin: 0 25% 10px 0;
+min-width: 250px;
+width: 250px;
+}
+#tabs ul {
+margin-left: 10px;
+padding: 0;
+}
+#tabs ul li {
+margin: 0 5px 0 0;
+padding: 3px 5px;
+border: 1px solid #000;
+list-style: none;
+display: inline;
+background-color: #666;
+white-space: nowrap;
+}
+#tabs ul li:hover {
+margin: 0 5px 0 0;
+padding: 3px 5px;
+border: 1px solid #000;
+list-style: none;
+display: inline;
+background-color: #ee7d00;
+}
+#tabs ul li.here {
+margin: 0 5px 0 0;
+padding: 3px 5px;
+border-bottom: 1px solid #eee;
+list-style: none;
+display: inline;
+background-color: #eee;
+}
+#tabs li a:link {
+text-decoration: none;
+color: #fff;
+font-weight: bold;
+}
+#tabs li a:visited {
+color: #fff;
+}
+#tabs li a:hover {
+text-decoration: none;
+color: #fff;
+font-weight: bold;
+}
+#headerbuttons {
+position: absolute;
+right: 5px;
+top: 47px;
+padding-top: 4px;
+}
+#headerbuttons a:link {
+height: 17px;
+margin-left: 5px;
+background-position: top right;
+background-repeat: no-repeat;
+display: block;
+}
+#headerbuttons a:hover {
+background-color: #ee7d00;
+}
+#headerbuttons a.todo, #headerbuttons a.todo:hover {
+background-color: #d00;
+}
+#btn_commitchanges {
+background-color: #999;
+background-image: url(/images/btn_commitchanges.gif);
+width: 133px;
+}
+#btn_logout {
+background-color: #999;
+background-image: url(/images/btn_logout.gif);
+width: 69px;
+}

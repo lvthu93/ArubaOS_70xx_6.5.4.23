@@ -1,0 +1,101 @@
+show ap-name
+show ap ap-group 
+show ap profile-usage
+show ap image version
+show ap details advanced
+show ap config
+show ap bss-table
+show ap debug sta-msg-stats
+show ap monitor debug status
+show ap monitor active-laser-beams
+show ap monitor ap-list 
+show ap monitor arp-cache
+show ap monitor debug counters
+show ap monitor ids-state
+show ap monitor ids-state
+show ap monitor pot-ap-list
+show ap monitor pot-client-list
+show ap monitor client-list
+show ap arm rf-summary
+show ap arm scan-times
+show ap arm history 
+show ap arm status
+show ap arm neighbors 
+show ap arm virtual-beacon-report
+show ap arm client-match probe-report
+show ap arm client-match restriction-table
+show ap bw-report
+show ap wmm-flow
+show ap debug bandwidth-management
+show ap debug bss-config
+show ap debug counters
+show ap debug lacp
+show ap debug gre-tun-stats
+show ap debug acl-table
+show ap debug system-status
+show ap debug crash-info
+show ap debug config-msg-history
+show ap debug datapath
+show ap debug client-table
+show ap debug driver-log
+show ap debug radio-stats
+show ap debug radio-stats
+show ap debug radio-info
+show ap debug radio-info
+show ap debug received-config 
+show ap debug port status
+show ap debug spanning-tree
+show ap debug switching 
+show ap debug usb
+show ap debug lldp counters
+show ap debug lldp neighbors
+show ap debug lldp state
+show ap debug log 
+show ap debug crypto
+show ap debug crypto detail
+show ap debug crypto history
+show ap packet-capture status
+show ap debug radio-event-log status
+show ap debug radio-registers
+show ap debug radio-registers
+show ap debug scan-settings
+show ap debug received-reg-table
+show ap debug radio-nbr-stats-report
+show ap debug radio-nbr-stats reporting-radio
+show ap debug radio-nbr-stats nbr
+show ap remote bss-table
+show ap association
+show ap remote debug association
+show ap remote debug association-failure
+show ap remote debug client-mgmt-counters
+show ap remote debug mgmt-frames
+show ap remote debug sta-msg-stats
+show ap remote debug anul-sta-entries
+show ap remote debug stm trace-files
+show datapath application
+show datapath bridge
+show datapath frame
+show datapath nat
+show datapath port
+show datapath rap-bw-resv
+show datapath rap-stats
+show datapath route
+show datapath route-cache
+show datapath session
+show datapath user
+show datapath vlan
+show datapath vlan-mcast
+show memory ap stm
+show memory ap sapd
+show ap spectrum debug status
+show ap spectrum channel-summary
+show ap spectrum channel-metrics
+show ap spectrum device-list
+show ap spectrum device-history
+show ap spectrum device-log
+show ap spectrum ap-list
+show ap debug ble-table
+show ap debug ble-config
+show ap debug ble-counters
+show ap debug ble-tag-report
+show ap debug ble-log

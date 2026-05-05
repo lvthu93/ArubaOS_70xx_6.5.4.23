@@ -1,0 +1,40 @@
+@import "framework/block/b-tiled-dahsboard/b-tiled-dahsboard.ie.css";
+@import "framework/block/b-window-popup/b-window-popup.ie.css";
+@import "framework/block/b-container/b-container.ie.css";
+@import "framework/block/b-container/_wrapper/b-container_wrapper.ie.css";
+@import "framework/block/b-name-value-pair/b-name-value-pair.ie.css";
+@import "framework/block/b-table/b-table.ie.css";
+@import "framework/block/b-detailed_property_sheet/b-detailed_property_sheet.ie.css";
+@import "framework/block/b-left-sidebar/b-left-sidebar.ie.css";
+@import "framework/block/b-filter-panel/b-filter-panel.ie.css";
+@import "framework/block/b-squished/b-squished.ie.css";
+@import "framework/block/b-fixed-distribution/b-fixed-distribution.ie.css";
+@import "framework/block/b-fixed-distribution/_minimum/b-fixed-distribution_minimum.ie.css";
+@import "framework/block/b-traffic-component/b-traffic-component.ie.css";
+@import "framework/block/b-legend/b-legend.ie.css";
+#bodycontainer {
+bottom: 38px;
+}
+table.body {
+height: 100%;
+h: expression(
+(this.h != parentNode.offsetHeight) ?
+(this.h = parentNode.offsetHeight,
+style.height = this.h + "px") :
+0 );
+}
+#mainLayoutTable {
+position: absolute;
+right: 0px;
+bottom: 0px;
+left: 0px;
+top: 0;
+padding-left: 8px;
+}
+*+html #mainLayoutTable {
+position: static;
+padding-left: 0;
+}
+*+html #displayArea {
+overflow: hidden;
+}
